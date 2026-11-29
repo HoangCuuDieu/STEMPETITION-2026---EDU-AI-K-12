@@ -373,7 +373,19 @@ export function KnowledgeBaseView({
                     {heading}
                   </h4>
                   <div className="p-4 leading-relaxed text-slate-700">
-                    <InlineCodeText text={body} />
+                    {heading === "Cách áp dụng" ? (
+                      <ol className="list-decimal space-y-2.5 pl-6 marker:font-semibold">
+                        {body.split("\n").map((step) => (
+                          <li key={step} className="pl-1"><InlineCodeText text={step} /></li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {body.split("\n").map((paragraph) => (
+                          <p key={paragraph}><InlineCodeText text={paragraph} /></p>
+                        ))}
+                      </div>
+                    )}
                     {heading === "Thử sức" && exercise && (
                       <details className="mt-3">
                         <summary
