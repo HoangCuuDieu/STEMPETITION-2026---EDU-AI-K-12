@@ -1,0 +1,214 @@
+{
+  "kb-math-01": [
+    "Một hộp có đáy 4 cm × 3 cm, cao 2 cm. Vì sao thể tích là 24 cm³?",
+    "Mỗi lớp cao 1 cm chứa 12 khối lập phương cạnh 1 cm. Hai lớp chứa 24 khối. Đây là cách hiểu phép nhân diện tích đáy với chiều cao."
+  ],
+  "kb-math-02": [
+    "Biết cạnh huyền dài 13 cm và một cạnh góc vuông dài 5 cm, tìm cạnh còn lại thế nào?",
+    "Gọi độ dài cần tìm là b. Từ 5² + b² = 13² suy ra b² = 169 − 25 = 144. Vì độ dài dương nên b = 12 cm. Cạnh huyền 13 cm vẫn là cạnh dài nhất."
+  ],
+  "kb-math-03": [
+    "Nếu SH = 3 và BH = 4, cần dùng hai đoạn nào để tìm góc?",
+    "Trong tam giác vuông SHB, góc cần tìm có đỉnh B. Cạnh đối là SH, cạnh kề là BH, nên tang của góc bằng 3/4."
+  ],
+  "kb-math-04": [
+    "Với tứ diện đều cạnh 3, tính chiều cao từ đâu?",
+    "Gọi H là tâm mặt đáy đều, A là một đỉnh đáy. AH bằng hai phần ba trung tuyến đáy, tức √3. Trong tam giác vuông có cạnh huyền 3, chiều cao bằng √(9 − 3) = √6."
+  ],
+  "kb-math-05": [
+    "Hai xe cùng chiều cách nhau 30 km, xe sau chạy 50 km/h, xe trước chạy 40 km/h. Khi nào bắt kịp?",
+    "Mỗi giờ khoảng cách giảm 10 km. Xe sau cần 30 : 10 = 3 giờ, nếu cả hai giữ nguyên tốc độ."
+  ],
+  "kb-math-06": [
+    "Làm sao nhận ra x² + 6x + 9 là một bình phương?",
+    "Hai đầu là x² và 3², số hạng giữa bằng 2 × x × 3. Vì vậy biểu thức bằng (x + 3)². Khai triển giúp kiểm tra dấu."
+  ],
+  "kb-math-07": [
+    "Cặp (3, 2) có thỏa hệ x + y = 5, x − y = 1 không?",
+    "Thay vào từng dòng: 3 + 2 = 5 và 3 − 2 = 1. Cả hai đều đúng. Chỉ kiểm tra dòng đầu sẽ chưa loại được cặp (4, 1)."
+  ],
+  "kb-math-08": [
+    "Tính tổng bình phương hai nghiệm của x² − 5x + 6 = 0 mà không giải phương trình?",
+    "Biệt thức bằng 1 nên có hai nghiệm thực. Theo Viète, tổng bằng 5 và tích bằng 6. Tổng bình phương bằng 5² − 2 × 6 = 13."
+  ],
+  "kb-math-09": [
+    "Hai cạnh dài 3 và 4 kẹp góc 60°. Cạnh đối diện dài bao nhiêu?",
+    "Bình phương cạnh đối diện bằng 9 + 16 − 2 × 3 × 4 × cos 60° = 13. Lấy căn dương được √13, nhỏ hơn 5 vì góc xen giữa nhỏ hơn 90°."
+  ],
+  "kb-math-10": [
+    "Vì sao chọn hai bạn từ bốn bạn chỉ có sáu cách?",
+    "Có 4 × 3 cách gọi lần lượt hai tên. Mỗi cặp được gọi hai lần theo hai thứ tự nên số nhóm là 12 : 2 = 6."
+  ],
+  "kb-math-11": [
+    "Dãy 2, 6, 18,… tăng theo quy luật nhân 3. Số hạng thứ tư bằng bao nhiêu?",
+    "Từ số hạng đầu đến số hạng thứ tư có ba lần nhân. Kết quả là 2 × 3³ = 54. Hiệu giữa hai số liên tiếp thay đổi nhưng tỉ số giữ nguyên."
+  ],
+  "kb-math-12": [
+    "Hàm y = x³ có cực trị tại 0 không?",
+    "Đạo hàm 3x² bằng 0 tại đó nhưng dương ở cả hai phía. Hàm vẫn tăng khi đi qua 0, nên đây không phải một điểm cực trị."
+  ],
+  "kb-math-13": [
+    "Vì sao log₂(x − 1) = 0 có nghiệm 2?",
+    "Muốn logarit bằng 0 thì đối số phải bằng 2⁰ = 1. Giải x − 1 = 1 được x = 2, thỏa điều kiện x > 1."
+  ],
+  "kb-math-14": [
+    "Tại sao phải chia khoảng khi tính diện tích giữa y = x và trục ngang từ −1 đến 1?",
+    "Hai phần nằm ở hai phía trục nên tích phân có dấu bằng 0. Diện tích gồm hai tam giác có đáy và chiều cao đều bằng 1, tổng bằng 1."
+  ],
+  "kb-math-15": [
+    "Điểm nằm trên mặt phẳng có khoảng cách tới mặt phẳng bằng bao nhiêu?",
+    "Ví dụ điểm (3, 4, 2) thỏa z − 2 = 0. Tử số công thức khoảng cách bằng 0 nên khoảng cách bằng 0, dù điểm ấy cách gốc tọa độ một đoạn khác 0."
+  ],
+  "kb-phys-01": [
+    "Vật có vận tốc đầu 6 m/s và gia tốc −2 m/s². Sau 2 giây nó đã quay đầu chưa?",
+    "Vận tốc còn 6 − 2 × 2 = 2 m/s, vẫn dương. Vật đang chậm dần. Đến giây thứ 3 vận tốc mới bằng 0."
+  ],
+  "kb-phys-02": [
+    "Quả bóng lên tới đỉnh quỹ đạo có dừng hẳn không?",
+    "Trong mô hình bỏ qua lực cản, vận tốc đứng bằng 0 ở đỉnh nhưng vận tốc ngang còn nguyên. Trọng lực vẫn tác dụng hướng xuống nên bóng bắt đầu hạ thấp."
+  ],
+  "kb-phys-03": [
+    "Vì sao vật trên dốc nhẵn 30° không rơi với toàn bộ gia tốc g?",
+    "Mặt dốc đỡ vật theo phương vuông góc. Thành phần lực dọc dốc bằng mg sin 30° = mg/2. Chia cho khối lượng được gia tốc g/2."
+  ],
+  "kb-phys-04": [
+    "Hai xe nhỏ giống nhau, xe thứ nhất chạy 2 m/s và xe thứ hai đứng yên. Điều gì xảy ra sau va chạm đàn hồi trực diện?",
+    "Xe thứ nhất dừng, xe thứ hai chạy 2 m/s theo chiều ban đầu. Kiểm tra tổng động lượng và tổng động năng trước, sau đều bằng nhau."
+  ],
+  "kb-phys-05": [
+    "Kéo vật ra xa cân bằng rồi thả nhẹ, vì sao ngay lúc thả vật đứng yên mà vẫn có gia tốc?",
+    "Vận tốc lúc thả bằng 0. Lò xo đang biến dạng so với vị trí cân bằng nên hợp lực kéo về khác 0. Sau khi thả, vật tăng tốc về phía cân bằng."
+  ],
+  "kb-phys-06": [
+    "Điểm cách hai nguồn cùng pha lần lượt 11 cm và 8 cm, bước sóng 2 cm, dao động thế nào?",
+    "Hiệu đường đi 3 cm bằng 1,5 bước sóng. Hai dao động đến ngược pha; nếu biên độ bằng nhau, li độ tổng luôn bằng 0."
+  ],
+  "kb-phys-07": [
+    "Một lượng khí ở 100 kPa chiếm 6 L. Nén đẳng nhiệt xuống 4 L thì sao?",
+    "Tích áp suất tuyệt đối và thể tích giữ nguyên. Áp suất mới là 100 × 6/4 = 150 kPa. Thể tích giảm nên áp suất phải tăng."
+  ],
+  "kb-phys-08": [
+    "Hai điện trở 2 Ω và 4 Ω nối tiếp vào nguồn 12 V. Điện áp phân bố ra sao?",
+    "Điện trở tổng là 6 Ω, dòng điện bằng 2 A. Hiệu điện thế hai phần lần lượt là 4 V và 8 V, cộng lại đúng bằng 12 V."
+  ],
+  "kb-phys-09": [
+    "Nam châm đứng yên so với vòng dây thì dòng cảm ứng có tiếp tục không?",
+    "Nếu từ trường và hình dạng vòng đều ổn định, từ thông giữ nguyên. Khi di chuyển nam châm, từ thông mới thay đổi; đổi chiều chuyển động có thể đảo chiều dòng cảm ứng."
+  ],
+  "kb-phys-10": [
+    "Đưa vật thật từ ngoài tiêu cự vào trong tiêu cự, có thể tiếp tục hứng ảnh trên màn không?",
+    "Trong tiêu cự, tia ló phân kì. Mắt nhìn ngược theo tia ló thấy ảnh ảo cùng phía với vật; đặt màn phía sau kính sẽ không thu được ảnh rõ."
+  ],
+  "kb-phys-11": [
+    "Hai vật cùng chiếm chỗ 1 lít nước có lực đẩy khác nhau vì khối lượng khác nhau không?",
+    "Trong cùng nước và cùng gia tốc trọng trường, lực đẩy phụ thuộc thể tích nước bị chiếm chỗ. Hai lực đẩy bằng nhau; trọng lượng của hai vật vẫn có thể khác."
+  ],
+  "kb-phys-12": [
+    "Máy biến áp lí tưởng có 1000 vòng ở sơ cấp, 250 vòng ở thứ cấp. Điện áp vào 12 V xoay chiều, điện áp ra bằng bao nhiêu?",
+    "Số vòng giảm còn một phần tư nên điện áp hiệu dụng ra là 3 V. Đây là máy hạ áp."
+  ],
+  "kb-phys-13": [
+    "Nếu lúc đầu có 8000 hạt nhân mẹ, sau hai chu kì bán rã còn khoảng bao nhiêu?",
+    "Lần đầu còn khoảng 4000, lần thứ hai còn khoảng 2000. Đây là số ước tính theo quy luật thống kê."
+  ],
+  "kb-chem-01": [
+    "Vì sao NaCl rắn có ion mà dẫn điện kém?",
+    "Các ion tích điện bị giữ tại các vị trí trong mạng tinh thể. Muốn tạo dòng điện cần hạt mang điện dịch chuyển được; khi muối nóng chảy các ion mới di chuyển tự do."
+  ],
+  "kb-chem-02": [
+    "Vì sao CO₂ thẳng còn H₂O gấp khúc?",
+    "Quanh carbon của CO₂ có hai miền liên kết nằm đối nhau. Quanh oxygen của nước còn có hai cặp electron tự do, khiến hai hướng liên kết O–H tạo thành góc."
+  ],
+  "kb-chem-03": [
+    "Có thể xem benzene như một vòng có ba liên kết đôi tách biệt không?",
+    "Cách vẽ xen kẽ giúp đếm electron. Mô hình phân bố electron π trên cả vòng giải thích vì sao sáu liên kết giữa các nguyên tử carbon có cùng độ dài."
+  ],
+  "kb-chem-04": [
+    "Thủy phân hoàn toàn 0,2 mol saccharose tạo bao nhiêu mol đường đơn?",
+    "Mỗi phân tử ban đầu tạo một glucose và một fructose. Thu được 0,2 mol mỗi loại, tức 0,4 mol đường đơn."
+  ],
+  "kb-chem-05": [
+    "0,2 mol chất tan trong 250 mL dung dịch có nồng độ bao nhiêu?",
+    "Đổi 250 mL thành 0,25 L. Chia số mol cho thể tích dung dịch được 0,8 mol/L."
+  ],
+  "kb-chem-06": [
+    "Trong phản ứng tạo MgO từ Mg và O₂, chất nào nhường electron?",
+    "Mg chuyển từ số oxi hóa 0 lên +2 nên nhường electron. Oxygen từ 0 xuống −2 nên nhận electron. Hai nguyên tử Mg nhường tổng cộng bốn electron cho một phân tử O₂."
+  ],
+  "kb-chem-07": [
+    "Hai ion Cu²⁺ và Ag⁺ cần lượng electron như nhau để tạo một mol kim loại không?",
+    "Cu²⁺ cần hai electron mỗi ion còn Ag⁺ cần một. Cùng một mol electron và hiệu suất 100% sẽ thu được 0,5 mol Cu hoặc 1 mol Ag."
+  ],
+  "kb-bio-01": [
+    "Vì sao giao tử thường chỉ mang một nửa số nhiễm sắc thể của tế bào sinh dưỡng?",
+    "Trong giảm phân I các nhiễm sắc thể tương đồng tách nhau. Sau lần phân bào II mỗi giao tử mang một bộ đơn bội. Khi thụ tinh, hai bộ đơn bội kết hợp thành bộ lưỡng bội."
+  ],
+  "kb-bio-02": [
+    "Mạch DNA có đoạn 5′–ATGC–3′ thì mạch bổ sung viết ra sao?",
+    "Ghép từng vị trí A–T và G–C được 3′–TACG–5′. Nếu viết mạch thứ hai theo chiều 5′ tới 3′ thì đọc ngược lại thành 5′–GCAT–3′."
+  ],
+  "kb-bio-03": [
+    "Phép lai Aa × aa cho kết quả gì khi A trội hoàn toàn?",
+    "Bên Aa tạo giao tử A hoặc a với xác suất bằng nhau; bên aa chỉ cho a. Đời con dự kiến một nửa Aa mang kiểu hình trội và một nửa aa mang kiểu hình lặn."
+  ],
+  "kb-cs-01": [
+    "Vì sao 1000 trong hệ hai lại bằng 8?",
+    "Từ phải sang trái, bốn vị trí có trọng số 1, 2, 4, 8. Chỉ vị trí 8 có chữ số 1, nên giá trị là 8. Thêm một đơn vị cho kết quả 1001."
+  ],
+  "kb-cs-02": [
+    "Tìm 4 trong danh sách 2, 4, 7, 9, 12 bắt đầu từ đâu?",
+    "Giữa danh sách là 7. Vì 4 nhỏ hơn 7 và dãy tăng, chỉ giữ 2, 4. So tiếp trong nửa còn lại đến khi gặp 4. Nếu dãy chưa sắp xếp, bước loại nửa này không có căn cứ."
+  ],
+  "kb-cs-03": [
+    "Với các điểm 7, 8, 9 thì điều kiện diem >= 8 giữ lại dòng nào?",
+    "So sánh từng giá trị với 8. Hai dòng có điểm 8 và 9 được giữ; nếu đổi thành dấu lớn hơn nghiêm ngặt thì chỉ còn dòng có điểm 9."
+  ],
+  "kb-lit-01": [
+    "Đọc câu “mặt hồ như gương”, em phân tích thế nào?",
+    "Hai sự vật được nối bằng từ “như”. So sánh mặt hồ với gương gợi bề mặt phẳng và khả năng phản chiếu. Khi viết đoạn văn, hãy liên hệ hình ảnh ấy với cảnh vật hoặc tâm trạng trong văn bản."
+  ],
+  "kb-lit-02": [
+    "Làm sao biến một chi tiết kể chuyện thành bằng chứng cho luận điểm?",
+    "Giả sử nhân vật chia phần ăn dù bản thân cũng đói. Hành động chia sẻ là bằng chứng; hoàn cảnh thiếu thốn giải thích vì sao chi tiết ấy làm nổi bật lòng vị tha."
+  ],
+  "kb-eng-01": [
+    "Chọn thì nào cho câu có “last Monday”?",
+    "“She visited us last Monday” dùng quá khứ đơn vì mốc thời gian đã kết thúc. Để nói trải nghiệm đến hiện tại mà không nêu mốc ấy, có thể viết “She has visited us twice”."
+  ],
+  "kb-eng-02": [
+    "“If I knew the answer, I would tell you” nói về hiện tại hay quá khứ?",
+    "Đây là giả định trái với tình huống hiện tại: người nói chưa biết câu trả lời. Dạng quá khứ của know đánh dấu tính giả định; nó không xác định thời điểm trong quá khứ."
+  ],
+  "kb-hist-01": [
+    "Làm sao phân biệt ý nghĩa của hai mốc 1975 và 1976?",
+    "Năm 1975 gắn với kết thúc chiến tranh và giải phóng miền Nam. Năm 1976 gắn với hoàn thành thống nhất về mặt nhà nước. Ghi sự kiện và ý nghĩa vào hai cột riêng để tránh gộp chúng."
+  ],
+  "kb-hist-02": [
+    "Vì sao cần phân biệt trật tự hai cực và Chiến tranh lạnh?",
+    "Trật tự hai cực mô tả sự phân bố quyền lực quốc tế. Chiến tranh lạnh nói đến sự đối đầu giữa hai phe; sự đối đầu thể hiện qua liên minh, cạnh tranh ảnh hưởng và chạy đua vũ trang."
+  ],
+  "kb-geo-01": [
+    "Hai vùng có cùng 100 000 dân nhưng diện tích lần lượt là 500 và 1000 km². Vùng nào có mật độ cao hơn?",
+    "Chia dân số cho diện tích được 200 và 100 người/km². Vùng thứ nhất có mật độ gấp đôi, dù dân số tuyệt đối bằng nhau."
+  ],
+  "kb-civ-01": [
+    "Điều gì xảy ra nếu giá giảm trong khi các yếu tố khác giữ nguyên?",
+    "Một số người mua có thể mua thêm, còn một số người bán thu hẹp lượng chào bán. Hai phản ứng làm phần dư cung nhỏ đi. Cần phân biệt lượng bán dự kiến với số hàng thực sự giao dịch."
+  ],
+  "kb-civ-02": [
+    "Thu nhập tăng 3% trong khi mức giá chung tăng 5%, sức mua thay đổi ra sao?",
+    "Lấy 1,03 chia 1,05 được khoảng 0,981. Thu nhập danh nghĩa tăng nhưng sức mua của khoản thu nhập này giảm khoảng 1,9%."
+  ],
+  "kb-civ-03": [
+    "Vì sao không chia số người thất nghiệp cho toàn bộ dân số?",
+    "Trẻ nhỏ và người không tham gia thị trường lao động cũng thuộc dân số. Mẫu số cần gồm người có việc và người thất nghiệp để phản ánh đúng nhóm đang tham gia thị trường lao động."
+  ],
+  "kb-civ-04": [
+    "Một thư viện công được xây bằng ngân sách đem lại lợi ích gì?",
+    "Khoản chi xây dựng tạo nơi học tập dùng chung. Khi đánh giá hiệu quả cần xét cả người sử dụng, chi phí duy trì và khả năng tiếp cận của học sinh ở xa."
+  ],
+  "kb-civ-05": [
+    "Hai học sinh bất đồng khi thảo luận. Làm sao thực hiện quyền bày tỏ ý kiến một cách có trách nhiệm?",
+    "Mỗi bạn nêu ý kiến, dẫn chứng và cho bạn kia thời gian đáp lại. Phản biện nội dung giúp cùng làm rõ vấn đề; xúc phạm cá nhân làm ảnh hưởng quyền được tôn trọng của người khác."
+  ]
+}
