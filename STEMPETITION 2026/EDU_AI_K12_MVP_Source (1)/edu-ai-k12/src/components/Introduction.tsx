@@ -10,13 +10,15 @@ import {
   FlaskConical,
   GraduationCap,
   Heart,
-  Image,
   Layers,
   MessageCircle,
   Search,
 } from "lucide-react";
 import type { AppTab } from "../types/assistant";
 import "./introduction.css";
+import laboratoryImage from "../assets/introduction/laboratory.png";
+import assistantImage from "../assets/introduction/assistant.png";
+import gradingImage from "../assets/introduction/grading.png";
 
 const features = [
   {
@@ -64,20 +66,39 @@ const features = [
 
 function ScreenshotFrame({
   title,
+  image,
   large = false,
+  overlap = false,
 }: {
   title: string;
+  image: string;
   large?: boolean;
+  overlap?: boolean;
 }) {
   return (
-    <div className={"intro-frame " + (large ? "intro-frame-large" : "")}>
+    <div
+      className={
+        "intro-frame " +
+        (large ? "intro-frame-large" : "") +
+        (overlap ? " intro-frame-overlap" : "")
+      }
+    >
       <div className="intro-frame-title">
         <span>{title}</span>
-        <span aria-hidden="true">○ ○ ○</span>
+        <span className="intro-window-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
       </div>
-      <div className="intro-placeholder">
-        <Image aria-hidden="true" size={28} />
-        <span>Ảnh chụp giao diện</span>
+      <div className="intro-screenshot">
+        <img
+          src={image}
+          alt={"Giao diện " + title + " của EduMind AI"}
+          decoding="async"
+          width={large ? 911 : 1575}
+          height={large ? 812 : 857}
+        />
       </div>
     </div>
   );
@@ -152,9 +173,44 @@ export function Introduction({
               className="intro-screens"
               aria-label="Khu vực ảnh giới thiệu các tính năng"
             >
-              <ScreenshotFrame title="Phòng thí nghiệm" large />
-              <ScreenshotFrame title="Trợ lý AI" />
-              <ScreenshotFrame title="Chấm bài" />
+              <svg
+                className="intro-wave"
+                viewBox="0 0 700 150"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="intro-wave-color">
+                    <stop stopColor="#9b6cff" stopOpacity=".26" />
+                    <stop offset="1" stopColor="#28c9e1" stopOpacity=".24" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M5 67C150 165 200 6 365 76S580 153 700 53"
+                  stroke="url(#intro-wave-color)"
+                  strokeWidth="16"
+                />
+                <path
+                  d="M0 89C155 171 220 26 369 95S588 164 700 78"
+                  stroke="url(#intro-wave-color)"
+                  strokeWidth="7"
+                />
+              </svg>
+              <ScreenshotFrame
+                title="Phòng thí nghiệm"
+                image={laboratoryImage}
+                large
+              />
+              <ScreenshotFrame title="Trợ lý AI" image={assistantImage} />
+              <ScreenshotFrame title="Chấm bài" image={gradingImage} overlap />
+              <div className="intro-molecule" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <b />
+                <b />
+                <b />
+              </div>
             </div>
           </div>
           <div className="intro-stats">
