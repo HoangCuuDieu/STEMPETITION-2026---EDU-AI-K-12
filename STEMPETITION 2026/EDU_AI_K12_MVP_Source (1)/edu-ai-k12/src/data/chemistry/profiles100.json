@@ -1,0 +1,3054 @@
+{
+  "profiles": {
+    "chem-001": {
+      "title": "H₂ – Hydrogen (Hiđro)",
+      "sections": [
+        {
+          "text": "H; Z = 1; chu kỳ 1, nhóm 1 (IA); 1s¹; phi kim; M = 2,016 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–H; phân tử thẳng, liên kết đơn không phân cực; số oxi hóa −1, 0, +1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, không mùi, nhẹ nhất, ít tan trong nước; nóng chảy −259,2°C; sôi −252,9°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có tính khử trong nhiều phản ứng; kết hợp oxygen tạo nước.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Có trong nước, hợp chất hữu cơ, Mặt Trời và các sao; pin nhiên liệu, nghiên cứu năng lượng sạch và công nghiệp hóa học.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-002": {
+      "title": "O₂ – Oxygen (Oxi)",
+      "sections": [
+        {
+          "text": "O; Z = 8; chu kỳ 2, nhóm 16 (VIA); 1s²2s²2p⁴; phi kim; M = 31,998 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "O=O; thẳng, không phân cực; liên kết đôi; số oxi hóa thường −2, −1, 0, đôi khi dương trong hợp chất với F.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, không mùi, ít tan trong nước, thuận từ; nóng chảy −218,8°C; sôi −183°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có tính oxi hóa, tạo nhiều oxide.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoảng 20,95% thể tích không khí khô, có trong nước và khoáng vật; y tế, hô hấp, sinh học, luyện kim.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Không tự cháy nhưng làm tăng nguy cơ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-003": {
+      "title": "O₃ – Ozone",
+      "sections": [
+        {
+          "text": "Đơn chất, dạng thù hình của O (Z = 8); M = 47,997 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Gấp khúc, góc khoảng 116,8°; cộng hưởng, hai liên kết O–O tương đương; phân cực.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí xanh nhạt, kém bền hơn O₂; nóng chảy −192,2°C; sôi khoảng −112°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa mạnh, có thể phân hủy thành O₂.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Tầng bình lưu và khí quyển gần mặt đất; công nghệ môi trường, nghiên cứu khí quyển; tầng ozone hấp thụ một phần tia UV.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Ozone gần mặt đất gây hại đường hô hấp.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-004": {
+      "title": "N₂ – Nitrogen (Nitơ)",
+      "sections": [
+        {
+          "text": "N; Z = 7; chu kỳ 2, nhóm 15 (VA); 1s²2s²2p³; phi kim; M = 28,014 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "N≡N; thẳng, không phân cực; số oxi hóa từ −3 đến +5 trong các hợp chất phù hợp.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, không mùi, ít tan; nóng chảy −210°C; sôi −195,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tương đối trơ ở điều kiện thường vì liên kết ba bền.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoảng 78% thể tích không khí khô; nitrogen có trong protein, DNA; bảo quản thực phẩm, làm lạnh, phân bón.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Có thể gây thiếu oxygen trong không gian kín.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-005": {
+      "title": "F₂ – Fluorine (Flo)",
+      "sections": [
+        {
+          "text": "F; Z = 9; chu kỳ 2, nhóm 17 (VIIA); [He]2s²2p⁵; halogen; M = 37,997 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "F–F; thẳng, liên kết đơn không phân cực; độ âm điện Pauling 3,98; số oxi hóa −1 trong hợp chất, 0 trong đơn chất.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí vàng nhạt; nóng chảy −219,7°C; sôi −188,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính oxi hóa rất mạnh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Tồn tại chủ yếu dạng fluoride trong khoáng vật; hợp chất fluorine có vai trò trong khoa học vật liệu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Cực độc và ăn mòn mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-006": {
+      "title": "Cl₂ – Chlorine (Clo)",
+      "sections": [
+        {
+          "text": "Cl; Z = 17; chu kỳ 3, nhóm 17; [Ne]3s²3p⁵; halogen; M = 70,90 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Cl–Cl; thẳng, liên kết đơn không phân cực; số oxi hóa thường −1, 0, +1, +3, +5, +7.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí vàng lục; nóng chảy −101,5°C; sôi −34°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa mạnh, tạo nhiều chloride.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Ion chloride có trong nước biển và muối khoáng; liên quan đến công nghiệp hóa chất và xử lý nước.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Khí độc, gây tổn thương đường hô hấp.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-007": {
+      "title": "Br₂ – Bromine (Brom)",
+      "sections": [
+        {
+          "text": "Br; Z = 35; chu kỳ 4, nhóm 17; [Ar]3d¹⁰4s²4p⁵; halogen; M = 159,808 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Br–Br; phân tử hai nguyên tử; liên kết đơn không phân cực; số oxi hóa thường −1, 0, +1, +3, +5, +7.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng nâu đỏ, dễ bay hơi; nóng chảy −7,2°C; sôi 58,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa, yếu hơn chlorine.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Bromide trong nước biển, nguồn nước mặn; hợp chất bromine trong hóa học vật liệu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc và ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-008": {
+      "title": "I₂ – Iodine (Iốt)",
+      "sections": [
+        {
+          "text": "I; Z = 53; chu kỳ 5, nhóm 17; [Kr]4d¹⁰5s²5p⁵; halogen; M = 253,809 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "I–I; liên kết đơn không phân cực; số oxi hóa −1, 0, +1, +3, +5, +7.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Tinh thể tím đen, hơi tím; nóng chảy 113,7°C; sôi 184,3°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa yếu hơn bromine; màu xanh tím đặc trưng với tinh bột trong hệ iodine phù hợp.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Tồn tại dạng iodide, iodate; nguyên tố vi lượng cần cho hormone tuyến giáp; hóa học phân tích.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Iodine nguyên chất gây kích ứng, có hại khi phơi nhiễm quá mức.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-009": {
+      "title": "P₄ – White phosphorus (Phosphorus trắng)",
+      "sections": [
+        {
+          "text": "P; Z = 15; chu kỳ 3, nhóm 15; [Ne]3s²3p³; phi kim, dạng thù hình; M = 123,895 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Tứ diện, 6 liên kết đơn P–P, góc 60°; số oxi hóa phổ biến của P: −3, 0, +3, +5.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn dạng sáp, trắng hoặc vàng nhạt.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Hoạt động hóa học mạnh, dễ oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Phosphorus tự nhiên chủ yếu trong khoáng phosphate; liên hệ phosphorus đỏ, đen và thù hình.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất độc, có nguy cơ tự bốc cháy; chỉ tìm hiểu qua mô hình và tài liệu.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-010": {
+      "title": "S₈ – Sulfur (Lưu huỳnh)",
+      "sections": [
+        {
+          "text": "S; Z = 16; chu kỳ 3, nhóm 16; [Ne]3s²3p⁴; phi kim; M = 256,48 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Vòng 8 nguyên tử dạng vương miện, liên kết đơn S–S; số oxi hóa −2, 0, +4, +6.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn vàng, rất ít tan; nóng chảy khoảng 115°C tùy dạng; sôi 444,7°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có thể thể hiện tính oxi hóa hoặc khử.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoáng sulfide, sulfate, vùng núi lửa; công nghiệp hóa chất và vật liệu cao su.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Có khả năng cháy; bụi gây kích ứng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-011": {
+      "title": "He – Helium (Heli)",
+      "sections": [
+        {
+          "text": "Z = 2; chu kỳ 1, nhóm 18; 1s²; khí hiếm; M = 4,003 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Đơn nguyên tử, số oxi hóa 0.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, không mùi, rất nhẹ; không đông đặc ở 1 atm; sôi −268,9°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Rất trơ, lớp electron ngoài cùng bão hòa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Các sao và mỏ khí thiên nhiên; làm lạnh MRI, siêu dẫn, khoa học vũ trụ.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Có thể gây thiếu oxygen nếu hít phải.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-012": {
+      "title": "Ne – Neon",
+      "sections": [
+        {
+          "text": "Z = 10; chu kỳ 2, nhóm 18; [He]2s²2p⁶; khí hiếm; M = 20,180 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Đơn nguyên tử; số oxi hóa 0.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, phát sáng đỏ cam khi phóng điện; nóng chảy −248,6°C; sôi −246°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Rất trơ.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Lượng nhỏ trong khí quyển; đèn neon, laser, thiết bị quang học.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Có thể gây thiếu oxygen.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-013": {
+      "title": "Ar – Argon",
+      "sections": [
+        {
+          "text": "Z = 18; chu kỳ 3, nhóm 18; [Ne]3s²3p⁶; khí hiếm; M ≈ 39,948 g/mol đối với argon khí quyển.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Đơn nguyên tử; số oxi hóa 0.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, không mùi, nặng hơn không khí; nóng chảy −189,3°C; sôi −185,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Rất trơ ở điều kiện thường.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoảng 0,93% không khí khô; chiếu sáng, linh kiện điện tử, luyện kim.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Nguy cơ thiếu oxygen trong môi trường kín.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-014": {
+      "title": "C – Diamond (Kim cương)",
+      "sections": [
+        {
+          "text": "C; Z = 6; chu kỳ 2, nhóm 14; [He]2s²2p²; dạng thù hình của carbon; M nguyên tử = 12,011 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng cộng hóa trị 3D; sp³, góc 109,5°, C–C khoảng 154 pm; mỗi C liên kết 4 C lân cận.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rất cứng (Mohs 10), dẫn nhiệt tốt, thường cách điện.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Bền ở điều kiện thường; có thể bị oxi hóa ở nhiệt độ cao.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hình thành sâu trong lòng Trái Đất; trang sức, vật liệu quang học, tản nhiệt, công nghệ lượng tử.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Mô hình mạng tinh thể mở rộng; không gọi là đồng phân của graphite.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-015": {
+      "title": "C – Graphite (Than chì)",
+      "sections": [
+        {
+          "text": "C; Z = 6; chu kỳ 2, nhóm 14; [He]2s²2p²; dạng thù hình; M nguyên tử = 12,011 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Lớp lục giác sp², góc 120°, C–C khoảng 142 pm, khoảng cách lớp 335 pm; cộng hóa trị trong lớp và tương tác yếu giữa lớp.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Đen xám, mềm, dẫn điện tốt dọc lớp.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có thể bị oxi hóa ở nhiệt độ cao.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Đá biến chất; ruột bút chì, điện cực, pin lithium-ion, graphene.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Mô hình mạng lớp, electron giải tỏa; không phải đồng phân của kim cương.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-016": {
+      "title": "Na – Sodium (Natri)",
+      "sections": [
+        {
+          "text": "Z = 11; chu kỳ 3, nhóm 1; [Ne]3s¹; kim loại kiềm; M = 22,990 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng lập phương tâm khối (BCC), liên kết kim loại; số oxi hóa +1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Mềm, trắng bạc, dẫn điện/nhiệt; nóng chảy 97,8°C; sôi 883°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử mạnh, dễ oxi hóa, phản ứng rất mạnh với nước.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Muối sodium trong tự nhiên; Na⁺ có vai trò cân bằng điện giải và dẫn truyền thần kinh.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Na kim loại có thể gây cháy và bỏng nghiêm trọng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-017": {
+      "title": "Mg – Magnesium (Magie)",
+      "sections": [
+        {
+          "text": "Z = 12; chu kỳ 3, nhóm 2; [Ne]3s²; kim loại kiềm thổ; M = 24,305 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng lục phương xếp chặt (HCP), liên kết kim loại; số oxi hóa +2.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Bạc, nhẹ, dẫn điện/nhiệt; nóng chảy 650°C; sôi khoảng 1.091°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử, dễ oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dolomite, magnesite, nước biển; hợp kim nhẹ, hàng không, điện tử; Mg là nguyên tố trung tâm của chlorophyll.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Bột hoặc mảnh mỏng có nguy cơ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-018": {
+      "title": "Al – Aluminium (Nhôm)",
+      "sections": [
+        {
+          "text": "Z = 13; chu kỳ 3, nhóm 13; [Ne]3s²3p¹; kim loại; M = 26,982 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng lập phương tâm mặt (FCC), liên kết kim loại; số oxi hóa +3.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Trắng bạc, nhẹ, dễ dát mỏng, dẫn điện; khối lượng riêng 2,70 g/cm³; nóng chảy 660,3°C; sôi khoảng 2.519°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử, lớp Al₂O₃ bảo vệ; oxide/hydroxide có tính lưỡng tính.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Bauxite, aluminosilicate; xây dựng, hàng không, bao bì, dây dẫn.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Không coi ô mạng tinh thể là một phân tử.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-019": {
+      "title": "Fe – Iron (Sắt, α-Fe)",
+      "sections": [
+        {
+          "text": "Z = 26; chu kỳ 4, nhóm 8; [Ar]3d⁶4s²; kim loại chuyển tiếp; M = 55,845 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "α-Fe có mạng BCC; liên kết kim loại; số oxi hóa +2, +3.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Xám bạc, sắt từ ở nhiệt độ thường; khối lượng riêng 7,87 g/cm³; nóng chảy 1.538°C; sôi khoảng 2.862°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử, dễ ăn mòn trong môi trường ẩm.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hematite Fe₂O₃, magnetite Fe₃O₄; thép, xây dựng, cơ khí, giao thông; hemoglobin.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Phân biệt cấu trúc α-Fe với các pha khác.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-020": {
+      "title": "Cu – Copper (Đồng)",
+      "sections": [
+        {
+          "text": "Z = 29; chu kỳ 4, nhóm 11; [Ar]3d¹⁰4s¹; kim loại chuyển tiếp; M = 63,546 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng FCC, liên kết kim loại; số oxi hóa +1, +2.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Đỏ ánh kim, dẻo, dẫn điện/nhiệt tốt; khối lượng riêng 8,96 g/cm³; nóng chảy 1.084,6°C; sôi khoảng 2.562°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử tương đối yếu, có thể tạo patina.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Chalcopyrite, malachite, đồng tự sinh; dây điện, vi mạch, động cơ, tản nhiệt, hợp kim.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Biểu diễn mạng tinh thể kim loại.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-021": {
+      "title": "H₂O – Water (Nước)",
+      "sections": [
+        {
+          "text": "Hợp chất vô cơ, oxide của hydrogen; 2 H, 1 O; M = 18,015 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–O–H; gấp khúc 104,5°, 2 cặp electron tự do ở O; cộng hóa trị phân cực và liên kết hydrogen giữa các phân tử.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, không mùi; nóng chảy 0°C, sôi 100°C (1 atm).",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Lưỡng tính acid–base; tham gia thủy phân.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Đại dương, sông hồ, khí quyển và sinh vật; dung môi, sinh hoạt, nông nghiệp, công nghiệp.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Góc liên kết thuộc phân tử nước.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-022": {
+      "title": "H₂O₂ – Hydrogen peroxide",
+      "sections": [
+        {
+          "text": "Peroxide vô cơ; 2 H, 2 O; M = 34,014 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–O–O–H; không đồng phẳng, dạng xoắn; liên kết đơn, phân cực; O có số oxi hóa −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng gần như không màu, tan hoàn toàn trong nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có thể oxi hóa hoặc khử; dễ phân hủy thành nước và oxygen.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hình thành trong một số quá trình sinh học và khí quyển.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dạng đậm đặc có tính oxi hóa và ăn mòn mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-023": {
+      "title": "CO – Carbon monoxide",
+      "sections": [
+        {
+          "text": "Oxide trung tính; 1 C, 1 O; M = 28,010 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "C≡O theo Lewis; thẳng, moment lưỡng cực nhỏ; C có số oxi hóa +2.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, không mùi, ít tan; sôi khoảng −191,5°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử trong nhiều phản ứng.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Sản phẩm cháy không hoàn toàn và một số quá trình khí quyển; liên hệ ô nhiễm không khí, oxi hóa–khử.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất độc, cản trở khả năng vận chuyển oxygen của máu.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-024": {
+      "title": "CO₂ – Carbon dioxide",
+      "sections": [
+        {
+          "text": "Oxide acid; 1 C, 2 O; M = 44,009 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "O=C=O; thẳng 180°, C sp; hai liên kết đôi phân cực nhưng phân tử không phân cực; C +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu; chất rắn thăng hoa khoảng −78,5°C tại 1 atm.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cân bằng với carbonic acid trong nước, phản ứng với base tạo carbonate/hydrogencarbonate.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí quyển, hô hấp, núi lửa; thực phẩm, môi trường, làm lạnh; nguyên liệu quang hợp và khí nhà kính.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Nồng độ cao gây nguy cơ thiếu oxygen.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-025": {
+      "title": "NH₃ – Ammonia",
+      "sections": [
+        {
+          "text": "Base yếu trong nước; 1 N, 3 H; M = 17,031 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Chóp tam giác, góc khoảng 107°, N có 1 cặp electron tự do; cộng hóa trị phân cực; N −3.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, mùi khai, tan rất tốt; sôi −33,3°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Nhận proton tạo NH₄⁺.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Phân hủy hợp chất nitrogen; chu trình nitrogen, phân bón.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Gây kích ứng mạnh mắt và đường hô hấp.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-026": {
+      "title": "HCl – Hydrogen chloride",
+      "sections": [
+        {
+          "text": "Hydrogen halide; 1 H, 1 Cl; M = 36,458 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–Cl; thẳng, liên kết cộng hóa trị phân cực; H +1, Cl −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, tan rất tốt; sôi khoảng −85°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Trong nước tạo hydrochloric acid mạnh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí núi lửa; acid hydrochloric trong dịch vị.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Khí và dung dịch đậm đặc ăn mòn mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-027": {
+      "title": "HF – Hydrogen fluoride",
+      "sections": [
+        {
+          "text": "Hydrogen halide; 1 H, 1 F; M = 20,006 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–F; thẳng, liên kết phân cực mạnh; liên kết hydrogen giữa các phân tử; H +1, F −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Không màu, sôi khoảng 19,5°C; khí ở 25°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid yếu trong nước nhưng có tính ăn mòn đặc biệt nghiêm trọng.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ độ âm điện, liên kết hydrogen và phân ly acid.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Cực kỳ nguy hiểm khi tiếp xúc, có thể gây ngộ độc nghiêm trọng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-028": {
+      "title": "HBr – Hydrogen bromide",
+      "sections": [
+        {
+          "text": "Hydrogen halide; 1 H, 1 Br; M = 80,912 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–Br; thẳng, phân cực, liên kết đơn; H +1, Br −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, tan tốt; sôi −66,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Trong nước tạo hydrobromic acid mạnh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Bromine tự nhiên chủ yếu ở dạng bromide; liên hệ tính acid hydrogen halide.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc, ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-029": {
+      "title": "HI – Hydrogen iodide",
+      "sections": [
+        {
+          "text": "Hydrogen halide; 1 H, 1 I; M = 127,912 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–I; thẳng, phân cực, liên kết đơn; H +1, I −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, tan tốt; sôi −35,4°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Trong nước tạo hydroiodic acid mạnh; iodide có tính khử.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Iodine chủ yếu tồn tại dạng iodide/iodate; liên hệ độ bền liên kết và tính acid.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Ăn mòn, gây kích ứng mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-030": {
+      "title": "H₂S – Hydrogen sulfide",
+      "sections": [
+        {
+          "text": "Hợp chất vô cơ chứa sulfur; 2 H, 1 S; M = 34,076 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–S–H, gấp khúc khoảng 92,1°; cộng hóa trị phân cực; S −2.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, mùi đặc trưng; sôi −60,3°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid yếu trong nước; tính khử.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Núi lửa, suối khoáng, phân hủy yếm khí; chu trình sulfur.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất độc; không dựa vào mùi để đánh giá an toàn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-031": {
+      "title": "SO₂ – Sulfur dioxide",
+      "sections": [
+        {
+          "text": "Oxide acid; 1 S, 2 O; M = 64,06 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Gấp khúc khoảng 119°, cộng hưởng, liên kết phân cực; S +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, tan trong nước; sôi khoảng −10°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có thể oxi hóa hoặc khử; dung dịch có tính acid.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí núi lửa, khí quyển ô nhiễm; mưa acid, chu trình sulfur.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc, kích ứng đường hô hấp.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-032": {
+      "title": "SO₃ – Sulfur trioxide",
+      "sections": [
+        {
+          "text": "Oxide acid; 1 S, 3 O; M = 80,06 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Monomer tam giác phẳng 120°, cộng hóa trị, không phân cực do đối xứng; S +6.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Nhiều dạng cấu trúc và pha tùy nhiệt độ.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Ái lực mạnh với nước, liên quan sự hình thành sulfuric acid.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Trung gian trong quá trình hóa học khí quyển.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Ăn mòn mạnh; phân biệt monomer và dạng ngưng tụ.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-033": {
+      "title": "NO – Nitrogen monoxide (Nitric oxide)",
+      "sections": [
+        {
+          "text": "Oxide trung tính; 1 N, 1 O; M = 30,006 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Thẳng, electron độc thân; bậc liên kết khoảng 2,5 theo MO; N +2.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, thuận từ; sôi −151,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Dễ bị oxi hóa thành NO₂.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí quyển, sinh vật; tín hiệu điều hòa mạch máu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Khí độc ở nồng độ cao.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-034": {
+      "title": "NO₂ – Nitrogen dioxide",
+      "sections": [
+        {
+          "text": "Oxide nitrogen; 1 N, 2 O; M = 46,005 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Gấp khúc khoảng 134°, cộng hưởng, electron độc thân; N +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí nâu đỏ, cân bằng với N₂O₄.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có tính oxi hóa; tham gia quá trình tạo acid khí quyển.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí thải, ô nhiễm không khí, mưa acid.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất có hại cho phổi.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-035": {
+      "title": "N₂O – Dinitrogen monoxide",
+      "sections": [
+        {
+          "text": "Oxide trung tính; 2 N, 1 O; M = 44,013 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "N–N–O, thẳng 180°, cộng hưởng, phân cực yếu; số oxi hóa trung bình N +1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu; sôi −88,5°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có tính oxi hóa trong một số điều kiện.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hoạt động vi sinh vật đất; khí nhà kính, ảnh hưởng tầng ozone.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Hít tùy tiện gây thiếu oxygen và tổn thương thần kinh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-036": {
+      "title": "N₂O₄ – Dinitrogen tetroxide",
+      "sections": [
+        {
+          "text": "Oxide nitrogen; 2 N, 4 O; M = 92,010 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Phẳng, hai nhóm NO₂ nối qua N–N, cộng hưởng; N +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Dạng tinh khiết gần không màu, màu phụ thuộc cân bằng NO₂.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính oxi hóa; cân bằng thuận nghịch với NO₂.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Minh họa cân bằng hóa học và ảnh hưởng nhiệt độ.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất độc, ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-037": {
+      "title": "HNO₃ – Nitric acid",
+      "sections": [
+        {
+          "text": "Acid vô cơ mạnh; 1 H, 1 N, 3 O; M = 63,012 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Khung gần phẳng, cộng hưởng giữa các N–O không gắn H; phân cực; N +5.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu khi tinh khiết, tan hoàn toàn trong nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid mạnh, oxi hóa mạnh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nitrate trong đất và chu trình nitrogen; HNO₃ hình thành trong khí quyển.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Ăn mòn nghiêm trọng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-038": {
+      "title": "H₂SO₄ – Sulfuric acid",
+      "sections": [
+        {
+          "text": "Acid vô cơ hai nấc; 2 H, 1 S, 4 O; M = 98,07 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "HO–S(=O)₂–OH (quy ước); gần tứ diện quanh S, phân cực; S +6.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, nhớt, ái lực mạnh với nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid mạnh ở nấc thứ nhất; dạng đậm đặc háo nước và oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Có thể hình thành trong khí quyển và môi trường núi lửa.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Gây bỏng hóa chất nghiêm trọng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-039": {
+      "title": "H₃PO₄ – Phosphoric acid",
+      "sections": [
+        {
+          "text": "Acid vô cơ ba nấc; 3 H, 1 P, 4 O; M = 97,994 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "O=P(OH)₃ (quy ước); tứ diện quanh P, phân cực; P +5.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Chất tinh khiết rắn ở 25°C, tan tốt; nóng chảy 42,4°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly ba nấc, tạo muối phosphate.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Phosphate trong DNA, RNA, ATP, xương; công nghiệp thực phẩm, phân bón.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dung dịch đậm đặc ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-040": {
+      "title": "H₂CO₃ – Carbonic acid",
+      "sections": [
+        {
+          "text": "Acid vô cơ yếu hai nấc; 2 H, 1 C, 3 O; M = 62,024 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "HO–C(=O)–OH; tam giác phẳng quanh C sp²; C +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Chủ yếu xét trong cân bằng dung dịch nước chứa CO₂ ở phổ thông.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid yếu, tạo HCO₃⁻ và CO₃²⁻.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nước tự nhiên chứa CO₂, hệ đệm cơ thể; điều hòa pH và phong hóa carbonate.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Không gán nhiệt độ sôi của dung dịch cho chất tinh khiết.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-041": {
+      "title": "BF₃ – Boron trifluoride",
+      "sections": [
+        {
+          "text": "Halide của boron, Lewis acid; 1 B, 3 F; M = 67,805 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Tam giác phẳng 120°, B sp²; liên kết B–F phân cực nhưng phân tử không phân cực; B +3.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "B thiếu electron so với octet, nhận cặp electron.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ Lewis acid và ngoại lệ quy tắc octet.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc, ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-042": {
+      "title": "PCl₃ – Phosphorus trichloride",
+      "sections": [
+        {
+          "text": "Halide cộng hóa trị; 1 P, 3 Cl; M = 137,324 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Chóp tam giác, góc khoảng 100°, P có 1 cặp electron tự do; phân cực; P +3.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, dễ bay hơi.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có khả năng thủy phân, bị oxi hóa thành hợp chất P(+5).",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ VSEPR và số oxi hóa.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc, ăn mòn mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-043": {
+      "title": "PCl₅ – Phosphorus pentachloride",
+      "sections": [
+        {
+          "text": "Halide của phosphorus; 1 P, 5 Cl; M = 208,224 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Pha khí: lưỡng tháp tam giác, góc 90°, 120°, 180°; pha rắn: mạng ion [PCl₄]⁺ và [PCl₆]⁻; P +5.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn ở điều kiện thường.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Dễ thủy phân.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ cấu trúc phụ thuộc pha, phân tử siêu hóa trị.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Ăn mòn mạnh; phân biệt mô hình pha khí và rắn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-044": {
+      "title": "SF₆ – Sulfur hexafluoride",
+      "sections": [
+        {
+          "text": "Halide cộng hóa trị; 1 S, 6 F; M = 146,05 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Bát diện 90°, 180°; cộng hóa trị, phân tử không phân cực; S +6.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, nặng hơn không khí.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tương đối trơ ở điều kiện thường.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Cách điện trong thiết bị công nghiệp; khí nhà kính rất mạnh, tồn tại lâu trong khí quyển.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Có thể gây thiếu oxygen.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-045": {
+      "title": "SiH₄ – Silane",
+      "sections": [
+        {
+          "text": "Hydride cộng hóa trị; 1 Si, 4 H; M = 32,117 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Tứ diện 109,5°, cộng hóa trị; phân tử không phân cực; Si +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Hoạt động mạnh, dễ oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "So sánh cấu trúc tứ diện với CH₄.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Nguy cơ tự bốc cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-046": {
+      "title": "PH₃ – Phosphine",
+      "sections": [
+        {
+          "text": "Hydride cộng hóa trị; 1 P, 3 H; M = 33,998 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Chóp tam giác, khoảng 93,5°, phân cực yếu.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Base rất yếu, có khả năng bị oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Có thể xuất hiện lượng rất nhỏ trong một số môi trường; so sánh hình học NH₃.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Cực độc, có nguy cơ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-047": {
+      "title": "CS₂ – Carbon disulfide",
+      "sections": [
+        {
+          "text": "Sulfide cộng hóa trị; 1 C, 2 S; M = 76,131 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "S=C=S, thẳng 180°, C sp, hai liên kết đôi; không phân cực; C +4, S −2.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng dễ bay hơi, ít tan trong nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có khả năng bị oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "So sánh cấu trúc CO₂.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc và rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-048": {
+      "title": "OCS – Carbonyl sulfide",
+      "sections": [
+        {
+          "text": "Hợp chất vô cơ; 1 O, 1 C, 1 S; M = 60,070 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "O=C=S; thẳng 180°, C sp; cộng hóa trị, phân cực; C +4.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có thể thủy phân và oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Có lượng nhỏ trong khí quyển; chu trình sulfur.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Khí độc.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-049": {
+      "title": "NaCl – Sodium chloride (Natri chloride)",
+      "sections": [
+        {
+          "text": "Muối vô cơ; Na⁺, Cl⁻ tỉ lệ 1:1; M = 58,44 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion kiểu rock salt, phối trí 6:6; Na +1, Cl −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Tinh thể trắng, tan tốt; nóng chảy 801°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly Na⁺ và Cl⁻ trong nước; dung dịch gần trung tính.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nước biển, mỏ muối, halite; thực phẩm, bảo quản, công nghiệp, cân bằng điện giải.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Mô hình mạng tinh thể, không phải phân tử rời.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-050": {
+      "title": "KCl – Potassium chloride (Kali chloride)",
+      "sections": [
+        {
+          "text": "Muối vô cơ; K⁺, Cl⁻; M = 74,55 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion rock salt, phối trí 6:6; K +1, Cl −1.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Tinh thể trắng, tan tốt; nóng chảy khoảng 770°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly trong nước; dung dịch gần trung tính.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoáng sylvite; phân bón; ion K⁺ tham gia hoạt động thần kinh, cơ bắp.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Biểu diễn mạng ion.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-051": {
+      "title": "CaCl₂ – Calcium chloride",
+      "sections": [
+        {
+          "text": "Muối chloride; Ca²⁺, 2Cl⁻; M = 110,98 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng tinh thể ion; nhiều dạng hydrate.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, hút ẩm mạnh, tan tốt; nóng chảy khoảng 772°C (khan).",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly trong nước, tham gia trao đổi ion.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nguồn nước muối khoáng; kiểm soát độ ẩm, làm lạnh, công nghiệp thực phẩm.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Phân biệt dạng khan và hydrate.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-052": {
+      "title": "MgCl₂ – Magnesium chloride",
+      "sections": [
+        {
+          "text": "Muối vô cơ; Mg²⁺, 2Cl⁻; M = 95,205 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion cấu trúc lớp ở dạng khan.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, hút ẩm, tan tốt; nóng chảy khoảng 714°C (khan).",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly trong nước, có thể trao đổi tạo kết tủa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nước biển, khoáng magnesium; vật liệu, hóa chất, một số quy trình thực phẩm.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Phân biệt dạng khan và hydrate.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-053": {
+      "title": "NaF – Sodium fluoride",
+      "sections": [
+        {
+          "text": "Muối fluoride; Na⁺, F⁻; M = 41,988 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion rock salt.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Tinh thể trắng, tan trong nước; nóng chảy khoảng 993°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly; F⁻ thủy phân tạo môi trường kiềm nhẹ.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Một số sản phẩm chăm sóc răng miệng có hàm lượng fluoride được kiểm soát.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc khi phơi nhiễm quá mức.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-054": {
+      "title": "CaF₂ – Calcium fluoride",
+      "sections": [
+        {
+          "text": "Muối fluoride; Ca²⁺, 2F⁻; M = 78,075 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng fluorite; số phối trí Ca:F = 8:4, liên kết ion.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn, tinh khiết không màu, rất ít tan; nóng chảy khoảng 1.418°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tương đối bền, có thể phản ứng với acid mạnh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoáng fluorite; thấu kính, quang học, vật liệu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Chú ý tỉ lệ ion khác số phối trí.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-055": {
+      "title": "NaOH – Sodium hydroxide",
+      "sections": [
+        {
+          "text": "Base mạnh; Na⁺, OH⁻; M = 39,997 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion; liên kết cộng hóa trị phân cực O–H trong OH⁻.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, hút ẩm mạnh, tan tốt; nóng chảy khoảng 318°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly tạo OH⁻, trung hòa acid, phản ứng với một số chất lưỡng tính.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ pH, trung hòa, điện ly.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Ăn mòn rất mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-056": {
+      "title": "KOH – Potassium hydroxide",
+      "sections": [
+        {
+          "text": "Base mạnh; K⁺, OH⁻; M = 56,105 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion, cộng hóa trị trong OH⁻.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, hút ẩm, tan tốt; nóng chảy khoảng 360°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phân ly mạnh, trung hòa acid.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hydroxide kim loại kiềm.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Gây bỏng hóa chất nghiêm trọng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-057": {
+      "title": "Ca(OH)₂ – Calcium hydroxide",
+      "sections": [
+        {
+          "text": "Base; Ca²⁺, 2OH⁻; M = 74,092 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng portlandite; liên kết ion và O–H cộng hóa trị.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, ít tan; phần hòa tan phân ly mạnh.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Trung hòa acid; Ca(OH)₂ + CO₂ → CaCO₃ + H₂O.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Xây dựng, xử lý môi trường.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Tính kiềm, gây tổn thương mắt và da.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-058": {
+      "title": "Na₂CO₃ – Sodium carbonate",
+      "sections": [
+        {
+          "text": "Muối carbonate; 2Na⁺, CO₃²⁻; M = 105,988 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion; CO₃²⁻ tam giác phẳng, góc lý tưởng 120°, cộng hưởng.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, tan trong nước; nóng chảy khoảng 851°C (khan).",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Dung dịch kiềm do carbonate thủy phân.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoáng vật, hồ kiềm; thủy tinh, vật liệu, hóa chất.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Phân biệt mạng ion và hình học ion carbonate.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-059": {
+      "title": "NaHCO₃ – Sodium hydrogen carbonate",
+      "sections": [
+        {
+          "text": "Baking soda, sodium bicarbonate; muối acid; Na⁺, HCO₃⁻; M = 84,006 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion; cộng hóa trị trong HCO₃⁻.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, tan trong nước; phân hủy khi nung thay vì nóng chảy thông thường.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "HCO₃⁻ lưỡng tính acid–base.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khoáng nahcolite, nước khoáng; thực phẩm, vệ sinh gia dụng; hệ đệm bicarbonate.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Không gán nhiệt độ nóng chảy khi chất phân hủy trước.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-060": {
+      "title": "CaCO₃ – Calcium carbonate",
+      "sections": [
+        {
+          "text": "Muối carbonate; Ca²⁺, CO₃²⁻; M = 100,086 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạng ion: calcite, aragonite, vaterite; CO₃²⁻ tam giác phẳng khoảng 120°, cộng hưởng.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, rất ít tan.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng với acid; phân hủy nhiệt thành CaO và CO₂.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Đá vôi, cẩm thạch, phấn, vỏ trứng, vỏ thân mềm; xây dựng, giấy, vật liệu; chu trình carbon, hang động.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Các dạng tinh thể khác nhau không phải đồng phân phân tử.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-061": {
+      "title": "CH₄ – Methane",
+      "sections": [
+        {
+          "text": "Alkane, hydrocarbon no; 1 C, 4 H; M = 16,043 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Tứ diện đều, C sp³, 109,5°; 4 liên kết đơn C–H; không phân cực.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, ít tan; nóng chảy −182,5°C; sôi −161,5°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng cháy và thế đặc trưng alkane.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí thiên nhiên, khí sinh học, phân hủy yếm khí; công nghiệp năng lượng; khí nhà kính.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-062": {
+      "title": "C₂H₆ – Ethane",
+      "sections": [
+        {
+          "text": "Alkane; 2 C, 6 H; M = 30,070 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₃; tứ diện quanh mỗi C sp³; quay quanh liên kết C–C; liên kết đơn sigma.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, ít tan; nóng chảy −182,8°C; sôi −88,6°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cháy, thế và biến đổi đặc trưng alkane.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí thiên nhiên; nguyên liệu hóa dầu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-063": {
+      "title": "C₃H₈ – Propane",
+      "sections": [
+        {
+          "text": "Alkane; 3 C, 8 H; M = 44,097 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₂–CH₃; mạch không nhánh, C sp³; liên kết đơn, gần như không phân cực.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, ít tan; nóng chảy −187,7°C; sôi −42,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng cháy, thế.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Khí thiên nhiên, dầu mỏ; năng lượng, hóa dầu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-064": {
+      "title": "C₄H₁₀ – n-Butane",
+      "sections": [
+        {
+          "text": "Alkane; 4 C, 10 H; M = 58,124 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₂–CH₂–CH₃; mạch thẳng, C sp³, nhiều cấu dạng quanh liên kết đơn.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu ở 25°C, ít tan; nóng chảy −138,3°C; sôi −0,5°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng đặc trưng alkane.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dầu mỏ, khí thiên nhiên; đồng phân 2-methylpropane (isobutane).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-065": {
+      "title": "C₅H₁₂ – n-Pentane",
+      "sections": [
+        {
+          "text": "Alkane; 5 C, 12 H; M = 72,151 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–(CH₂)₃–CH₃; mạch thẳng 5 C, dạng zigzag khi duỗi, C sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, ít tan, dễ bay hơi; nóng chảy −129,7°C; sôi 36,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cháy, thế.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dầu mỏ; C₅H₁₂ có 3 đồng phân cấu tạo.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-066": {
+      "title": "C₆H₁₄ – n-Hexane",
+      "sections": [
+        {
+          "text": "Alkane; 6 C, 14 H; M = 86,178 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–(CH₂)₄–CH₃; mạch thẳng, sp³, liên kết đơn.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, rất ít tan, gần như không phân cực; nóng chảy −95°C; sôi 68,7°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính chất đặc trưng alkane.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dầu mỏ; C₆H₁₄ có 5 đồng phân cấu tạo.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy; phơi nhiễm kéo dài có thể gây độc thần kinh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-067": {
+      "title": "C₂H₄ – Ethene (Ethylene)",
+      "sections": [
+        {
+          "text": "Alkene; 2 C, 4 H; M = 28,054 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₂=CH₂; phẳng, C sp², góc gần 120°; liên kết đôi gồm 1 sigma và 1 pi.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, ít tan; sôi −103,7°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cộng, trùng hợp, oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hormone thực vật điều hòa chín quả; polyethylene.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-068": {
+      "title": "C₃H₆ – Propene (Propylene)",
+      "sections": [
+        {
+          "text": "Alkene; 3 C, 6 H; M = 42,081 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₂=CH–CH₃; một C=C, 2 C sp², 1 C sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu; sôi −47,6°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cộng, trùng hợp.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Polypropylene; đồng phân cấu tạo cyclopropane (#76); không có cis–trans.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-069": {
+      "title": "C₄H₈ – But-1-ene",
+      "sections": [
+        {
+          "text": "Alkene; 4 C, 8 H; M = 56,108 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₂=CH–CH₂–CH₃; liên kết đôi tại C1, 2 C sp², 2 C sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu; sôi −6,3°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cộng, trùng hợp, oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Polymer; đồng phân but-2-ene, 2-methylpropene và cycloalkane cùng công thức; không có cis–trans.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-070": {
+      "title": "C₂H₂ – Ethyne (Acetylene)",
+      "sections": [
+        {
+          "text": "Alkyne; 2 C, 2 H; M = 26,038 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–C≡C–H; thẳng 180°, C sp; liên kết ba gồm 1 sigma và 2 pi.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, ít tan.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng cộng; H đầu liên kết ba có tính acid rất yếu.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ sigma, pi, hydrocarbon không no.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy, có nguy cơ phân hủy nguy hiểm.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-071": {
+      "title": "C₃H₄ – Propyne",
+      "sections": [
+        {
+          "text": "Alkyne; 3 C, 4 H; M = 40,065 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–C≡CH; liên kết ba đầu mạch, 2 C sp, 1 C sp³; góc tại C≡C 180°.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, ít tan.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng cộng đặc trưng alkyne.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Đồng phân propadiene và cyclopropene; đồng phân liên kết, mạch vòng/mạch hở.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-072": {
+      "title": "C₆H₆ – Benzene",
+      "sections": [
+        {
+          "text": "Hydrocarbon thơm (arene); 6 C, 6 H; M = 78,114 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Vòng lục giác phẳng, 6 C sp², 120°; C–C khoảng 139–140 pm; 6 electron pi giải tỏa, C–C tương đương.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, ít tan; nóng chảy 5,5°C; sôi 80,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng thế electrophile trên vòng thơm.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dầu mỏ và một số sản phẩm cháy; hóa học vòng thơm.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, gây ung thư.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-073": {
+      "title": "C₇H₈ – Toluene (Methylbenzene)",
+      "sections": [
+        {
+          "text": "Hydrocarbon thơm; 7 C, 8 H; M = 92,141 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "C₆H₅–CH₃; vòng benzene gắn methyl, vòng sp², methyl sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, ít tan; nóng chảy −95°C; sôi 110,6°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Thế vòng thơm và oxi hóa mạch nhánh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dầu mỏ; ảnh hưởng nhóm thế đến vòng benzene.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy; hơi có hại cho hệ thần kinh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-074": {
+      "title": "C₈H₁₀ – Ethylbenzene",
+      "sections": [
+        {
+          "text": "Hydrocarbon thơm; 8 C, 10 H; M = 106,168 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "C₆H₅–CH₂–CH₃; vòng thơm sp², nhánh sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, ít tan; sôi 136,2°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Thế vòng thơm, phản ứng mạch nhánh.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nguyên liệu trung gian polymer; đồng phân thơm ortho-, meta-, para-xylene.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy; hơi gây kích ứng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-075": {
+      "title": "C₆H₁₂ – Cyclohexane",
+      "sections": [
+        {
+          "text": "Cycloalkane; 6 C, 12 H; M = 84,162 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Vòng 6 C sp³, dạng ghế bền nhất; liên kết đơn, góc gần tứ diện.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, rất ít tan; nóng chảy 6,5°C; sôi 80,7°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Phản ứng đặc trưng hydrocarbon no.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Công nghiệp polymer; cấu dạng ghế, thuyền, axial và equatorial.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-076": {
+      "title": "C₃H₆ – Cyclopropane",
+      "sections": [
+        {
+          "text": "Cycloalkane; 3 C, 6 H; M = 42,081 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Vòng tam giác C–C–C 60°; liên kết C–C bị uốn cong do sức căng vòng.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu; sôi khoảng −33°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Sức căng vòng lớn, có thể phản ứng mở vòng.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Đồng phân propene (#68); sức căng vòng, độ ổn định cycloalkane.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-077": {
+      "title": "CH₃OH – Methanol",
+      "sections": [
+        {
+          "text": "Alcohol no đơn chức mạch hở; 1 C, 4 H, 1 O; M = 32,042 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–OH; hydroxyl, C sp³ tứ diện, gấp khúc quanh O; cộng hóa trị phân cực và liên kết hydrogen giữa phân tử.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan hoàn toàn; nóng chảy −97,6°C; sôi 64,7°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa, ester hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Có thể xuất hiện lượng nhỏ trong quá trình sinh học.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất độc, có thể gây mù hoặc tử vong khi ngộ độc.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-078": {
+      "title": "C₂H₅OH – Ethanol",
+      "sections": [
+        {
+          "text": "Alcohol no đơn chức bậc I; C₂H₆O, 2 C, 6 H, 1 O; M = 46,069 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₂–OH; C sp³, hydroxyl; liên kết hydrogen giữa phân tử.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan hoàn toàn; nóng chảy −114,1°C; sôi 78,4°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa, ester hóa, tách nước.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Hình thành trong quá trình lên men carbohydrate; đồng phân dimethyl ether (#90).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, có thể gây ngộ độc.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-079": {
+      "title": "C₃H₈O – Propan-1-ol",
+      "sections": [
+        {
+          "text": "Alcohol no đơn chức bậc I; 3 C, 8 H, 1 O; M = 60,096 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₂–CH₂–OH; OH ở C1; mạch không nhánh, C sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan hoàn toàn; nóng chảy −126°C; sôi 97,2°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Oxi hóa thành aldehyde/acid; ester hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dung môi công nghiệp; đồng phân propan-2-ol, methoxyethane.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, gây kích ứng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-080": {
+      "title": "C₃H₈O – Propan-2-ol",
+      "sections": [
+        {
+          "text": "Isopropanol; alcohol no đơn chức bậc II; 3 C, 8 H, 1 O; M = 60,096 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH(OH)–CH₃; OH tại C2; C sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan hoàn toàn; nóng chảy −89,5°C; sôi 82,6°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Có thể oxi hóa thành propanone.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dung môi, vệ sinh thiết bị; đồng phân vị trí propan-1-ol (#79).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, có hại khi nuốt.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-081": {
+      "title": "C₃H₈O₃ – Glycerol",
+      "sections": [
+        {
+          "text": "Propane-1,2,3-triol; alcohol đa chức; 3 C, 8 H, 3 O; M = 92,094 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "HOCH₂–CH(OH)–CH₂OH; 3 hydroxyl, C sp³; phân cực, liên kết hydrogen.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, nhớt, hút ẩm, tan hoàn toàn; nóng chảy 17,8°C; sôi khoảng 290°C, có thể phân hủy.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Ester hóa; tạo phức xanh lam với Cu(OH)₂ trong điều kiện phù hợp.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Triglyceride, phospholipid; mỹ phẩm, dược phẩm, thực phẩm.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Thông số chuyển pha phụ thuộc độ tinh khiết.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-082": {
+      "title": "CH₂O – Methanal (Formaldehyde)",
+      "sections": [
+        {
+          "text": "Aldehyde đơn chức; 1 C, 2 H, 1 O; M = 30,026 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–C(=O)–H; –CHO; phẳng, C sp², C=O phân cực.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu ở điều kiện thường, tan tốt trong nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử, dễ bị oxi hóa thành formic acid, có thể polymer hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Lượng nhỏ trong chuyển hóa sinh học; nhóm carbonyl, aldehyde.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc, kích ứng, gây ung thư.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-083": {
+      "title": "C₂H₄O – Ethanal (Acetaldehyde)",
+      "sections": [
+        {
+          "text": "Aldehyde no đơn chức; 2 C, 4 H, 1 O; M = 44,053 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CHO; C carbonyl sp², methyl sp³; carbonyl phân cực.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Không màu, rất dễ bay hơi, tan tốt; khí ở 25°C và 1 atm; sôi 20,2°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính khử, oxi hóa thành acetic acid hoặc khử thành ethanol.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Trung gian chuyển hóa và lên men.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, kích ứng, có hại sức khỏe.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-084": {
+      "title": "C₃H₆O – Propanone (Acetone)",
+      "sections": [
+        {
+          "text": "Ketone đơn chức; 3 C, 6 H, 1 O; M = 58,080 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CO–CH₃; carbonyl ketone, C trung tâm sp², 2 methyl sp³; phân cực.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, dễ bay hơi, tan hoàn toàn; nóng chảy −94,7°C; sôi 56,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Cộng vào carbonyl; có thể khử thành propan-2-ol.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Chuyển hóa chất béo; dung môi và vật liệu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy, hơi kích ứng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-085": {
+      "title": "HCOOH – Formic acid",
+      "sections": [
+        {
+          "text": "Methanoic acid; carboxylic acid đơn chức; 1 C, 2 H, 2 O; M = 46,025 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "H–C(=O)–OH; –COOH, gần phẳng, C sp².",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan hoàn toàn; nóng chảy 8,4°C; sôi 100,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tính acid và tính khử đặc trưng so với nhiều carboxylic acid khác.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dịch tiết một số loài kiến.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dạng đậm đặc ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-086": {
+      "title": "CH₃COOH – Acetic acid",
+      "sections": [
+        {
+          "text": "Ethanoic acid; carboxylic acid no đơn chức; 2 C, 4 H, 2 O; M = 60,052 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–C(=O)–OH; carboxyl C sp², methyl sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan hoàn toàn; nóng chảy 16,6°C; sôi 118,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid yếu, trung hòa, tạo muối và ester.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Giấm, lên men acetic; thực phẩm và vật liệu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dạng đậm đặc ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-087": {
+      "title": "C₂H₅COOH – Propionic acid",
+      "sections": [
+        {
+          "text": "Propanoic acid; carboxylic acid đơn chức; C₃H₆O₂; 3 C, 6 H, 2 O; M = 74,079 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₂–COOH; nhóm carboxyl.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, tan tốt; nóng chảy −20,7°C; sôi 141,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid yếu, trung hòa, ester hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Do vi sinh vật tạo ra; bảo quản thực phẩm; đồng phân methyl acetate (#88).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dạng đậm đặc ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-088": {
+      "title": "CH₃COOCH₃ – Methyl acetate",
+      "sections": [
+        {
+          "text": "Methyl ethanoate; ester đơn chức; C₃H₆O₂; 3 C, 6 H, 2 O; M = 74,079 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–C(=O)–O–CH₃; –COO–; C carbonyl sp².",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, dễ bay hơi, tan một phần; nóng chảy −98°C; sôi 56,9°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Thủy phân ester.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Dung môi, chất phủ bề mặt; đồng phân nhóm chức propionic acid (#87).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-089": {
+      "title": "CH₃COOC₂H₅ – Ethyl acetate",
+      "sections": [
+        {
+          "text": "Ethyl ethanoate; ester đơn chức; C₄H₈O₂; 4 C, 8 H, 2 O; M = 88,106 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–C(=O)–O–CH₂–CH₃; nhóm ester.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, mùi đặc trưng, tan một phần; nóng chảy −83,6°C; sôi 77,1°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Thủy phân trong môi trường acid hoặc base.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Một số quả và sản phẩm lên men; hương liệu, dung môi, vật liệu.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, hơi kích ứng.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-090": {
+      "title": "CH₃OCH₃ – Dimethyl ether",
+      "sections": [
+        {
+          "text": "Methoxymethane; ether; C₂H₆O, 2 C, 6 H, 1 O; M = 46,069 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–O–CH₃; gấp khúc quanh O; cộng hóa trị phân cực, không có O–H.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu; nóng chảy −141,5°C; sôi −24,8°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tương đối bền trong nhiều điều kiện thường.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Đồng phân ethanol (#78); ảnh hưởng liên kết hydrogen đến nhiệt độ sôi.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Rất dễ cháy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-091": {
+      "title": "C₂H₅OC₂H₅ – Diethyl ether",
+      "sections": [
+        {
+          "text": "Ethoxyethane; ether; C₄H₁₀O, 4 C, 10 H, 1 O; M = 74,123 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃CH₂–O–CH₂CH₃; hai nhóm ethyl nối qua O.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Lỏng không màu, dễ bay hơi, ít tan; nóng chảy −116,3°C; sôi 34,6°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Tương đối trơ trong nhiều phản ứng; có thể hình thành peroxide nguy hiểm khi oxi hóa.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Liên hệ ether, đồng phân nhóm chức với alcohol.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Cực dễ cháy, hơi ảnh hưởng hệ thần kinh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-092": {
+      "title": "CH₃NH₂ – Methylamine",
+      "sections": [
+        {
+          "text": "Methanamine; amine bậc I; 1 C, 5 H, 1 N; M = 31,058 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–NH₂; amino, tứ diện quanh C, chóp quanh N; mô hình C và N sp³.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Khí không màu, tan tốt; sôi −6,3°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Base, nhận proton tạo muối ammonium hữu cơ.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Một số quá trình phân hủy sinh học; dẫn xuất ammonia.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, kích ứng mạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-093": {
+      "title": "C₂H₅NH₂ – Ethylamine",
+      "sections": [
+        {
+          "text": "Ethanamine; amine bậc I; 2 C, 7 H, 1 N; M = 45,085 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH₂–NH₂; chóp quanh N; C và N sp³ theo mô hình đơn giản.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rất dễ bay hơi, tan tốt; khí ở 25°C và 1 atm; sôi 16,6°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Base, phản ứng với acid tạo muối.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Tính base amine, ảnh hưởng nhóm alkyl.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Dễ cháy, kích ứng và ăn mòn.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-094": {
+      "title": "CO(NH₂)₂ – Urea (Urê)",
+      "sections": [
+        {
+          "text": "Carbamide; amide; CH₄N₂O, 1 C, 4 H, 2 N, 1 O; M = 60,056 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "NH₂–C(=O)–NH₂; khung gần phẳng do cộng hưởng, phân cực, liên kết hydrogen giữa phân tử.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn kết tinh trắng, tan tốt; nóng chảy khoảng 133°C, có thể phân hủy.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Thủy phân dưới tác dụng enzyme urease.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Sản phẩm chuyển hóa nitrogen ở người và nhiều động vật; phân bón, vật liệu, mỹ phẩm; chuyển hóa protein.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Phân biệt nóng chảy và phân hủy.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-095": {
+      "title": "NH₂CH₂COOH – Glycine",
+      "sections": [
+        {
+          "text": "2-aminoethanoic acid; α-amino acid; C₂H₅NO₂, 2 C, 5 H, 1 N, 2 O; M = 75,067 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "NH₂–CH₂–COOH; –NH₂, –COOH; ion lưỡng cực ⁺NH₃–CH₂–COO⁻; không có C bất đối.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn kết tinh trắng, tan trong nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Lưỡng tính, tạo liên kết peptide.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Protein sinh vật, collagen; peptide, protein, điểm đẳng điện.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Trong tinh thể ưu tiên biểu diễn dạng ion lưỡng cực.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-096": {
+      "title": "C₃H₇NO₂ – L-Alanine",
+      "sections": [
+        {
+          "text": "(2S)-2-aminopropanoic acid; α-amino acid; 3 C, 7 H, 1 N, 2 O; M = 89,094 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "CH₃–CH(NH₂)–COOH; ion lưỡng cực CH₃–CH(NH₃⁺)–COO⁻; 1 C bất đối; hai đồng phân quang học L và D.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn kết tinh trắng, tan trong nước.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Lưỡng tính, tạo liên kết peptide.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "L-alanine trong protein; chuyển hóa năng lượng và nitrogen.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Mô hình phải đúng cấu hình S và có dạng ion lưỡng cực.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-097": {
+      "title": "C₆H₁₂O₆ – Glucose (α-D-glucopyranose)",
+      "sections": [
+        {
+          "text": "Monosaccharide, aldose, hexose; 6 C, 12 H, 6 O (24 nguyên tử); M = 180,156 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạch hở CHO–(CHOH)₄–CH₂OH; vòng 6 cạnh (5 C, 1 O), dạng ghế; nhiều OH, aldehyde mạch hở, hemiacetal dạng vòng; α/β.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn kết tinh trắng, tan tốt, vị ngọt.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Đường khử; có tính chất phản ứng tráng bạc và lên men trong điều kiện phù hợp.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Quả chín, mật ong, máu; năng lượng tế bào; đồng phân fructose (#98).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Thể hiện đúng OH tại C1 anomeric của dạng α.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-098": {
+      "title": "C₆H₁₂O₆ – Fructose (β-D-fructofuranose)",
+      "sections": [
+        {
+          "text": "Monosaccharide, ketose, hexose; 6 C, 12 H, 6 O (24 nguyên tử); M = 180,156 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "Mạch hở CH₂OH–CO–(CHOH)₃–CH₂OH; vòng 5 cạnh (4 C, 1 O); nhiều OH, ketone mạch hở, hemiketal dạng vòng.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn trắng, tan tốt, vị ngọt.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Đường khử trong môi trường kiềm thích hợp do chuyển hóa đồng phân.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Trái cây, mật ong; chuyển hóa carbohydrate; đồng phân glucose (#97).",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Thể hiện đúng β tại C2; không nhầm fructopyranose 6 cạnh.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-099": {
+      "title": "C₁₂H₂₂O₁₁ – Sucrose (Saccharose)",
+      "sections": [
+        {
+          "text": "Đường mía, đường ăn; disaccharide; 12 C, 22 H, 11 O (45 nguyên tử); M = 342,297 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "α-D-glucopyranose nối β-D-fructofuranose qua liên kết glycosidic α(1→2)β; nhiều hydroxyl.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Tinh thể trắng, tan tốt, vị ngọt.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Không phải đường khử; thủy phân: C₁₂H₂₂O₁₁ + H₂O → glucose (C₆H₁₂O₆) + fructose (C₆H₁₂O₆).",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Mía, củ cải đường, thực vật; thực phẩm; dạng vận chuyển carbohydrate ở nhiều loài thực vật.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Nối đúng C1 glucose với C2 fructose qua O.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    },
+    "chem-100": {
+      "title": "C₆H₅OH – Phenol",
+      "sections": [
+        {
+          "text": "Hydroxybenzene; hợp chất thơm nhóm phenol; C₆H₆O, 6 C, 6 H, 1 O; M = 94,113 g/mol.",
+          "heading": "Nhận diện"
+        },
+        {
+          "text": "C₆H₅–OH; OH gắn trực tiếp vòng benzene, vòng phẳng, C sp², electron pi giải tỏa.",
+          "heading": "Cấu tạo và liên kết"
+        },
+        {
+          "text": "Rắn kết tinh không màu khi tinh khiết, tan một phần; nóng chảy 40,5°C; sôi 181,7°C.",
+          "heading": "Tính chất vật lý"
+        },
+        {
+          "text": "Acid yếu nhưng mạnh hơn alcohol thông thường; thế vòng thơm.",
+          "heading": "Tính chất hóa học"
+        },
+        {
+          "text": "Nhóm phenol trong nhiều thực vật; polymer, vật liệu tổng hợp; vòng thơm và cộng hưởng.",
+          "heading": "Tự nhiên, ứng dụng và kiến thức liên quan"
+        },
+        {
+          "text": "Độc, ăn mòn, có thể hấp thụ qua da.",
+          "heading": "An toàn / lưu ý mô hình"
+        }
+      ]
+    }
+  },
+  "scope": "Tài liệu đã bao phủ 100/100 mô hình theo thứ tự ảnh cung cấp. Nội dung được tổ chức lại từ bản giải thích trước đó; các nguồn trên là nguồn đề xuất để đối chiếu, không phải xác nhận rằng từng thông số đã được kiểm tra riêng. Một số trường như độ dài liên kết, khối lượng riêng, độ tan định lượng và nhiệt độ chuyển pha chưa có đủ cho tất cả các chất. Cần xác minh trước khi tích hợp vào cơ sở dữ liệu chính thức. Những thông tin không áp dụng nên được ghi rõ thay vì tự tạo số liệu.",
+  "notes": [
+    "100 mô hình không đồng nghĩa với 100 nguyên tố. Phân biệt nguyên tử, phân tử, đơn chất, hợp chất và mạng tinh thể.",
+    "Kim cương và graphite là thù hình, không phải đồng phân; O₂ và O₃ cũng là các dạng thù hình.",
+    "PCl₅ có cấu trúc phụ thuộc pha; các kim loại và hợp chất ion cần mô hình mạng tinh thể phù hợp.",
+    "Glycine, alanine trong tinh thể chủ yếu là ion lưỡng cực; glucose, fructose, sucrose và L-alanine phải đúng cấu hình lập thể."
+  ],
+  "elements": [
+    [
+      "H",
+      "Hydrogen",
+      "1",
+      "1,008"
+    ],
+    [
+      "He",
+      "Helium",
+      "2",
+      "4,003"
+    ],
+    [
+      "B",
+      "Boron",
+      "5",
+      "10,81"
+    ],
+    [
+      "C",
+      "Carbon",
+      "6",
+      "12,011"
+    ],
+    [
+      "N",
+      "Nitrogen",
+      "7",
+      "14,007"
+    ],
+    [
+      "O",
+      "Oxygen",
+      "8",
+      "15,999"
+    ],
+    [
+      "F",
+      "Fluorine",
+      "9",
+      "18,998"
+    ],
+    [
+      "Ne",
+      "Neon",
+      "10",
+      "20,180"
+    ],
+    [
+      "Na",
+      "Sodium",
+      "11",
+      "22,990"
+    ],
+    [
+      "Mg",
+      "Magnesium",
+      "12",
+      "24,305"
+    ],
+    [
+      "Al",
+      "Aluminium",
+      "13",
+      "26,982"
+    ],
+    [
+      "Si",
+      "Silicon",
+      "14",
+      "28,085"
+    ],
+    [
+      "P",
+      "Phosphorus",
+      "15",
+      "30,974"
+    ],
+    [
+      "S",
+      "Sulfur",
+      "16",
+      "32,06"
+    ],
+    [
+      "Cl",
+      "Chlorine",
+      "17",
+      "35,45"
+    ],
+    [
+      "Ar",
+      "Argon",
+      "18",
+      "39,948"
+    ],
+    [
+      "K",
+      "Potassium",
+      "19",
+      "39,098"
+    ],
+    [
+      "Ca",
+      "Calcium",
+      "20",
+      "40,078"
+    ],
+    [
+      "Fe",
+      "Iron",
+      "26",
+      "55,845"
+    ],
+    [
+      "Cu",
+      "Copper",
+      "29",
+      "63,546"
+    ],
+    [
+      "Br",
+      "Bromine",
+      "35",
+      "79,904"
+    ],
+    [
+      "I",
+      "Iodine",
+      "53",
+      "126,904"
+    ]
+  ],
+  "conventions": "Quy ước: M là khối lượng mol (g/mol); Z là số hiệu nguyên tử. Dữ liệu pha vật chất xét gần 25°C và 1 atm nếu không có ghi chú. Nhiệt độ chuyển pha là giá trị gần đúng, thường xét chất tinh khiết. Với mạng tinh thể, khối lượng mol tính theo nguyên tử hoặc đơn vị công thức.",
+  "sources": [
+    "IUPAC – CIAAW: Nguyên tử khối chuẩn.https://www.ciaaw.org/atomic-weights.htm",
+    "PubChem – NIH: Công thức, cấu trúc, tính chất và an toàn hóa chất.https://pubchem.ncbi.nlm.nih.gov/",
+    "NIST Chemistry WebBook: Dữ liệu vật lý, nhiệt động học và phổ.https://webbook.nist.gov/chemistry/",
+    "Royal Society of Chemistry: Thông tin nguyên tố.https://www.rsc.org/periodic-table",
+    "OpenStax Chemistry 2e: Hóa học đại cương và vô cơ.https://openstax.org/details/books/chemistry-2e",
+    "OpenStax Organic Chemistry: Hóa học hữu cơ, nhóm chức và đồng phân.https://openstax.org/details/books/organic-chemistry"
+  ]
+}
