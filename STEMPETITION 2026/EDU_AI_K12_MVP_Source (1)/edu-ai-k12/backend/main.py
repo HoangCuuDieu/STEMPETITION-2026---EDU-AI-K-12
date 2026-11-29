@@ -212,7 +212,7 @@ def register(data: Register, response: Response):
     except (sqlite3.IntegrityError, UniqueViolation):
         raise HTTPException(409,'Email đã được đăng ký.')
     cookie_login(response, user_id)
-    return {'id':user_id,'name':data.name.strip(),'email':str(data.email).lower(),'role':data.role,'grade':data.grade}
+    return {'id':user_id,'name':data.name.strip(),'email':str(data.email).lower(),'role':data.role,'grade':data.grade,'first_login':True}
 
 @app.post('/api/auth/login')
 def login(data: Login, response: Response):

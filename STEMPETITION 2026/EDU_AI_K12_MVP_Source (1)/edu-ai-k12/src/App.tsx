@@ -1,3 +1,4 @@
+import { Introduction } from './components/Introduction';
 import { MATH_SOLIDS } from './utils/mathGeometry';
 import type { KnowledgeEntry } from './types/assistant';
 import { SignIn } from './SignIn';
@@ -99,8 +100,10 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
   }
   const [lesson, setLesson] = useState<KnowledgeEntry | null>(null);
   const [visitedAssistant, setVisitedAssistant] = useState(false);
-  const [activeTab, setActiveTab] = useState<AppTab>('lab');
-  useEffect(() => { if (activeTab === 'assistant') setVisitedAssistant(true); }, [activeTab]);
+  const [activeTab, setActiveTab] = useState<AppTab>('assistant');
+  const [showIntroduction, setShowIntroduction] = useState(() => user.first_login === true);
+  function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
+  useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
   const [labDomain, setLabDomain] = useState<LabDomain>('physics');
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
   const [selectedPhysicsId, setSelectedPhysicsId] = useState<string>('phys-05');
@@ -126,7 +129,8 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
           {/* Zone 1: Friendly Brand Emblem + Gradient Wordmark */}
           <button
             type="button"
-            onClick={() => setActiveTab('lab')}
+            aria-label="Mở giới thiệu EduMind AI"
+            onClick={() => {setShowIntroduction(true); window.scrollTo({top: 0, behavior: 'instant'});}}
             className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-violet-600 rounded-lg"
           >
             <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 via-sky-500 to-emerald-500 text-white inline-flex items-center justify-center shadow-sm shadow-sky-500/25">
@@ -142,14 +146,14 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
             aria-label="Điều hướng chính"
             className="hidden lg:flex items-center gap-4 h-full"
           >
-            {NAV_TABS.map((tab) => {
+            {showIntroduction ? [{id: 'intro-features', label: 'Tính năng'}, {id: 'intro-learning', label: 'Cách học'}, {id: 'intro-benefits', label: 'Giá trị mang lại'}].map(item => <a className="text-sm font-semibold whitespace-nowrap hover:text-violet-700" key={item.id} href={'#'+item.id}>{item.label}</a>) : NAV_TABS.map((tab) => {
               const active = activeTab === tab.id;
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => navigate(tab.id)}
                   className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-sky-600 ${
                     active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                   }`}
@@ -170,11 +174,11 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
           <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
-            onClick={() => setActiveTab(activeTab === 'lab' ? 'assistant' : 'lab')}
+            onClick={() => navigate(showIntroduction || activeTab === 'lab' ? 'assistant' : 'lab')}
             className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 text-white hover:brightness-110 transition-all whitespace-nowrap shrink-0 shadow-sm shadow-indigo-500/25"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            {activeTab === 'lab' ? 'Hỏi Trợ lý' : 'Mở Thí nghiệm'}
+            {showIntroduction ? 'Vào Trợ lý AI' : activeTab === 'lab' ? 'Hỏi Trợ lý' : 'Mở Thí nghiệm'}
           </button>
           <details className="relative min-w-0 text-center text-sm" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
             <summary title={user.name} className="block max-w-32 truncate cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 font-semibold">{user.name}</summary>
@@ -196,7 +200,7 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => navigate(tab.id)}
                 className={`relative h-full inline-flex items-center px-1 text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                   active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                 }`}
@@ -215,7 +219,8 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
       </header>
 
       {logoutError && <p role="alert">{logoutError}</p>}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      {showIntroduction && <Introduction onNavigate={navigate}/>}
+      <main hidden={showIntroduction} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
         {activeTab === 'lab' && (
           <div className="space-y-6">
             {/* Vibrant Subject-Coded Lab Domain Bar */}
@@ -302,7 +307,7 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
           </div>
         )}
 
-        {(activeTab === 'assistant' || visitedAssistant) && (
+        {((activeTab === 'assistant' && !showIntroduction) || visitedAssistant) && (
           <div hidden={activeTab !== 'assistant'}><AssistantView onOpenModel={handleOpenModel} lesson={lesson} onRemoveLesson={item => setLesson(current => current === item ? null : current)} /></div>
         )}
 

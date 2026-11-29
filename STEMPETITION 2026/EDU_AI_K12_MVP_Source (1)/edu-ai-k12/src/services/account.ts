@@ -1,6 +1,6 @@
 import { fetchWithGeminiRetry } from './geminiRetry';
 import { createContext } from 'react';
-export interface Account { id: string; name: string; grade?: number }
+export interface Account { id: string; name: string; grade?: number; first_login?: boolean }
 export async function request(path: string, body?: FormData | Record<string, unknown>, onRetry?: () => void) {
   const headers: Record<string, string> = {};
   if (body) headers['X-Requested-With'] = 'XMLHttpRequest';
