@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BookOpen, ExternalLink, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { CurriculumSubject, InternalModelLink } from '../../types/assistant';
@@ -60,36 +60,19 @@ const ALL_SUBJECTS: CurriculumSubject[] = [
 export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps) {
   const [search, setSearch] = useState('');
   const [subject, setSubject] = useState<'ALL' | CurriculumSubject>('ALL');
-  const [gradeBucket, setGradeBucket] = useState<'ALL' | 'primary' | 'middle' | 'high'>('ALL');
-
-  const batchSize = 4;
-  const [visibleCount, setVisibleCount] = useState(batchSize);
-  const moreRef = useRef<HTMLButtonElement>(null);
-
+  const [grade, setGrade] = useState('ALL');
+  const [selectedId, setSelectedId] = useState('');
   const filtered = useMemo(() => {
     const q = words(search);
     return KNOWLEDGE_BASE.filter((item) => {
       if (subject !== 'ALL' && item.subject !== subject) return false;
-      if (gradeBucket === 'primary' && item.gradeNumber > 5) return false;
-      if (gradeBucket === 'middle' && (item.gradeNumber < 6 || item.gradeNumber > 9)) return false;
-      if (gradeBucket === 'high' && item.gradeNumber < 10) return false;
+      if (grade !== 'ALL' && item.gradeNumber !== Number(grade)) return false;
       const terms = index.get(item.id)!;
       return q.every(word => terms.some(term => term.startsWith(word)));
     });
-  }, [search, subject, gradeBucket]);
+  }, [search, subject, grade]);
 
-  useEffect(() => {
-    const button = moreRef.current;
-    if (!button || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        setVisibleCount(count => count + batchSize);
-      }
-    }, { rootMargin: '250px' });
-    observer.observe(button);
-    return () => observer.disconnect();
-  }, [visibleCount, filtered]);
+  const entry = filtered.find(item => item.id === selectedId) ?? filtered[0];
 
   const subjectTheme = (subj: CurriculumSubject) => {
     switch (subj) {
@@ -172,7 +155,7 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
               Kho kiến thức (Lớp 1 – 12)
             </h2>
             <p className="text-xs font-medium text-teal-800 mt-0.5 tabular-nums">
-              {filtered.length} chuyên đề trọng tâm thuộc 10 môn học kèm công thức & liên kết mô hình trực quan
+              {filtered.length} chuyên đề phù hợp
             </p>
           </div>
         </div>
@@ -183,7 +166,7 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
             <input
               type="text"
               value={search}
-              onChange={(e) => { setVisibleCount(batchSize); setSearch(e.target.value); }}
+              onChange={(e) => { setSearch(e.target.value); }}
               placeholder="Tìm chuyên đề, công thức..."
               className="pl-8 pr-3 py-2 text-sm bg-white border border-teal-200 rounded-xl w-56 focus:outline-none focus:border-teal-500 transition-colors"
             />
@@ -191,7 +174,7 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
 
           <select
             value={subject}
-            onChange={(e) => { setVisibleCount(batchSize); setSubject(e.target.value as 'ALL' | CurriculumSubject); }}
+            onChange={(e) => { setSubject(e.target.value as 'ALL' | CurriculumSubject); }}
             aria-label="Lọc theo môn học"
             className="px-3 py-2 text-sm border border-teal-200 rounded-xl bg-white text-slate-800 focus:outline-none focus:border-teal-500"
           >
@@ -204,15 +187,13 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
           </select>
 
           <select
-            value={gradeBucket}
-            onChange={(e) => { setVisibleCount(batchSize); setGradeBucket(e.target.value as 'ALL' | 'primary' | 'middle' | 'high'); }}
-            aria-label="Lọc theo cấp học"
+            value={grade}
+            onChange={(e) => { setGrade(e.target.value); }}
+            aria-label="Lọc theo lớp"
             className="px-3 py-2 text-sm border border-teal-200 rounded-xl bg-white text-slate-800 focus:outline-none focus:border-teal-500"
           >
-            <option value="ALL">Lớp 1 – 12</option>
-            <option value="primary">Tiểu học (Lớp 1 – 5)</option>
-            <option value="middle">THCS (Lớp 6 – 9)</option>
-            <option value="high">THPT (Lớp 10 – 12)</option>
+            <option value="ALL">Tất cả các lớp</option>
+            {Array.from({length:12}, (_, i) => <option key={i+1} value={i+1}>Lớp {i+1}</option>)}
           </select>
         </div>
       </div>
@@ -223,22 +204,26 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
           Không tìm thấy chuyên đề phù hợp với bộ lọc hiện tại.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filtered.slice(0, visibleCount).map((entry) => {
-            const theme = subjectTheme(entry.subject);
-            return (
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(17rem,1fr)_minmax(0,2fr)]">
+          <nav aria-label="Danh mục chuyên đề" className="overflow-hidden rounded-2xl border border-teal-100 bg-white">
+            <h2 className="border-b border-slate-100 p-4 text-lg font-bold">Danh mục chuyên đề</h2>
+            <div className="max-h-56 overflow-y-auto lg:max-h-[70vh]">{filtered.map(item => <button key={item.id} type="button" aria-current={item.id===entry.id ? 'true' : undefined}
+              onClick={()=>setSelectedId(item.id)} className={'block w-full border-b border-slate-100 px-4 py-3 text-left hover:bg-teal-50 '+(item.id===entry.id?'bg-teal-50 text-teal-900':'')}>
+              <span className="block text-xs text-slate-600">{label(item.subject)} · {item.grade}</span><span className="font-semibold">{item.title}</span>
+            </button>)}</div>
+          </nav>
               <article
                 key={entry.id}
-                className={`rounded-2xl border bg-white/95 p-5 sm:p-6 transition-all flex flex-col justify-between gap-4 hover:-translate-y-0.5 ${theme.card}`}
+                className={`rounded-2xl border bg-white/95 p-5 sm:p-6 transition-all flex flex-col justify-between gap-4 ${subjectTheme(entry.subject).card}`}
               >
                 <div className="space-y-3.5">
                   <div className="space-y-2">
                     <span
-                      className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-lg border ${theme.kicker}`}
+                      className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-lg border ${subjectTheme(entry.subject).kicker}`}
                     >
                       {label(entry.subject)} · {entry.grade}
                     </span>
-                    <h3 className="text-base font-extrabold text-slate-950 leading-snug">
+                    <h3 className="text-2xl font-extrabold text-slate-950 leading-snug">
                       {entry.title}
                     </h3>
                   </div>
@@ -251,14 +236,14 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
                     {entry.formulasLatex.map((f, idx) => (
                       <div
                         key={idx}
-                        className={`px-3.5 py-2.5 rounded-xl border text-sm overflow-x-auto ${theme.formula}`}
+                        className={`px-3.5 py-2.5 rounded-xl border text-sm overflow-x-auto ${subjectTheme(entry.subject).formula}`}
                       >
                         <KatexFormula latex={f} />
                       </div>
                     ))}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600 leading-relaxed">
+                  <div className="pt-3 border-t border-slate-100 space-y-3 text-sm text-slate-600 leading-relaxed">
                     <div>
                       <strong className="text-slate-900">Phương pháp giải:</strong>{' '}
                       <InlineCodeText text={entry.methodHint} />
@@ -275,7 +260,7 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
                     <button
                       type="button"
                       onClick={() => onOpenModel(entry.linkedModel!)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl text-white hover:brightness-110 transition-all whitespace-nowrap shadow-sm ${theme.btn}`}
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl text-white hover:brightness-110 transition-all whitespace-nowrap shadow-sm ${subjectTheme(entry.subject).btn}`}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Mở {entry.linkedModel.label}
@@ -286,14 +271,6 @@ export function KnowledgeBaseView({ onOpenModel, onAsk }: KnowledgeBaseViewProps
                   </button>
                 </div>
               </article>
-            );
-          })}
-          {visibleCount < filtered.length && (
-            <button ref={moreRef} type="button" className="col-span-full rounded-xl border bg-white p-3"
-              onClick={() => setVisibleCount(count => count + batchSize)}>
-              Xem thêm chuyên đề
-            </button>
-          )}
         </div>
       )}
     </div>
