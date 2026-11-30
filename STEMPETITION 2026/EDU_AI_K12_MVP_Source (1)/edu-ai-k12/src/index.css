@@ -4,7 +4,7 @@
 @layer base {
   :root {
     --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "Segoe UI", system-ui, Arial, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   }
 
