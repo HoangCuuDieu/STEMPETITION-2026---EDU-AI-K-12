@@ -103,8 +103,11 @@ export function GeminiGrading() {
       <section aria-live="polite" className="min-w-0 rounded-2xl border border-amber-200 bg-gradient-to-br from-white to-amber-50/60 p-5 shadow-sm sm:p-6">
         <GradingHeading result/>
         <div className={report ? undefined : "flex min-h-80 flex-col items-center justify-center gap-3 py-6 text-center"}>
-          {!report && <img src="/assets/illustrations/grading-checklist-9b34fb851cf5.webp" width={300} height={255} alt="" className="w-60 max-w-full mix-blend-multiply [mask-image:radial-gradient(ellipse_closest-side,black_85%,transparent_125%)] sm:w-72"/>}
-          {!report && <p className="text-sm text-slate-600">{busy ? 'Trợ lý đang đọc bài làm và chuẩn bị nhận xét.' : 'Nhận xét và điểm sẽ xuất hiện ở đây sau khi chấm.'}</p>}
+          {!report && <picture className="w-60 max-w-full sm:w-72">
+            {busy && <source media="(prefers-reduced-motion: no-preference)" srcSet="/assets/illustrations/grading-in-progress.gif"/>}
+            <img src="/assets/illustrations/grading-checklist-9b34fb851cf5.webp" width={300} height={255} alt="" className="aspect-[300/255] w-full object-contain mix-blend-multiply"/>
+          </picture>}
+          {!report && <p className="text-sm text-slate-600">{busy ? 'Đang thực hiện chấm bài thông minh...' : 'Nhận xét và điểm sẽ xuất hiện ở đây sau khi chấm.'}</p>}
         </div>
         {assessment && <AssessmentCard value={assessment} teacherRubric={teacherRubric}/>}
         {!assessment && report && <article className="mt-5 break-words border-t border-amber-100 pt-4 text-sm leading-7 text-slate-800"><GradingReport text={report}/></article>}
