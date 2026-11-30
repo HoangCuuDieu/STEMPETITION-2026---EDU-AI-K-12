@@ -50,6 +50,7 @@ class Login(BaseModel):
     password: str
 
 class ChatIn(BaseModel):
+    quiz_context: str = Field(default="", max_length=16000)
     lesson_context: str = Field(default="", max_length=6000)
     level: int | None = Field(default=None, ge=1, le=3)
     message: str = Field(default='', max_length=5000)
@@ -277,8 +278,11 @@ def subject_context(subject: str) -> str:
 def chat_history(request: Request):
     user = user_for_request(request)
     with connection() as db:
-        rows = db.execute(f'SELECT id,role,content,created_at FROM chat_messages WHERE user_id=? ORDER BY {CHAT_ORDER_COLUMN} DESC LIMIT 80',(user['id'],)).fetchall()
-    return [dict(row) for row in reversed(rows)]
+        rows = db.execute(f'SELECT id,role,content,created_at,{CHAT_ORDER_COLUMN} AS sequence FROM chat_messages WHERE user_id=? ORDER BY {CHAT_ORDER_COLUMN} DESC LIMIT 80',(user['id'],)).fetchall()
+        previous = 0
+        if len(rows) == 80:
+            previous = db.execute(f"SELECT COUNT(*) AS n FROM chat_messages WHERE user_id=? AND {CHAT_ORDER_COLUMN} < ? AND role='assistant' AND LOWER(content) LIKE ?", (user['id'], rows[-1]['sequence'], '%```quiz%')).fetchone()['n']
+    return [dict(row, quiz_offset=previous) for row in reversed(rows)]
 
 @app.delete('/api/chat')
 def clear_chat(request: Request):
@@ -302,6 +306,8 @@ async def chat(data: ChatIn, request: Request):
                 raise HTTPException(404,'Không thấy tệp của bạn.')
             attachment = dict(file_row)
     parts = [{'text':f'Khối lớp: {data.grade}. {subject_context(data.subject)}\nCâu hỏi: {data.message.strip() or "Hãy phân tích tài liệu đính kèm."}'}]
+    if data.quiz_context:
+        parts.append({"text": "Câu kiểm tra nhanh học sinh đang tham chiếu:\n" + data.quiz_context})
     if data.lesson_context:
         parts.append({"text": "Tài liệu tham khảo từ Kho kiến thức cho câu hỏi hiện tại:\n" + data.lesson_context})
     if attachment:

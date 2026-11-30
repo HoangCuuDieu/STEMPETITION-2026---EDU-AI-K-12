@@ -1,5 +1,5 @@
 import type { KnowledgeEntry } from '../../types/assistant';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Download,
@@ -18,7 +18,7 @@ import type {
   SupportLevel,
 } from '../../types/assistant';
 import { RichMathText } from '../common/RichMathText';
-import { QuizReply, quizTranscript } from './QuizReply';
+import { QuizReply, quizTranscript, readReply } from './QuizReply';
 interface AssistantViewProps {
   lesson: KnowledgeEntry | null;
   onRemoveLesson: (lesson: KnowledgeEntry) => void;
@@ -130,12 +130,24 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
   const [extractingFile, setExtractingFile] = useState(false);
   const [fileError, setFileError] = useState<string>('');
 
+  const [attachedQuiz, setAttachedQuiz] = useState<{ number: number; context: string } | null>(null);
+  const [quizOffset, setQuizOffset] = useState(0);
+  const quizNumbers = useMemo(() => {
+    const result = new Map<string, number>();
+    let count = quizOffset;
+    for (const msg of messages) {
+      if (msg.role === 'assistant' && readReply(msg.content).quiz) result.set(msg.id, ++count);
+    }
+    return result;
+  }, [messages, quizOffset]);
+  const questionInput = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const messageListRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let active = true;
     request('chat').then(rows => {
+      if (active) setQuizOffset(rows[0]?.quiz_offset ?? 0);
       if (active) setMessages(rows.map((row: { id: string; role: ChatMessage['role']; content: string; created_at: string }) => ({
         id: row.id, role: row.role, content: row.content, timestamp: Date.parse(row.created_at), level: 2,
       })));
@@ -164,7 +176,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     finally { setExtractingFile(false); }
   };
 
-  const handleSend = async (customText?: string) => {
+  const handleSend = async (customText?: string, sourceQuiz = attachedQuiz) => {
     if (loadingHistory || sending || clearing || extractingFile) return;
     const text = (customText ?? input).trim();
     if (!text && !fileId) return;
@@ -187,6 +199,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     try {
       const data = await request('chat', {
         message: query, grade: account?.grade || 11,
+        quiz_context: sourceQuiz?.context.slice(0, 16000),
         subject: subjectFilter,
         level, file_id: fileId || null,
         lesson_context: lesson ? [lesson.title, lesson.grade, lesson.summary, ...lesson.formulasLatex,
@@ -195,11 +208,13 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
       if (!data.reply) throw new Error('Chưa nhận được phản hồi từ Gemini.');
       setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: data.reply,
         level, timestamp: Date.now(), relatedModels: findRelatedModels(query, 4, subjectFilter) }]);
+      setAttachedQuiz(null);
       if (lesson) onRemoveLesson(lesson);
       setAttachedFileName('');
       setFileId('');
     } catch (err) {
       setMessages(prev => prev.filter(msg => msg.id !== userMsg.id));
+      setAttachedQuiz(sourceQuiz);
       setInput(text);
       setFileError(err instanceof Error ? err.message : 'Chưa nhận được phản hồi.');
     } finally { setRetrying(false); setSending(false); }
@@ -222,6 +237,8 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     const response = await fetch('/api/chat', {method: 'DELETE', headers: {'X-Requested-With':'XMLHttpRequest'}});
     if (!response.ok) throw new Error();
     setMessages([]);
+    setAttachedQuiz(null);
+    setQuizOffset(0);
     } catch { setFileError('Chưa xóa được hội thoại.'); } finally { setClearing(false); }
   };
 
@@ -382,7 +399,13 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                     </div>
                   )}
                   {msg.role === 'user' ? <RichMathText text={msg.content} isUser /> :
-                    <QuizReply content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} onAsk={handleSend} />}
+                    <QuizReply content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} number={quizNumbers.get(msg.id)}
+                      onAsk={question => {
+                        setAttachedQuiz({ number: quizNumbers.get(msg.id)!, context: quizTranscript(msg.content) });
+                        setInput(question);
+                        questionInput.current?.focus();
+                      }}
+                      onSimilar={() => handleSend('Thử câu tương tự', { number: quizNumbers.get(msg.id)!, context: quizTranscript(msg.content) })} />}
 
                   {msg.limitationNotice && (
                     <div className="mt-3 pt-2.5 border-t border-amber-200/70 flex items-start gap-2 text-[11px] text-amber-800">
@@ -415,14 +438,22 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
               </div>
             ))
           )}
+          {sending && <div role="status" aria-label="Trợ lý đang trả lời" className="flex w-fit gap-1.5 rounded-2xl border border-violet-200 bg-white px-4 py-4 shadow-xs">
+            {[0, 1, 2].map(i => <span key={i} aria-hidden="true" style={{ animationDelay: i * 150 + 'ms' }}
+              className="h-2.5 w-2.5 rounded-full bg-violet-500 motion-safe:animate-pulse"/>)}
+          </div>}
           <div className="h-1" />
         </div>
 
         {/* Composer Bar */}
         <div className="shrink-0 p-3.5 sm:p-4 border-t border-violet-100 bg-gradient-to-r from-violet-50/50 via-white to-sky-50/50 space-y-2">
-          {lesson && <div className="mb-2 flex items-center gap-2 text-sm text-teal-800">
+          {lesson && <div className="flex items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-800">
             <span>Chuyên đề đính kèm: {lesson.title}</span>
             <button type="button" aria-label="Bỏ chuyên đề" disabled={sending} onClick={() => onRemoveLesson(lesson)}>×</button>
+          </div>}
+          {attachedQuiz && <div className="flex items-center justify-between gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-sm text-violet-800">
+            <span>Câu hỏi đính kèm: Kiểm tra nhanh - {attachedQuiz.number}</span>
+            <button type="button" aria-label="Bỏ câu kiểm tra nhanh" disabled={sending} onClick={() => setAttachedQuiz(null)}>×</button>
           </div>}
           {(attachedFileName || fileError || extractingFile) && (
             <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs">
@@ -469,6 +500,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
               <FileUp className="w-4 h-4" />
             </button>
             <input
+              ref={questionInput}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
