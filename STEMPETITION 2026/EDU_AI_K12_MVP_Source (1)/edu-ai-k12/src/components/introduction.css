@@ -9,9 +9,9 @@
 .intro-hero {
   overflow: hidden;
   background:
-    linear-gradient(110deg, #f6f2ffb8, #edf9ffbd),
-    repeating-linear-gradient(0deg, transparent 0 39px, #a2afcd12 39px 40px),
-    repeating-linear-gradient(90deg, transparent 0 39px, #a2afcd12 39px 40px);
+    repeating-linear-gradient(0deg, transparent 0 31px, #a5b6d51f 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, #a5b6d51f 31px 32px),
+    linear-gradient(105deg, #ffffff 0%, #f8faff 32%, #e2f1ff 100%);
 }
 .intro-hero-inner {
   min-height: calc(100svh - 68px);
@@ -31,6 +31,15 @@
   font-size: 16px;
   font-weight: 650;
   margin-bottom: 24px;
+}
+.intro-welcome::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8b36f5, #3684e8, #03c5a5);
 }
 .intro-copy h1 {
   font-size: clamp(30px, 3.2vw, 48px);
@@ -75,8 +84,10 @@
   filter: brightness(1.07);
 }
 .intro-secondary {
-  border: 1px solid #9690cb;
-  background: #ffffffa1;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fafcff, #fafcff) padding-box,
+    linear-gradient(110deg, #9a5af6, #5489eb, #25bdcc) border-box;
 }
 .intro-screens {
   position: relative;
@@ -90,7 +101,7 @@
 }
 .intro-frame {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   min-height: 0;
   border: 1px solid #d7dcf1;
   border-radius: 15px;
@@ -109,10 +120,11 @@
   transform-origin: center;
 }
 .intro-frame:not(.intro-frame-large) {
+  z-index: 3;
   transform: rotateY(-6deg) rotateZ(3deg) translateY(-6px);
 }
 .intro-frame.intro-frame-overlap {
-  z-index: 3;
+  z-index: 4;
   transform: translateX(-22px) rotateY(-6deg) rotateZ(3deg);
   width: calc(100% + 22px);
 }
@@ -160,16 +172,16 @@
 }
 .intro-wave {
   position: absolute;
-  z-index: 0;
-  left: -8%;
-  bottom: -61px;
-  width: 116%;
-  height: 125px;
+  z-index: 2;
+  left: -18px;
+  top: calc(100% - 30px);
+  width: calc(100% + max(24px, (100vw - 1280px) / 2) + 18px);
+  height: 100px;
   pointer-events: none;
 }
 .intro-molecule {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   bottom: -30px;
   left: -18px;
   width: 75px;
@@ -230,12 +242,26 @@
   top: 58px;
 }
 .intro-stats {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 18px 8px;
   border: 1px solid #d9dbee;
   border-radius: 16px;
   background: #ffffffc4;
+}
+.intro-stats > div:nth-child(1) > svg {
+  color: #8b3fe0;
+}
+.intro-stats > div:nth-child(2) > svg {
+  color: #397be1;
+}
+.intro-stats > div:nth-child(3) > svg {
+  color: #e18a18;
+}
+.intro-stats > div:nth-child(4) > svg {
+  color: #099f9a;
 }
 .intro-stats > div {
   display: flex;

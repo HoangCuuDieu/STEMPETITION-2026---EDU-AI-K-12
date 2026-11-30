@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type SVGProps } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -7,7 +7,6 @@ import {
   Box,
   Check,
   ClipboardCheck,
-  FlaskConical,
   GraduationCap,
   Heart,
   Layers,
@@ -19,6 +18,31 @@ import "./introduction.css";
 import laboratoryImage from "../assets/introduction/laboratory.png";
 import assistantImage from "../assets/introduction/assistant.png";
 import gradingImage from "../assets/introduction/grading.png";
+
+function NewtonCradle({
+  size = 25,
+  ...props
+}: SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M3 21V3h18v18M1 21h22M6 3v11M10 3v11M14 3v11M18 3v11" />
+      <circle cx="6" cy="16" r="2" />
+      <circle cx="10" cy="16" r="2" />
+      <circle cx="14" cy="16" r="2" />
+      <circle cx="18" cy="16" r="2" />
+    </svg>
+  );
+}
 
 const features = [
   {
@@ -176,24 +200,29 @@ export function Introduction({
               <svg
                 className="intro-wave"
                 viewBox="0 0 700 150"
+                preserveAspectRatio="none"
                 fill="none"
                 aria-hidden="true"
               >
                 <defs>
                   <linearGradient id="intro-wave-color">
-                    <stop stopColor="#9b6cff" stopOpacity=".26" />
-                    <stop offset="1" stopColor="#28c9e1" stopOpacity=".24" />
+                    <stop stopColor="#8044e7" stopOpacity=".75" />
+                    <stop offset=".32" stopColor="#9a88ed" stopOpacity=".38" />
+                    <stop offset=".7" stopColor="#77bceb" stopOpacity=".24" />
+                    <stop offset="1" stopColor="#38bce1" stopOpacity=".15" />
                   </linearGradient>
                 </defs>
                 <path
-                  d="M5 67C150 165 200 6 365 76S580 153 700 53"
-                  stroke="url(#intro-wave-color)"
-                  strokeWidth="16"
+                  d="M12 35C108 75 164 -3 268 19S441 127 700 9L700 47C467 162 361 68 263 36S112 81 12 35Z"
+                  fill="url(#intro-wave-color)"
                 />
                 <path
-                  d="M0 89C155 171 220 26 369 95S588 164 700 78"
-                  stroke="url(#intro-wave-color)"
-                  strokeWidth="7"
+                  d="M12 35C99 95 167 33 264 48S468 165 700 63L700 91C470 181 376 103 264 61S100 103 12 35Z"
+                  fill="url(#intro-wave-color)"
+                />
+                <path
+                  d="M12 35C105 115 176 67 270 77S476 183 700 108L700 129C479 194 376 122 270 88S111 123 12 35Z"
+                  fill="url(#intro-wave-color)"
                 />
               </svg>
               <ScreenshotFrame
@@ -217,7 +246,7 @@ export function Introduction({
             {[
               { icon: Layers, text: "10 môn học" },
               { icon: GraduationCap, text: "Lớp 1–12" },
-              { icon: FlaskConical, text: "50 mô phỏng Vật lý" },
+              { icon: NewtonCradle, text: "50 mô phỏng Vật lý" },
               { icon: Atom, text: "100 mô hình Hóa học" },
             ].map(({ icon: Icon, text }) => (
               <div key={text}>
