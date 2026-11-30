@@ -18,6 +18,7 @@ import type {
   SupportLevel,
 } from '../../types/assistant';
 import { RichMathText } from '../common/RichMathText';
+import { QuizReply, quizTranscript } from './QuizReply';
 interface AssistantViewProps {
   lesson: KnowledgeEntry | null;
   onRemoveLesson: (lesson: KnowledgeEntry) => void;
@@ -205,7 +206,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
   };
 
   function downloadConversation() {
-    const text = messages.map(msg => (msg.role === 'user' ? 'Bạn' : 'Trợ lý') + ': ' + msg.content).join('\n\n');
+    const text = messages.map(msg => msg.role === 'user' ? 'Bạn: ' + msg.content : 'Trợ lý: ' + quizTranscript(msg.content)).join('\n\n');
     const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;
@@ -380,7 +381,8 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                       Tệp đính kèm: {msg.attachedFileName}
                     </div>
                   )}
-                  <RichMathText text={msg.content} isUser={msg.role === 'user'} />
+                  {msg.role === 'user' ? <RichMathText text={msg.content} isUser /> :
+                    <QuizReply content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} onAsk={handleSend} />}
 
                   {msg.limitationNotice && (
                     <div className="mt-3 pt-2.5 border-t border-amber-200/70 flex items-start gap-2 text-[11px] text-amber-800">
