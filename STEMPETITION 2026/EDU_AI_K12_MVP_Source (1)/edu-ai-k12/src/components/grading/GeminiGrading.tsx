@@ -105,7 +105,10 @@ export function GeminiGrading() {
         <div className={report ? undefined : "flex min-h-80 flex-col items-center justify-center gap-3 py-6 text-center"}>
           {!report && <picture className="w-60 max-w-full sm:w-72">
             {busy && <source media="(prefers-reduced-motion: no-preference)" srcSet="/assets/illustrations/grading-in-progress.gif"/>}
-            <img src="/assets/illustrations/grading-checklist-9b34fb851cf5.webp" width={300} height={255} alt="" className="aspect-[300/255] w-full object-contain mix-blend-multiply"/>
+            <img src="/assets/illustrations/grading-checklist-9b34fb851cf5.webp" width={300} height={255} alt=""
+              className={`aspect-[300/255] w-full object-contain [mask-size:100%_100%] [mask-repeat:no-repeat] ${busy
+                ? "motion-reduce:[mask-image:url('/assets/illustrations/grading-checklist-mask.svg')]"
+                : "[mask-image:url('/assets/illustrations/grading-checklist-mask.svg')]"}`}/>
           </picture>}
           {!report && <p className="text-sm text-slate-600">{busy ? 'Đang thực hiện chấm bài thông minh...' : 'Nhận xét và điểm sẽ xuất hiện ở đây sau khi chấm.'}</p>}
         </div>
