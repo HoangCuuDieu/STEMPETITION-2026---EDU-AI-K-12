@@ -71,6 +71,13 @@ const NAV_TABS: {
 export default function App() {
   const [user, setUser] = useState<Account | null>(null);
   const [checking, setChecking] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [entryTab, setEntryTab] = useState<AppTab>('assistant');
+  function enter(tab: AppTab) {
+    setEntryTab(tab);
+    setShowWelcome(false);
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
   useEffect(() => {
     let active = true;
     async function refresh() {
@@ -86,11 +93,30 @@ export default function App() {
     window.addEventListener('focus', refresh);
     return () => { active = false; window.removeEventListener('focus', refresh); window.removeEventListener('session-expired', expire); };
   }, []);
+  if (showWelcome) return <div className="min-h-screen bg-white text-slate-900">
+    <header className="sticky top-0 z-30 border-b border-indigo-100 bg-white/95 backdrop-blur-md">
+      <div className="h-1 bg-gradient-to-r from-violet-600 via-sky-500 to-emerald-500"/>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="#" aria-label="Giới thiệu EduMind AI" className="flex shrink-0 items-center gap-2 font-extrabold">
+          <span className="rounded-xl bg-gradient-to-br from-violet-600 via-sky-500 to-emerald-500 p-2 text-white"><GraduationCap size={20}/></span>
+          <span className="bg-gradient-to-r from-violet-700 via-sky-700 to-emerald-600 bg-clip-text text-transparent">EduMind AI</span>
+        </a>
+        <nav aria-label="Giới thiệu sản phẩm" className="hidden gap-6 text-sm font-semibold md:flex">
+          <a href="#intro-features">Tính năng</a><a href="#intro-learning">Cách học</a><a href="#intro-benefits">Giá trị mang lại</a>
+        </nav>
+        <div className="flex items-center gap-2">
+          {user && <span className="hidden max-w-36 truncate rounded-xl border border-slate-200 px-3 py-2 text-sm sm:block">{user.name}</span>}
+          <button className="intro-primary" onClick={() => enter('assistant')}>{user ? 'Vào Trợ lý AI' : 'Đăng nhập'}</button>
+        </div>
+      </div>
+    </header>
+    <Introduction onNavigate={enter}/>
+  </div>;
   if (!user) return <SignIn checking={checking} onLogin={setUser}/>;
-  return <AccountContext.Provider value={user}><Workspace key={user.id} user={user} onLogout={() => setUser(null)}/></AccountContext.Provider>;
+  return <AccountContext.Provider value={user}><Workspace key={user.id} user={user} initialTab={entryTab} onLogout={() => setUser(null)}/></AccountContext.Provider>;
 }
 
-function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
+function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: AppTab; onLogout: () => void}) {
   const [logoutError, setLogoutError] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
   async function logout() {
@@ -100,8 +126,8 @@ function Workspace({user, onLogout}: {user: Account; onLogout: () => void}) {
   }
   const [lesson, setLesson] = useState<KnowledgeEntry | null>(null);
   const [visitedAssistant, setVisitedAssistant] = useState(false);
-  const [activeTab, setActiveTab] = useState<AppTab>('assistant');
-  const [showIntroduction, setShowIntroduction] = useState(() => user.first_login === true);
+  const [activeTab, setActiveTab] = useState<AppTab>(initialTab);
+  const [showIntroduction, setShowIntroduction] = useState(false);
   function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
   useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
   const [labDomain, setLabDomain] = useState<LabDomain>('physics');
