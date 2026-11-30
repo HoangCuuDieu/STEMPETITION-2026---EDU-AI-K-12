@@ -97,9 +97,9 @@ export default function App() {
     <header className="sticky top-0 z-30 border-b border-indigo-100 bg-white/95 backdrop-blur-md">
       <div className="h-1 bg-gradient-to-r from-violet-600 via-sky-500 to-emerald-500"/>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="#" aria-label="Giới thiệu EduMind AI" className="flex shrink-0 items-center gap-2 font-extrabold">
+        <a href="#" aria-label="Giới thiệu EduMind STUDY" className="flex shrink-0 items-center gap-2 font-extrabold">
           <span className="rounded-xl bg-gradient-to-br from-violet-600 via-sky-500 to-emerald-500 p-2 text-white"><GraduationCap size={20}/></span>
-          <span className="bg-gradient-to-r from-violet-700 via-sky-700 to-emerald-600 bg-clip-text text-transparent">EduMind AI</span>
+          <span className="bg-gradient-to-r from-violet-700 via-sky-700 to-emerald-600 bg-clip-text text-transparent">EduMind STUDY</span>
         </a>
         <nav aria-label="Giới thiệu sản phẩm" className="hidden gap-6 text-sm font-semibold md:flex">
           <a href="#intro-features">Tính năng</a><a href="#intro-learning">Cách học</a><a href="#intro-benefits">Giá trị mang lại</a>
@@ -155,7 +155,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
           {/* Zone 1: Friendly Brand Emblem + Gradient Wordmark */}
           <button
             type="button"
-            aria-label="Mở giới thiệu EduMind AI"
+            aria-label="Mở giới thiệu EduMind STUDY"
             onClick={() => {setShowIntroduction(true); window.scrollTo({top: 0, behavior: 'instant'});}}
             className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-violet-600 rounded-lg"
           >
@@ -163,7 +163,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
               <GraduationCap className="w-4.5 h-4.5" />
             </span>
             <span className="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-violet-700 via-sky-700 to-emerald-600 bg-clip-text text-transparent">
-              EduMind AI
+              EduMind STUDY
             </span>
           </button>
 

@@ -716,7 +716,7 @@ class LocalAIService {
     if (this.engine && this.status.modelReady) {
       try {
         const systemPrompt = [
-          'Bạn là EduMind AI, trợ lý giáo dục toàn diện cho học sinh Việt Nam từ lớp 1 đến lớp 12 (đầy đủ 10 môn: Toán, Vật lý, Hóa học, Sinh học, Tin học, Ngữ văn, Tiếng Anh, Lịch sử, Địa lý, GDCD).',
+          'Bạn là EduMind STUDY, trợ lý giáo dục toàn diện cho học sinh Việt Nam từ lớp 1 đến lớp 12 (đầy đủ 10 môn: Toán, Vật lý, Hóa học, Sinh học, Tin học, Ngữ văn, Tiếng Anh, Lịch sử, Địa lý, GDCD).',
           getLevelInstruction(level),
           'Trả lời chính xác, sư phạm, dễ hiểu bằng tiếng Việt, dùng LaTeX ($...$) cho công thức khi cần.',
           ragSnippets.length > 0

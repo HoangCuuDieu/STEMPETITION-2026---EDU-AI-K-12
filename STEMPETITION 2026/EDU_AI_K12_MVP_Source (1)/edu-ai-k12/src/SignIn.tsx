@@ -24,7 +24,7 @@ export function SignIn({ onLogin, checking }: { onLogin: (user: Account) => void
     <div className="fixed inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500" />
     <section className="relative w-full max-w-80">
       <div className="absolute bottom-full mb-5 inset-x-0 flex items-center justify-center gap-2 font-bold text-xl text-sky-800">
-        <span className="rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 p-2 text-white"><GraduationCap size={22}/></span>EduMind AI
+        <span className="rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 p-2 text-white"><GraduationCap size={22}/></span>EduMind STUDY
       </div>
       <form onSubmit={submit} className="flex min-h-96 flex-col justify-center gap-5 rounded-3xl border border-slate-200 bg-white px-7 py-8 shadow-lg">
         <h1 className="text-2xl font-bold">{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>

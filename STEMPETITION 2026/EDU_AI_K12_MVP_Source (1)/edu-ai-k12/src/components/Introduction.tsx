@@ -94,7 +94,7 @@ function ScreenshotFrame({
       <div className="intro-screenshot">
         <img
           src={image}
-          alt={"Giao diện " + title + " của EduMind AI"}
+          alt={"Giao diện " + title + " của EduMind STUDY"}
           decoding="async"
           width={large ? 911 : 1575}
           height={large ? 812 : 857}
@@ -145,7 +145,7 @@ export function Introduction({
         <div className="intro-container intro-hero-inner">
           <div className="intro-hero-grid">
             <div className="intro-copy">
-              <p className="intro-welcome">Chào mừng đến với EduMind AI</p>
+              <p className="intro-welcome">Chào mừng đến với EduMind STUDY</p>
               <h1>
                 Hiểu kiến thức.
                 <br />
@@ -303,10 +303,10 @@ export function Introduction({
           >
             Vào Trợ lý AI <ArrowRight size={18} />
           </button>
-          <p>Bấm logo EduMind AI để mở lại trang giới thiệu.</p>
+          <p>Bấm logo EduMind STUDY để mở lại trang giới thiệu.</p>
         </section>
         <footer className="intro-footer">
-          <span className="font-bold">EduMind AI</span>
+          <span className="font-bold">EduMind STUDY</span>
           <p>AI hỗ trợ học tập; kết quả chấm cần được giáo viên xem xét.</p>
         </footer>
       </div>
