@@ -35,35 +35,35 @@ const NAV_TABS: {
     id: 'assistant',
     label: 'Trợ lý AI',
     icon: Sparkles,
-    activeClass: 'text-violet-700 font-semibold',
+    activeClass: 'text-violet-700',
     underlineClass: 'bg-gradient-to-r from-violet-600 to-fuchsia-500',
   },
   {
     id: 'lab',
     label: 'Phòng thí nghiệm',
     icon: FlaskConical,
-    activeClass: 'text-sky-700 font-semibold',
+    activeClass: 'text-sky-700',
     underlineClass: 'bg-gradient-to-r from-sky-500 to-indigo-600',
   },
   {
     id: 'grading',
     label: 'Chấm bài',
     icon: ClipboardCheck,
-    activeClass: 'text-amber-700 font-semibold',
+    activeClass: 'text-amber-700',
     underlineClass: 'bg-gradient-to-r from-amber-500 to-rose-500',
   },
   {
     id: 'knowledge',
     label: 'Kho kiến thức',
     icon: BookOpen,
-    activeClass: 'text-teal-700 font-semibold',
+    activeClass: 'text-teal-700',
     underlineClass: 'bg-gradient-to-r from-teal-500 to-emerald-500',
   },
   {
     id: 'progress',
     label: 'Động viên khích lệ',
     icon: Heart,
-    activeClass: 'text-indigo-700 font-semibold',
+    activeClass: 'text-indigo-700',
     underlineClass: 'bg-gradient-to-r from-indigo-500 to-purple-500',
   },
 ];
@@ -161,9 +161,9 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
   return (
     <div className="min-h-screen flex flex-col bg-vibrant-studio text-slate-900">
       {/* Top Rainbow Accent Ribbon + Friendly Sticky Header */}
-      {showIntroduction ? <WelcomeHeader user={user} onEnter={() => navigate('assistant')} accountControl={accountMenu}/> : <header className="sticky top-0 z-30 border-b border-indigo-100/90 bg-white/92 backdrop-blur-md shadow-[0_2px_12px_rgba(79,70,229,0.06)]">
+      {showIntroduction ? <WelcomeHeader user={user} onEnter={() => navigate('assistant')} accountControl={accountMenu}/> : <header className="workspace-header sticky top-0 z-30 shrink-0 border-b border-indigo-100/90 bg-white/92 backdrop-blur-md shadow-[0_2px_12px_rgba(79,70,229,0.06)]">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-15 shrink-0 flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Friendly Brand Emblem + Gradient Wordmark */}
           <button
             type="button"
@@ -191,8 +191,8 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => navigate(tab.id)}
-                  className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-sky-600 ${
+                  aria-current={active ? "page" : undefined} onClick={() => navigate(tab.id)}
+                  className={`relative h-full inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-sky-600 ${
                     active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
@@ -201,7 +201,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   {active && (
                     <span
                       aria-hidden="true"
-                      className={`absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full ${tab.underlineClass}`}
+                      className={`workspace-tab-line absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full ${tab.underlineClass}`}
                     />
                   )}
                 </button>
@@ -209,7 +209,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
             })}
           </nav>
 
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="workspace-actions flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={() => navigate(activeTab === 'lab' ? 'assistant' : 'lab')}
@@ -233,8 +233,8 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => navigate(tab.id)}
-                className={`relative h-full inline-flex items-center px-1 text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                aria-current={active ? "page" : undefined} onClick={() => navigate(tab.id)}
+                className={`relative h-full inline-flex items-center px-1 text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
@@ -242,7 +242,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                 {active && (
                   <span
                     aria-hidden="true"
-                    className={`absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full ${tab.underlineClass}`}
+                    className={`workspace-tab-line absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full ${tab.underlineClass}`}
                   />
                 )}
               </button>

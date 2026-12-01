@@ -10,6 +10,7 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -37,6 +38,32 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.workspace-actions > button {
+  width: 8.5rem;
+  justify-content: center;
+}
+.workspace-actions > details { width: 8rem; }
+.workspace-actions summary { width: 100%; }
+@media (max-width: 32rem) {
+  .workspace-actions > button { width: 7.25rem; padding-inline: .25rem; }
+  .workspace-actions > details { width: 5.25rem; }
+  .workspace-header [aria-label="Mở giới thiệu EduMind STUDY"] > span:last-child { display: none; }
+}
+@keyframes workspace-tab-expand {
+  from { width: 3px; }
+  to { width: 100%; }
+}
+.workspace-tab-line {
+  left: 50%;
+  right: auto;
+  width: 100%;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-tab-line { animation: workspace-tab-expand .2s ease-out; }
 }
 
 /* Vibrant Friendly STEM Studio Ambient Canvas */
