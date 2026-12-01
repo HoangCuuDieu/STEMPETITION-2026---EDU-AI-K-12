@@ -199,29 +199,26 @@ export function Introduction({
             >
               <svg
                 className="intro-wave"
-                viewBox="0 0 700 150"
+                viewBox="0 0 900 100"
                 preserveAspectRatio="none"
                 fill="none"
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="intro-wave-color">
-                    <stop stopColor="#8044e7" stopOpacity=".75" />
-                    <stop offset=".32" stopColor="#9a88ed" stopOpacity=".38" />
-                    <stop offset=".7" stopColor="#77bceb" stopOpacity=".24" />
-                    <stop offset="1" stopColor="#38bce1" stopOpacity=".15" />
+                  <linearGradient id="intro-wave-color" gradientUnits="userSpaceOnUse" x1="0" x2="900">
+                    <stop stopColor="#9763e9" stopOpacity=".54" />
+                    <stop offset=".28" stopColor="#a89bf0" stopOpacity=".48" />
+                    <stop offset=".68" stopColor="#92bef8" stopOpacity=".32" />
+                    <stop offset="1" stopColor="#5ed5ef" stopOpacity=".39" />
                   </linearGradient>
+                  <mask id="intro-wave-fold" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="100">
+                    <rect width="900" height="100" fill="white"/>
+                    <path d="M575 94 C688 97 812 58 900 8 L900 25 C813 71 693 99 575 94Z" fill="black"/>
+                  </mask>
                 </defs>
                 <path
-                  d="M12 35C108 75 164 -3 268 19S441 127 700 9L700 47C467 162 361 68 263 36S112 81 12 35Z"
-                  fill="url(#intro-wave-color)"
-                />
-                <path
-                  d="M12 35C99 95 167 33 264 48S468 165 700 63L700 91C470 181 376 103 264 61S100 103 12 35Z"
-                  fill="url(#intro-wave-color)"
-                />
-                <path
-                  d="M12 35C105 115 176 67 270 77S476 183 700 108L700 129C479 194 376 122 270 88S111 123 12 35Z"
+                  d="M0 67 C79 63 151 9 241 9 C367 9 456 78 574 78 C688 78 806 37 900 0 L900 51 C801 89 685 100 576 97 C448 94 356 30 241 27 C148 24 82 69 0 73Z"
+                  mask="url(#intro-wave-fold)"
                   fill="url(#intro-wave-color)"
                 />
               </svg>

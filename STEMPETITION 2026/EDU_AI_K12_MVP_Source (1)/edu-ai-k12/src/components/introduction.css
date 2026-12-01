@@ -173,10 +173,11 @@
 .intro-wave {
   position: absolute;
   z-index: 2;
-  left: -18px;
-  top: calc(100% - 30px);
-  width: calc(100% + max(24px, (100vw - 1280px) / 2) + 18px);
-  height: 100px;
+  left: 42px;
+  top: calc(100% + 18px - var(--wave-height) * .7);
+  width: calc(100% + max(24px, (100vw - 1280px) / 2) - 42px);
+  --wave-height: clamp(62px, 8vh, 86px);
+  height: var(--wave-height);
   pointer-events: none;
 }
 .intro-molecule {
