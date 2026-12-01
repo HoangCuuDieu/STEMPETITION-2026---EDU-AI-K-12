@@ -2,8 +2,8 @@ import { Introduction } from './components/Introduction';
 import { MATH_SOLIDS } from './utils/mathGeometry';
 import type { KnowledgeEntry } from './types/assistant';
 import { SignIn } from './SignIn';
-import { AccountContext, request, startLoad, type Account } from './services/account';
-import { useEffect, useLayoutEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { AccountContext, request, type Account } from './services/account';
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import {
   Atom,
   Heart,
@@ -113,8 +113,7 @@ export default function App() {
     const expire = () => setUser(null);
     window.addEventListener('session-expired', expire);
     void refresh();
-    window.addEventListener('focus', refresh);
-    return () => { active = false; window.removeEventListener('focus', refresh); window.removeEventListener('session-expired', expire); };
+    return () => { active = false; window.removeEventListener('session-expired', expire); };
   }, []);
   if (showWelcome) return <div className="min-h-screen bg-white text-slate-900">
     <WelcomeHeader user={user} onEnter={() => enter('assistant')} onRegister={() => {setRegisterFirst(true); enter('assistant');}}/>
@@ -139,19 +138,6 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
   function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
   useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
   const [labDomain, setLabDomain] = useState<LabDomain>('physics');
-  useLayoutEffect(() => {
-    const finish = startLoad();
-    const frame = requestAnimationFrame(() => {
-      const images = Array.from(document.images).filter(img => !img.complete && img.loading !== 'lazy' && img.getClientRects().length);
-      void Promise.allSettled(images.map(img => img.decode())).then(done);
-    });
-    let active = true;
-    function done() {
-      if (active) finish();
-      active = false;
-    }
-    return () => { cancelAnimationFrame(frame); done(); };
-  }, [activeTab, labDomain, showIntroduction]);
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
   const [selectedPhysicsId, setSelectedPhysicsId] = useState<string>('phys-05');
   const [selectedChemistryId, setSelectedChemistryId] = useState<string>('chem-072');
