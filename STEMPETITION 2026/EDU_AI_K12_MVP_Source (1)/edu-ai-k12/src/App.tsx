@@ -2,8 +2,8 @@ import { Introduction } from './components/Introduction';
 import { MATH_SOLIDS } from './utils/mathGeometry';
 import type { KnowledgeEntry } from './types/assistant';
 import { SignIn } from './SignIn';
-import { AccountContext, request, type Account } from './services/account';
-import { useEffect, useState, type ComponentType } from 'react';
+import { AccountContext, request, startLoad, type Account } from './services/account';
+import { useEffect, useLayoutEffect, useState, type ComponentType, type ReactNode } from 'react';
 import {
   Atom,
   Heart,
@@ -68,8 +68,31 @@ const NAV_TABS: {
   },
 ];
 
+function WelcomeHeader({user, onEnter, onRegister, accountControl}: {
+  user: Account | null; onEnter: () => void; onRegister?: () => void; accountControl?: ReactNode
+}) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-indigo-100 bg-white/95 backdrop-blur-md">
+      <div className="welcome-header mx-auto max-w-7xl items-center px-4 sm:px-6">
+        <a href="#" aria-label="Giới thiệu EduMind STUDY" className="flex shrink-0 items-center gap-2 font-extrabold">
+          <span className="rounded-xl bg-gradient-to-br from-violet-600 via-sky-500 to-emerald-500 p-2 text-white"><GraduationCap size={20}/></span>
+          <span className="bg-gradient-to-r from-violet-700 via-sky-700 to-emerald-600 bg-clip-text text-transparent">EduMind STUDY</span>
+        </a>
+        <nav aria-label="Giới thiệu sản phẩm" className="welcome-nav gap-6 text-sm font-semibold">
+          <a href="#intro-features">Tính năng</a><a href="#intro-learning">Cách học</a><a href="#intro-benefits">Giá trị mang lại</a>
+        </nav>
+        <div className="welcome-actions">
+          <button className="intro-primary" onClick={onEnter}>{user ? 'Vào Trợ lý AI' : 'Đăng nhập'}</button>
+          {accountControl ?? <button type="button" title={user?.name} onClick={user ? onEnter : onRegister}
+            className="welcome-account rounded-xl border border-slate-200 bg-white text-sm">{user?.name || 'Đăng ký'}</button>}
+        </div>
+      </div>
+    </header>);
+}
+
 export default function App() {
   const [user, setUser] = useState<Account | null>(null);
+  const [registerFirst, setRegisterFirst] = useState(false);
   const [checking, setChecking] = useState(true);
   const [showWelcome, setShowWelcome] = useState(true);
   const [entryTab, setEntryTab] = useState<AppTab>('assistant');
@@ -94,25 +117,10 @@ export default function App() {
     return () => { active = false; window.removeEventListener('focus', refresh); window.removeEventListener('session-expired', expire); };
   }, []);
   if (showWelcome) return <div className="min-h-screen bg-white text-slate-900">
-    <header className="sticky top-0 z-30 border-b border-indigo-100 bg-white/95 backdrop-blur-md">
-      <div className="h-1 bg-gradient-to-r from-violet-600 via-sky-500 to-emerald-500"/>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="#" aria-label="Giới thiệu EduMind STUDY" className="flex shrink-0 items-center gap-2 font-extrabold">
-          <span className="rounded-xl bg-gradient-to-br from-violet-600 via-sky-500 to-emerald-500 p-2 text-white"><GraduationCap size={20}/></span>
-          <span className="bg-gradient-to-r from-violet-700 via-sky-700 to-emerald-600 bg-clip-text text-transparent">EduMind STUDY</span>
-        </a>
-        <nav aria-label="Giới thiệu sản phẩm" className="hidden gap-6 text-sm font-semibold md:flex">
-          <a href="#intro-features">Tính năng</a><a href="#intro-learning">Cách học</a><a href="#intro-benefits">Giá trị mang lại</a>
-        </nav>
-        <div className="flex items-center gap-2">
-          {user && <span className="hidden max-w-36 truncate rounded-xl border border-slate-200 px-3 py-2 text-sm sm:block">{user.name}</span>}
-          <button className="intro-primary" onClick={() => enter('assistant')}>{user ? 'Vào Trợ lý AI' : 'Đăng nhập'}</button>
-        </div>
-      </div>
-    </header>
+    <WelcomeHeader user={user} onEnter={() => enter('assistant')} onRegister={() => {setRegisterFirst(true); enter('assistant');}}/>
     <Introduction onNavigate={enter}/>
   </div>;
-  if (!user) return <SignIn checking={checking} onLogin={setUser}/>;
+  if (!user) return <SignIn checking={checking} initialRegister={registerFirst} onLogin={account => {setRegisterFirst(false); setUser(account);}}/>;
   return <AccountContext.Provider value={user}><Workspace key={user.id} user={user} initialTab={entryTab} onLogout={() => setUser(null)}/></AccountContext.Provider>;
 }
 
@@ -131,6 +139,19 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
   function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
   useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
   const [labDomain, setLabDomain] = useState<LabDomain>('physics');
+  useLayoutEffect(() => {
+    const finish = startLoad();
+    const frame = requestAnimationFrame(() => {
+      const images = Array.from(document.images).filter(img => !img.complete && img.loading !== 'lazy' && img.getClientRects().length);
+      void Promise.allSettled(images.map(img => img.decode())).then(done);
+    });
+    let active = true;
+    function done() {
+      if (active) finish();
+      active = false;
+    }
+    return () => { cancelAnimationFrame(frame); done(); };
+  }, [activeTab, labDomain, showIntroduction]);
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
   const [selectedPhysicsId, setSelectedPhysicsId] = useState<string>('phys-05');
   const [selectedChemistryId, setSelectedChemistryId] = useState<string>('chem-072');
@@ -143,14 +164,19 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
     setActiveTab('lab');
   };
 
+  const accountMenu = (
+          <details className="relative min-w-0 text-center text-sm" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
+            <summary title={user.name} className="block max-w-32 truncate cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 font-semibold">{user.name}</summary>
+            <div className="absolute inset-x-0 top-full mt-1">
+              <button disabled={loggingOut} aria-busy={loggingOut} onClick={logout} className="w-full rounded-xl border border-slate-200 bg-white py-2 shadow">Đăng xuất</button>
+            </div>
+          </details>
+  );
   return (
     <div className="min-h-screen flex flex-col bg-vibrant-studio text-slate-900">
       {/* Top Rainbow Accent Ribbon + Friendly Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-indigo-100/90 bg-white/92 backdrop-blur-md shadow-[0_2px_12px_rgba(79,70,229,0.06)]">
-        <div
-          aria-hidden="true"
-          className="h-1 w-full bg-gradient-to-r from-violet-600 via-sky-500 via-50% to-emerald-500"
-        />
+      {showIntroduction ? <WelcomeHeader user={user} onEnter={() => navigate('assistant')} accountControl={accountMenu}/> : <header className="sticky top-0 z-30 border-b border-indigo-100/90 bg-white/92 backdrop-blur-md shadow-[0_2px_12px_rgba(79,70,229,0.06)]">
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Friendly Brand Emblem + Gradient Wordmark */}
           <button
@@ -172,7 +198,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
             aria-label="Điều hướng chính"
             className="hidden lg:flex items-center gap-4 h-full"
           >
-            {showIntroduction ? [{id: 'intro-features', label: 'Tính năng'}, {id: 'intro-learning', label: 'Cách học'}, {id: 'intro-benefits', label: 'Giá trị mang lại'}].map(item => <a className="text-sm font-semibold whitespace-nowrap hover:text-violet-700" key={item.id} href={'#'+item.id}>{item.label}</a>) : NAV_TABS.map((tab) => {
+            {NAV_TABS.map((tab) => {
               const active = activeTab === tab.id;
               const Icon = tab.icon;
               return (
@@ -200,18 +226,13 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
           <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
-            onClick={() => navigate(showIntroduction || activeTab === 'lab' ? 'assistant' : 'lab')}
+            onClick={() => navigate(activeTab === 'lab' ? 'assistant' : 'lab')}
             className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 text-white hover:brightness-110 transition-all whitespace-nowrap shrink-0 shadow-sm shadow-indigo-500/25"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            {showIntroduction ? 'Vào Trợ lý AI' : activeTab === 'lab' ? 'Hỏi Trợ lý' : 'Mở Thí nghiệm'}
+            {activeTab === 'lab' ? 'Hỏi Trợ lý' : 'Mở Thí nghiệm'}
           </button>
-          <details className="relative min-w-0 text-center text-sm" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
-            <summary title={user.name} className="block max-w-32 truncate cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 font-semibold">{user.name}</summary>
-            <div className="absolute inset-x-0 top-full mt-1">
-              <button disabled={loggingOut} aria-busy={loggingOut} onClick={logout} className="w-full rounded-xl border border-slate-200 bg-white py-2 shadow">Đăng xuất</button>
-            </div>
-          </details>
+          {accountMenu}
           </div>
         </div>
 
@@ -242,7 +263,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
             );
           })}
         </nav>
-      </header>
+      </header>}
 
       {logoutError && <p role="alert">{logoutError}</p>}
       {showIntroduction && <Introduction onNavigate={navigate}/>}

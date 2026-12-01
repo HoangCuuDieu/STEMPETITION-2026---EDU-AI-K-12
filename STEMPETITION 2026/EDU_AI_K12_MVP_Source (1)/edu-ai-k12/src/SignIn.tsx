@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { GraduationCap } from 'lucide-react';
 import { request, type Account } from './services/account';
 
-export function SignIn({ onLogin, checking }: { onLogin: (user: Account) => void; checking: boolean }) {
-  const [register, setRegister] = useState(false);
+export function SignIn({ onLogin, checking, initialRegister }: { onLogin: (user: Account) => void; checking: boolean; initialRegister: boolean }) {
+  const [register, setRegister] = useState(initialRegister);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -21,7 +21,6 @@ export function SignIn({ onLogin, checking }: { onLogin: (user: Account) => void
   }
   const field = 'block w-full rounded-xl border border-slate-200 bg-white p-2.5 text-center focus:outline-sky-500';
   return <main className="min-h-dvh bg-white grid place-items-center px-4 py-20 text-center">
-    <div className="fixed inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500" />
     <section className="relative w-full max-w-80">
       <div className="absolute bottom-full mb-5 inset-x-0 flex items-center justify-center gap-2 font-bold text-xl text-sky-800">
         <span className="rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 p-2 text-white"><GraduationCap size={22}/></span>EduMind STUDY
