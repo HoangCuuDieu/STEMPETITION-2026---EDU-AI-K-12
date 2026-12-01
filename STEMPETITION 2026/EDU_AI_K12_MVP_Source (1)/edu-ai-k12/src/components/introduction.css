@@ -64,6 +64,59 @@
   gap: 12px;
   margin-top: 28px;
 }
+
+@property --intro-button-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.intro-actions > :is(button, a) {
+  width: min(100%, 13.5rem);
+  min-height: 46px;
+  box-sizing: border-box;
+  transition: translate .2s ease, box-shadow .2s ease, --intro-button-turn .2s ease;
+}
+.intro-actions > .intro-primary {
+  background: linear-gradient(calc(110deg + var(--intro-button-turn)), #8534f8, #4740ef, #00bba5);
+}
+.intro-actions > .intro-secondary {
+  background: linear-gradient(#fafcff, #fafcff) padding-box,
+    linear-gradient(calc(110deg + var(--intro-button-turn)), #9a5af6, #5489eb, #25bdcc) border-box;
+}
+@keyframes intro-rise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes intro-welcome-slide {
+  from { opacity: 0; translate: -18px 0; }
+}
+@keyframes intro-draw-rule { from { width: 0; } }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-flow { from { mask-position: 100% 0; } to { mask-position: 0% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-welcome { animation: intro-welcome-slide .5s ease-out backwards; }
+  .intro-welcome::after { animation: intro-draw-rule .5s .08s ease-out backwards; }
+  .intro-copy h1, .intro-description, .intro-actions, .intro-frame, .intro-stats > div {
+    animation: intro-rise .58s ease-out backwards;
+    animation-delay: .1s;
+  }
+  .intro-description { animation-delay: .18s; }
+  .intro-actions, .intro-frame { animation-delay: .24s; }
+  .intro-frame-overlap { animation-delay: .32s; }
+  .intro-molecule { animation: intro-fade .5s .3s backwards; }
+  .intro-wave {
+    mask-image: linear-gradient(to right, black 0 42%, transparent 50%);
+    mask-size: 240% 100%;
+    mask-repeat: no-repeat;
+    animation: intro-flow 1s .4s ease-in-out backwards;
+  }
+  .intro-stats > div { animation-delay: .38s; }
+  .intro-actions > :is(button, a):is(:hover, :focus-visible) {
+    --intro-button-turn: 120deg;
+    translate: 0 -3px;
+    box-shadow: 0 7px 14px #4f46a631;
+  }
+}
 .intro-primary,
 .intro-secondary {
   display: inline-flex;

@@ -27,7 +27,7 @@ function NewtonCradle({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 24"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"
@@ -35,11 +35,14 @@ function NewtonCradle({
       strokeLinejoin="round"
       {...props}
     >
-      <path d="M3 21V3h18v18M1 21h22M6 3v11M10 3v11M14 3v11M18 3v11" />
+      <path d="M3 21V3h17v18M1 21h22M6 3v11M10 3v11M14 3v11" />
       <circle cx="6" cy="16" r="2" />
       <circle cx="10" cy="16" r="2" />
       <circle cx="14" cy="16" r="2" />
-      <circle cx="18" cy="16" r="2" />
+      <g transform="rotate(-30 18 3)">
+        <path d="M18 3v11" />
+        <circle cx="18" cy="16" r="2" />
+      </g>
     </svg>
   );
 }
@@ -171,11 +174,11 @@ export function Introduction({
             <div className="intro-copy">
               <p className="intro-welcome">Chào mừng đến với EduMind STUDY</p>
               <h1>
-                Hiểu kiến thức.
+                Hiểu kiến thức
                 <br />
-                <span>Khám phá trực quan.</span>
+                <span>Khám phá trực quan</span>
                 <br />
-                Tự tin học tập.
+                Tự tin học tập
               </h1>
               <p className="intro-description">
                 Trợ lý AI, mô phỏng tương tác và kho kiến thức trong một không
@@ -186,7 +189,7 @@ export function Introduction({
                   className="intro-primary"
                   onClick={() => onNavigate("assistant")}
                 >
-                  Bắt đầu học cùng AI <ArrowRight size={18} />
+                  Bắt đầu học với Trợ lý <ArrowRight size={18} />
                 </button>
                 <a className="intro-secondary" href="#intro-features">
                   Khám phá tính năng <ArrowDown size={18} />
