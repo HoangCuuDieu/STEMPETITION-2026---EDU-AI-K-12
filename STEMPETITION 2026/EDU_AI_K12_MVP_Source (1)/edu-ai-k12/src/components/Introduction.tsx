@@ -18,6 +18,9 @@ import "./introduction.css";
 import laboratoryImage from "../assets/introduction/laboratory.png";
 import assistantImage from "../assets/introduction/assistant.png";
 import gradingImage from "../assets/introduction/grading.png";
+import lessonPreview from "../assets/introduction/lesson-preview.png";
+import projectilePreview from "../assets/introduction/projectile-preview.png";
+import feedbackPreview from "../assets/introduction/feedback-preview.png";
 
 function NewtonCradle({
   size = 25,
@@ -289,26 +292,34 @@ export function Introduction({
               {
                 icon: Search,
                 title: "Chọn nội dung",
+                image: lessonPreview, alt: "Kho kiến thức mở bài Hình chữ nhật và hình hộp chữ nhật",
                 text: "Tìm bài theo môn và lớp.",
               },
               {
                 icon: MessageCircle,
                 title: "Quan sát và đặt câu hỏi",
+                image: projectilePreview, alt: "Quỹ đạo và thông số của mô phỏng chuyển động ném ngang",
                 text: "Khám phá mô hình, hỏi khi cần.",
               },
               {
                 icon: Check,
                 title: "Thử làm và nhận phản hồi",
+                image: feedbackPreview, alt: "Nhận xét bài hình học với điểm làm tốt và phần cần bổ sung",
                 text: "Tự luyện tập, xem phần cần bổ sung.",
               },
-            ].map(({ icon: Icon, title, text }) => (
-              <div key={title}>
+            ].map(({ icon: Icon, title, text, image, alt }) => (
+              <article key={title} className="intro-step">
+                <div className="intro-step-heading">
                 <span className="intro-icon">
                   <Icon aria-hidden="true" size={27} />
                 </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </div>
+                <div className="intro-step-window">
+                  <div className="intro-step-chrome" aria-hidden="true"><i/><i/><i/></div>
+                  <img src={image} alt={alt} loading="lazy" decoding="async"/>
+                </div>
+              </article>
             ))}
           </div>
         </section>
