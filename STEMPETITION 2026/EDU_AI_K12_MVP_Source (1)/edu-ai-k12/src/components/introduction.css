@@ -351,6 +351,8 @@
   margin-top: 36px;
 }
 .intro-feature {
+  --tile: #a370ed;
+  --glyph: white;
   --tone: #7333cd;
   --tint: #f8f3ff;
   --line: #d9c2fa;
@@ -367,21 +369,28 @@
   grid-column: span 3;
 }
 .intro-tone-blue {
+  --tile: #5da7ea;
   --tone: #145dc1;
   --tint: #eff7ff;
   --line: #afd0ff;
 }
 .intro-tone-orange {
+  --tile: #ffcb89;
+  --glyph: #af4704;
   --tone: #c95705;
   --tint: #fff6ed;
   --line: #ffcca6;
 }
 .intro-tone-teal {
+  --tile: #8ce6d3;
+  --glyph: #006e61;
   --tone: #007f76;
   --tint: #eefffb;
   --line: #a4ded5;
 }
 .intro-tone-rose {
+  --tile: #ffaac5;
+  --glyph: #bc1556;
   --tone: #c02677;
   --tint: #fff3fa;
   --line: #f5b7d6;
@@ -402,6 +411,13 @@
   font-weight: 780;
   margin-top: 18px;
 }
+.intro-feature .intro-icon {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--tile), white 16%), var(--tile) 64%);
+  color: var(--glyph);
+  border-color: var(--tile);
+  box-shadow: inset 0 1px 2px #ffffff66;
+}
+.intro-feature .intro-icon svg { stroke-width: 2.25; }
 .intro-feature p {
   font-size: 15px;
   line-height: 1.7;
@@ -410,6 +426,7 @@
   max-width: 400px;
 }
 .intro-feature button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -417,6 +434,20 @@
   font-weight: 700;
   margin-top: auto;
   font-size: 14px;
+}
+.intro-feature button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.intro-feature button:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-feature button::after { transition: transform .2s ease-out; }
 }
 .intro-learning {
   border: 1px solid #dce1ed;
