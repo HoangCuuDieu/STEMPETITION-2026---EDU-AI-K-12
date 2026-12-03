@@ -3,10 +3,11 @@ import { Hand, Move, Dot, Minus, Triangle, Undo2, Redo2 } from "lucide-react";
 
 type Style = { name?: string; color?: string };
 type Point = { x: number; y: number } & Style;
+type Target = "point" | "foot" | "edge" | "height";
 type Model = {
   points: Point[];
-  edges: [number, number][];
-  heights: [number, number, number, Style?][];
+  edges: [number, number, Style?][];
+  heights: [number, number, number, Style?, Style?][];
 };
 const initial: Model = {
   points: [
@@ -62,25 +63,53 @@ export function PlaneLab() {
   const [zoom, setZoom] = useState(1);
   const [menu, setMenu] = useState<{
     index: number;
-    foot: boolean;
+    kind: Target;
     x: number;
     y: number;
   } | null>(null);
+  const [palette, setPalette] = useState(false);
+  const [cursor, setCursor] = useState<{
+    paper: Point;
+    x: number;
+    y: number;
+    right: number;
+    bottom: number;
+  } | null>(null);
+  function track(e: PointerEvent<SVGSVGElement>) {
+    const box = section.current!.getBoundingClientRect(),
+      p = local(e);
+    const target = (e.target as Element).closest("[data-point]");
+    const paper = target
+      ? model.points[Number(target.getAttribute("data-point"))]
+      : { x: (p.x - offset.x) / zoom, y: (p.y - offset.y) / zoom };
+    setCursor({
+      paper,
+      x: e.clientX - box.left,
+      y: e.clientY - box.top,
+      right: box.right - e.clientX,
+      bottom: box.bottom - e.clientY,
+    });
+  }
   const section = useRef<HTMLElement>(null);
-  function editPoint(style: Style | null) {
+  function editObject(style: Style | null) {
     if (!menu) return;
-    const { index, foot } = menu;
+    const { index, kind } = menu;
     checkpoint(model);
-    if (foot) {
+    if (kind === "edge") {
+      const edges = model.edges.slice();
+      if (style) {
+        const [a, b, previous] = edges[index];
+        edges[index] = [a, b, { ...previous, ...style }];
+      } else edges.splice(index, 1);
+      setModel({ ...model, edges });
+    } else if (kind === "foot" || kind === "height") {
       const heights = model.heights.slice();
-      if (style)
-        heights[index] = [
-          heights[index][0],
-          heights[index][1],
-          heights[index][2],
-          { ...heights[index][3], ...style },
-        ];
-      else heights.splice(index, 1);
+      if (style) {
+        const height = [...heights[index]] as Model["heights"][number];
+        const slot = kind === "foot" ? 3 : 4;
+        height[slot] = { ...height[slot], ...style };
+        heights[index] = height;
+      } else heights.splice(index, 1);
       setModel({ ...model, heights });
     } else if (style) {
       setModel({
@@ -95,10 +124,16 @@ export function PlaneLab() {
         points: model.points.filter((_, i) => i !== index),
         edges: model.edges
           .filter(([a, b]) => a !== index && b !== index)
-          .map(([a, b]) => [remap(a), remap(b)]),
+          .map(([a, b, style]) => [remap(a), remap(b), style]),
         heights: model.heights
           .filter(([a, b, c]) => a !== index && b !== index && c !== index)
-          .map(([a, b, c, style]) => [remap(a), remap(b), remap(c), style]),
+          .map(([a, b, c, foot, line]) => [
+            remap(a),
+            remap(b),
+            remap(c),
+            foot,
+            line,
+          ]),
       });
     }
     setMenu(null);
@@ -107,7 +142,7 @@ export function PlaneLab() {
     pointer: number;
     start: Point;
     screen: Point;
-    foot: boolean;
+    kind: Target;
     offset: Point;
     index: number;
     before: Model;
@@ -124,18 +159,34 @@ export function PlaneLab() {
   }
   function down(e: PointerEvent<SVGSVGElement>) {
     if (!e.isPrimary || e.button !== 0) return;
+    track(e);
     const start = local(e);
     const node = (e.target as Element).closest("[data-point]");
     const footNode = (e.target as Element).closest("[data-foot]");
+    const edgeNode = (e.target as Element).closest("[data-edge]");
+    const heightNode = (e.target as Element).closest("[data-height]");
     let index = node ? Number(node.getAttribute("data-point")) : -1;
     setMenu(null);
     setNotice("");
     if (mode === "Kéo giấy" || mode === "Kéo điểm") {
-      if (mode === "Kéo điểm" && index < 0 && !footNode) return;
+      if (
+        mode === "Kéo điểm" &&
+        index < 0 &&
+        !footNode &&
+        !edgeNode &&
+        !heightNode
+      )
+        return;
       drag.current = {
         pointer: e.pointerId,
         start,
-        foot: mode === "Kéo điểm" && !!footNode,
+        kind: footNode
+          ? "foot"
+          : heightNode
+            ? "height"
+            : edgeNode
+              ? "edge"
+              : "point",
         screen: { x: e.clientX, y: e.clientY },
         offset,
         index:
@@ -143,7 +194,11 @@ export function PlaneLab() {
             ? -1
             : footNode
               ? Number(footNode.getAttribute("data-foot"))
-              : index,
+              : heightNode
+                ? Number(heightNode.getAttribute("data-height"))
+                : edgeNode
+                  ? Number(edgeNode.getAttribute("data-edge"))
+                  : index,
         before: model,
         moved: false,
       };
@@ -151,7 +206,6 @@ export function PlaneLab() {
       return;
     }
     let working = model;
-    const edgeNode = (e.target as Element).closest("[data-edge]");
     const base =
       mode === "Đường cao" && selected.length === 1 && edgeNode
         ? model.edges[Number(edgeNode.getAttribute("data-edge"))]
@@ -188,7 +242,7 @@ export function PlaneLab() {
       }
       return;
     }
-    const picks = base ? [selected[0], ...base] : [...selected, index];
+    const picks = base ? [selected[0], base[0], base[1]] : [...selected, index];
     if (new Set(picks).size !== picks.length) {
       setNotice("Chọn các điểm khác nhau và một cạnh đáy đối diện đỉnh.");
       return;
@@ -244,9 +298,12 @@ export function PlaneLab() {
   }
   function move(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
-    if (!d || d.pointer !== e.pointerId) return;
+    if (!d || d.pointer !== e.pointerId) {
+      if (!menu) track(e);
+      return;
+    }
     if (
-      d.foot ||
+      (d.index >= 0 && d.kind !== "point") ||
       (!d.moved &&
         Math.hypot(e.clientX - d.screen.x, e.clientY - d.screen.y) < 4)
     )
@@ -270,10 +327,11 @@ export function PlaneLab() {
     if (!d || d.pointer !== e.pointerId) return;
     if (!d.moved && d.index >= 0 && e.type === "pointerup") {
       const box = section.current!.getBoundingClientRect();
+      setPalette(false);
       setMenu({
         index: d.index,
-        foot: d.foot,
-        x: Math.max(4, Math.min(e.clientX - box.left + 7, box.width - 182)),
+        kind: d.kind,
+        x: Math.max(4, Math.min(e.clientX - box.left + 7, box.width - 140)),
         y: Math.max(4, Math.min(e.clientY - box.top + 7, box.height - 150)),
       });
     }
@@ -300,6 +358,18 @@ export function PlaneLab() {
     });
     setZoom(next);
   }
+  const objectType =
+    menu?.kind === "edge" || menu?.kind === "height" ? "đường" : "điểm";
+  const currentStyle = menu
+    ? menu.kind === "edge"
+      ? model.edges[menu.index]?.[2]
+      : menu.kind === "point"
+        ? model.points[menu.index]
+        : model.heights[menu.index]?.[menu.kind === "foot" ? 3 : 4]
+    : undefined;
+  const defaultName =
+    menu?.kind === "foot" ? (menu.index ? "H" + (menu.index + 1) : "H") : "";
+  const action = "rounded px-2 py-1.5 text-left font-medium hover:bg-violet-50";
   const hint =
     mode === "Đường cao"
       ? [
@@ -311,7 +381,11 @@ export function PlaneLab() {
         ? "Chọn điểm thứ " +
           (selected.length + 1) +
           " hoặc bấm lên giấy để tạo điểm."
-        : "";
+        : mode === "Điểm"
+          ? "Bấm để thêm điểm."
+          : mode === "Kéo điểm"
+            ? "Kéo điểm hoặc bấm để chỉnh sửa."
+            : "Kéo để di chuyển giấy.";
   return (
     <section
       ref={section}
@@ -372,6 +446,8 @@ export function PlaneLab() {
           height: "clamp(320px,57vh,640px)",
           cursor: mode === "Kéo giấy" ? "grab" : "crosshair",
         }}
+        onPointerLeave={() => setCursor(null)}
+        onPointerEnter={track}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={end}
@@ -397,7 +473,7 @@ export function PlaneLab() {
           fill="url(#plane-rules)"
         />
         <g transform={`translate(${offset.x} ${offset.y}) scale(${zoom})`}>
-          {model.edges.map(([a, b], i) => (
+          {model.edges.map(([a, b, style], i) => (
             <g key={i} data-edge={i}>
               <line
                 x1={model.points[a].x}
@@ -413,12 +489,21 @@ export function PlaneLab() {
                 y1={model.points[a].y}
                 x2={model.points[b].x}
                 y2={model.points[b].y}
-                stroke="#3148ac"
+                stroke={style?.color ?? "#3148ac"}
                 strokeWidth="2.5"
               />
+              {style?.name && (
+                <text
+                  x={(model.points[a].x + model.points[b].x) / 2}
+                  y={(model.points[a].y + model.points[b].y) / 2 - 6}
+                  fill={style.color ?? "#3148ac"}
+                >
+                  {style.name}
+                </text>
+              )}
             </g>
           ))}
-          {model.heights.map(([a, b, c, style], i) => {
+          {model.heights.map(([a, b, c, style, line], i) => {
             const [A, B, C] = [a, b, c].map((j) => model.points[j]);
             const dx = C.x - B.x,
               dy = C.y - B.y,
@@ -435,7 +520,32 @@ export function PlaneLab() {
               ny = u * sign,
               r = Math.min(12, Math.hypot(A.x - x, A.y - y) / 2);
             return (
-              <g key={i} pointerEvents="none" stroke="#08998f" fill="none">
+              <g
+                key={i}
+                pointerEvents="none"
+                stroke={line?.color ?? "#08998f"}
+                fill="none"
+              >
+                <line
+                  data-height={i}
+                  pointerEvents={mode === "Kéo điểm" ? "stroke" : "none"}
+                  x1={A.x}
+                  y1={A.y}
+                  x2={x}
+                  y2={y}
+                  stroke="transparent"
+                  strokeWidth="15"
+                />
+                {line?.name && (
+                  <text
+                    x={(A.x + x) / 2 + 5}
+                    y={(A.y + y) / 2}
+                    stroke="none"
+                    fill={line.color ?? "#08998f"}
+                  >
+                    {line.name}
+                  </text>
+                )}
                 {(t < 0 || t > len) && (
                   <line
                     x1={t < 0 ? B.x : C.x}
@@ -481,6 +591,25 @@ export function PlaneLab() {
               </g>
             );
           })}
+          {cursor &&
+            selected.length > 0 &&
+            (mode === "Tam giác" || mode === "Đoạn thẳng") && (
+              <polyline
+                aria-label="Nét dựng thử"
+                pointerEvents="none"
+                points={[
+                  ...selected.map((i) => model.points[i]),
+                  cursor.paper,
+                  ...(selected.length === 2 ? [model.points[selected[0]]] : []),
+                ]
+                  .map((p) => p.x + "," + p.y)
+                  .join(" ")}
+                fill="none"
+                stroke="#7456cf"
+                strokeWidth="2"
+                strokeDasharray="6 4"
+              />
+            )}
           {model.points.map((p, i) => (
             <g key={i} data-point={i}>
               <circle cx={p.x} cy={p.y} r="13" fill="transparent" />
@@ -519,52 +648,98 @@ export function PlaneLab() {
       {menu && (
         <div
           role="group"
-          aria-label="Chỉnh sửa điểm"
-          className="absolute z-10 grid w-44 rounded-xl border border-indigo-100 bg-white p-1 text-sm shadow-lg"
+          aria-label={palette ? "Bảng chọn màu" : "Chỉnh sửa " + objectType}
           style={{ left: menu.x, top: menu.y }}
+          className="absolute z-10 grid w-max rounded-lg border border-indigo-100 bg-white p-1 text-sm shadow-lg"
         >
-          <button
-            autoFocus
-            className={button}
-            onClick={() => {
-              const name = window.prompt(
-                "Tên mới của điểm",
-                menu.foot
-                  ? (model.heights[menu.index][3]?.name ??
-                      (menu.index ? "H" + (menu.index + 1) : "H"))
-                  : (model.points[menu.index].name ?? label(menu.index)),
-              );
-              if (name?.trim()) editPoint({ name: name.trim() });
-            }}
-          >
-            Đổi tên
-          </button>
-          <label className={button}>
-            Đổi màu
-            <input
-              aria-label="Màu điểm"
-              type="color"
-              className="h-5 w-7"
-              value={
-                menu.foot
-                  ? (model.heights[menu.index][3]?.color ?? "#08998f")
-                  : (model.points[menu.index].color ?? "#3067d7")
-              }
-              onChange={(e) => editPoint({ color: e.target.value })}
-            />
-          </label>
-          <button
-            className={button + " text-red-700"}
-            onClick={() => editPoint(null)}
-          >
-            Xóa điểm
-          </button>
+          {palette ? (
+            <div className="grid grid-cols-4 gap-1 p-1">
+              {[
+                "#3067d7",
+                "#08998f",
+                "#6936bb",
+                "#d22c55",
+                "#e07500",
+                "#509025",
+                "#303748",
+                "#a46d55",
+              ].map((color, i) => (
+                <button
+                  key={color}
+                  autoFocus={i === 0}
+                  aria-label={
+                    [
+                      "Xanh dương",
+                      "Xanh ngọc",
+                      "Tím",
+                      "Đỏ",
+                      "Cam",
+                      "Xanh lá",
+                      "Xám",
+                      "Nâu",
+                    ][i]
+                  }
+                  className="h-6 w-6 rounded"
+                  style={{ backgroundColor: color }}
+                  onClick={() => editObject({ color })}
+                />
+              ))}
+              <label className="col-span-4 relative cursor-pointer text-left">
+                Màu khác…
+                <input
+                  type="color"
+                  aria-label="Màu tùy chọn"
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  value={currentStyle?.color ?? "#3067d7"}
+                  onChange={(e) => editObject({ color: e.target.value })}
+                />
+              </label>
+            </div>
+          ) : (
+            <>
+              <button
+                autoFocus
+                className={action}
+                onClick={() => {
+                  const name = window.prompt(
+                    "Tên mới của " + objectType,
+                    currentStyle?.name ?? defaultName,
+                  );
+                  if (name?.trim()) editObject({ name: name.trim() });
+                }}
+              >
+                Đổi tên
+              </button>
+              <button className={action} onClick={() => setPalette(true)}>
+                Đổi màu
+              </button>
+              <button
+                className={action + " text-red-700"}
+                onClick={() => editObject(null)}
+              >
+                Xóa {objectType}
+              </button>
+            </>
+          )}
         </div>
       )}
-      {(notice || hint) && (
+      {cursor && !menu && (notice || hint) && (
         <p
           role="status"
-          className="absolute bottom-2 left-2 max-w-[62%] rounded-lg bg-white/95 pointer-events-none px-3 py-2 text-base font-semibold text-indigo-900"
+          style={{
+            left: cursor.right < 190 ? undefined : cursor.x + 14,
+            right: cursor.right < 190 ? cursor.right + 14 : undefined,
+            top: cursor.bottom < 70 ? undefined : cursor.y + 10,
+            bottom: cursor.bottom < 70 ? cursor.bottom + 8 : undefined,
+            maxWidth: Math.max(
+              85,
+              Math.min(
+                270,
+                (cursor.right < 190 ? cursor.x : cursor.right) - 18,
+              ),
+            ),
+          }}
+          className="pointer-events-none absolute text-sm font-semibold text-indigo-900 sm:text-base"
         >
           {notice || hint}
         </p>

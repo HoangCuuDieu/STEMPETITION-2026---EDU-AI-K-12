@@ -160,3 +160,19 @@ button[aria-busy="true"]::before {
 @media (prefers-reduced-motion: reduce) {
   button[aria-busy="true"]::before { animation-duration: 2s; }
 }
+
+.math-mode-flip {
+  transform-origin: top center;
+  transform: perspective(460px) rotateX(-90deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 360ms cubic-bezier(.22,.7,.24,1), opacity 270ms ease;
+}
+.math-mode-flip[data-open="true"] {
+  transform: perspective(460px) rotateX(0deg);
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .math-mode-flip { transition: none; }
+}

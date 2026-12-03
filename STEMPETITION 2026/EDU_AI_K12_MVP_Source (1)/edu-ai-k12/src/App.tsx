@@ -1,6 +1,6 @@
 import { Introduction } from './components/Introduction';
 import { PlaneLab } from './components/math/PlaneLab';
-import { MATH_SOLIDS } from './utils/mathGeometry';
+
 import type { KnowledgeEntry } from './types/assistant';
 import { SignIn } from './SignIn';
 import { AccountContext, request, type Account } from './services/account';
@@ -139,6 +139,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
   function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
   useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
   const [labDomain, setLabDomain] = useState<LabDomain>('physics');
+  const [mathMenu,setMathMenu]=useState(false);
   const [plane, setPlane] = useState(false);
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
   const [selectedPhysicsId, setSelectedPhysicsId] = useState<string>('phys-05');
@@ -266,24 +267,34 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                 aria-label="Lĩnh vực phòng thí nghiệm"
                 className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70"
               >
-                <div className="group relative" onKeyDown={e => { if (e.key === 'Escape') e.currentTarget.querySelector('button')?.focus(); }}>
+                <div
+                  className="relative"
+                  onPointerEnter={e => { if (e.pointerType !== 'touch') setMathMenu(true); }}
+                  onPointerLeave={() => setMathMenu(false)}
+                  onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMathMenu(false); }}
+                  onKeyDown={e => {
+                    if (e.key === 'Escape') {
+                      e.currentTarget.querySelector('button')?.focus();
+                      setMathMenu(false);
+                    }
+                  }}
+                >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={labDomain === 'math'}
-                  onClick={() => { setLabDomain('math'); setPlane(false); }}
+                  aria-expanded={mathMenu} onFocus={()=>setMathMenu(true)} onClick={() => { setLabDomain('math'); setMathMenu(true); }}
                   className={`inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 text-[10.5px] sm:text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 ${
                     labDomain === 'math'
-                      ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm shadow-violet-500/25'
+                      ? (plane?'bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-sm':'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm')
                       : 'text-slate-600 hover:text-violet-700 hover:bg-violet-50/70'
                   }`}
                 >
-                  <Box className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
-                  Toán học 3D ({MATH_SOLIDS.length})
+                  {plane?<span aria-hidden="true">△</span>:<Box className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />}
+                  {plane?"Toán học 2D":"Toán học 3D"}
                 </button>
-                <div className="absolute left-0 top-full z-20 invisible min-w-full -translate-y-2 pt-1 opacity-0 transition-[opacity,transform,visibility] duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none">
-                  <button type="button" onClick={e => { setLabDomain('math'); setPlane(true); e.currentTarget.blur(); }}
-                    className="w-full whitespace-nowrap rounded-xl border border-violet-200 bg-white px-3 py-2 text-sm font-bold text-violet-700 shadow-md">△ Toán học 2D</button>
+                <div className="math-mode-flip absolute left-0 top-full z-20 min-w-full pt-1" data-open={mathMenu} inert={!mathMenu}>
+                  <button type="button" onClick={e=>{setLabDomain('math');setPlane(!plane);e.currentTarget.parentElement?.parentElement?.querySelector('button')?.focus();setMathMenu(false)}} className={"w-full whitespace-nowrap rounded-xl bg-gradient-to-r px-3 py-2 text-sm font-bold text-white shadow-md "+(plane?'from-violet-600 to-indigo-600':'from-indigo-600 to-sky-600')}>{plane?'◇ Toán học 3D':'△ Toán học 2D'}</button>
                 </div>
                 </div>
 
@@ -299,7 +310,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   }`}
                 >
                   <Waves className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
-                  Vật lý 2D (50)
+                  Vật lý 2D
                 </button>
 
                 <button
@@ -314,7 +325,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   }`}
                 >
                   <Atom className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
-                  Hóa học 3D (100)
+                  Hóa học 3D
                 </button>
               </div>
 
