@@ -390,8 +390,8 @@ export function PlaneLab() {
               ? "Kéo điểm hoặc bấm để chỉnh sửa."
               : "";
   const hintWidth = cursor
-    ? Math.min(145, (cursor.x + cursor.right) / 2 - 16)
-    : 145;
+    ? Math.min(230, (cursor.x + cursor.right) / 2 - 16)
+    : 230;
   const hintOnLeft = cursor && cursor.right < hintWidth + 16;
   return (
     <section
@@ -757,7 +757,7 @@ export function PlaneLab() {
               maxWidth: hintWidth,
               textWrap: "balance",
             }}
-            className="pointer-events-none absolute text-[0.4375rem] leading-snug font-semibold text-indigo-900 sm:text-[0.5rem]"
+            className="pointer-events-none absolute text-xs leading-snug font-semibold text-indigo-900 sm:text-[0.8125rem]"
           >
             {notice || hint}
           </p>
