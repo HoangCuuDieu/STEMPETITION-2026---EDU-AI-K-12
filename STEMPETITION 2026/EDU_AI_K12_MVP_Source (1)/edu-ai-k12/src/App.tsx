@@ -281,7 +281,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   <Box className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                   Toán học 3D ({MATH_SOLIDS.length})
                 </button>
-                <div className="absolute left-0 top-full z-20 hidden min-w-full pt-1 group-hover:block group-focus-within:block">
+                <div className="absolute left-0 top-full z-20 invisible min-w-full -translate-y-2 pt-1 opacity-0 transition-[opacity,transform,visibility] duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none">
                   <button type="button" onClick={e => { setLabDomain('math'); setPlane(true); e.currentTarget.blur(); }}
                     className="w-full whitespace-nowrap rounded-xl border border-violet-200 bg-white px-3 py-2 text-sm font-bold text-violet-700 shadow-md">△ Toán học 2D</button>
                 </div>
