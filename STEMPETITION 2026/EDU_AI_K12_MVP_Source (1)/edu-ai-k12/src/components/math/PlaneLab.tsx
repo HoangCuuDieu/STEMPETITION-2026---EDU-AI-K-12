@@ -67,6 +67,8 @@ export function PlaneLab() {
     x: number;
     y: number;
   } | null>(null);
+  const [hintsEnabled, setHintsEnabled] = useState(true);
+  const [holdingObject, setHoldingObject] = useState(false);
   const [palette, setPalette] = useState(false);
   const [cursor, setCursor] = useState<{
     paper: Point;
@@ -202,6 +204,7 @@ export function PlaneLab() {
         before: model,
         moved: false,
       };
+      setHoldingObject(mode === "Kéo điểm");
       e.currentTarget.setPointerCapture(e.pointerId);
       return;
     }
@@ -333,6 +336,7 @@ export function PlaneLab() {
       });
     }
     if (d.moved) checkpoint(d.before);
+    setHoldingObject(false);
     drag.current = null;
   }
   function history(back: boolean) {
@@ -374,15 +378,21 @@ export function PlaneLab() {
           "Bấm vào cạnh đáy hoặc chọn điểm đầu của đáy.",
           "Chọn điểm cuối của đáy hoặc bấm vào một cạnh để dùng cả cạnh đó.",
         ][selected.length]
-      : mode === "Đoạn thẳng" || mode === "Tam giác"
-        ? "Chọn điểm thứ " +
-          (selected.length + 1) +
-          " hoặc bấm lên giấy để tạo điểm."
-        : mode === "Điểm"
-          ? "Bấm để thêm điểm."
-          : mode === "Kéo điểm"
-            ? "Kéo điểm hoặc bấm để chỉnh sửa."
-            : "";
+      : mode === "Đoạn thẳng" && selected.length === 1
+        ? "Chọn điểm thứ 2 hoặc bấm lên giấy để tạo đoạn thẳng."
+        : mode === "Đoạn thẳng" || mode === "Tam giác"
+          ? "Chọn điểm thứ " +
+            (selected.length + 1) +
+            " hoặc bấm lên giấy để tạo điểm."
+          : mode === "Điểm"
+            ? "Bấm để thêm điểm."
+            : mode === "Kéo điểm"
+              ? "Kéo điểm hoặc bấm để chỉnh sửa."
+              : "";
+  const hintWidth = cursor
+    ? Math.min(145, (cursor.x + cursor.right) / 2 - 16)
+    : 145;
+  const hintOnLeft = cursor && cursor.right < hintWidth + 16;
   return (
     <section
       ref={section}
@@ -720,27 +730,38 @@ export function PlaneLab() {
           )}
         </div>
       )}
-      {cursor && !menu && (notice || hint) && (
-        <p
-          role="status"
-          style={{
-            left: cursor.right < 190 ? undefined : cursor.x + 14,
-            right: cursor.right < 190 ? cursor.right + 14 : undefined,
-            top: cursor.bottom < 70 ? undefined : cursor.y + 10,
-            bottom: cursor.bottom < 70 ? cursor.bottom + 8 : undefined,
-            maxWidth: Math.max(
-              85,
-              Math.min(
-                270,
-                (cursor.right < 190 ? cursor.x : cursor.right) - 18,
-              ),
-            ),
-          }}
-          className="pointer-events-none absolute text-sm font-semibold text-indigo-900 sm:text-base"
-        >
-          {notice || hint}
-        </p>
-      )}
+      <button
+        type="button"
+        aria-pressed={hintsEnabled}
+        onClick={() => setHintsEnabled((value) => !value)}
+        className={
+          button +
+          " absolute bottom-2 left-2 border border-indigo-100 bg-white shadow-sm"
+        }
+      >
+        {hintsEnabled ? "Tắt gợi ý" : "Bật gợi ý"}
+      </button>
+      {hintsEnabled &&
+        cursor &&
+        !menu &&
+        !holdingObject &&
+        (notice || hint) && (
+          <p
+            role="status"
+            style={{
+              left: hintOnLeft ? undefined : cursor.x + 14,
+              right: hintOnLeft ? cursor.right + 14 : undefined,
+              top: cursor.bottom < 70 ? undefined : cursor.y + 10,
+              bottom: cursor.bottom < 70 ? cursor.bottom + 8 : undefined,
+              width: "max-content",
+              maxWidth: hintWidth,
+              textWrap: "balance",
+            }}
+            className="pointer-events-none absolute text-[0.4375rem] leading-snug font-semibold text-indigo-900 sm:text-[0.5rem]"
+          >
+            {notice || hint}
+          </p>
+        )}
     </section>
   );
 }
