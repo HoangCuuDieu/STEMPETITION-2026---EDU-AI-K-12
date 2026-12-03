@@ -1,4 +1,5 @@
 import { Introduction } from './components/Introduction';
+import { PlaneLab } from './components/math/PlaneLab';
 import { MATH_SOLIDS } from './utils/mathGeometry';
 import type { KnowledgeEntry } from './types/assistant';
 import { SignIn } from './SignIn';
@@ -138,11 +139,13 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
   function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
   useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
   const [labDomain, setLabDomain] = useState<LabDomain>('physics');
+  const [plane, setPlane] = useState(false);
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
   const [selectedPhysicsId, setSelectedPhysicsId] = useState<string>('phys-05');
   const [selectedChemistryId, setSelectedChemistryId] = useState<string>('chem-072');
 
   const handleOpenModel = (link: InternalModelLink) => {
+    setPlane(false);
     setLabDomain(link.domain);
     if (link.domain === 'math') setSelectedMathId(link.id);
     if (link.domain === 'physics') setSelectedPhysicsId(link.id);
@@ -263,11 +266,12 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                 aria-label="Lĩnh vực phòng thí nghiệm"
                 className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70"
               >
+                <div className="group relative" onKeyDown={e => { if (e.key === 'Escape') e.currentTarget.querySelector('button')?.focus(); }}>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={labDomain === 'math'}
-                  onClick={() => setLabDomain('math')}
+                  onClick={() => { setLabDomain('math'); setPlane(false); }}
                   className={`inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 text-[10.5px] sm:text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 ${
                     labDomain === 'math'
                       ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm shadow-violet-500/25'
@@ -277,6 +281,11 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   <Box className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                   Toán học 3D ({MATH_SOLIDS.length})
                 </button>
+                <div className="absolute left-0 top-full z-20 hidden min-w-full pt-1 group-hover:block group-focus-within:block">
+                  <button type="button" onClick={e => { setLabDomain('math'); setPlane(true); e.currentTarget.blur(); }}
+                    className="w-full whitespace-nowrap rounded-xl border border-violet-200 bg-white px-3 py-2 text-sm font-bold text-violet-700 shadow-md">△ Toán học 2D</button>
+                </div>
+                </div>
 
                 <button
                   type="button"
@@ -312,7 +321,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
               <div className="text-xs font-semibold">
                 {labDomain === 'math' && (
                   <span className="text-violet-700">
-                    Hình học không gian 3D · Đặt điểm & đo khoảng cách, góc
+                    {plane ? 'Toán học 2D · Dựng hình trên mặt phẳng' : 'Hình học không gian 3D · Đặt điểm & đo khoảng cách, góc'}
                   </span>
                 )}
                 {labDomain === 'physics' && (
@@ -329,7 +338,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
             </div>
 
             {labDomain === 'math' && (
-              <SpatialGeometryLab initialSolidId={selectedMathId} />
+              plane ? <PlaneLab/> : <SpatialGeometryLab initialSolidId={selectedMathId} />
             )}
             {labDomain === 'physics' && (
               <PhysicsLabView initialSimulationId={selectedPhysicsId} />
