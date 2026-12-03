@@ -207,16 +207,11 @@ export function PlaneLab() {
     }
     let working = model;
     const base =
-      mode === "Đường cao" && selected.length === 1 && edgeNode
+      mode === "Đường cao" && selected.length > 0 && edgeNode
         ? model.edges[Number(edgeNode.getAttribute("data-edge"))]
         : undefined;
     if (index < 0 && !base) {
       if (mode === "Đường cao") {
-        setNotice(
-          selected.length === 0
-            ? "Chọn đỉnh trước khi chọn cạnh đáy."
-            : "Bấm vào cạnh đáy hoặc chọn hai đầu mút.",
-        );
         return;
       }
       index = model.points.length;
@@ -243,6 +238,7 @@ export function PlaneLab() {
       return;
     }
     const picks = base ? [selected[0], base[0], base[1]] : [...selected, index];
+    if (mode === "Đường cao" && !base && selected.includes(index)) return;
     if (new Set(picks).size !== picks.length) {
       setNotice("Chọn các điểm khác nhau và một cạnh đáy đối diện đỉnh.");
       return;
@@ -264,19 +260,22 @@ export function PlaneLab() {
       setNotice("Ba điểm phải tạo thành tam giác.");
       return;
     }
-    setSelected([]);
     if (mode === "Đường cao") {
       if (
         model.heights.some(
           ([v, j, k]) =>
             v === a && ((b === j && c === k) || (b === k && c === j)),
         )
-      )
+      ) {
+        setNotice("Đường cao này đã có. Chọn cạnh đáy khác hoặc đổi công cụ.");
         return;
+      }
+      setSelected([]);
       checkpoint(model);
       setModel({ ...model, heights: [...model.heights, [a, b, c]] });
       return;
     }
+    setSelected([]);
     const edges: [number, number][] =
       mode === "Tam giác"
         ? [
@@ -298,10 +297,8 @@ export function PlaneLab() {
   }
   function move(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
-    if (!d || d.pointer !== e.pointerId) {
-      if (!menu) track(e);
-      return;
-    }
+    if (!menu && mode !== "Kéo giấy") track(e);
+    if (!d || d.pointer !== e.pointerId) return;
     if (
       (d.index >= 0 && d.kind !== "point") ||
       (!d.moved &&
@@ -375,7 +372,7 @@ export function PlaneLab() {
       ? [
           "Chọn đỉnh cần hạ đường cao.",
           "Bấm vào cạnh đáy hoặc chọn điểm đầu của đáy.",
-          "Chọn điểm cuối của đáy.",
+          "Chọn điểm cuối của đáy hoặc bấm vào một cạnh để dùng cả cạnh đó.",
         ][selected.length]
       : mode === "Đoạn thẳng" || mode === "Tam giác"
         ? "Chọn điểm thứ " +
@@ -385,7 +382,7 @@ export function PlaneLab() {
           ? "Bấm để thêm điểm."
           : mode === "Kéo điểm"
             ? "Kéo điểm hoặc bấm để chỉnh sửa."
-            : "Kéo để di chuyển giấy.";
+            : "";
   return (
     <section
       ref={section}
