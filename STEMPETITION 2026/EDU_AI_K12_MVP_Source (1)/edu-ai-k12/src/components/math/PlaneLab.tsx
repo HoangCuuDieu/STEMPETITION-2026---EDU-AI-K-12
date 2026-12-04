@@ -38,6 +38,14 @@ function cross(a: Position, b: Position) {
 function interpolate(a: Position, b: Position, t: number) {
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
 }
+function project(a: Position, b: Position, target: Position) {
+  const direction = subtract(b, a);
+  const delta = subtract(target, a);
+  const lengthSquared = direction.x ** 2 + direction.y ** 2;
+  if (lengthSquared < 1e-6) return null;
+  const t = Math.max(0, Math.min(1, (delta.x * direction.x + delta.y * direction.y) / lengthSquared));
+  return { position: interpolate(a, b, t), t };
+}
 function lockAxis(origin: Position, target: Position) {
   return Math.abs(target.x - origin.x) >= Math.abs(target.y - origin.y)
     ? { x: target.x, y: origin.y }
@@ -163,7 +171,7 @@ export function PlaneLab() {
   const [notice, setNotice] = useState("");
   const [firstLine, setFirstLine] = useState<Line | null>(null);
   const [failed, setFailed] = useState<{ position: Position; error: string } | null>(null);
-  const [ratio, setRatio] = useState("50");
+  const [ratio, setRatio] = useState("");
   const [ratioError, setRatioError] = useState("");
   const [draft, setDraft] = useState("");
   function clearIntersection() {
@@ -175,12 +183,32 @@ export function PlaneLab() {
   const [menu, setMenu] = useState<{
     index: number;
     kind: Target;
+    point?: number;
     x: number;
     y: number;
   } | null>(null);
   const [hintsEnabled, setHintsEnabled] = useState(true);
   const [holdingObject, setHoldingObject] = useState(false);
-  const [palette, setPalette] = useState(false);
+  const [panel, setPanel] = useState<"actions" | "ratio" | "rename" | "palette">("actions");
+  useEffect(() => {
+    if (!menu && !firstLine) return;
+    function dismiss(event: Event) {
+      if (!section.current?.contains(event.target as Node)) setMenu(null);
+    }
+    function cancel(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenu(null);
+        setFirstLine(null);
+        setFailed(null);
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", cancel);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", cancel);
+    };
+  }, [menu, firstLine]);
   const [shift, setShift] = useState(false);
   useEffect(() => {
     function handleShift(event: KeyboardEvent) {
@@ -201,6 +229,7 @@ export function PlaneLab() {
   const [cursor, setCursor] = useState<{
     raw: Position;
     index: number;
+    line: ReturnType<typeof lineFrom>;
     x: number;
     y: number;
     right: number;
@@ -215,6 +244,7 @@ export function PlaneLab() {
     setCursor({
       raw: { x: (p.x - offset.x) / zoom, y: (p.y - offset.y) / zoom },
       index,
+      line: lineFrom(e.target as Element),
       x: e.clientX - box.left,
       y: e.clientY - box.top,
       right: box.right - e.clientX,
@@ -237,18 +267,37 @@ export function PlaneLab() {
     const [a, b] = model.edges[index];
     return [a, b];
   }
-  function openMenu(kind: Target, index: number, e: PointerEvent<SVGSVGElement>) {
+  function openMenu(kind: Target, index: number, e: PointerEvent<SVGSVGElement>, point?: number) {
     const box = section.current!.getBoundingClientRect();
     setDraft(kind === "point" ? model.points[index].name ?? label(index) :
       (kind === "edge" ? model.edges[index][2]?.name : model.heights[index][4]?.name) ?? "");
-    setRatio("50");
     setRatioError("");
-    setPalette(false);
+    setPanel("actions");
     setMenu({
-      kind, index,
+      kind, index, point,
       x: Math.max(4, Math.min(e.clientX - box.left + 7, box.width - 244)),
       y: Math.max(4, Math.min(e.clientY - box.top + 7, box.height - 185)),
     });
+  }
+  function pointName(index: number) {
+    return model.points[index].name ?? label(index);
+  }
+  function orderedLine(line: Line): Line {
+    const [a, b] = line;
+    return pointName(a).localeCompare(pointName(b), "vi", { numeric: true }) <= 0 ? line : [b, a];
+  }
+  function lineFrom(target: Element) {
+    const height = target.closest("[data-height]");
+    const edge = target.closest("[data-edge]");
+    if (height) return { kind: "height" as const, index: Number(height.getAttribute("data-height")) };
+    if (edge) return { kind: "edge" as const, index: Number(edge.getAttribute("data-edge")) };
+    return null;
+  }
+  function snapToLine(raw: Position, target: NonNullable<ReturnType<typeof lineFrom>>) {
+    const line = orderedLine(getLine(target.kind, target.index));
+    const projected = project(model.points[line[0]], model.points[line[1]], raw);
+    if (!projected) return null;
+    return { ...projected, line };
   }
   function nextName(foot = false) {
     const used = new Set(model.points.map((p, i) => p.name ?? label(i)));
@@ -306,7 +355,12 @@ export function PlaneLab() {
   }
   function down(e: PointerEvent<SVGSVGElement>) {
     if (!e.isPrimary || e.button !== 0) return;
+    e.preventDefault();
     track(e);
+    if (menu?.point !== undefined) {
+      setMenu(null);
+      return;
+    }
     const start = local(e);
     const node = (e.target as Element).closest("[data-point]");
     const edgeNode = (e.target as Element).closest("[data-edge]");
@@ -316,18 +370,24 @@ export function PlaneLab() {
     setNotice("");
     setFailed(null);
     const raw = { x: (start.x - offset.x) / zoom, y: (start.y - offset.y) / zoom };
-    const lineNode = heightNode ?? edgeNode;
-    if (mode === "Điểm" && (firstLine || (lineNode && index < 0))) {
-      if (!lineNode) return;
-      e.preventDefault();
-      const kind = heightNode ? "height" : "edge";
-      const lineIndex = Number(lineNode.getAttribute("data-" + kind));
-      const line = getLine(kind, lineIndex);
-      if (!firstLine) openMenu(kind, lineIndex, e);
-      else {
+    const lineTarget = lineFrom(e.target as Element);
+    if (mode === "Điểm" && (firstLine || (lineTarget && index < 0))) {
+      if (!lineTarget) return;
+      const line = getLine(lineTarget.kind, lineTarget.index);
+      if (firstLine) {
         const result = intersection(model.points, firstLine, line);
         if (result.position) addPoint(result.position, { kind: "intersection", line: firstLine, other: line });
         else setFailed({ position: raw, error: result.error });
+      } else {
+        const snap = snapToLine(raw, lineTarget);
+        if (!snap) {
+          setNotice("Đoạn thẳng quá ngắn để thêm điểm.");
+          return;
+        }
+        const point = model.points.length;
+        addPoint(snap.position, { kind: "ratio", line: snap.line, t: snap.t });
+        setRatio(snap.t === 0.5 ? "1:2" : String(snap.t) + ":1");
+        openMenu(lineTarget.kind, lineTarget.index, e, point);
       }
       return;
     }
@@ -368,14 +428,17 @@ export function PlaneLab() {
       e.currentTarget.setPointerCapture(e.pointerId);
       return;
     }
-    const position = segmentPosition(raw, index, e.shiftKey);
+    const snap = mode === "Đoạn thẳng" && index < 0 && lineTarget && (!e.shiftKey || selected.length === 0)
+      ? snapToLine(raw, lineTarget) : null;
+    if (snap && (snap.t === 0 || snap.t === 1)) index = snap.line[snap.t];
+    const position = snap?.position ?? segmentPosition(raw, index, e.shiftKey);
     const origin = model.points[selected[0]];
     if (mode === "Đoạn thẳng" && origin) {
       if (Math.hypot(position.x - origin.x, position.y - origin.y) < 0.001) {
         setNotice("Chọn điểm thứ hai khác điểm đầu.");
         return;
       }
-      if (index >= 0 && position !== model.points[index]) index = -1;
+      if (!snap && index >= 0 && position !== model.points[index]) index = -1;
     }
     let working = model;
     const base =
@@ -394,6 +457,7 @@ export function PlaneLab() {
           {
             ...position,
             name: nextName(),
+            ...(snap && { rule: { kind: "ratio", line: snap.line, t: snap.t } as const }),
           },
         ],
       };
@@ -534,7 +598,11 @@ export function PlaneLab() {
         ? model.points[menu.index]
         : model.heights[menu.index]?.[4]
     : undefined;
-  const lineMenu = menu && mode === "Điểm" && menu.kind !== "point";
+  const lineMenu = menu?.point !== undefined;
+  const ratioPoint = lineMenu ? model.points[menu.point!] : undefined;
+  const ratioRule = ratioPoint?.rule?.kind === "ratio" ? ratioPoint.rule : undefined;
+  const field = "w-full rounded-md border border-indigo-200 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-violet-400";
+  const submit = "w-full rounded-md bg-violet-100 px-2 py-1.5 text-center font-semibold text-violet-800 hover:bg-violet-200";
   const error = failed?.error ?? model.points.find((p) => p.rule?.kind === "intersection" && p.error)?.error;
   const action = "rounded px-2 py-1.5 text-left font-medium hover:bg-violet-50";
   const hint =
@@ -562,13 +630,6 @@ export function PlaneLab() {
   return (
     <section
       ref={section}
-      tabIndex={-1}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") { setMenu(null); clearIntersection(); }
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setMenu(null);
-      }}
       aria-label="Bảng vẽ Toán học 2D"
       className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm"
     >
@@ -703,7 +764,7 @@ export function PlaneLab() {
               >
                 <line
                   data-height={i}
-                  pointerEvents={mode === "Kéo điểm" || mode === "Điểm" ? "stroke" : "none"}
+                  pointerEvents={mode === "Kéo điểm" || mode === "Điểm" || mode === "Đoạn thẳng" ? "stroke" : "none"}
                   x1={A.x}
                   y1={A.y}
                   x2={x}
@@ -768,7 +829,9 @@ export function PlaneLab() {
                 pointerEvents="none"
                 points={[
                   ...selected.map((i) => model.points[i]),
-                  segmentPosition(cursor.raw, cursor.index, shift),
+                  (mode === "Đoạn thẳng" && !shift && cursor.index < 0 && cursor.line
+                    ? snapToLine(cursor.raw, cursor.line)?.position : undefined) ??
+                    segmentPosition(cursor.raw, cursor.index, shift),
                   ...(selected.length === 2 ? [model.points[selected[0]]] : []),
                 ]
                   .map((p) => p.x + "," + p.y)
@@ -823,43 +886,55 @@ export function PlaneLab() {
       {menu && (
         <div
           role="group"
-          aria-label={lineMenu ? "Thêm điểm trên đường" : palette ? "Bảng chọn màu" : "Chỉnh sửa " + objectType}
+          aria-label={lineMenu ? "Thêm điểm trên đường" : panel === "palette" ? "Bảng chọn màu" : "Chỉnh sửa " + objectType}
           style={{ left: menu.x, top: menu.y }}
           className="absolute z-10 grid w-max rounded-lg border border-indigo-100 bg-white p-1 text-sm shadow-lg"
         >
-          {lineMenu ? (
-            <div className="grid w-56 gap-1 p-1">
-              <form className="grid gap-1" onSubmit={(e) => {
-                e.preventDefault();
-                const t = Number(ratio.replace(",", ".")) / 100;
-                if (!Number.isFinite(t) || t <= 0 || t >= 1) {
-                  setRatioError("Nhập tỉ lệ lớn hơn 0% và nhỏ hơn 100%.");
-                  return;
-                }
-                const line = getLine(menu.kind, menu.index);
-                const [a, b] = line.map((i) => model.points[i]);
-                if (Math.hypot(b.x - a.x, b.y - a.y) < 0.001) {
-                  setRatioError("Đoạn thẳng quá ngắn để thêm điểm.");
-                  return;
-                }
-                addPoint(interpolate(a, b, t), { kind: "ratio", line, t });
-              }}>
-                <label htmlFor="plane-ratio">Tỉ lệ từ {model.points[getLine(menu.kind, menu.index)[0]].name} (%)</label>
-                <div className="flex gap-1">
-                  <input autoFocus id="plane-ratio" inputMode="decimal" value={ratio}
-                    onChange={(e) => { setRatio(e.target.value); setRatioError(""); }}
-                    className="min-w-0 flex-1 rounded border border-indigo-200 px-2 py-1" />
-                  <button type="submit" className={action}>Thêm điểm</button>
-                </div>
-                {ratioError && <span role="alert" className="text-xs text-red-700">{ratioError}</span>}
-              </form>
+          {ratioRule && panel === "ratio" ? (
+            <form className="grid w-44 gap-2 p-2" onSubmit={(e) => {
+              e.preventDefault();
+              const parts = ratio.trim().replace(/,/g, ".").split(":");
+              const [numerator, denominator] = parts.map(Number);
+              if (parts.length !== 2 || !parts.every((part) => part.trim()) ||
+                  !Number.isFinite(numerator) || !Number.isFinite(denominator) ||
+                  denominator <= 0 || numerator < 0 || numerator > denominator) {
+                setRatioError("Nhập dạng 1:2, với tử số từ 0 đến mẫu số.");
+                return;
+              }
+              const t = numerator / denominator;
+              if (t !== ratioRule.t) {
+                setModel({ ...model, points: model.points.map((p, i) =>
+                  i === menu.point ? { ...p, rule: { ...ratioRule, t } } : p) });
+              }
+              setMenu(null);
+            }}>
+              <label htmlFor="plane-ratio">Tỉ lệ {pointName(ratioRule.line[0])}:{pointName(ratioRule.line[1])}</label>
+              <input autoFocus id="plane-ratio" value={ratio} onFocus={(e) => e.target.select()}
+                onChange={(e) => { setRatio(e.target.value); setRatioError(""); }} className={field} />
+              {ratioError && <span role="alert" className="text-xs text-red-700">{ratioError}</span>}
+              <button type="submit" className={submit}>Thêm điểm</button>
+            </form>
+          ) : lineMenu ? (
+            <>
+              <button type="button" className={action} onClick={() => setPanel("ratio")}>Tỉ lệ</button>
               <button type="button" className={action} onClick={() => {
                 setFirstLine(getLine(menu.kind, menu.index));
+                setModel({ ...model, points: model.points.slice(0, -1) });
+                setPast((list) => list.slice(0, -1));
                 setMenu(null);
-                section.current?.focus({ preventScroll: true });
-              }}>Chọn đường để lấy giao điểm</button>
-            </div>
-          ) : palette ? (
+              }}>Giao điểm</button>
+            </>
+          ) : panel === "rename" ? (
+            <form className="grid w-44 gap-2 p-2" onSubmit={(e) => {
+              e.preventDefault();
+              if (draft.trim() || menu.kind !== "point") editObject({ name: draft.trim() });
+            }}>
+              <label htmlFor="plane-name">Tên mới của {objectType}</label>
+              <input autoFocus id="plane-name" value={draft} onFocus={(e) => e.target.select()}
+                onChange={(e) => setDraft(e.target.value)} className={field} />
+              <button type="submit" className={submit}>Lưu</button>
+            </form>
+          ) : panel === "palette" ? (
             <div className="grid grid-cols-4 gap-1 p-1">
               {[
                 "#3067d7",
@@ -904,16 +979,8 @@ export function PlaneLab() {
             </div>
           ) : (
             <>
-              <form className="flex gap-1 p-1" onSubmit={(e) => {
-                e.preventDefault();
-                if (draft.trim() || menu.kind !== "point") editObject({ name: draft.trim() });
-              }}>
-                <input autoFocus aria-label={"Đổi tên " + objectType} placeholder="Đổi tên"
-                  value={draft} onChange={(e) => setDraft(e.target.value)}
-                  className="w-28 rounded border border-indigo-200 px-2 py-1" />
-                <button type="submit" className={action}>Lưu</button>
-              </form>
-              <button className={action} onClick={() => setPalette(true)}>
+              <button type="button" className={action} onClick={() => setPanel("rename")}>Đổi tên</button>
+              <button type="button" className={action} onClick={() => setPanel("palette")}>
                 Đổi màu
               </button>
               <button
