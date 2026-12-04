@@ -1275,14 +1275,14 @@ export function PlaneLab() {
                 {children.length > 0 && (
                   <>
                     <div aria-hidden={!expanded}
-                      className={"absolute left-0 top-full z-20 grid min-w-max transition-[grid-template-rows,transform,opacity] duration-300 ease-out motion-reduce:transition-none " +
+                      className={"absolute inset-x-0 top-full z-20 grid min-w-0 transition-[grid-template-rows,transform,opacity] duration-300 ease-out motion-reduce:transition-none " +
                         (expanded ? "translate-y-0 grid-rows-[1fr] opacity-100" :
                           "pointer-events-none -translate-y-1 grid-rows-[0fr] opacity-0")}>
                       <div className="min-h-0 overflow-hidden">
                         <div className="rounded-lg border border-indigo-100 bg-white p-1 shadow-md">
                           {children.map((child) => (
                             <button key={child} type="button" tabIndex={expanded ? 0 : -1}
-                              className={button + " w-full"} onClick={() => chooseMode(child)}>
+                              className={button + " w-full px-1"} onClick={() => chooseMode(child)}>
                               {child}
                             </button>
                           ))}
