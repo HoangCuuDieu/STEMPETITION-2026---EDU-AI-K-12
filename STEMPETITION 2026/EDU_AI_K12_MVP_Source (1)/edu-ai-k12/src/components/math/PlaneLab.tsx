@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { Hand, Move, Dot, Minus, Undo2, Redo2, ChevronUp } from "lucide-react";
+import { Hand, Move, Dot, Minus, Undo2, Redo2, ChevronUp, TriangleAlert } from "lucide-react";
 
 type Style = { name?: string; color?: string };
 type Position = { x: number; y: number };
@@ -8,7 +8,9 @@ type ShapeMode = "Tam giác" | "Hình tròn" | "Hình vuông";
 function isShape(mode: string): mode is ShapeMode {
   return mode === "Tam giác" || mode === "Hình tròn" || mode === "Hình vuông";
 }
+type CircleRule = { kind: "circle"; line: Line; angle: number; track?: Line };
 type Rule =
+  | CircleRule
   | { kind: "shape"; line: Line; along: number; across: number }
   | { kind: "foot"; vertex: number; line: Line }
   | { kind: "direction"; vertex: number; line: Line; perpendicular: boolean; length: number }
@@ -48,6 +50,26 @@ function shapeCorners(mode: ShapeMode, a: Position, b: Position): [number, numbe
   const right = b.y >= a.y ? 1 : -1;
   return mode === "Tam giác" ? [[1, -0.65], [1, 0.65]] :
     mode === "Hình vuông" ? [[1, right], [0, right]] : [];
+}
+function circleGeometry(a: Position, b: Position) {
+  return { center: interpolate(a, b, 0.5), radius: Math.hypot(b.x - a.x, b.y - a.y) / 2,
+    rotation: Math.atan2(b.y - a.y, b.x - a.x) };
+}
+function circlePoint(center: Position, radius: number, angle: number): Position {
+  return { x: center.x + radius * Math.cos(angle), y: center.y + radius * Math.sin(angle) };
+}
+function circleCrossing(a: Position, b: Position, center: Position, radius: number, target: Position) {
+  const delta = subtract(b, a), origin = subtract(a, center);
+  const squared = delta.x ** 2 + delta.y ** 2;
+  if (squared < 1e-6) return undefined;
+  const middle = -(origin.x * delta.x + origin.y * delta.y) / squared;
+  const nearest = interpolate(a, b, middle);
+  const distanceSquared = (nearest.x - center.x) ** 2 + (nearest.y - center.y) ** 2;
+  if (distanceSquared > radius ** 2 + 1e-8) return undefined;
+  const span = Math.sqrt(Math.max(0, radius ** 2 - distanceSquared) / squared);
+  const first = interpolate(a, b, middle - span), second = interpolate(a, b, middle + span);
+  return Math.hypot(first.x - target.x, first.y - target.y) <= Math.hypot(second.x - target.x, second.y - target.y)
+    ? first : second;
 }
 function cross(a: Position, b: Position) {
   return a.x * b.y - a.y * b.x;
@@ -132,11 +154,12 @@ function intersection(points: Point[], line: Line, other: Line) {
   return { position: interpolate(a, b, t), parameters: [t, w] };
 }
 function dependencies(rule: Rule): number[] {
+  if (rule.kind === "circle" && rule.track) return [...rule.line, ...rule.track];
   if (rule.kind === "foot" || rule.kind === "direction") return [rule.vertex, ...rule.line];
   return rule.kind === "intersection" ? [...rule.line, ...rule.other] : rule.line;
 }
 function canDrag({ rule }: Point) {
-  return !rule || (rule.kind === "ratio" && !rule.fixed);
+  return !rule || rule.kind === "circle" || (rule.kind === "ratio" && !rule.fixed);
 }
 function dependsOn(points: Point[], index: number, target: number): boolean {
   const rule = points[index].rule;
@@ -155,6 +178,15 @@ function resolve(points: Point[]) {
       return resolved[index] = { ...p, ...result.position, error: result.error };
     }
     const [a, b] = rule.line.map(get);
+    if (rule.kind === "circle") {
+      const { center, radius, rotation } = circleGeometry(a, b);
+      const target = circlePoint(center, radius, rotation + rule.angle);
+      const track = rule.track?.map(get);
+      const position = track ? circleCrossing(track[0], track[1], center, radius, target) : target;
+      const error = a.error ?? b.error ?? track?.find((p) => p.error)?.error ??
+        (!position ? "Đường thẳng không cắt đường tròn." : undefined);
+      return resolved[index] = { ...p, ...(error ? undefined : position), error };
+    }
     if (rule.kind === "shape") return resolved[index] = {
       ...p, ...shapeVertex(a, b, rule.along, rule.across), error: a.error ?? b.error,
     };
@@ -204,8 +236,9 @@ function removeObject(model: Model, kind: Target, index: number): Model {
     previousSize = removed.size;
     model.points.forEach(({ rule }, i) => {
       if (!rule) return;
-      const lines = rule.kind === "intersection" ? [rule.line, rule.other] : [rule.line];
-      if (((rule.kind === "foot" || rule.kind === "direction") && removed.has(rule.vertex)) ||
+      const lines = rule.kind === "intersection" ? [rule.line, rule.other] :
+        rule.kind === "circle" ? (rule.track ? [rule.track] : []) : [rule.line];
+      if (dependencies(rule).some((p) => removed.has(p)) ||
           lines.some((line) => line.some((p) => removed.has(p)) ||
             (rule.kind !== "foot" && deletedLine && sameLine(deletedLine, line)))) removed.add(i);
     });
@@ -223,6 +256,7 @@ function removeObject(model: Model, kind: Target, index: number): Model {
       points.push({ ...p, rule: { ...rule, line: line(rule.line), other: line(rule.other) } });
     else if (rule.kind === "foot" || rule.kind === "direction")
       points.push({ ...p, rule: { ...rule, line: line(rule.line), vertex: remap(rule.vertex) } });
+    else if (rule.kind === "circle") points.push({ ...p, rule: { ...rule, line: line(rule.line), track: rule.track && line(rule.track) } });
     else points.push({ ...p, rule: { ...rule, line: line(rule.line) } });
   });
   return {
@@ -352,6 +386,7 @@ export function PlaneLab() {
       if (preview.current) rebaseDrag(preview.current, event.shiftKey);
       const point = drag.current?.point;
       if (point) rebaseDrag(point, event.shiftKey);
+      if (drag.current?.lineDrag) rebaseDrag(drag.current.lineDrag, event.shiftKey);
     }
     function resetShift() {
       setShift(false);
@@ -467,6 +502,21 @@ export function PlaneLab() {
       ...model.heights.map(([a, , , foot]): Line => [a, foot]),
     ];
   }
+  function closestCircle(point: Position, scale: number, index = -1) {
+    let best: { position: Position; rule: CircleRule } | undefined;
+    let distance = 5 / scale;
+    for (const line of model.circles) {
+      if (line.some((i) => model.points[i].error || dependsOn(model.points, i, index))) continue;
+      const [a, b] = line.map((i) => model.points[i]);
+      const { center, radius, rotation } = circleGeometry(a, b);
+      const gap = Math.abs(Math.hypot(point.x - center.x, point.y - center.y) - radius);
+      if (radius < 0.001 || gap > distance) continue;
+      distance = gap;
+      const angle = Math.atan2(point.y - center.y, point.x - center.x);
+      best = { position: circlePoint(center, radius, angle), rule: { kind: "circle", line, angle: angle - rotation } };
+    }
+    return best;
+  }
   function closestLine(point: Position, lines: Line[], scale: number, previous?: Line) {
     let closest: { position: Position; t: number; line: Line } | undefined;
     let shortest = 5;
@@ -536,7 +586,8 @@ export function PlaneLab() {
     point?: PointDrag;
     guides: Line[];
     neighbors: number[];
-    attachment?: Extract<Rule, { kind: "ratio" }>;
+    attachment?: Extract<Rule, { kind: "ratio" }> | CircleRule;
+    lineDrag?: PointDrag;
     moved: boolean;
   } | null>(null);
 
@@ -571,6 +622,24 @@ export function PlaneLab() {
     setFailed(null);
     const raw = { x: (start.x - offset.x) / zoom, y: (start.y - offset.y) / zoom };
     const lineTarget = lineFrom(e.target as Element);
+    if (mode === "Điểm" && !firstLine && index < 0) {
+      const matrix = e.currentTarget.getScreenCTM()!;
+      const hit = closestCircle(raw, Math.hypot(matrix.a, matrix.b) * zoom);
+      if (hit) {
+        if (lineTarget) {
+          const track = getLine(lineTarget.kind, lineTarget.index);
+          const [a, b] = hit.rule.line.map((i) => model.points[i]);
+          const { center, radius, rotation } = circleGeometry(a, b);
+          const crossing = circleCrossing(model.points[track[0]], model.points[track[1]], center, radius, raw);
+          if (!crossing) {
+            setFailed({ position: raw, error: "Đường thẳng không cắt đường tròn." });
+            return;
+          }
+          addPoint(crossing, { ...hit.rule, track, angle: Math.atan2(crossing.y - center.y, crossing.x - center.x) - rotation });
+        } else addPoint(hit.position, hit.rule);
+        return;
+      }
+    }
     if (mode === "Trung điểm") {
       if (!lineTarget) {
         setNotice("Chọn một đoạn thẳng để lấy trung điểm.");
@@ -846,6 +915,50 @@ export function PlaneLab() {
         Math.abs(cross(axis, nextAxis)) > 1e-6 * Math.sqrt(squared) * Math.hypot(nextAxis.x, nextAxis.y)) return null;
     return points;
   }
+  const [radiusGuide, setRadiusGuide] = useState<{ center: Position; point: Position } | null>(null);
+  function dragCirclePoint(before: Model, index: number, target: Position) {
+    const original = before.points[index];
+    const rule = original.rule?.kind === "circle" ? original.rule : undefined;
+    const line = rule?.line ?? before.circles.find((pair) => pair.includes(index));
+    if (!line) return undefined;
+    const [a, b] = line.map((i) => before.points[i]);
+    const { center, radius, rotation } = circleGeometry(a, b);
+    if (radius < 0.001) return null;
+    const angle = Math.atan2(target.y - center.y, target.x - center.x);
+    if (rule?.track) {
+      const crossing = circleCrossing(before.points[rule.track[0]], before.points[rule.track[1]], center, radius, target);
+      if (!crossing) return null;
+      const nextAngle = Math.atan2(crossing.y - center.y, crossing.x - center.x) - rotation;
+      return resolve(before.points.map((p, i) => i === index ? { ...p, rule: { ...rule, angle: nextAngle } } : p));
+    }
+    const opposite = circlePoint(center, radius, Math.atan2(original.y - center.y, original.x - center.x) + Math.PI);
+    const chord = before.edges.find(([u, v]) => {
+      const other = u === index ? v : v === index ? u : -1;
+      return other >= 0 && Math.hypot(before.points[other].x - opposite.x, before.points[other].y - opposite.y) < 0.01;
+    });
+    if (chord) {
+      const from = subtract(original, opposite), to = subtract(target, opposite);
+      const squared = from.x ** 2 + from.y ** 2;
+      const real = (from.x * to.x + from.y * to.y) / squared;
+      const imaginary = cross(from, to) / squared;
+      const moved = line.filter((i) => Math.hypot(before.points[i].x - opposite.x, before.points[i].y - opposite.y) > 0.01);
+      if (Math.hypot(to.x, to.y) < 0.01 || moved.some((i) => before.points[i].rule)) return null;
+      return resolve(before.points.map((p, i) => {
+        if (!moved.includes(i)) return p;
+        const rel = subtract(p, opposite);
+        return { ...p, x: opposite.x + real * rel.x - imaginary * rel.y,
+          y: opposite.y + imaginary * rel.x + real * rel.y };
+      }));
+    }
+    const radialAngle = Math.atan2(original.y - center.y, original.x - center.x);
+    const nextRadius = Math.max(2, (target.x - center.x) * Math.cos(radialAngle) +
+      (target.y - center.y) * Math.sin(radialAngle));
+    if (a.rule || b.rule) return null;
+    setRadiusGuide({ center, point: circlePoint(center, nextRadius, radialAngle) });
+    return resolve(before.points.map((p, i) => line.includes(i)
+      ? { ...p, x: center.x + (p.x - center.x) * nextRadius / radius,
+          y: center.y + (p.y - center.y) * nextRadius / radius } : p));
+  }
   function move(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
     if (!menu && mode !== "Kéo giấy") track(e);
@@ -862,7 +975,25 @@ export function PlaneLab() {
     else {
       const delta = { x: dx / zoom, y: dy / zoom };
       if (d.kind !== "point") {
-        const points = moveLine(d.before, getLine(d.kind, d.index), delta);
+        const line = getLine(d.kind, d.index);
+        if (d.before.circles.some((circle) => {
+          const [a, b] = circle.map((i) => d.before.points[i]);
+          const { center, radius } = circleGeometry(a, b);
+          return line.every((i) => {
+            const point = d.before.points[i];
+            return Math.hypot(point.x - center.x, point.y - center.y) <= radius + 0.001;
+          });
+        })) {
+          setNotice("Trong hình tròn, hãy kéo điểm.");
+          return;
+        }
+        const matrix = e.currentTarget.getScreenCTM()!;
+        const scale = Math.hypot(matrix.a, matrix.b) * zoom;
+        const pointer = { x: dx / zoom, y: dy / zoom };
+        const zero = { x: 0, y: 0 };
+        const state = d.lineDrag ??= { anchor: zero, position: zero, pointer: zero, pointerAnchor: zero, shift: e.shiftKey };
+        const offset = movePointDrag(state, pointer, e.shiftKey, scale, [], []);
+        const points = moveLine(d.before, line, offset);
         if (!points) {
           setNotice("Không thể kéo đường vì các điểm bị cố định.");
           return;
@@ -872,6 +1003,26 @@ export function PlaneLab() {
         return;
       }
       const original = d.before.points[d.index];
+      setNotice("");
+      if (e.shiftKey) {
+        const points = dragCirclePoint(d.before, d.index, { x: original.x + delta.x, y: original.y + delta.y });
+        if (points !== undefined) {
+          if (!points) setRadiusGuide(null);
+          if (!points) setNotice(original.rule?.kind === "circle" && original.rule.track
+            ? "Đường thẳng không cắt đường tròn." : "Điểm dựng đang cố định hoặc đường tròn quá nhỏ.");
+          else {
+            d.moved = true;
+            d.attachment = undefined;
+            setModel({ ...d.before, points });
+          }
+          return;
+        }
+      }
+      setRadiusGuide(null);
+      if (original.rule?.kind === "circle") {
+        setNotice("Giữ Shift để kéo điểm trên đường tròn.");
+        return;
+      }
       const direction = original.rule;
       if (direction?.kind === "direction") {
         if (!e.shiftKey || d.before.edges.filter(([a, b]) => a === d.index || b === d.index).length !== 1 ||
@@ -960,12 +1111,24 @@ export function PlaneLab() {
         position = snap.position;
         d.point.position = position;
         updatedRule = { ...rule, t: snap.t };
+        const hit = closestCircle(position, scale, d.index);
+        if (hit) {
+          const [a, b] = hit.rule.line.map((i) => model.points[i]);
+          const { center, radius, rotation } = circleGeometry(a, b);
+          const crossing = circleCrossing(model.points[rule.line[0]], model.points[rule.line[1]], center, radius, target);
+          if (crossing) {
+            position = crossing;
+            d.attachment = { ...hit.rule, track: rule.line,
+              angle: Math.atan2(crossing.y - center.y, crossing.x - center.x) - rotation };
+          }
+        } else d.attachment = undefined;
       } else {
         position = movePointDrag(d.point, pointer, e.shiftKey, scale, guides, neighbors);
-        const snap = e.shiftKey ? undefined : closestLine(position, d.guides, scale, d.attachment?.line);
-        d.attachment = snap ? { kind: "ratio", line: snap.line, t: snap.t } : undefined;
-        if (snap) {
-          position = snap.position;
+        const circle = e.shiftKey ? undefined : closestCircle(position, scale, d.index);
+        const snap = e.shiftKey || circle ? undefined : closestLine(position, d.guides, scale, d.attachment?.line);
+        d.attachment = circle?.rule ?? (snap ? { kind: "ratio", line: snap.line, t: snap.t } : undefined);
+        if (circle || snap) {
+          position = (circle ?? snap)!.position;
           d.point.position = position;
         }
       }
@@ -981,6 +1144,7 @@ export function PlaneLab() {
   function end(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
     if (!d || d.pointer !== e.pointerId) return;
+    setRadiusGuide(null);
     const click = Math.hypot(e.clientX - d.screen.x, e.clientY - d.screen.y) < 4;
     if (!d.moved && click && d.index >= 0 && e.type === "pointerup") {
       openMenu(d.kind, d.index, e);
@@ -1038,7 +1202,9 @@ export function PlaneLab() {
   const ratioLine = ratioRule ? orderedLine(ratioRule.line) : undefined;
   const field = "w-full rounded-md border border-indigo-200 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-violet-400";
   const submit = "w-full rounded-md bg-violet-100 px-2 py-1.5 text-center font-semibold text-violet-800 hover:bg-violet-200";
-  const error = failed?.error ?? model.points.find((p) => p.rule?.kind === "intersection" && p.error)?.error;
+  const errors = [failed?.error, notice, ...model.points.filter((p) =>
+    p.rule?.kind === "intersection" || p.rule?.kind === "circle").map((p) => p.error)].filter(Boolean);
+  const error = errors[0];
   const action = "rounded px-2 py-1.5 text-left font-medium hover:bg-violet-50";
   const hint =
     mode === "Trung điểm" ? "Bấm vào đoạn cần lấy trung điểm." :
@@ -1295,6 +1461,20 @@ export function PlaneLab() {
           })}
           {failed && <circle cx={failed.position.x} cy={failed.position.y}
             r="6" fill="#dc2626" pointerEvents="none" className="motion-safe:animate-pulse" />}
+          {model.points.map((point, i) => {
+            const rule = point.rule;
+            if (rule?.kind !== "circle" || !rule.track || point.error) return null;
+            const [a, b] = rule.track.map((index) => model.points[index]);
+            const projection = project(a, b, point);
+            if (!projection || Math.hypot(projection.position.x - point.x, projection.position.y - point.y) < 0.001) return null;
+            return <line key={i} x1={projection.position.x} y1={projection.position.y} x2={point.x} y2={point.y}
+              stroke="#7456cf" strokeDasharray="6 5" pointerEvents="none" />;
+          })}
+          {radiusGuide && <g opacity="0.45" pointerEvents="none" stroke="#7456cf" fill="#7456cf">
+            <line x1={radiusGuide.center.x} y1={radiusGuide.center.y}
+              x2={radiusGuide.point.x} y2={radiusGuide.point.y} strokeDasharray="6 5" />
+            <circle cx={radiusGuide.center.x} cy={radiusGuide.center.y} r="4" />
+          </g>}
           {model.circles.map(([first, second], index) => {
             const a = model.points[first], b = model.points[second];
             return !a.error && !b.error && (
@@ -1477,7 +1657,7 @@ export function PlaneLab() {
                   setPanel("ratio");
                 }}>Chọn tỉ lệ</button>
               )}
-              {(ratioPoint?.rule?.kind === "ratio" || ratioPoint?.rule?.kind === "intersection") && (
+              {(ratioPoint?.rule?.kind === "ratio" || ratioPoint?.rule?.kind === "intersection" || ratioPoint?.rule?.kind === "circle") && (
                 <button type="button" className={action} onClick={() => {
                   checkpoint(model);
                   setModel({ ...model, points: model.points.map((point, index) =>
@@ -1507,7 +1687,10 @@ export function PlaneLab() {
         {(error || notice || firstLine) && (
           <p role="status" className={"rounded bg-white/95 px-2 py-1 text-xs font-semibold " +
             ((error || notice) ? "text-red-700" : "text-violet-800")}>
-            {error || notice || "Chọn đường thứ hai để dựng giao điểm."}
+            {errors.length > 1 && <span className="mr-2 inline-flex items-center gap-1 align-middle">
+              <TriangleAlert size="1em" aria-hidden="true" />x{errors.length}
+            </span>}
+            {error || "Chọn đường thứ hai để dựng giao điểm."}
           </p>
         )}
       </div>
