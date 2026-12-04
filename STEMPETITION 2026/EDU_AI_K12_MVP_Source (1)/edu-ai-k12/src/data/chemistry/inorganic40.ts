@@ -234,7 +234,7 @@ function buildH2O2(): ChemicalModel {
     category: 'inorganic', structureType: 'molecule', atoms: mb.atoms, bonds: mb.bonds, molarMass: 34.01,
     geometryDescription: 'Cấu trúc gấp khúc không đồng phẳng (góc nhị diện H–O–O–H = 111.5°, d(O–O) = 1.475 Å).',
     properties: ['Chất lỏng không màu, dễ phân hủy thành H₂O và O₂', 'Có cả tính oxi hóa và tính khử'],
-    applications: ['Nước oxi già sát trùng y tế', 'Chất tẩy trắng thân thiện môi trường'], source: 'NIST CCCBDB', validationStatus: 'verified',
+    applications: ['Dung dịch hydrogen peroxide sát trùng y tế', 'Chất tẩy trắng thân thiện môi trường'], source: 'NIST CCCBDB', validationStatus: 'verified',
   };
 }
 
@@ -299,7 +299,7 @@ function buildH2SO4(): ChemicalModel {
     id: 'chem-038', orderNumber: 38, formula: 'H₂SO₄', nameVi: 'Sulfuric acid', nameEn: 'Sulfuric acid',
     category: 'inorganic', structureType: 'molecule', atoms: mb.atoms, bonds: mb.bonds, molarMass: 98.08,
     geometryDescription: 'Nguyên tử S trung tâm có phối trí tứ diện biến dạng với 2 liên kết S=O (1.42 Å) và 2 nhóm –OH (1.57 Å).',
-    properties: ['Chất lỏng sánh không màu, hút ẩm rất mạnh', 'Acid hai nấc mạnh; H₂SO₄ đặc oxi hóa mạnh và gây bỏng nặng'],
+    properties: ['Chất lỏng sánh không màu, hút ẩm rất mạnh', 'Acid hai nấc, phân li mạnh ở nấc thứ nhất; H₂SO₄ đặc oxi hóa mạnh và gây bỏng nặng'],
     applications: ['Hóa chất công nghiệp hàng đầu: sản xuất phân bón, ắc quy chì', 'Xử lý bề mặt kim loại, tổng hợp hữu cơ'], source: 'NIST CCCBDB', validationStatus: 'verified',
   };
 }
@@ -529,7 +529,7 @@ function buildHydroxideCrystal(
     atoms: mb.atoms, bonds: mb.bonds,
     lattice: {
       crystalSystem: 'tetragonal', bravaisType: 'P', a, b: a, c: 5.0, alpha: 90, beta: 90, gamma: 90,
-      cellRepresentationNote: `Khối đại diện mạng tinh thể bazơ kiềm/kiềm thổ ${formula}: chứa cả mạng cation ${metal}${charge > 1 ? '²⁺' : '⁺'} và nhóm cộng hóa trị OH⁻.`,
+      cellRepresentationNote: `Khối đại diện mạng tinh thể base kiềm/kiềm thổ ${formula}: chứa cả mạng cation ${metal}${charge > 1 ? '²⁺' : '⁺'} và nhóm cộng hóa trị OH⁻.`,
     },
     molarMass,
     geometryDescription: `Mạng tinh thể ion phân lớp gồm cation ${metal} phối trí với nguyên tử O của các nhóm OH⁻.`,
@@ -588,15 +588,15 @@ function buildCarbonateCrystal(
 export const INORGANIC_40: ChemicalModel[] = [
   makeBent('chem-021', 21, 'H₂O', 'Nước', 'Water', 'O', 'H', 0.9584, 104.45, 1, 'Phân tử dạng chữ V (góc H–O–H = 104.45°, d(O–H) = 0.958 Å).', ['Phân tử phân cực mạnh, tạo mạng liên kết hydrogen', 'Dung môi phân cực phổ biến nhất'], ['Sinh học, nông nghiệp, công nghiệp', 'Chất tải nhiệt và dung môi hóa học']),
   buildH2O2(),
-  makeLinear2('chem-023', 23, 'CO', 'Carbon monoxide', 'Carbon monoxide', 'C', 'O', 1.1283, 3, 'Phân tử thẳng có liên kết ba (1 liên kết cho–nhận), d(C≡O) = 1.128 Å.', ['Khí không màu, không mùi, rất độc do gắn chặt hemoglobin', 'Tính khử mạnh ở nhiệt độ cao'], ['Khử oxit kim loại trong luyện kim', 'Tổng hợp hữu cơ (khí tổng hợp CO + H₂)']),
+  makeLinear2('chem-023', 23, 'CO', 'Carbon monoxide', 'Carbon monoxide', 'C', 'O', 1.1283, 3, 'Phân tử thẳng có liên kết ba (1 liên kết cho–nhận), d(C≡O) = 1.128 Å.', ['Khí không màu, không mùi, rất độc do gắn chặt hemoglobin', 'Tính khử mạnh ở nhiệt độ cao'], ['Khử oxide kim loại trong luyện kim', 'Tổng hợp hữu cơ (khí tổng hợp CO + H₂)']),
   makeLinear3('chem-024', 24, 'CO₂', 'Carbon dioxide', 'Carbon dioxide', 'O', 'C', 'O', 1.162, 1.162, 2, 2, 'Phân tử thẳng đối xứng (góc 180°, không phân cực), d(C=O) = 1.162 Å.', ['Khí nặng hơn không khí, không duy trì sự cháy', 'Chất khí gây hiệu ứng nhà kính'], ['Chữa cháy, bảo quản lạnh (nước đá khô)', 'Sản xuất nước giải khát có ga, quang hợp thực vật']),
-  makePyramidal('chem-025', 25, 'NH₃', 'Ammonia', 'Ammonia', 'N', 'H', 1.012, 106.7, 'Hình chóp tam giác (góc H–N–H = 106.7°, d(N–H) = 1.012 Å).', ['Khí mùi khai, tan rất tốt trong nước tạo môi trường bazơ yếu', 'Có tính khử'], ['Sản xuất phân đạm, acid HNO₃', 'Chất làm lạnh công nghiệp']),
+  makePyramidal('chem-025', 25, 'NH₃', 'Ammonia', 'Ammonia', 'N', 'H', 1.012, 106.7, 'Hình chóp tam giác (góc H–N–H = 106.7°, d(N–H) = 1.012 Å).', ['Khí mùi khai, tan rất tốt trong nước tạo môi trường base yếu', 'Có tính khử'], ['Sản xuất phân đạm, acid HNO₃', 'Chất làm lạnh công nghiệp']),
   makeLinear2('chem-026', 26, 'HCl', 'Hydrogen chloride', 'Hydrogen chloride', 'H', 'Cl', 1.2745, 1, 'Phân tử hai nguyên tử phân cực, d(H–Cl) = 1.275 Å.', ['Khí mùi xốc, tan rất nhiều trong nước tạo acid mạnh HCl'], ['Sản xuất acid clohidric, tẩy gỉ thép', 'Tổng hợp PVC và hóa chất vô cơ']),
   makeLinear2('chem-027', 27, 'HF', 'Hydrogen fluoride', 'Hydrogen fluoride', 'H', 'F', 0.9168, 1, 'Phân tử phân cực rất mạnh, d(H–F) = 0.917 Å.', ['Dung dịch HF là acid yếu nhưng ăn mòn thủy tinh (SiO₂)'], ['Khắc thủy tinh, làm sạch wafer bán dẫn']),
-  makeLinear2('chem-028', 28, 'HBr', 'Hydrogen bromide', 'Hydrogen bromide', 'H', 'Br', 1.4144, 1, 'Phân tử hai nguyên tử thẳng, d(H–Br) = 1.414 Å.', ['Dung dịch HBr là acid mạnh hơn HCl, dễ bị oxi hóa'], ['Tổng hợp bromua hữu cơ, chất xúc tác']),
+  makeLinear2('chem-028', 28, 'HBr', 'Hydrogen bromide', 'Hydrogen bromide', 'H', 'Br', 1.4144, 1, 'Phân tử hai nguyên tử thẳng, d(H–Br) = 1.414 Å.', ['Dung dịch HBr là acid mạnh hơn HCl, dễ bị oxi hóa'], ['Tổng hợp bromide hữu cơ, chất xúc tác']),
   makeLinear2('chem-029', 29, 'HI', 'Hydrogen iodide', 'Hydrogen iodide', 'H', 'I', 1.609, 1, 'Phân tử hai nguyên tử thẳng, d(H–I) = 1.609 Å.', ['Dung dịch HI là acid mạnh nhất trong dãy HX và có tính khử mạnh'], ['Chất khử mạnh trong tổng hợp hữu cơ']),
-  makeBent('chem-030', 30, 'H₂S', 'Hydrogen sulfide', 'Hydrogen sulfide', 'S', 'H', 1.336, 92.1, 1, 'Phân tử dạng chữ V (góc H–S–H = 92.1°, d(S–H) = 1.336 Å).', ['Khí mùi trứng thối, rất độc', 'Tính khử mạnh, cháy trong oxi'], ['Thuốc thử nhận biết ion kim loại nặng (Cu²⁺, Pb²⁺)']),
-  makeBent('chem-031', 31, 'SO₂', 'Sulfur dioxide', 'Sulfur dioxide', 'S', 'O', 1.431, 119.3, 1.5, 'Phân tử dạng chữ V (góc O–S–O = 119.3°, d(S–O) = 1.431 Å).', ['Khí mùi hắc, độc, là oxit acid', 'Có cả tính khử và tính oxi hóa; gây mưa acid'], ['Sản xuất acid H₂SO₄', 'Tẩy trắng bột giấy, bảo quản hoa quả sấy']),
+  makeBent('chem-030', 30, 'H₂S', 'Hydrogen sulfide', 'Hydrogen sulfide', 'S', 'H', 1.336, 92.1, 1, 'Phân tử dạng chữ V (góc H–S–H = 92.1°, d(S–H) = 1.336 Å).', ['Khí mùi trứng thối, rất độc', 'Tính khử mạnh, cháy trong oxygen'], ['Thuốc thử nhận biết ion kim loại nặng (Cu²⁺, Pb²⁺)']),
+  makeBent('chem-031', 31, 'SO₂', 'Sulfur dioxide', 'Sulfur dioxide', 'S', 'O', 1.431, 119.3, 1.5, 'Phân tử dạng chữ V (góc O–S–O = 119.3°, d(S–O) = 1.431 Å).', ['Khí mùi hắc, độc, là oxide acid', 'Có cả tính khử và tính oxi hóa; gây mưa acid'], ['Sản xuất acid H₂SO₄', 'Tẩy trắng bột giấy, bảo quản hoa quả sấy']),
   makeTrigonalPlanar('chem-032', 32, 'SO₃', 'Sulfur trioxide', 'Sulfur trioxide', 'S', 'O', 1.42, 2, 'Phân tử phẳng tam giác đều D3h (góc 120°, d(S=O) = 1.420 Å).', ['Tác dụng mãnh liệt với nước tạo H₂SO₄'], ['Sản xuất công nghiệp acid sulfuric (oleum)']),
   makeLinear2('chem-033', 33, 'NO', 'Nitrogen monoxide', 'Nitric oxide', 'N', 'O', 1.1508, 2, 'Phân tử hai nguyên tử thẳng (gốc tự do 11 electron hóa trị), d(N–O) = 1.151 Å.', ['Khí không màu, dễ kết hợp với O₂ tạo NO₂ màu nâu đỏ'], ['Chất truyền tin sinh học điều hòa mạch máu']),
   makeBent('chem-034', 34, 'NO₂', 'Nitrogen dioxide', 'Nitrogen dioxide', 'N', 'O', 1.197, 134.1, 1.5, 'Phân tử dạng chữ V (góc O–N–O = 134.1°, d(N–O) = 1.197 Å).', ['Khí màu nâu đỏ, mùi hắc, độc; dễ đime hóa thành N₂O₄'], ['Sản xuất acid nitric HNO₃']),
@@ -621,7 +621,7 @@ export const INORGANIC_40: ChemicalModel[] = [
   buildRocksaltModel('chem-053', 53, 'NaF', 'Sodium fluoride', 'Sodium fluoride (rocksalt)', 'Na', 'F', 4.634, ['Tinh thể ion kiểu NaCl, tan vừa trong nước'], ['Thành phần chống sâu răng trong kem đánh răng', 'Chất bảo quản gỗ']),
   buildFluoriteCaF2(),
   buildHydroxideCrystal('chem-055', 55, 'NaOH', 'Sodium hydroxide', 'Sodium hydroxide', 'Na', 1, 3.4, 40.0, ['Kiềm mạnh (xút ăn da), hút ẩm mạnh và ăn mòn da, vải', 'Hấp thụ CO₂ tạo muối cacbonat'], ['Sản xuất xà phòng, giấy, tơ nhân tạo', 'Tinh chế quặng bauxite (Al₂O₃)']),
-  buildHydroxideCrystal('chem-056', 56, 'KOH', 'Potassium hydroxide', 'Potassium hydroxide', 'K', 1, 3.95, 56.11, ['Bazơ kiềm rất mạnh, dễ tan trong nước và cồn'], ['Sản xuất xà phòng mềm, chất điện phân pin kiềm', 'Hấp thụ khí CO₂ trong phòng thí nghiệm']),
+  buildHydroxideCrystal('chem-056', 56, 'KOH', 'Potassium hydroxide', 'Potassium hydroxide', 'K', 1, 3.95, 56.11, ['Base kiềm rất mạnh, dễ tan trong nước và cồn'], ['Sản xuất xà phòng mềm, chất điện phân pin kiềm', 'Hấp thụ khí CO₂ trong phòng thí nghiệm']),
   buildHydroxideCrystal('chem-057', 57, 'Ca(OH)₂', 'Calcium hydroxide', 'Calcium hydroxide (portlandite)', 'Ca', 2, 3.59, 74.09, ['Chất rắn trắng ít tan trong nước (nước vôi trong)', 'Hấp thụ CO₂ tạo kết tủa trắng CaCO₃'], ['Vật liệu xây dựng (vữa vôi), khử chua đất trồng trọt']),
   buildCarbonateCrystal('chem-058', 58, 'Na₂CO₃', 'Sodium carbonate', 'Sodium carbonate', 'Na', false, 105.99, ['Muối trung hòa dễ tan, dung dịch có môi trường kiềm do thủy phân'], ['Sản xuất thủy tinh, xà phòng, làm mềm nước cứng']),
   buildCarbonateCrystal('chem-059', 59, 'NaHCO₃', 'Sodium hydrogen carbonate', 'Sodium bicarbonate', 'Na', true, 84.01, ['Muối lưỡng tính (tác dụng cả acid và kiềm)', 'Bị nhiệt phân ở ~100–200 °C giải phóng khí CO₂'], ['Bột nở làm bánh (baking soda)', 'Thuốc giảm đau dạ dày do dư acid']),

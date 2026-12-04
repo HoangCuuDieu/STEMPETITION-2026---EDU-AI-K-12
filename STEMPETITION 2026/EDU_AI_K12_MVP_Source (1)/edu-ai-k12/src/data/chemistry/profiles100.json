@@ -1,7 +1,7 @@
 {
   "profiles": {
     "chem-001": {
-      "title": "H₂ – Hydrogen (Hiđro)",
+      "title": "H₂ – Hydrogen (Hydrogen)",
       "sections": [
         {
           "text": "H; Z = 1; chu kỳ 1, nhóm 1 (IA); 1s¹; phi kim; M = 2,016 g/mol.",
@@ -436,7 +436,7 @@
       ]
     },
     "chem-016": {
-      "title": "Na – Sodium (Natri)",
+      "title": "Na – Sodium (Sodium)",
       "sections": [
         {
           "text": "Z = 11; chu kỳ 3, nhóm 1; [Ne]3s¹; kim loại kiềm; M = 22,990 g/mol.",
@@ -1393,7 +1393,7 @@
       ]
     },
     "chem-049": {
-      "title": "NaCl – Sodium chloride (Natri chloride)",
+      "title": "NaCl – Sodium chloride (Sodium chloride)",
       "sections": [
         {
           "text": "Muối vô cơ; Na⁺, Cl⁻ tỉ lệ 1:1; M = 58,44 g/mol.",

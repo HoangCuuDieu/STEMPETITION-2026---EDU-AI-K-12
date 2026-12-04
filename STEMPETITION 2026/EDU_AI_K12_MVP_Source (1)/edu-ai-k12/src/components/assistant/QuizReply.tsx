@@ -23,6 +23,10 @@ export function readReply(content: string): { text: string; quiz?: Quiz } {
     if (!q || ![q.question, q.explanation, q.followUp, q.topic].every(filled) ||
         !letters.includes(q.correct) || !Array.isArray(q.options) || q.options.length !== 4 ||
         !q.options.every(filled) || new Set(q.options.map((s: string) => s.trim().toLowerCase())).size !== 4) return invalid;
+    const conclusions = q.explanation.matchAll(/(?:đáp án(?: đúng)?(?: là)?|chọn)\s*[:–-]?\s*(?:\*\*)?([ABCD])(?![\p{L}\d])/giu);
+    if ([...conclusions].some((match) => match[1].toUpperCase() !== q.correct)) {
+      return { text: [text, 'Đáp án và lời giải của câu này chưa khớp. Bạn hãy nhắn “Tạo lại câu trắc nghiệm”.'].filter(Boolean).join('\n\n') };
+    }
     return { text, quiz: q };
   } catch { return invalid; }
 }

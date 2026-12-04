@@ -18,7 +18,7 @@ from .security import (uid, make_code, hash_password, verify_password,
                        new_session, session_digest, COOKIE_NAME, user_for_request, require_role)
 from .parsers import extract, IMAGE_TYPES
 from .grading import format_assessment
-from .ai import generate, image_part, TUTOR_INSTRUCTION, parse_json_response
+from .ai import generate, image_part, TUTOR_INSTRUCTION, parse_json_response, verify_quiz
 from .storage import read_object, upload_object
 
 app = FastAPI(title='AI Education Platform K-12', version='0.1.0', docs_url='/api/docs', openapi_url='/api/openapi.json')
@@ -327,7 +327,7 @@ async def chat(data: ChatIn, request: Request):
     if data.level:
         guidance = {1: 'Gợi ý kiến thức liên quan.', 2: 'Hướng dẫn phương pháp giải.', 3: 'Phân tích từng bước.'}
         instruction += ' Khi phù hợp, ' + guidance[data.level] + ' Nếu câu hỏi chưa rõ, hỏi lại ngắn gọn theo ngữ cảnh.'
-    reply = await generate(parts, instruction, hist)
+    reply = await verify_quiz(await generate(parts, instruction, hist))
     shown_message = data.message.strip() or f'[Đã gửi tệp {attachment["filename"]}]'
     with connection() as db:
         db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(uid(),user['id'],'user',shown_message))

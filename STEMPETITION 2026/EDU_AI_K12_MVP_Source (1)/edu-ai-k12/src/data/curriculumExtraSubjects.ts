@@ -199,7 +199,7 @@ export const EXTRA_CURRICULUM_ENTRIES: KnowledgeEntry[] = [
     summary: "Số oxi hóa là cách theo dõi sự phân bố electron theo quy ước. Trong phản ứng oxi hóa – khử, quá trình nhường và nhận electron diễn ra đồng thời. Số oxi hóa giúp xác định nguyên tố nào tham gia mỗi quá trình.",
     formulasLatex: [],
     methodHint: "Gán số oxi hóa trước và sau phản ứng. Nguyên tố ở dạng đơn chất có số oxi hóa 0, ion đơn nguyên tử có số oxi hóa bằng điện tích ion.\nTheo dõi cùng một nguyên tố qua hai vế. Số oxi hóa tăng nghĩa là nhường electron, chất chứa nguyên tố đó là chất khử. Số oxi hóa giảm nghĩa là nhận electron, chất tương ứng là chất oxi hóa.\nViết số electron nhường và nhận cho mỗi hạt. Chọn hệ số để tổng số electron nhường bằng tổng số nhận rồi kiểm tra số nguyên tử và điện tích.",
-    stepScaffold: "Trong phản ứng Zn + Cu²⁺ → Zn²⁺ + Cu, nguyên tử Zn ban đầu ở dạng đơn chất nên có số oxi hóa 0. Nó chuyển thành ion Zn²⁺ với số oxi hóa +2.\nViết Zn → Zn²⁺ + 2e⁻. Kẽm nhường hai electron nên bị oxi hóa và đóng vai trò chất khử. Ngược lại, Cu²⁺ + 2e⁻ → Cu, số oxi hóa của đồng giảm từ +2 về 0.\nMỗi Zn cung cấp vừa đủ hai electron cho một Cu²⁺. Vì vậy hệ số hai chất phản ứng là 1 : 1. Điện tích tổng mỗi vế đều là +2.",
+    stepScaffold: "Trong phản ứng Zn + Cu²⁺ → Zn²⁺ + Cu, nguyên tử Zn ban đầu ở dạng đơn chất nên có số oxi hóa 0. Nó chuyển thành ion Zn²⁺ với số oxi hóa +2.\nViết Zn → Zn²⁺ + 2e⁻. Zinc nhường hai electron nên bị oxi hóa và đóng vai trò chất khử. Ngược lại, Cu²⁺ + 2e⁻ → Cu, số oxi hóa của copper giảm từ +2 về 0.\nMỗi Zn cung cấp vừa đủ hai electron cho một Cu²⁺. Vì vậy hệ số hai chất phản ứng là 1 : 1. Điện tích tổng mỗi vế đều là +2.",
     linkedModel: { domain: 'chemistry', id: 'chem-038', label: 'Phân tử H₂SO₄ 3D' },
   },
   {
