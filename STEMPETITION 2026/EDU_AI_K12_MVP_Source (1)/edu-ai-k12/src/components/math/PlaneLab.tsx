@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { Hand, Move, Dot, Minus, Triangle, Undo2, Redo2, ChevronUp } from "lucide-react";
+import { Hand, Move, Dot, Minus, Undo2, Redo2, ChevronUp } from "lucide-react";
 
 type Style = { name?: string; color?: string };
 type Position = { x: number; y: number };
 type Line = [number, number];
+type ShapeMode = "Tam giác" | "Hình tròn" | "Hình vuông";
+function isShape(mode: string): mode is ShapeMode {
+  return mode === "Tam giác" || mode === "Hình tròn" || mode === "Hình vuông";
+}
 type Rule =
+  | { kind: "shape"; line: Line; along: number; across: number }
   | { kind: "foot"; vertex: number; line: Line }
   | { kind: "direction"; vertex: number; line: Line; perpendicular: boolean; length: number }
   | { kind: "ratio"; line: Line; t: number; fixed?: boolean }
@@ -13,10 +18,12 @@ type Point = Position & Style & { rule?: Rule; error?: string };
 type Target = "point" | "edge" | "height";
 type Model = {
   points: Point[];
+  circles: Line[];
   edges: [number, number, Style?][];
   heights: [number, number, number, number, Style?][];
 };
 const initial: Model = {
+  circles: [],
   points: [
     { x: 415, y: 76, name: "A" },
     { x: 240, y: 330, name: "B" },
@@ -32,6 +39,15 @@ const initial: Model = {
 };
 function subtract(a: Position, b: Position) {
   return { x: a.x - b.x, y: a.y - b.y };
+}
+function shapeVertex(a: Position, b: Position, along: number, across: number): Position {
+  const { x, y } = subtract(b, a);
+  return { x: a.x + x * along + y * across, y: a.y + y * along - x * across };
+}
+function shapeCorners(mode: ShapeMode, a: Position, b: Position): [number, number][] {
+  const right = b.y >= a.y ? 1 : -1;
+  return mode === "Tam giác" ? [[1, -0.65], [1, 0.65]] :
+    mode === "Hình vuông" ? [[1, right], [0, right]] : [];
 }
 function cross(a: Position, b: Position) {
   return a.x * b.y - a.y * b.x;
@@ -139,6 +155,9 @@ function resolve(points: Point[]) {
       return resolved[index] = { ...p, ...result.position, error: result.error };
     }
     const [a, b] = rule.line.map(get);
+    if (rule.kind === "shape") return resolved[index] = {
+      ...p, ...shapeVertex(a, b, rule.along, rule.across), error: a.error ?? b.error,
+    };
     const vector = subtract(b, a);
     let error = a.error ?? b.error;
     if (rule.kind === "direction") {
@@ -172,7 +191,9 @@ function sameLine([a, b]: Line, [c, d]: Line) {
 function removeObject(model: Model, kind: Target, index: number): Model {
   const removed = new Set<number>();
   if (kind === "point") removed.add(index);
-  if (kind === "height") removed.add(model.heights[index][3]);
+  if (kind === "height" && model.points[model.heights[index][3]].rule?.kind === "foot") {
+    removed.add(model.heights[index][3]);
+  }
   let deletedLine: Line | undefined;
   if (kind === "edge") {
     const [a, b] = model.edges[index];
@@ -206,9 +227,11 @@ function removeObject(model: Model, kind: Target, index: number): Model {
   });
   return {
     points,
+    circles: model.circles.filter(([a, b]) => indexes.has(a) && indexes.has(b)).map(line),
     edges: model.edges.filter(([a, b], i) => !(kind === "edge" && i === index) &&
       indexes.has(a) && indexes.has(b)).map(([a, b, style]) => [remap(a), remap(b), style]),
-    heights: model.heights.filter(([, , , foot]) => indexes.has(foot))
+    heights: model.heights.filter(([a, b, c, foot], i) =>
+      !(kind === "height" && index === i) && [a, b, c, foot].every((p) => indexes.has(p)))
       .map(([a, b, c, foot, style]) => [remap(a), remap(b), remap(c), remap(foot), style]),
   };
 }
@@ -236,12 +259,24 @@ function ParallelIcon({ size }: { size: number }) {
     </svg>
   );
 }
+function ShapesIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="white" stroke="currentColor"
+      strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 16 8 3l6 13Z" />
+      <circle cx="16" cy="9" r="5" />
+      <rect x="9" y="12" width="10" height="10" rx="1" />
+    </svg>
+  );
+}
 const modes = [
   { name: "Kéo giấy", icon: Hand },
   { name: "Kéo đối tượng", icon: Move },
   { name: "Điểm", icon: Dot },
   { name: "Đoạn thẳng", icon: Minus },
-  { name: "Tam giác", icon: Triangle },
+  { name: "Tam giác", icon: ShapesIcon },
+  { name: "Hình tròn", icon: Dot },
+  { name: "Hình vuông", icon: ShapesIcon },
   { name: "Vuông góc", icon: AltitudeIcon },
   { name: "Trung điểm", icon: Dot },
   { name: "Song song", icon: ParallelIcon },
@@ -344,7 +379,7 @@ export function PlaneLab() {
     bottom: number;
   } | null>(null);
   function trianglePosition(raw: Position, target: Point | undefined, shift: boolean, scale: number) {
-    if (mode !== "Tam giác" || selected.length === 0) {
+    if (!isShape(mode) || selected.length === 0) {
       preview.current = null;
       return undefined;
     }
@@ -355,6 +390,11 @@ export function PlaneLab() {
     if (shift) return result;
     if (target && Math.hypot(result.x - target.x, result.y - target.y) * scale <= 10) {
       state.position = target;
+    }
+    else {
+      const snap = closestLine(result, existingLines().filter(([a, b]) =>
+        !model.points[a].error && !model.points[b].error), scale);
+      if (snap) state.position = snap.position;
     }
     return state.position;
   }
@@ -640,7 +680,49 @@ export function PlaneLab() {
       e.currentTarget.setPointerCapture(e.pointerId);
       return;
     }
-    const snap = mode === "Đoạn thẳng" && index < 0 && lineTarget && (!e.shiftKey || selected.length === 0)
+    if (isShape(mode) && selected.length && preview.current) {
+      const first = selected[0];
+      const a = model.points[first];
+      const position = preview.current.position;
+      if (Math.hypot(position.x - a.x, position.y - a.y) < 0.001) {
+        setNotice("Đưa chuột ra xa điểm đầu để dựng hình.");
+        return;
+      }
+      const points = [...model.points];
+      const append = (position: Position, rule?: Rule, foot = false) => {
+        const used = new Set(points.map((p, i) => p.name ?? label(i)));
+        let i = 0;
+        const name = () => foot ? (i === 0 ? "H" : "H" + (i + 1)) : label(i);
+        while (used.has(name())) i++;
+        return points.push({ ...position, name: name(), rule }) - 1;
+      };
+      const matrix = e.currentTarget.getScreenCTM()!;
+      const guide = !e.shiftKey && index < 0
+        ? closestLine(position, existingLines().filter(([a, b]) =>
+          !model.points[a].error && !model.points[b].error), Math.hypot(matrix.a, matrix.b) * zoom)
+        : undefined;
+      const control = index >= 0 &&
+        Math.hypot(position.x - model.points[index].x, position.y - model.points[index].y) < 1e-6
+        ? index : append(position, guide ? { kind: "ratio", line: guide.line, t: guide.t } : undefined, mode === "Tam giác");
+      const corners = shapeCorners(mode, a, points[control]).map(([along, across]) =>
+        append(shapeVertex(a, points[control], along, across), { kind: "shape", line: [first, control], along, across }));
+      checkpoint(model);
+      if (mode === "Tam giác") {
+        const [b, c] = corners;
+        setModel({ ...model, points, edges: [...model.edges, [first, b], [b, c], [c, first]],
+          heights: [...model.heights, [first, b, c, control]] });
+      } else if (mode === "Hình vuông") {
+        const [c, d] = corners;
+        setModel({ ...model, points, edges: [...model.edges, [first, control], [control, c], [c, d], [d, first]] });
+      } else {
+        setModel({ ...model, points, circles: [...model.circles, [first, control]] });
+      }
+      preview.current = null;
+      setSelected([]);
+      return;
+    }
+    const snap = (mode === "Đoạn thẳng" || isShape(mode)) && index < 0 && lineTarget &&
+      (!e.shiftKey || selected.length === 0)
       ? snapToLine(raw, lineTarget) : null;
     if (snap && (snap.t === 0 || snap.t === 1)) index = snap.line[snap.t];
     const position = snap?.position ?? (mode === "Tam giác" ? preview.current?.position : undefined) ??
@@ -693,7 +775,7 @@ export function PlaneLab() {
       setNotice("Chọn các điểm khác nhau và một cạnh đáy đối diện đỉnh.");
       return;
     }
-    if (picks.length < (mode === "Đoạn thẳng" ? 2 : 3)) {
+    if (picks.length < (mode === "Vuông góc" ? 3 : 2)) {
       if (working !== model) {
         checkpoint(model);
         setModel(working);
@@ -731,14 +813,7 @@ export function PlaneLab() {
     }
     preview.current = null;
     setSelected([]);
-    const edges: [number, number][] =
-      mode === "Tam giác"
-        ? [
-            [a, b],
-            [b, c],
-            [c, a],
-          ]
-        : [[a, b]];
+    const edges: Line[] = [[a, b]];
     const added = edges.filter(
       ([i, j]) =>
         !model.edges.some(
@@ -976,7 +1051,8 @@ export function PlaneLab() {
         ][selected.length]
       : mode === "Đoạn thẳng" && selected.length === 1
         ? "Chọn điểm thứ 2. Giữ Shift để dựng ngang hoặc dọc."
-        : mode === "Đoạn thẳng" || mode === "Tam giác"
+        : isShape(mode) ? (selected.length ? "Di chuyển chuột rồi bấm để đặt hình." : "Bấm để đặt điểm đầu.")
+        : mode === "Đoạn thẳng"
           ? "Chọn điểm thứ " +
             (selected.length + 1) +
             " hoặc bấm lên giấy để tạo điểm."
@@ -1008,41 +1084,42 @@ export function PlaneLab() {
         onMouseDown={(event) => {
           if (event.button === 0 && (event.target as Element).closest("button")) event.preventDefault();
         }}>
-        {modes.filter(({ name }) => name !== "Trung điểm" && name !== "Song song")
+        {modes.filter(({ name }) => name !== "Trung điểm" && name !== "Song song" && name !== "Hình tròn" && name !== "Hình vuông")
           .map(({ name, icon: Icon }) => {
-            const child = name === "Điểm" ? "Trung điểm" : name === "Đoạn thẳng" ? "Song song" : null;
-            const active = mode === child ? child : name;
-            const expanded = child !== null && toolMenu === name;
+            const children: Mode[] = name === "Điểm" ? ["Trung điểm"] : name === "Đoạn thẳng" ? ["Song song"] :
+              name === "Tam giác" ? ["Tam giác", "Hình tròn", "Hình vuông"] : [];
+            const active = mode === name || children.includes(mode);
+            const expanded = children.length > 0 && toolMenu === name;
             return (
               <div key={name} className="relative flex"
-                onMouseEnter={() => { if (child) setToolMenu(name); }}
+                onMouseEnter={() => { if (children.length) setToolMenu(name); }}
                 onMouseLeave={() => setToolMenu((current) => current === name ? null : current)}
                 onBlur={(event) => {
                   if (!event.currentTarget.contains(event.relatedTarget)) setToolMenu(null);
                 }}>
-                <button type="button" aria-pressed={mode === active}
-                  className={button + (mode === active ? " bg-violet-100 text-violet-800" : "")}
-                  onClick={() => chooseMode(name)}>
+                <button type="button" aria-pressed={active} aria-expanded={children.length ? expanded : undefined}
+                  className={button + (active ? " bg-violet-100 text-violet-800" : "")}
+                  onKeyDown={(e) => { if (e.key === "ArrowDown" && children.length) { e.preventDefault(); setToolMenu(name); } }}
+                  onClick={() => { chooseMode(name); if (children.length) setToolMenu(name); }}>
                   <Icon size={17} />
-                  {name}
+                  {name === "Tam giác" ? "Hình học" : name}
+                  {children.length > 0 && <ChevronUp size={13} className={"transition-transform duration-300 motion-reduce:transition-none " +
+                    (expanded ? "rotate-180" : "")} />}
                 </button>
-                {child && (
+                {children.length > 0 && (
                   <>
-                    <button type="button" aria-expanded={expanded} aria-label={"Mở công cụ " + child}
-                      className="rounded-md px-1 text-indigo-700 hover:bg-violet-50"
-                      onClick={() => setToolMenu(expanded ? null : name)}>
-                      <ChevronUp size={13} />
-                    </button>
                     <div aria-hidden={!expanded}
                       className={"absolute left-0 top-full z-20 grid min-w-max transition-[grid-template-rows,transform,opacity] duration-300 ease-out motion-reduce:transition-none " +
                         (expanded ? "translate-y-0 grid-rows-[1fr] opacity-100" :
                           "pointer-events-none -translate-y-1 grid-rows-[0fr] opacity-0")}>
                       <div className="min-h-0 overflow-hidden">
                         <div className="rounded-lg border border-indigo-100 bg-white p-1 shadow-md">
-                          <button type="button" tabIndex={expanded ? 0 : -1} className={button + " w-full"}
-                            onClick={() => chooseMode(child)}>
-                            {child}
-                          </button>
+                          {children.map((child) => (
+                            <button key={child} type="button" tabIndex={expanded ? 0 : -1}
+                              className={button + " w-full"} onClick={() => chooseMode(child)}>
+                              {child}
+                            </button>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -1218,27 +1295,38 @@ export function PlaneLab() {
           })}
           {failed && <circle cx={failed.position.x} cy={failed.position.y}
             r="6" fill="#dc2626" pointerEvents="none" className="motion-safe:animate-pulse" />}
-          {cursor &&
-            selected.length > 0 &&
-            (mode === "Tam giác" || mode === "Đoạn thẳng") && (
-              <polyline
-                aria-label="Nét dựng thử"
-                pointerEvents="none"
-                points={[
-                  ...selected.map((i) => model.points[i]),
-                  (mode === "Đoạn thẳng" && !shift && cursor.index < 0 && cursor.line
-                    ? snapToLine(cursor.raw, cursor.line)?.position : undefined) ??
-                    cursor.triangle ?? segmentPosition(cursor.raw, cursor.index, shift),
-                  ...(selected.length === 2 ? [model.points[selected[0]]] : []),
-                ]
-                  .map((p) => p.x + "," + p.y)
-                  .join(" ")}
-                fill="none"
-                stroke="#7456cf"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-            )}
+          {model.circles.map(([first, second], index) => {
+            const a = model.points[first], b = model.points[second];
+            return !a.error && !b.error && (
+              <g key={index} pointerEvents="none" fill="none" stroke="#3148ac">
+                <circle cx={(a.x + b.x) / 2} cy={(a.y + b.y) / 2}
+                  r={Math.hypot(a.x - b.x, a.y - b.y) / 2} strokeWidth="2.5" />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeDasharray="6 5" />
+              </g>
+            );
+          })}
+          {cursor && selected.length > 0 && isShape(mode) && cursor.triangle && (() => {
+            const a = model.points[selected[0]], b = cursor.triangle;
+            const corners = shapeCorners(mode, a, b).map(([along, across]) => shapeVertex(a, b, along, across));
+            const outline = mode === "Tam giác" ? [a, ...corners] : [a, b, ...corners];
+            return (
+              <g aria-label="Nét dựng thử" pointerEvents="none" fill="none" stroke="#7456cf" strokeWidth="2">
+                {mode === "Hình tròn" ? (
+                  <circle cx={(a.x + b.x) / 2} cy={(a.y + b.y) / 2} r={Math.hypot(a.x - b.x, a.y - b.y) / 2} />
+                ) : <polygon points={outline.map(({ x, y }) => x + "," + y).join(" ")} />}
+                {mode !== "Hình vuông" && <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeDasharray="6 5" />}
+                <circle cx={b.x} cy={b.y} r="3" fill="#7456cf" />
+              </g>
+            );
+          })()}
+          {cursor && mode === "Đoạn thẳng" && selected.length > 0 && (() => {
+            const a = model.points[selected[0]];
+            const b = (!shift && cursor.index < 0 && cursor.line
+              ? snapToLine(cursor.raw, cursor.line)?.position : undefined) ??
+              segmentPosition(cursor.raw, cursor.index, shift);
+            return <line aria-label="Nét dựng thử" pointerEvents="none" x1={a.x} y1={a.y}
+              x2={b.x} y2={b.y} stroke="#7456cf" strokeWidth="2" strokeDasharray="6 4" />;
+          })()}
           {model.points.map((p, i) => ({ p, i }))
             .sort((a, b) => Number(!a.p.rule) - Number(!b.p.rule))
             .map(({ p, i }) => (
