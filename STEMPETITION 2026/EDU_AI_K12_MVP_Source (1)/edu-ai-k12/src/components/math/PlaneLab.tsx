@@ -6,7 +6,8 @@ type Position = { x: number; y: number };
 type Line = [number, number];
 type Rule =
   | { kind: "foot"; vertex: number; line: Line }
-  | { kind: "ratio"; line: Line; t: number }
+  | { kind: "direction"; vertex: number; line: Line; perpendicular: boolean; length: number }
+  | { kind: "ratio"; line: Line; t: number; fixed?: boolean }
   | { kind: "intersection"; line: Line; other: Line };
 type Point = Position & Style & { rule?: Rule; error?: string };
 type Target = "point" | "edge" | "height";
@@ -115,8 +116,11 @@ function intersection(points: Point[], line: Line, other: Line) {
   return { position: interpolate(a, b, t), parameters: [t, w] };
 }
 function dependencies(rule: Rule): number[] {
-  if (rule.kind === "foot") return [rule.vertex, ...rule.line];
+  if (rule.kind === "foot" || rule.kind === "direction") return [rule.vertex, ...rule.line];
   return rule.kind === "intersection" ? [...rule.line, ...rule.other] : rule.line;
+}
+function canDrag({ rule }: Point) {
+  return !rule || (rule.kind === "ratio" && !rule.fixed);
 }
 function dependsOn(points: Point[], index: number, target: number): boolean {
   const rule = points[index].rule;
@@ -137,6 +141,20 @@ function resolve(points: Point[]) {
     const [a, b] = rule.line.map(get);
     const vector = subtract(b, a);
     let error = a.error ?? b.error;
+    if (rule.kind === "direction") {
+      const vertex = get(rule.vertex);
+      const length = Math.hypot(vector.x, vector.y);
+      error ??= vertex.error ?? (length < 0.001 ? "Đường chuẩn quá ngắn." : undefined);
+      if (error) return resolved[index] = { ...p, error };
+      const dx = rule.perpendicular ? -vector.y : vector.x;
+      const dy = rule.perpendicular ? vector.x : vector.y;
+      return resolved[index] = {
+        ...p,
+        x: vertex.x + dx * rule.length / length,
+        y: vertex.y + dy * rule.length / length,
+        error: undefined,
+      };
+    }
     let t = rule.kind === "ratio" ? rule.t : 0;
     if (rule.kind === "foot") {
       const vertex = get(rule.vertex);
@@ -166,7 +184,7 @@ function removeObject(model: Model, kind: Target, index: number): Model {
     model.points.forEach(({ rule }, i) => {
       if (!rule) return;
       const lines = rule.kind === "intersection" ? [rule.line, rule.other] : [rule.line];
-      if ((rule.kind === "foot" && removed.has(rule.vertex)) ||
+      if (((rule.kind === "foot" || rule.kind === "direction") && removed.has(rule.vertex)) ||
           lines.some((line) => line.some((p) => removed.has(p)) ||
             (rule.kind !== "foot" && deletedLine && sameLine(deletedLine, line)))) removed.add(i);
     });
@@ -182,7 +200,7 @@ function removeObject(model: Model, kind: Target, index: number): Model {
     if (!rule) points.push(p);
     else if (rule.kind === "intersection")
       points.push({ ...p, rule: { ...rule, line: line(rule.line), other: line(rule.other) } });
-    else if (rule.kind === "foot")
+    else if (rule.kind === "foot" || rule.kind === "direction")
       points.push({ ...p, rule: { ...rule, line: line(rule.line), vertex: remap(rule.vertex) } });
     else points.push({ ...p, rule: { ...rule, line: line(rule.line) } });
   });
@@ -210,6 +228,14 @@ function AltitudeIcon({ size }: { size: number }) {
     </svg>
   );
 }
+function ParallelIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M4 15 15 4 M9 20 20 9" />
+    </svg>
+  );
+}
 const modes = [
   { name: "Kéo giấy", icon: Hand },
   { name: "Kéo điểm", icon: Move },
@@ -217,6 +243,9 @@ const modes = [
   { name: "Đoạn thẳng", icon: Minus },
   { name: "Tam giác", icon: Triangle },
   { name: "Đường cao", icon: AltitudeIcon },
+  { name: "Trung điểm", icon: Dot },
+  { name: "Song song", icon: ParallelIcon },
+  { name: "Vuông góc", icon: AltitudeIcon },
 ] as const;
 type Mode = (typeof modes)[number]["name"];
 const names = "ABCDEFGIJKLMNOPQRSTUVWXYZ";
@@ -230,6 +259,7 @@ export function PlaneLab() {
   const [past, setPast] = useState<Model[]>([]);
   const [future, setFuture] = useState<Model[]>([]);
   const [mode, setMode] = useState<Mode>("Kéo giấy");
+  const directionMode = mode === "Song song" || mode === "Vuông góc";
   const [selected, setSelected] = useState<number[]>([]);
   const [notice, setNotice] = useState("");
   const [firstLine, setFirstLine] = useState<Line | null>(null);
@@ -500,6 +530,51 @@ export function PlaneLab() {
     setFailed(null);
     const raw = { x: (start.x - offset.x) / zoom, y: (start.y - offset.y) / zoom };
     const lineTarget = lineFrom(e.target as Element);
+    if (mode === "Trung điểm") {
+      if (!lineTarget) {
+        setNotice("Chọn một đoạn thẳng để lấy trung điểm.");
+        return;
+      }
+      const line = getLine(lineTarget.kind, lineTarget.index);
+      const [a, b] = line.map((i) => model.points[i]);
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 0.001) {
+        setNotice("Đoạn thẳng quá ngắn để lấy trung điểm.");
+        return;
+      }
+      if (model.points.some(({ rule }) =>
+        rule?.kind === "ratio" && rule.fixed && sameLine(rule.line, line))) {
+        setNotice("Đoạn thẳng này đã có trung điểm.");
+        return;
+      }
+      addPoint(interpolate(a, b, 0.5), { kind: "ratio", line, t: 0.5, fixed: true });
+      return;
+    }
+    if (directionMode) {
+      if (selected.length === 0) {
+        if (index < 0) setNotice("Chọn một điểm có sẵn trên bảng.");
+        else setSelected([index]);
+        return;
+      }
+      if (!lineTarget) {
+        if (index >= 0) setSelected([index]);
+        else setNotice("Chọn một đoạn thẳng làm đường chuẩn.");
+        return;
+      }
+      const vertex = selected[0];
+      const line = getLine(lineTarget.kind, lineTarget.index);
+      const perpendicular = mode === "Vuông góc";
+      const [a, b] = line.map((i) => model.points[i]);
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 0.001) {
+        setNotice("Đường chuẩn quá ngắn.");
+        return;
+      }
+      const rule: Rule = { kind: "direction", vertex, line, perpendicular, length: 120 };
+      const points = resolve([...model.points, { ...model.points[vertex], name: nextName(), rule }]);
+      checkpoint(model);
+      setModel({ ...model, points, edges: [...model.edges, [vertex, points.length - 1]] });
+      setSelected([]);
+      return;
+    }
     if (mode === "Điểm" && (firstLine || (lineTarget && index < 0))) {
       if (!lineTarget) return;
       const line = getLine(lineTarget.kind, lineTarget.index);
@@ -551,8 +626,7 @@ export function PlaneLab() {
                   ? Number(edgeNode.getAttribute("data-edge"))
                   : index,
         before: model,
-        point: mode === "Kéo điểm" && index >= 0 &&
-          (!model.points[index].rule || model.points[index].rule?.kind === "ratio")
+        point: mode === "Kéo điểm" && index >= 0 && canDrag(model.points[index])
           ? { anchor: model.points[index], position: model.points[index],
               pointerAnchor: raw, pointer: raw, shift: e.shiftKey }
           : undefined,
@@ -780,13 +854,15 @@ export function PlaneLab() {
   const lineMenu = menu?.point !== undefined;
   const ratioIndex = menu?.point ?? (menu?.kind === "point" ? menu.index : undefined);
   const ratioPoint = ratioIndex === undefined ? undefined : model.points[ratioIndex];
-  const ratioRule = ratioPoint?.rule?.kind === "ratio" ? ratioPoint.rule : undefined;
+  const ratioRule = ratioPoint?.rule?.kind === "ratio" && !ratioPoint.rule.fixed ? ratioPoint.rule : undefined;
   const ratioLine = ratioRule ? orderedLine(ratioRule.line) : undefined;
   const field = "w-full rounded-md border border-indigo-200 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-violet-400";
   const submit = "w-full rounded-md bg-violet-100 px-2 py-1.5 text-center font-semibold text-violet-800 hover:bg-violet-200";
   const error = failed?.error ?? model.points.find((p) => p.rule?.kind === "intersection" && p.error)?.error;
   const action = "rounded px-2 py-1.5 text-left font-medium hover:bg-violet-50";
   const hint =
+    mode === "Trung điểm" ? "Bấm vào đoạn cần lấy trung điểm." :
+    directionMode ? (selected.length ? "Chọn đoạn làm đường chuẩn." : "Chọn điểm mà đường mới sẽ đi qua.") :
     mode === "Đường cao"
       ? [
           "Chọn đỉnh cần hạ đường cao.",
@@ -949,7 +1025,7 @@ export function PlaneLab() {
               >
                 <line
                   data-height={i}
-                  pointerEvents={mode === "Kéo điểm" || mode === "Điểm" || mode === "Đoạn thẳng" ? "stroke" : "none"}
+                  pointerEvents={mode === "Kéo điểm" || mode === "Điểm" || mode === "Đoạn thẳng" || mode === "Trung điểm" || directionMode ? "stroke" : "none"}
                   x1={A.x}
                   y1={A.y}
                   x2={x}
