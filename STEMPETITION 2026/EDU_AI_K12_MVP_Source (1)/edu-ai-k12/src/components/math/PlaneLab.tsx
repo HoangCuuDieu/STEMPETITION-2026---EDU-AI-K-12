@@ -1,27 +1,128 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Hand, Move, Dot, Minus, Triangle, Undo2, Redo2 } from "lucide-react";
 
 type Style = { name?: string; color?: string };
-type Point = { x: number; y: number } & Style;
-type Target = "point" | "foot" | "edge" | "height";
+type Position = { x: number; y: number };
+type Line = [number, number];
+type Rule =
+  | { kind: "foot"; vertex: number; line: Line }
+  | { kind: "ratio"; line: Line; t: number }
+  | { kind: "intersection"; line: Line; other: Line };
+type Point = Position & Style & { rule?: Rule; error?: string };
+type Target = "point" | "edge" | "height";
 type Model = {
   points: Point[];
   edges: [number, number, Style?][];
-  heights: [number, number, number, Style?, Style?][];
+  heights: [number, number, number, number, Style?][];
 };
 const initial: Model = {
   points: [
     { x: 415, y: 76, name: "A" },
     { x: 240, y: 330, name: "B" },
     { x: 690, y: 330, name: "C" },
+    { x: 415, y: 330, name: "H", rule: { kind: "foot", vertex: 0, line: [1, 2] } },
   ],
   edges: [
     [0, 1],
     [1, 2],
     [2, 0],
   ],
-  heights: [[0, 1, 2]],
+  heights: [[0, 1, 2, 3]],
 };
+function subtract(a: Position, b: Position) {
+  return { x: a.x - b.x, y: a.y - b.y };
+}
+function cross(a: Position, b: Position) {
+  return a.x * b.y - a.y * b.x;
+}
+function interpolate(a: Position, b: Position, t: number) {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+function lockAxis(origin: Position, target: Position) {
+  return Math.abs(target.x - origin.x) >= Math.abs(target.y - origin.y)
+    ? { x: target.x, y: origin.y }
+    : { x: origin.x, y: target.y };
+}
+function intersection(points: Point[], line: Line, other: Line) {
+  const [a, b, c, d] = [...line, ...other].map((i) => points[i]);
+  const u = subtract(b, a), v = subtract(d, c), delta = subtract(c, a);
+  const lu = Math.hypot(u.x, u.y), lv = Math.hypot(v.x, v.y);
+  if ([a, b, c, d].some((p) => p.error) || Math.min(lu, lv) < 0.001)
+    return { error: "Có đường quá ngắn hoặc chưa xác định." };
+  const divisor = cross(u, v);
+  if (Math.abs(divisor) < lu * lv * 1e-8)
+    return { error: "Hai đường song song hoặc trùng nhau." };
+  const t = cross(delta, v) / divisor, w = cross(delta, u) / divisor;
+  if (Math.max(-t * lu, (t - 1) * lu, -w * lv, (w - 1) * lv) > 4000)
+    return { error: "Giao điểm vượt quá giới hạn kéo dài." };
+  return { position: interpolate(a, b, t), parameters: [t, w] };
+}
+function resolve(points: Point[]) {
+  const resolved: Point[] = [];
+  for (const p of points) {
+    const rule = p.rule;
+    if (!rule) { resolved.push(p); continue; }
+    if (rule.kind === "intersection") {
+      const result = intersection(resolved, rule.line, rule.other);
+      resolved.push({ ...p, ...result.position, error: result.error });
+      continue;
+    }
+    const [a, b] = rule.line.map((i) => resolved[i]);
+    const vector = subtract(b, a);
+    let error = a.error ?? b.error;
+    let t = rule.kind === "ratio" ? rule.t : 0;
+    if (rule.kind === "foot") {
+      const vertex = resolved[rule.vertex];
+      const delta = subtract(vertex, a), squared = vector.x ** 2 + vector.y ** 2;
+      error ??= vertex.error ?? (squared < 1e-6 ? "Đáy đường cao quá ngắn." : undefined);
+      if (!error) t = (delta.x * vector.x + delta.y * vector.y) / squared;
+    }
+    resolved.push({ ...p, ...(error ? undefined : interpolate(a, b, t)), error });
+  }
+  return resolved;
+}
+function sameLine([a, b]: Line, [c, d]: Line) {
+  return (a === c && b === d) || (a === d && b === c);
+}
+function removeObject(model: Model, kind: Target, index: number): Model {
+  const removed = new Set<number>();
+  if (kind === "point") removed.add(index);
+  if (kind === "height") removed.add(model.heights[index][3]);
+  let deletedLine: Line | undefined;
+  if (kind === "edge") {
+    const [a, b] = model.edges[index];
+    deletedLine = [a, b];
+  }
+  model.points.forEach(({ rule }, i) => {
+    if (!rule) return;
+    const lines = rule.kind === "intersection" ? [rule.line, rule.other] : [rule.line];
+    if ((rule.kind === "foot" && removed.has(rule.vertex)) ||
+        lines.some((line) => line.some((p) => removed.has(p)) ||
+          (rule.kind !== "foot" && deletedLine && sameLine(deletedLine, line)))) removed.add(i);
+  });
+  const indexes = new Map<number, number>();
+  const remap = (i: number) => indexes.get(i)!;
+  const line = ([a, b]: Line): Line => [remap(a), remap(b)];
+  const points: Point[] = [];
+  model.points.forEach((p, i) => {
+    if (removed.has(i)) return;
+    indexes.set(i, points.length);
+    const rule = p.rule;
+    if (!rule) points.push(p);
+    else if (rule.kind === "intersection")
+      points.push({ ...p, rule: { ...rule, line: line(rule.line), other: line(rule.other) } });
+    else if (rule.kind === "foot")
+      points.push({ ...p, rule: { ...rule, line: line(rule.line), vertex: remap(rule.vertex) } });
+    else points.push({ ...p, rule: { ...rule, line: line(rule.line) } });
+  });
+  return {
+    points,
+    edges: model.edges.filter(([a, b], i) => !(kind === "edge" && i === index) &&
+      indexes.has(a) && indexes.has(b)).map(([a, b, style]) => [remap(a), remap(b), style]),
+    heights: model.heights.filter(([, , , foot]) => indexes.has(foot))
+      .map(([a, b, c, foot, style]) => [remap(a), remap(b), remap(c), remap(foot), style]),
+  };
+}
 function AltitudeIcon({ size }: { size: number }) {
   return (
     <svg
@@ -53,12 +154,22 @@ const button =
   "inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-violet-50 disabled:opacity-35";
 
 export function PlaneLab() {
-  const [model, setModel] = useState(initial);
+  const [source, setModel] = useState(initial);
+  const model = useMemo(() => ({ ...source, points: resolve(source.points) }), [source]);
   const [past, setPast] = useState<Model[]>([]);
   const [future, setFuture] = useState<Model[]>([]);
   const [mode, setMode] = useState<Mode>("Kéo giấy");
   const [selected, setSelected] = useState<number[]>([]);
   const [notice, setNotice] = useState("");
+  const [firstLine, setFirstLine] = useState<Line | null>(null);
+  const [failed, setFailed] = useState<{ position: Position; error: string } | null>(null);
+  const [ratio, setRatio] = useState("50");
+  const [ratioError, setRatioError] = useState("");
+  const [draft, setDraft] = useState("");
+  function clearIntersection() {
+    setFirstLine(null);
+    setFailed(null);
+  }
   const [offset, setOffset] = useState<Point>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [menu, setMenu] = useState<{
@@ -70,8 +181,26 @@ export function PlaneLab() {
   const [hintsEnabled, setHintsEnabled] = useState(true);
   const [holdingObject, setHoldingObject] = useState(false);
   const [palette, setPalette] = useState(false);
+  const [shift, setShift] = useState(false);
+  useEffect(() => {
+    function handleShift(event: KeyboardEvent) {
+      if (event.key === "Shift") setShift(event.shiftKey);
+    }
+    function resetShift() {
+      setShift(false);
+    }
+    window.addEventListener("keydown", handleShift);
+    window.addEventListener("keyup", handleShift);
+    window.addEventListener("blur", resetShift);
+    return () => {
+      window.removeEventListener("keydown", handleShift);
+      window.removeEventListener("keyup", handleShift);
+      window.removeEventListener("blur", resetShift);
+    };
+  }, []);
   const [cursor, setCursor] = useState<{
-    paper: Point;
+    raw: Position;
+    index: number;
     x: number;
     y: number;
     right: number;
@@ -81,11 +210,11 @@ export function PlaneLab() {
     const box = section.current!.getBoundingClientRect(),
       p = local(e);
     const target = (e.target as Element).closest("[data-point]");
-    const paper = target
-      ? model.points[Number(target.getAttribute("data-point"))]
-      : { x: (p.x - offset.x) / zoom, y: (p.y - offset.y) / zoom };
+    const index = target ? Number(target.getAttribute("data-point")) : -1;
+    setShift(e.shiftKey);
     setCursor({
-      paper,
+      raw: { x: (p.x - offset.x) / zoom, y: (p.y - offset.y) / zoom },
+      index,
       x: e.clientX - box.left,
       y: e.clientY - box.top,
       right: box.right - e.clientX,
@@ -93,50 +222,66 @@ export function PlaneLab() {
     });
   }
   const section = useRef<HTMLElement>(null);
+  function segmentPosition(raw: Position, index: number, shift: boolean) {
+    const target = model.points[index];
+    const origin = mode === "Đoạn thẳng" ? model.points[selected[0]] : undefined;
+    if (!shift || !origin) return target ?? raw;
+    const locked = lockAxis(origin, target ?? raw);
+    return target && locked.x === target.x && locked.y === target.y ? target : locked;
+  }
+  function getLine(kind: Target, index: number): Line {
+    if (kind === "height") {
+      const [a, , , foot] = model.heights[index];
+      return [a, foot];
+    }
+    const [a, b] = model.edges[index];
+    return [a, b];
+  }
+  function openMenu(kind: Target, index: number, e: PointerEvent<SVGSVGElement>) {
+    const box = section.current!.getBoundingClientRect();
+    setDraft(kind === "point" ? model.points[index].name ?? label(index) :
+      (kind === "edge" ? model.edges[index][2]?.name : model.heights[index][4]?.name) ?? "");
+    setRatio("50");
+    setRatioError("");
+    setPalette(false);
+    setMenu({
+      kind, index,
+      x: Math.max(4, Math.min(e.clientX - box.left + 7, box.width - 244)),
+      y: Math.max(4, Math.min(e.clientY - box.top + 7, box.height - 185)),
+    });
+  }
+  function nextName(foot = false) {
+    const used = new Set(model.points.map((p, i) => p.name ?? label(i)));
+    let n = 0;
+    const candidate = (i: number) => foot ? (i ? "H" + (i + 1) : "H") : label(i);
+    while (used.has(candidate(n))) n++;
+    return candidate(n);
+  }
+  function addPoint(position: Position, rule: Rule) {
+    checkpoint(model);
+    setModel({ ...model, points: [...model.points, { ...position, name: nextName(), rule }] });
+    setMenu(null);
+    clearIntersection();
+  }
   function editObject(style: Style | null) {
     if (!menu) return;
     const { index, kind } = menu;
     checkpoint(model);
-    if (kind === "edge") {
+    if (!style) {
+      setModel(removeObject(model, kind, index));
+      setSelected([]);
+    } else if (kind === "edge") {
       const edges = model.edges.slice();
-      if (style) {
-        const [a, b, previous] = edges[index];
-        edges[index] = [a, b, { ...previous, ...style }];
-      } else edges.splice(index, 1);
+      const [a, b, previous] = edges[index];
+      edges[index] = [a, b, { ...previous, ...style }];
       setModel({ ...model, edges });
-    } else if (kind === "foot" || kind === "height") {
+    } else if (kind === "height") {
       const heights = model.heights.slice();
-      if (style) {
-        const height = [...heights[index]] as Model["heights"][number];
-        const slot = kind === "foot" ? 3 : 4;
-        height[slot] = { ...height[slot], ...style };
-        heights[index] = height;
-      } else heights.splice(index, 1);
+      const [a, b, c, foot, previous] = heights[index];
+      heights[index] = [a, b, c, foot, { ...previous, ...style }];
       setModel({ ...model, heights });
-    } else if (style) {
-      setModel({
-        ...model,
-        points: model.points.map((p, i) =>
-          i === index ? { ...p, ...style } : p,
-        ),
-      });
     } else {
-      const remap = (i: number) => (i > index ? i - 1 : i);
-      setModel({
-        points: model.points.filter((_, i) => i !== index),
-        edges: model.edges
-          .filter(([a, b]) => a !== index && b !== index)
-          .map(([a, b, style]) => [remap(a), remap(b), style]),
-        heights: model.heights
-          .filter(([a, b, c]) => a !== index && b !== index && c !== index)
-          .map(([a, b, c, foot, line]) => [
-            remap(a),
-            remap(b),
-            remap(c),
-            foot,
-            line,
-          ]),
-      });
+      setModel({ ...model, points: model.points.map((p, i) => i === index ? { ...p, ...style } : p) });
     }
     setMenu(null);
   }
@@ -164,17 +309,32 @@ export function PlaneLab() {
     track(e);
     const start = local(e);
     const node = (e.target as Element).closest("[data-point]");
-    const footNode = (e.target as Element).closest("[data-foot]");
     const edgeNode = (e.target as Element).closest("[data-edge]");
     const heightNode = (e.target as Element).closest("[data-height]");
     let index = node ? Number(node.getAttribute("data-point")) : -1;
     setMenu(null);
     setNotice("");
+    setFailed(null);
+    const raw = { x: (start.x - offset.x) / zoom, y: (start.y - offset.y) / zoom };
+    const lineNode = heightNode ?? edgeNode;
+    if (mode === "Điểm" && (firstLine || (lineNode && index < 0))) {
+      if (!lineNode) return;
+      e.preventDefault();
+      const kind = heightNode ? "height" : "edge";
+      const lineIndex = Number(lineNode.getAttribute("data-" + kind));
+      const line = getLine(kind, lineIndex);
+      if (!firstLine) openMenu(kind, lineIndex, e);
+      else {
+        const result = intersection(model.points, firstLine, line);
+        if (result.position) addPoint(result.position, { kind: "intersection", line: firstLine, other: line });
+        else setFailed({ position: raw, error: result.error });
+      }
+      return;
+    }
     if (mode === "Kéo giấy" || mode === "Kéo điểm") {
       if (
         mode === "Kéo điểm" &&
         index < 0 &&
-        !footNode &&
         !edgeNode &&
         !heightNode
       )
@@ -182,8 +342,8 @@ export function PlaneLab() {
       drag.current = {
         pointer: e.pointerId,
         start,
-        kind: footNode
-          ? "foot"
+        kind: node
+          ? "point"
           : heightNode
             ? "height"
             : edgeNode
@@ -194,8 +354,8 @@ export function PlaneLab() {
         index:
           mode === "Kéo giấy"
             ? -1
-            : footNode
-              ? Number(footNode.getAttribute("data-foot"))
+            : node
+              ? index
               : heightNode
                 ? Number(heightNode.getAttribute("data-height"))
                 : edgeNode
@@ -208,6 +368,15 @@ export function PlaneLab() {
       e.currentTarget.setPointerCapture(e.pointerId);
       return;
     }
+    const position = segmentPosition(raw, index, e.shiftKey);
+    const origin = model.points[selected[0]];
+    if (mode === "Đoạn thẳng" && origin) {
+      if (Math.hypot(position.x - origin.x, position.y - origin.y) < 0.001) {
+        setNotice("Chọn điểm thứ hai khác điểm đầu.");
+        return;
+      }
+      if (index >= 0 && position !== model.points[index]) index = -1;
+    }
     let working = model;
     const base =
       mode === "Đường cao" && selected.length > 0 && edgeNode
@@ -218,17 +387,13 @@ export function PlaneLab() {
         return;
       }
       index = model.points.length;
-      let n = index;
-      const used = new Set(model.points.map((p, i) => p.name ?? label(i)));
-      while (used.has(label(n))) n++;
       working = {
         ...model,
         points: [
           ...model.points,
           {
-            x: (start.x - offset.x) / zoom,
-            y: (start.y - offset.y) / zoom,
-            name: label(n),
+            ...position,
+            name: nextName(),
           },
         ],
       };
@@ -275,7 +440,10 @@ export function PlaneLab() {
       }
       setSelected([]);
       checkpoint(model);
-      setModel({ ...model, heights: [...model.heights, [a, b, c]] });
+      const foot: Point = { x: A.x, y: A.y, name: nextName(true), rule: { kind: "foot", vertex: a, line: [b, c] } };
+      setModel({ ...model, points: resolve([...model.points, foot]),
+        heights: [...model.heights, [a, b, c, model.points.length]] });
+
       return;
     }
     setSelected([]);
@@ -303,7 +471,7 @@ export function PlaneLab() {
     if (!menu && mode !== "Kéo giấy") track(e);
     if (!d || d.pointer !== e.pointerId) return;
     if (
-      (d.index >= 0 && d.kind !== "point") ||
+      (d.index >= 0 && (d.kind !== "point" || d.before.points[d.index].rule)) ||
       (!d.moved &&
         Math.hypot(e.clientX - d.screen.x, e.clientY - d.screen.y) < 4)
     )
@@ -313,27 +481,23 @@ export function PlaneLab() {
       dy = pos.y - d.start.y;
     if (d.index < 0) setOffset({ x: d.offset.x + dx, y: d.offset.y + dy });
     else {
+      const point = d.before.points[d.index];
+      const target = { x: point.x + dx / zoom, y: point.y + dy / zoom };
+      const position = e.shiftKey ? lockAxis(point, target) : target;
       d.moved = true;
-      setModel({
-        ...d.before,
-        points: d.before.points.map((p, i) =>
-          i === d.index ? { ...p, x: p.x + dx / zoom, y: p.y + dy / zoom } : p,
-        ),
-      });
+      setModel((previous) => ({
+        ...previous,
+        points: resolve(previous.points.map((p, i) =>
+          i === d.index ? { ...p, ...position } : p,
+        )),
+      }));
     }
   }
   function end(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
     if (!d || d.pointer !== e.pointerId) return;
     if (!d.moved && d.index >= 0 && e.type === "pointerup") {
-      const box = section.current!.getBoundingClientRect();
-      setPalette(false);
-      setMenu({
-        index: d.index,
-        kind: d.kind,
-        x: Math.max(4, Math.min(e.clientX - box.left + 7, box.width - 140)),
-        y: Math.max(4, Math.min(e.clientY - box.top + 7, box.height - 150)),
-      });
+      openMenu(d.kind, d.index, e);
     }
     if (d.moved) checkpoint(d.before);
     setHoldingObject(false);
@@ -341,6 +505,7 @@ export function PlaneLab() {
   }
   function history(back: boolean) {
     setMenu(null);
+    clearIntersection();
     const source = back ? past : future,
       next = source[source.length - 1];
     if (!next) return;
@@ -352,6 +517,7 @@ export function PlaneLab() {
   }
   function magnify(value: number) {
     setMenu(null);
+    clearIntersection();
     const next = Math.min(3, Math.max(0.5, Math.round(value * 10) / 10));
     setOffset({
       x: 500 - ((500 - offset.x) * next) / zoom,
@@ -366,10 +532,10 @@ export function PlaneLab() {
       ? model.edges[menu.index]?.[2]
       : menu.kind === "point"
         ? model.points[menu.index]
-        : model.heights[menu.index]?.[menu.kind === "foot" ? 3 : 4]
+        : model.heights[menu.index]?.[4]
     : undefined;
-  const defaultName =
-    menu?.kind === "foot" ? (menu.index ? "H" + (menu.index + 1) : "H") : "";
+  const lineMenu = menu && mode === "Điểm" && menu.kind !== "point";
+  const error = failed?.error ?? model.points.find((p) => p.rule?.kind === "intersection" && p.error)?.error;
   const action = "rounded px-2 py-1.5 text-left font-medium hover:bg-violet-50";
   const hint =
     mode === "Đường cao"
@@ -379,15 +545,15 @@ export function PlaneLab() {
           "Chọn điểm cuối của đáy hoặc bấm vào một cạnh để dùng cả cạnh đó.",
         ][selected.length]
       : mode === "Đoạn thẳng" && selected.length === 1
-        ? "Chọn điểm thứ 2 hoặc bấm lên giấy để tạo đoạn thẳng."
+        ? "Chọn điểm thứ 2. Giữ Shift để dựng ngang hoặc dọc."
         : mode === "Đoạn thẳng" || mode === "Tam giác"
           ? "Chọn điểm thứ " +
             (selected.length + 1) +
             " hoặc bấm lên giấy để tạo điểm."
           : mode === "Điểm"
-            ? "Bấm để thêm điểm."
+            ? "Bấm lên giấy hoặc chọn một đoạn thẳng."
             : mode === "Kéo điểm"
-              ? "Kéo điểm hoặc bấm để chỉnh sửa."
+              ? "Kéo điểm, giữ Shift để khóa hướng hoặc bấm để chỉnh sửa."
               : "";
   const hintWidth = cursor
     ? Math.min(230, (cursor.x + cursor.right) / 2 - 16)
@@ -396,8 +562,9 @@ export function PlaneLab() {
   return (
     <section
       ref={section}
+      tabIndex={-1}
       onKeyDown={(e) => {
-        if (e.key === "Escape") setMenu(null);
+        if (e.key === "Escape") { setMenu(null); clearIntersection(); }
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setMenu(null);
@@ -416,6 +583,7 @@ export function PlaneLab() {
             }
             onClick={() => {
               setMenu(null);
+              clearIntersection();
               setMode(name);
               setSelected([]);
               setNotice("");
@@ -480,7 +648,7 @@ export function PlaneLab() {
           fill="url(#plane-rules)"
         />
         <g transform={`translate(${offset.x} ${offset.y}) scale(${zoom})`}>
-          {model.edges.map(([a, b, style], i) => (
+          {model.edges.map(([a, b, style], i) => !model.points[a].error && !model.points[b].error && (
             <g key={i} data-edge={i}>
               <line
                 x1={model.points[a].x}
@@ -496,7 +664,7 @@ export function PlaneLab() {
                 y1={model.points[a].y}
                 x2={model.points[b].x}
                 y2={model.points[b].y}
-                stroke={style?.color ?? "#3148ac"}
+                stroke={firstLine && sameLine(firstLine, [a, b]) ? "#9333ea" : style?.color ?? "#3148ac"}
                 strokeWidth="2.5"
               />
               {style?.name && (
@@ -510,12 +678,12 @@ export function PlaneLab() {
               )}
             </g>
           ))}
-          {model.heights.map(([a, b, c, style, line], i) => {
+          {model.heights.map(([a, b, c, foot, line], i) => {
             const [A, B, C] = [a, b, c].map((j) => model.points[j]);
             const dx = C.x - B.x,
               dy = C.y - B.y,
               len = Math.hypot(dx, dy);
-            if (len < 0.01) return null;
+            if (len < 0.01 || model.points[foot].error) return null;
             const u = dx / len,
               v = dy / len,
               t = (A.x - B.x) * u + (A.y - B.y) * v,
@@ -530,12 +698,12 @@ export function PlaneLab() {
               <g
                 key={i}
                 pointerEvents="none"
-                stroke={line?.color ?? "#08998f"}
+                stroke={firstLine && sameLine(firstLine, [a, foot]) ? "#9333ea" : line?.color ?? "#08998f"}
                 fill="none"
               >
                 <line
                   data-height={i}
-                  pointerEvents={mode === "Kéo điểm" ? "stroke" : "none"}
+                  pointerEvents={mode === "Kéo điểm" || mode === "Điểm" ? "stroke" : "none"}
                   x1={A.x}
                   y1={A.y}
                   x2={x}
@@ -574,30 +742,24 @@ export function PlaneLab() {
                   d={`M${x + towardBase * r * u} ${y + towardBase * r * v}l${r * nx} ${r * ny}l${-towardBase * r * u} ${-towardBase * r * v}`}
                   strokeWidth="2"
                 />
-                <g
-                  data-foot={i}
-                  pointerEvents={mode === "Kéo điểm" ? "all" : "none"}
-                >
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r="9"
-                    fill="transparent"
-                    stroke="none"
-                  />
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r="4"
-                    fill={style?.color ?? "#08998f"}
-                  />
-                  <text x={x + 5} y={y + 20} fill="#08736e" stroke="none">
-                    {style?.name ?? (i ? "H" + (i + 1) : "H")}
-                  </text>
-                </g>
               </g>
             );
           })}
+          {model.points.map((p, index) => {
+            if (p.rule?.kind !== "intersection" || p.error) return null;
+            const { line, other } = p.rule;
+            const { parameters } = intersection(model.points, line, other);
+            return [line, other].map((pair, i) => {
+              const t = parameters?.[i];
+              if (t === undefined || (t >= 0 && t <= 1)) return null;
+              const endpoint = model.points[pair[t < 0 ? 0 : 1]];
+              return <line key={index + "-" + i} x1={endpoint.x} y1={endpoint.y}
+                x2={p.x} y2={p.y} stroke="#7456cf" strokeWidth="2"
+                strokeDasharray="6 5" pointerEvents="none" />;
+            });
+          })}
+          {failed && <circle cx={failed.position.x} cy={failed.position.y}
+            r="6" fill="#dc2626" pointerEvents="none" className="motion-safe:animate-pulse" />}
           {cursor &&
             selected.length > 0 &&
             (mode === "Tam giác" || mode === "Đoạn thẳng") && (
@@ -606,7 +768,7 @@ export function PlaneLab() {
                 pointerEvents="none"
                 points={[
                   ...selected.map((i) => model.points[i]),
-                  cursor.paper,
+                  segmentPosition(cursor.raw, cursor.index, shift),
                   ...(selected.length === 2 ? [model.points[selected[0]]] : []),
                 ]
                   .map((p) => p.x + "," + p.y)
@@ -617,16 +779,22 @@ export function PlaneLab() {
                 strokeDasharray="6 4"
               />
             )}
-          {model.points.map((p, i) => (
-            <g key={i} data-point={i}>
+          {model.points.map((p, i) => ({ p, i }))
+            .sort((a, b) => Number(!a.p.rule) - Number(!b.p.rule))
+            .map(({ p, i }) => (
+            <g key={i} data-point={i} pointerEvents={p.error && mode !== "Kéo điểm" ? "none" : undefined}>
               <circle cx={p.x} cy={p.y} r="13" fill="transparent" />
               <circle
                 cx={p.x}
                 cy={p.y}
-                r="5"
-                fill={selected.includes(i) ? "#9333ea" : (p.color ?? "#3067d7")}
+                r={p.rule?.kind === "foot" ? 4 : 5}
+                className={p.error ? "motion-safe:animate-pulse" : undefined}
+                fill={p.error ? "#dc2626" : selected.includes(i) ? "#9333ea" :
+                  p.color ?? (p.rule?.kind === "foot" ? "#08998f" : "#3067d7")}
               />
-              <text x={p.x + 7} y={p.y - 8} fill="#203575" fontSize="18">
+              <text x={p.x + 7} y={p.y + (p.rule?.kind === "foot" ? 20 : -8)}
+                fill={p.error ? "#b91c1c" : p.rule?.kind === "foot" ? "#08736e" : "#203575"}
+                fontSize={p.rule?.kind === "foot" ? "15" : "18"}>
                 {p.name ?? label(i)}
               </text>
             </g>
@@ -655,11 +823,43 @@ export function PlaneLab() {
       {menu && (
         <div
           role="group"
-          aria-label={palette ? "Bảng chọn màu" : "Chỉnh sửa " + objectType}
+          aria-label={lineMenu ? "Thêm điểm trên đường" : palette ? "Bảng chọn màu" : "Chỉnh sửa " + objectType}
           style={{ left: menu.x, top: menu.y }}
           className="absolute z-10 grid w-max rounded-lg border border-indigo-100 bg-white p-1 text-sm shadow-lg"
         >
-          {palette ? (
+          {lineMenu ? (
+            <div className="grid w-56 gap-1 p-1">
+              <form className="grid gap-1" onSubmit={(e) => {
+                e.preventDefault();
+                const t = Number(ratio.replace(",", ".")) / 100;
+                if (!Number.isFinite(t) || t <= 0 || t >= 1) {
+                  setRatioError("Nhập tỉ lệ lớn hơn 0% và nhỏ hơn 100%.");
+                  return;
+                }
+                const line = getLine(menu.kind, menu.index);
+                const [a, b] = line.map((i) => model.points[i]);
+                if (Math.hypot(b.x - a.x, b.y - a.y) < 0.001) {
+                  setRatioError("Đoạn thẳng quá ngắn để thêm điểm.");
+                  return;
+                }
+                addPoint(interpolate(a, b, t), { kind: "ratio", line, t });
+              }}>
+                <label htmlFor="plane-ratio">Tỉ lệ từ {model.points[getLine(menu.kind, menu.index)[0]].name} (%)</label>
+                <div className="flex gap-1">
+                  <input autoFocus id="plane-ratio" inputMode="decimal" value={ratio}
+                    onChange={(e) => { setRatio(e.target.value); setRatioError(""); }}
+                    className="min-w-0 flex-1 rounded border border-indigo-200 px-2 py-1" />
+                  <button type="submit" className={action}>Thêm điểm</button>
+                </div>
+                {ratioError && <span role="alert" className="text-xs text-red-700">{ratioError}</span>}
+              </form>
+              <button type="button" className={action} onClick={() => {
+                setFirstLine(getLine(menu.kind, menu.index));
+                setMenu(null);
+                section.current?.focus({ preventScroll: true });
+              }}>Chọn đường để lấy giao điểm</button>
+            </div>
+          ) : palette ? (
             <div className="grid grid-cols-4 gap-1 p-1">
               {[
                 "#3067d7",
@@ -704,19 +904,15 @@ export function PlaneLab() {
             </div>
           ) : (
             <>
-              <button
-                autoFocus
-                className={action}
-                onClick={() => {
-                  const name = window.prompt(
-                    "Tên mới của " + objectType,
-                    currentStyle?.name ?? defaultName,
-                  );
-                  if (name?.trim()) editObject({ name: name.trim() });
-                }}
-              >
-                Đổi tên
-              </button>
+              <form className="flex gap-1 p-1" onSubmit={(e) => {
+                e.preventDefault();
+                if (draft.trim() || menu.kind !== "point") editObject({ name: draft.trim() });
+              }}>
+                <input autoFocus aria-label={"Đổi tên " + objectType} placeholder="Đổi tên"
+                  value={draft} onChange={(e) => setDraft(e.target.value)}
+                  className="w-28 rounded border border-indigo-200 px-2 py-1" />
+                <button type="submit" className={action}>Lưu</button>
+              </form>
               <button className={action} onClick={() => setPalette(true)}>
                 Đổi màu
               </button>
@@ -730,17 +926,22 @@ export function PlaneLab() {
           )}
         </div>
       )}
-      <button
-        type="button"
-        aria-pressed={hintsEnabled}
-        onClick={() => setHintsEnabled((value) => !value)}
-        className={
-          button +
-          " absolute bottom-2 left-2 border border-indigo-100 bg-white shadow-sm"
-        }
-      >
-        {hintsEnabled ? "Tắt gợi ý" : "Bật gợi ý"}
-      </button>
+      <div className="pointer-events-none absolute bottom-2 left-2 right-28 flex items-end gap-2">
+        <button
+          type="button"
+          aria-pressed={hintsEnabled}
+          onClick={() => setHintsEnabled((value) => !value)}
+          className={button + " pointer-events-auto shrink-0 border border-indigo-100 bg-white shadow-sm"}
+        >
+          {hintsEnabled ? "Tắt gợi ý" : "Bật gợi ý"}
+        </button>
+        {(error || firstLine) && (
+          <p role="status" className={"rounded bg-white/95 px-2 py-1 text-xs font-semibold " +
+            (error ? "text-red-700" : "text-violet-800")}>
+            {error ?? "Chọn đường thứ hai để dựng giao điểm."}
+          </p>
+        )}
+      </div>
       {hintsEnabled &&
         cursor &&
         !menu &&

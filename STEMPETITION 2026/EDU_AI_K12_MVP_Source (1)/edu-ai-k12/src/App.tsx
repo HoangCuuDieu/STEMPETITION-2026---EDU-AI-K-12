@@ -294,7 +294,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   {plane?"Toán học 2D":"Toán học 3D"}
                 </button>
                 <div className="math-mode-flip absolute left-0 top-full z-20 min-w-full pt-1" data-open={mathMenu} inert={!mathMenu}>
-                  <button type="button" onClick={e=>{setLabDomain('math');setPlane(!plane);e.currentTarget.parentElement?.parentElement?.querySelector('button')?.focus();setMathMenu(false)}} className={"w-full whitespace-nowrap rounded-xl bg-gradient-to-r px-3 py-2 text-sm font-bold text-white shadow-md "+(plane?'from-violet-600 to-indigo-600':'from-indigo-600 to-sky-600')}>{plane?'◇ Toán học 3D':'△ Toán học 2D'}</button>
+                  <button type="button" onClick={e=>{setLabDomain('math');setPlane(!plane);e.currentTarget.parentElement?.parentElement?.querySelector('button')?.focus();setMathMenu(false)}} className={"inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r px-3 py-2 text-sm font-bold text-white shadow-md "+(plane?'from-violet-600 to-indigo-600':'from-indigo-600 to-sky-600')}>{plane ? <Box className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" /> : <span aria-hidden="true">△</span>}{plane ? "Toán học 3D" : "Toán học 2D"}</button>
                 </div>
                 </div>
 
