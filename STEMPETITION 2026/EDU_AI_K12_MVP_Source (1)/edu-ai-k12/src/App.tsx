@@ -8,6 +8,7 @@ import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import {
   Atom,
   Heart,
+  Lightbulb,
   BookOpen,
   Box,
   ClipboardCheck,
@@ -22,6 +23,7 @@ import { GradingView } from './components/grading/GradingView';
 import { KnowledgeBaseView } from './components/knowledge/KnowledgeBaseView';
 import { SpatialGeometryLab } from './components/math/SpatialGeometryLab';
 import { PhysicsLabView } from './components/physics/PhysicsLabView';
+import { CuriosityView } from './components/knowledge/CuriosityView';
 import { EncouragementView } from './components/progress/EncouragementView';
 import type { AppTab, InternalModelLink, LabDomain } from './types/assistant';
 
@@ -59,6 +61,13 @@ const NAV_TABS: {
     icon: BookOpen,
     activeClass: 'text-teal-700',
     underlineClass: 'bg-gradient-to-r from-teal-500 to-emerald-500',
+  },
+  {
+    id: 'curiosity',
+    label: 'Câu hỏi lý thú',
+    icon: Lightbulb,
+    activeClass: 'text-amber-800',
+    underlineClass: 'bg-gradient-to-r from-amber-500 to-orange-500',
   },
   {
     id: 'progress',
@@ -186,7 +195,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
           {/* Zone 2 (Desktop): Colorful Icon + Typographic Nav */}
           <nav
             aria-label="Điều hướng chính"
-            className="hidden lg:flex items-center gap-4 h-full"
+            className="hidden xl:flex items-center gap-4 h-full"
           >
             {NAV_TABS.map((tab) => {
               const active = activeTab === tab.id;
@@ -226,10 +235,10 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
           </div>
         </div>
 
-        {/* Mobile sub-navigation bar so all 5 tabs remain unclipped on narrow screens */}
+        {/* Mobile sub-navigation bar keeps the tabs scrollable on narrow screens */}
         <nav
           aria-label="Điều hướng di động"
-          className="lg:hidden border-t border-indigo-100/70 px-2.5 h-10 flex items-center justify-between gap-1 overflow-x-auto bg-white/80"
+          className="xl:hidden border-t border-indigo-100/70 px-2.5 h-10 flex items-center justify-between gap-1 overflow-x-auto bg-white/80"
         >
           {NAV_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -370,6 +379,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
           <KnowledgeBaseView onOpenModel={handleOpenModel} onAsk={item => { setLesson(item); setActiveTab('assistant'); }} />
         )}
 
+        {activeTab === 'curiosity' && <CuriosityView />}
         {activeTab === 'progress' && <EncouragementView />}
       </main>
     </div>

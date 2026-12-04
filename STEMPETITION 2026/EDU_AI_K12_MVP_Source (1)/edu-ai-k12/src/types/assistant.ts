@@ -5,6 +5,7 @@ export type AppTab =
   | 'lab'
   | 'grading'
   | 'knowledge'
+  | 'curiosity'
   | 'progress';
 
 export type LabDomain = 'math' | 'physics' | 'chemistry';

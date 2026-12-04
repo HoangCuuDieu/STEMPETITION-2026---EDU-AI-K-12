@@ -1,0 +1,16 @@
+[
+  {
+    "extension": "Chẳng hạn, khi đi bộ nhẹ, cơ thể không cần tăng lượng máu nhiều như khi chạy lên cầu thang. Sau khi dừng, nhịp tim thường giảm dần vì nhu cầu năng lượng giảm và cơ thể phục hồi. Nhịp tim còn chịu ảnh hưởng của nhiệt độ, cảm xúc, thể lực và sức khỏe; không nên chỉ dựa vào một con số để kết luận mình khỏe hay yếu.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 1,
+    "question": "Vì sao tim đập nhanh hơn khi chạy?",
+    "explanation": "Khi vận động, tế bào cơ phân giải chất dinh dưỡng để tạo ATP, dạng năng lượng trực tiếp cho sự co cơ. Nhu cầu ATP tăng làm cơ thể cần tăng cung cấp oxy và thải CO₂. Hệ thần kinh giao cảm điều chỉnh tim đập nhanh và co bóp mạnh hơn; đồng thời mạch máu ở cơ đang hoạt động giãn ra. Lượng máu tim bơm trong một phút bằng nhịp tim nhân với thể tích máu bơm mỗi nhịp."
+  },
+  {
+    "extension": "Ở thú có bộ lông dày, lông dựng lên giữ một lớp không khí cách nhiệt gần da, hoặc làm con vật trông to hơn khi gặp mối đe dọa. Con người có ít lông cơ thể nên tác dụng cách nhiệt nhỏ. Nổi da gà khi nghe một bản nhạc xúc động cũng là một ví dụ cho thấy hoạt động của hệ thần kinh có thể kết nối cảm xúc với các phản ứng sinh lý.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 2,
+    "question": "Vì sao chúng ta nổi da gà khi lạnh hoặc xúc động?",
+    "explanation": "Mỗi sợi lông có một cơ trơn rất nhỏ gắn với nang lông, gọi là cơ dựng lông. Khi cơ thể nhận tín hiệu lạnh hoặc cảm xúc mạnh, hệ thần kinh giao cảm kích thích cơ này co lại. Nang lông bị kéo khiến vùng da xung quanh nhô lên thành những nốt nhỏ. Đây là phản ứng tự động, không cần chúng ta chủ động điều khiển."
+  }
+]
