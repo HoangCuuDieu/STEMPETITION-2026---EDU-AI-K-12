@@ -69,7 +69,7 @@ function rebaseDrag(drag: PointDrag, shift: boolean) {
   drag.axis = undefined;
   drag.snap = undefined;
 }
-function movePointDrag(drag: PointDrag, pointer: Position, shift: boolean, scale: number, guides: Position[][]) {
+function movePointDrag(drag: PointDrag, pointer: Position, shift: boolean, scale: number, guides: Position[][], neighbors: Position[]) {
   rebaseDrag(drag, shift);
   drag.pointer = pointer;
   const delta = subtract(pointer, drag.pointerAnchor);
@@ -83,12 +83,16 @@ function movePointDrag(drag: PointDrag, pointer: Position, shift: boolean, scale
   if (snap === undefined || Math.abs(target[axis] - snap) * scale > 9) {
     snap = undefined;
     let nearest = 5;
+    const candidates = neighbors.map((point) => point[axis]);
     for (const [a, b] of guides) {
       const length = Math.abs(a[fixed] - b[fixed]);
       if (length * scale < 2 || Math.abs(a[axis] - b[axis]) > length * 1e-6) continue;
-      const distance = Math.abs(target[axis] - a[axis]) * scale;
+      candidates.push(a[axis]);
+    }
+    for (const coordinate of candidates) {
+      const distance = Math.abs(target[axis] - coordinate) * scale;
       if (distance <= nearest) {
-        snap = a[axis];
+        snap = coordinate;
         nearest = distance;
       }
     }
@@ -110,29 +114,39 @@ function intersection(points: Point[], line: Line, other: Line) {
     return { error: "Giao điểm vượt quá giới hạn kéo dài." };
   return { position: interpolate(a, b, t), parameters: [t, w] };
 }
+function dependencies(rule: Rule): number[] {
+  if (rule.kind === "foot") return [rule.vertex, ...rule.line];
+  return rule.kind === "intersection" ? [...rule.line, ...rule.other] : rule.line;
+}
+function dependsOn(points: Point[], index: number, target: number): boolean {
+  const rule = points[index].rule;
+  return index === target || !!rule && dependencies(rule).some((i) => dependsOn(points, i, target));
+}
 function resolve(points: Point[]) {
   const resolved: Point[] = [];
-  for (const p of points) {
+  function get(index: number): Point {
+    if (resolved[index]) return resolved[index];
+    const p = points[index];
     const rule = p.rule;
-    if (!rule) { resolved.push(p); continue; }
+    if (!rule) return resolved[index] = p;
     if (rule.kind === "intersection") {
+      dependencies(rule).forEach(get);
       const result = intersection(resolved, rule.line, rule.other);
-      resolved.push({ ...p, ...result.position, error: result.error });
-      continue;
+      return resolved[index] = { ...p, ...result.position, error: result.error };
     }
-    const [a, b] = rule.line.map((i) => resolved[i]);
+    const [a, b] = rule.line.map(get);
     const vector = subtract(b, a);
     let error = a.error ?? b.error;
     let t = rule.kind === "ratio" ? rule.t : 0;
     if (rule.kind === "foot") {
-      const vertex = resolved[rule.vertex];
+      const vertex = get(rule.vertex);
       const delta = subtract(vertex, a), squared = vector.x ** 2 + vector.y ** 2;
       error ??= vertex.error ?? (squared < 1e-6 ? "Đáy đường cao quá ngắn." : undefined);
       if (!error) t = (delta.x * vector.x + delta.y * vector.y) / squared;
     }
-    resolved.push({ ...p, ...(error ? undefined : interpolate(a, b, t)), error });
+    return resolved[index] = { ...p, ...(error ? undefined : interpolate(a, b, t)), error };
   }
-  return resolved;
+  return points.map((_, index) => get(index));
 }
 function sameLine([a, b]: Line, [c, d]: Line) {
   return (a === c && b === d) || (a === d && b === c);
@@ -146,20 +160,24 @@ function removeObject(model: Model, kind: Target, index: number): Model {
     const [a, b] = model.edges[index];
     deletedLine = [a, b];
   }
-  model.points.forEach(({ rule }, i) => {
-    if (!rule) return;
-    const lines = rule.kind === "intersection" ? [rule.line, rule.other] : [rule.line];
-    if ((rule.kind === "foot" && removed.has(rule.vertex)) ||
-        lines.some((line) => line.some((p) => removed.has(p)) ||
-          (rule.kind !== "foot" && deletedLine && sameLine(deletedLine, line)))) removed.add(i);
-  });
+  let previousSize: number;
+  do {
+    previousSize = removed.size;
+    model.points.forEach(({ rule }, i) => {
+      if (!rule) return;
+      const lines = rule.kind === "intersection" ? [rule.line, rule.other] : [rule.line];
+      if ((rule.kind === "foot" && removed.has(rule.vertex)) ||
+          lines.some((line) => line.some((p) => removed.has(p)) ||
+            (rule.kind !== "foot" && deletedLine && sameLine(deletedLine, line)))) removed.add(i);
+    });
+  } while (previousSize !== removed.size);
   const indexes = new Map<number, number>();
   const remap = (i: number) => indexes.get(i)!;
   const line = ([a, b]: Line): Line => [remap(a), remap(b)];
   const points: Point[] = [];
+  model.points.forEach((_, i) => { if (!removed.has(i)) indexes.set(i, indexes.size); });
   model.points.forEach((p, i) => {
     if (removed.has(i)) return;
-    indexes.set(i, points.length);
     const rule = p.rule;
     if (!rule) points.push(p);
     else if (rule.kind === "intersection")
@@ -258,6 +276,12 @@ export function PlaneLab() {
   useEffect(() => {
     function handleShift(event: KeyboardEvent) {
       if (event.key !== "Shift") return;
+      const active = document.activeElement;
+      if (drag.current && active instanceof HTMLElement &&
+          section.current?.contains(active) && active.tagName === "BUTTON") {
+        event.preventDefault();
+        active.blur();
+      }
       setShift(event.shiftKey);
       const point = drag.current?.point;
       if (point) rebaseDrag(point, event.shiftKey);
@@ -304,7 +328,8 @@ export function PlaneLab() {
   const section = useRef<HTMLElement>(null);
   function segmentPosition(raw: Position, index: number, shift: boolean) {
     const target = model.points[index];
-    const origin = mode === "Đoạn thẳng" ? model.points[selected[0]] : undefined;
+    const origin = mode === "Đoạn thẳng" || mode === "Tam giác"
+      ? model.points[selected[selected.length - 1]] : undefined;
     if (!shift || !origin) return target ?? raw;
     const locked = lockAxis(origin, target ?? raw);
     return target && locked.x === target.x && locked.y === target.y ? target : locked;
@@ -342,6 +367,29 @@ export function PlaneLab() {
     if (height) return { kind: "height" as const, index: Number(height.getAttribute("data-height")) };
     if (edge) return { kind: "edge" as const, index: Number(edge.getAttribute("data-edge")) };
     return null;
+  }
+  function existingLines(): Line[] {
+    return [
+      ...model.edges.map(([a, b]): Line => [a, b]),
+      ...model.heights.map(([a, , , foot]): Line => [a, foot]),
+    ];
+  }
+  function closestLine(point: Position, lines: Line[], scale: number, previous?: Line) {
+    let closest: { position: Position; t: number; line: Line } | undefined;
+    let shortest = 5;
+    for (const pair of lines) {
+      const line = orderedLine(pair);
+      const [a, b] = line.map((i) => model.points[i]);
+      const snap = project(a, b, point);
+      if (!snap) continue;
+      const distance = Math.hypot(snap.position.x - point.x, snap.position.y - point.y) * scale;
+      if (previous && sameLine(previous, line) && distance <= 9) return { ...snap, line };
+      if (distance <= shortest) {
+        closest = { ...snap, line };
+        shortest = distance;
+      }
+    }
+    return closest;
   }
   function snapToLine(raw: Position, target: NonNullable<ReturnType<typeof lineFrom>>) {
     const line = orderedLine(getLine(target.kind, target.index));
@@ -393,7 +441,9 @@ export function PlaneLab() {
     index: number;
     before: Model;
     point?: PointDrag;
-    guides: Position[][];
+    guides: Line[];
+    neighbors: number[];
+    attachment?: Extract<Rule, { kind: "ratio" }>;
     moved: boolean;
   } | null>(null);
 
@@ -408,6 +458,10 @@ export function PlaneLab() {
   function down(e: PointerEvent<SVGSVGElement>) {
     if (!e.isPrimary || e.button !== 0) return;
     e.preventDefault();
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.tagName === "BUTTON" && section.current?.contains(active)) {
+      active.blur();
+    }
     track(e);
     if (menu?.point !== undefined) {
       setMenu(null);
@@ -474,15 +528,15 @@ export function PlaneLab() {
                   ? Number(edgeNode.getAttribute("data-edge"))
                   : index,
         before: model,
-        point: mode === "Kéo điểm" && index >= 0 && !model.points[index].rule
+        point: mode === "Kéo điểm" && index >= 0 &&
+          (!model.points[index].rule || model.points[index].rule?.kind === "ratio")
           ? { anchor: model.points[index], position: model.points[index],
               pointerAnchor: raw, pointer: raw, shift: e.shiftKey }
           : undefined,
-        guides: [
-          ...model.edges.map(([a, b]) => [a, b]),
-          ...model.heights.map(([a, , , foot]) => [a, foot]),
-        ].filter((line) => !line.includes(index) && line.every((i) => !model.points[i].error))
-          .map((line) => line.map((i) => model.points[i])),
+        guides: existingLines().filter((line) => line.every((i) =>
+          !model.points[i].error && !dependsOn(model.points, i, index))),
+        neighbors: existingLines().flatMap(([a, b]) => a === index ? [b] : b === index ? [a] : [])
+          .filter((i) => !model.points[i].error && !dependsOn(model.points, i, index)),
         moved: false,
       };
       setHoldingObject(mode === "Kéo điểm");
@@ -493,8 +547,8 @@ export function PlaneLab() {
       ? snapToLine(raw, lineTarget) : null;
     if (snap && (snap.t === 0 || snap.t === 1)) index = snap.line[snap.t];
     const position = snap?.position ?? segmentPosition(raw, index, e.shiftKey);
-    const origin = model.points[selected[0]];
-    if (mode === "Đoạn thẳng" && origin) {
+    const origin = model.points[selected[selected.length - 1]];
+    if ((mode === "Đoạn thẳng" || (mode === "Tam giác" && e.shiftKey)) && origin) {
       if (Math.hypot(position.x - origin.x, position.y - origin.y) < 0.001) {
         setNotice("Chọn điểm thứ hai khác điểm đầu.");
         return;
@@ -596,7 +650,7 @@ export function PlaneLab() {
     if (!menu && mode !== "Kéo giấy") track(e);
     if (!d || d.pointer !== e.pointerId) return;
     if (
-      (d.index >= 0 && (d.kind !== "point" || d.before.points[d.index].rule)) ||
+      (d.index >= 0 && !d.point) ||
       (!d.moved &&
         Math.hypot(e.clientX - d.screen.x, e.clientY - d.screen.y) < 4)
     )
@@ -610,12 +664,36 @@ export function PlaneLab() {
       const matrix = e.currentTarget.getScreenCTM()!;
       const scale = Math.hypot(matrix.a, matrix.b) * zoom;
       const pointer = { x: (pos.x - offset.x) / zoom, y: (pos.y - offset.y) / zoom };
-      const position = movePointDrag(d.point, pointer, e.shiftKey, scale, d.guides);
+      const rule = d.before.points[d.index].rule;
+      const guides = d.guides.map((line) => line.map((i) => model.points[i]));
+      const neighbors = d.neighbors.map((i) => model.points[i]);
+      let position: Position;
+      let updatedRule = rule;
+      if (rule?.kind === "ratio") {
+        rebaseDrag(d.point, e.shiftKey);
+        d.point.pointer = pointer;
+        if (!e.shiftKey) return;
+        const delta = subtract(pointer, d.point.pointerAnchor);
+        const target = { x: d.point.anchor.x + delta.x, y: d.point.anchor.y + delta.y };
+        const snap = project(model.points[rule.line[0]], model.points[rule.line[1]], target);
+        if (!snap) return;
+        position = snap.position;
+        d.point.position = position;
+        updatedRule = { ...rule, t: snap.t };
+      } else {
+        position = movePointDrag(d.point, pointer, e.shiftKey, scale, guides, neighbors);
+        const snap = e.shiftKey ? undefined : closestLine(position, d.guides, scale, d.attachment?.line);
+        d.attachment = snap ? { kind: "ratio", line: snap.line, t: snap.t } : undefined;
+        if (snap) {
+          position = snap.position;
+          d.point.position = position;
+        }
+      }
       d.moved = true;
       setModel((previous) => ({
         ...previous,
         points: resolve(previous.points.map((p, i) =>
-          i === d.index ? { ...p, ...position } : p,
+          i === d.index ? { ...p, ...position, rule: updatedRule } : p,
         )),
       }));
     }
@@ -623,10 +701,20 @@ export function PlaneLab() {
   function end(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
     if (!d || d.pointer !== e.pointerId) return;
-    if (!d.moved && d.index >= 0 && e.type === "pointerup") {
+    const click = Math.hypot(e.clientX - d.screen.x, e.clientY - d.screen.y) < 4;
+    if (!d.moved && click && d.index >= 0 && e.type === "pointerup") {
       openMenu(d.kind, d.index, e);
     }
-    if (d.moved) checkpoint(d.before);
+    if (d.moved) {
+      checkpoint(d.before);
+      const attachment = d.attachment;
+      if (attachment && e.type === "pointerup") {
+        setModel((previous) => ({
+          ...previous,
+          points: previous.points.map((p, i) => i === d.index ? { ...p, rule: attachment } : p),
+        }));
+      }
+    }
     setHoldingObject(false);
     drag.current = null;
   }
@@ -662,8 +750,10 @@ export function PlaneLab() {
         : model.heights[menu.index]?.[4]
     : undefined;
   const lineMenu = menu?.point !== undefined;
-  const ratioPoint = lineMenu ? model.points[menu.point!] : undefined;
+  const ratioIndex = menu?.point ?? (menu?.kind === "point" ? menu.index : undefined);
+  const ratioPoint = ratioIndex === undefined ? undefined : model.points[ratioIndex];
   const ratioRule = ratioPoint?.rule?.kind === "ratio" ? ratioPoint.rule : undefined;
+  const ratioLine = ratioRule ? orderedLine(ratioRule.line) : undefined;
   const field = "w-full rounded-md border border-indigo-200 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-violet-400";
   const submit = "w-full rounded-md bg-violet-100 px-2 py-1.5 text-center font-semibold text-violet-800 hover:bg-violet-200";
   const error = failed?.error ?? model.points.find((p) => p.rule?.kind === "intersection" && p.error)?.error;
@@ -696,7 +786,10 @@ export function PlaneLab() {
       aria-label="Bảng vẽ Toán học 2D"
       className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm"
     >
-      <div className="flex flex-wrap items-center gap-1 border-b border-indigo-100 p-2">
+      <div className="flex select-none flex-wrap items-center gap-1 border-b border-indigo-100 p-2"
+        onMouseDown={(event) => {
+          if (event.button === 0 && (event.target as Element).closest("button")) event.preventDefault();
+        }}>
         {modes.map(({ name, icon: Icon }) => (
           <button
             key={name}
@@ -953,7 +1046,7 @@ export function PlaneLab() {
           style={{ left: menu.x, top: menu.y }}
           className="absolute z-10 grid w-max rounded-lg border border-indigo-100 bg-white p-1 text-sm shadow-lg"
         >
-          {ratioRule && panel === "ratio" ? (
+          {ratioRule && ratioLine && panel === "ratio" ? (
             <form className="grid w-44 gap-2 p-2" onSubmit={(e) => {
               e.preventDefault();
               const parts = ratio.trim().replace(/,/g, ".").split(":");
@@ -965,17 +1058,19 @@ export function PlaneLab() {
                 return;
               }
               const t = numerator / denominator;
-              if (t !== ratioRule.t) {
+              const storedRatio = ratioLine[0] === ratioRule.line[0] ? t : 1 - t;
+              if (storedRatio !== ratioRule.t) {
+                if (!lineMenu) checkpoint(model);
                 setModel({ ...model, points: model.points.map((p, i) =>
-                  i === menu.point ? { ...p, rule: { ...ratioRule, t } } : p) });
+                  i === ratioIndex ? { ...p, rule: { ...ratioRule, t: storedRatio } } : p) });
               }
               setMenu(null);
             }}>
-              <label htmlFor="plane-ratio">Tỉ lệ {pointName(ratioRule.line[0])}:{pointName(ratioRule.line[1])}</label>
+              <label htmlFor="plane-ratio">Tỉ lệ {pointName(ratioLine[0])}:{pointName(ratioLine[1])}</label>
               <input autoFocus id="plane-ratio" value={ratio} onFocus={(e) => e.target.select()}
                 onChange={(e) => { setRatio(e.target.value); setRatioError(""); }} className={field} />
               {ratioError && <span role="alert" className="text-xs text-red-700">{ratioError}</span>}
-              <button type="submit" className={submit}>Thêm điểm</button>
+              <button type="submit" className={submit}>{lineMenu ? "Thêm điểm" : "Lưu"}</button>
             </form>
           ) : lineMenu ? (
             <>
@@ -1046,6 +1141,13 @@ export function PlaneLab() {
               <button type="button" className={action} onClick={() => setPanel("palette")}>
                 Đổi màu
               </button>
+              {ratioRule && ratioLine && (
+                <button type="button" className={action + " text-slate-950"} onClick={() => {
+                  const t = ratioLine[0] === ratioRule.line[0] ? ratioRule.t : 1 - ratioRule.t;
+                  setRatio(t === 0.5 ? "1:2" : String(t) + ":1");
+                  setPanel("ratio");
+                }}>Chọn tỉ lệ</button>
+              )}
               <button
                 className={action + " text-red-700"}
                 onClick={() => editObject(null)}
