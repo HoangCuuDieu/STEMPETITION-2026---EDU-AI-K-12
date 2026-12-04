@@ -272,6 +272,7 @@ export function PlaneLab() {
       document.removeEventListener("keydown", cancel);
     };
   }, [menu, firstLine]);
+  const preview = useRef<PointDrag | null>(null);
   const [shift, setShift] = useState(false);
   useEffect(() => {
     function handleShift(event: KeyboardEvent) {
@@ -283,11 +284,13 @@ export function PlaneLab() {
         active.blur();
       }
       setShift(event.shiftKey);
+      if (preview.current) rebaseDrag(preview.current, event.shiftKey);
       const point = drag.current?.point;
       if (point) rebaseDrag(point, event.shiftKey);
     }
     function resetShift() {
       setShift(false);
+      if (preview.current) rebaseDrag(preview.current, false);
       const point = drag.current?.point;
       if (point) rebaseDrag(point, false);
     }
@@ -302,6 +305,7 @@ export function PlaneLab() {
   }, []);
   const [cursor, setCursor] = useState<{
     raw: Position;
+    triangle?: Position;
     index: number;
     line: ReturnType<typeof lineFrom>;
     x: number;
@@ -309,14 +313,33 @@ export function PlaneLab() {
     right: number;
     bottom: number;
   } | null>(null);
+  function trianglePosition(raw: Position, target: Point | undefined, shift: boolean, scale: number) {
+    if (mode !== "Tam giác" || selected.length === 0) {
+      preview.current = null;
+      return undefined;
+    }
+    const state = preview.current ??= { anchor: raw, position: target ?? raw, pointer: raw, pointerAnchor: raw, shift };
+    const neighbors = selected.map((i) => model.points[i]);
+    const guides = existingLines().map((line) => line.map((i) => model.points[i]));
+    const result = movePointDrag(state, raw, shift, scale, guides, neighbors);
+    if (shift) return result;
+    if (target && Math.hypot(result.x - target.x, result.y - target.y) * scale <= 10) {
+      state.position = target;
+    }
+    return state.position;
+  }
   function track(e: PointerEvent<SVGSVGElement>) {
     const box = section.current!.getBoundingClientRect(),
       p = local(e);
     const target = (e.target as Element).closest("[data-point]");
     const index = target ? Number(target.getAttribute("data-point")) : -1;
+    const raw = { x: (p.x - offset.x) / zoom, y: (p.y - offset.y) / zoom };
+    const matrix = e.currentTarget.getScreenCTM()!;
+    const triangle = trianglePosition(raw, model.points[index], e.shiftKey, Math.hypot(matrix.a, matrix.b) * zoom);
     setShift(e.shiftKey);
     setCursor({
-      raw: { x: (p.x - offset.x) / zoom, y: (p.y - offset.y) / zoom },
+      raw,
+      triangle,
       index,
       line: lineFrom(e.target as Element),
       x: e.clientX - box.left,
@@ -328,7 +351,7 @@ export function PlaneLab() {
   const section = useRef<HTMLElement>(null);
   function segmentPosition(raw: Position, index: number, shift: boolean) {
     const target = model.points[index];
-    const origin = mode === "Đoạn thẳng" || mode === "Tam giác"
+    const origin = mode === "Đoạn thẳng"
       ? model.points[selected[selected.length - 1]] : undefined;
     if (!shift || !origin) return target ?? raw;
     const locked = lockAxis(origin, target ?? raw);
@@ -546,14 +569,16 @@ export function PlaneLab() {
     const snap = mode === "Đoạn thẳng" && index < 0 && lineTarget && (!e.shiftKey || selected.length === 0)
       ? snapToLine(raw, lineTarget) : null;
     if (snap && (snap.t === 0 || snap.t === 1)) index = snap.line[snap.t];
-    const position = snap?.position ?? segmentPosition(raw, index, e.shiftKey);
+    const position = snap?.position ?? (mode === "Tam giác" ? preview.current?.position : undefined) ??
+      segmentPosition(raw, index, e.shiftKey);
     const origin = model.points[selected[selected.length - 1]];
-    if ((mode === "Đoạn thẳng" || (mode === "Tam giác" && e.shiftKey)) && origin) {
+    if ((mode === "Đoạn thẳng" || mode === "Tam giác") && origin) {
       if (Math.hypot(position.x - origin.x, position.y - origin.y) < 0.001) {
         setNotice("Chọn điểm thứ hai khác điểm đầu.");
         return;
       }
-      if (!snap && index >= 0 && position !== model.points[index]) index = -1;
+      if (!snap && index >= 0 && Math.hypot(position.x - model.points[index].x,
+        position.y - model.points[index].y) > 1e-6) index = -1;
     }
     let working = model;
     const base =
@@ -595,6 +620,7 @@ export function PlaneLab() {
         checkpoint(model);
         setModel(working);
       }
+      if (mode === "Tam giác") preview.current = null;
       setSelected(picks);
       return;
     }
@@ -625,6 +651,7 @@ export function PlaneLab() {
 
       return;
     }
+    preview.current = null;
     setSelected([]);
     const edges: [number, number][] =
       mode === "Tam giác"
@@ -727,6 +754,7 @@ export function PlaneLab() {
     (back ? setFuture : setPast)((list) => [...list, model]);
     (back ? setPast : setFuture)(source.slice(0, -1));
     setModel(next);
+    preview.current = null;
     setSelected([]);
     setNotice("");
   }
@@ -801,6 +829,7 @@ export function PlaneLab() {
             onClick={() => {
               setMenu(null);
               clearIntersection();
+              preview.current = null;
               setMode(name);
               setSelected([]);
               setNotice("");
@@ -838,7 +867,7 @@ export function PlaneLab() {
           height: "clamp(320px,57vh,640px)",
           cursor: mode === "Kéo giấy" ? "grab" : "crosshair",
         }}
-        onPointerLeave={() => setCursor(null)}
+        onPointerLeave={() => { setCursor(null); preview.current = null; }}
         onPointerEnter={track}
         onPointerDown={down}
         onPointerMove={move}
@@ -987,7 +1016,7 @@ export function PlaneLab() {
                   ...selected.map((i) => model.points[i]),
                   (mode === "Đoạn thẳng" && !shift && cursor.index < 0 && cursor.line
                     ? snapToLine(cursor.raw, cursor.line)?.position : undefined) ??
-                    segmentPosition(cursor.raw, cursor.index, shift),
+                    cursor.triangle ?? segmentPosition(cursor.raw, cursor.index, shift),
                   ...(selected.length === 2 ? [model.points[selected[0]]] : []),
                 ]
                   .map((p) => p.x + "," + p.y)
@@ -1147,6 +1176,14 @@ export function PlaneLab() {
                   setRatio(t === 0.5 ? "1:2" : String(t) + ":1");
                   setPanel("ratio");
                 }}>Chọn tỉ lệ</button>
+              )}
+              {(ratioPoint?.rule?.kind === "ratio" || ratioPoint?.rule?.kind === "intersection") && (
+                <button type="button" className={action} onClick={() => {
+                  checkpoint(model);
+                  setModel({ ...model, points: model.points.map((point, index) =>
+                    index === ratioIndex ? { ...point, rule: undefined, error: undefined } : point) });
+                  setMenu(null);
+                }}>Tách điểm</button>
               )}
               <button
                 className={action + " text-red-700"}
