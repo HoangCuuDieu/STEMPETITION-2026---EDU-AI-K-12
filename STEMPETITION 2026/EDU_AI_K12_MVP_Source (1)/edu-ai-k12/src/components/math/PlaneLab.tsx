@@ -51,6 +51,51 @@ function lockAxis(origin: Position, target: Position) {
     ? { x: target.x, y: origin.y }
     : { x: origin.x, y: target.y };
 }
+type DragAxis = "x" | "y";
+type PointDrag = {
+  anchor: Position;
+  pointerAnchor: Position;
+  pointer: Position;
+  position: Position;
+  shift: boolean;
+  axis?: DragAxis;
+  snap?: number;
+};
+function rebaseDrag(drag: PointDrag, shift: boolean) {
+  if (drag.shift === shift) return;
+  drag.shift = shift;
+  drag.anchor = drag.position;
+  drag.pointerAnchor = drag.pointer;
+  drag.axis = undefined;
+  drag.snap = undefined;
+}
+function movePointDrag(drag: PointDrag, pointer: Position, shift: boolean, scale: number, guides: Position[][]) {
+  rebaseDrag(drag, shift);
+  drag.pointer = pointer;
+  const delta = subtract(pointer, drag.pointerAnchor);
+  const target = { x: drag.anchor.x + delta.x, y: drag.anchor.y + delta.y };
+  if (!shift) return drag.position = target;
+  if (!drag.axis && Math.hypot(delta.x, delta.y) * scale < 2) return drag.position;
+  const axis = drag.axis ?? (Math.abs(delta.x) >= Math.abs(delta.y) ? "x" : "y");
+  drag.axis = axis;
+  const fixed = axis === "x" ? "y" : "x";
+  let snap = drag.snap;
+  if (snap === undefined || Math.abs(target[axis] - snap) * scale > 9) {
+    snap = undefined;
+    let nearest = 5;
+    for (const [a, b] of guides) {
+      const length = Math.abs(a[fixed] - b[fixed]);
+      if (length * scale < 2 || Math.abs(a[axis] - b[axis]) > length * 1e-6) continue;
+      const distance = Math.abs(target[axis] - a[axis]) * scale;
+      if (distance <= nearest) {
+        snap = a[axis];
+        nearest = distance;
+      }
+    }
+  }
+  drag.snap = snap;
+  return drag.position = { ...drag.anchor, [axis]: snap ?? target[axis] };
+}
 function intersection(points: Point[], line: Line, other: Line) {
   const [a, b, c, d] = [...line, ...other].map((i) => points[i]);
   const u = subtract(b, a), v = subtract(d, c), delta = subtract(c, a);
@@ -212,10 +257,15 @@ export function PlaneLab() {
   const [shift, setShift] = useState(false);
   useEffect(() => {
     function handleShift(event: KeyboardEvent) {
-      if (event.key === "Shift") setShift(event.shiftKey);
+      if (event.key !== "Shift") return;
+      setShift(event.shiftKey);
+      const point = drag.current?.point;
+      if (point) rebaseDrag(point, event.shiftKey);
     }
     function resetShift() {
       setShift(false);
+      const point = drag.current?.point;
+      if (point) rebaseDrag(point, false);
     }
     window.addEventListener("keydown", handleShift);
     window.addEventListener("keyup", handleShift);
@@ -342,6 +392,8 @@ export function PlaneLab() {
     offset: Point;
     index: number;
     before: Model;
+    point?: PointDrag;
+    guides: Position[][];
     moved: boolean;
   } | null>(null);
 
@@ -422,6 +474,15 @@ export function PlaneLab() {
                   ? Number(edgeNode.getAttribute("data-edge"))
                   : index,
         before: model,
+        point: mode === "Kéo điểm" && index >= 0 && !model.points[index].rule
+          ? { anchor: model.points[index], position: model.points[index],
+              pointerAnchor: raw, pointer: raw, shift: e.shiftKey }
+          : undefined,
+        guides: [
+          ...model.edges.map(([a, b]) => [a, b]),
+          ...model.heights.map(([a, , , foot]) => [a, foot]),
+        ].filter((line) => !line.includes(index) && line.every((i) => !model.points[i].error))
+          .map((line) => line.map((i) => model.points[i])),
         moved: false,
       };
       setHoldingObject(mode === "Kéo điểm");
@@ -545,9 +606,11 @@ export function PlaneLab() {
       dy = pos.y - d.start.y;
     if (d.index < 0) setOffset({ x: d.offset.x + dx, y: d.offset.y + dy });
     else {
-      const point = d.before.points[d.index];
-      const target = { x: point.x + dx / zoom, y: point.y + dy / zoom };
-      const position = e.shiftKey ? lockAxis(point, target) : target;
+      if (!d.point) return;
+      const matrix = e.currentTarget.getScreenCTM()!;
+      const scale = Math.hypot(matrix.a, matrix.b) * zoom;
+      const pointer = { x: (pos.x - offset.x) / zoom, y: (pos.y - offset.y) / zoom };
+      const position = movePointDrag(d.point, pointer, e.shiftKey, scale, d.guides);
       d.moved = true;
       setModel((previous) => ({
         ...previous,
