@@ -234,9 +234,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     title: "Ảnh qua thấu kính hội tụ mỏng",
     keywords: ["thấu kính hội tụ"],
     summary: "Thấu kính hội tụ có thể gom các tia sáng từ một điểm của vật về một điểm ảnh. Với vật thật ngoài tiêu cự, ta hứng được ảnh thật trên màn; khi vật ở trong tiêu cự, các tia ló phân kì và mắt thấy ảnh ảo ở phía vật.",
-    formulasLatex: ["1/f=1/d+1/d'"],
-    methodHint: "Xác định quang tâm O, trục chính và hai tiêu điểm của thấu kính. Từ đỉnh vật vẽ một tia song song trục chính, sau kính tia này đi qua tiêu điểm ảnh. Tia qua O tiếp tục theo hướng cũ trong mô hình kính mỏng.\nGiao điểm các tia ló xác định đỉnh ảnh thật. Nếu chỉ các đường kéo dài về phía vật gặp nhau, ta thu được ảnh ảo. Kiểm tra ảnh nằm phía nào và hướng nào so với vật.\nĐể tính khoảng cách theo quy ước đang dùng, lấy f dương cho kính hội tụ và d dương cho vật thật. Từ 1/d′ = 1/f − 1/d tìm d′. Giá trị d′ dương ứng với ảnh thật.",
-    stepScaffold: "Một thấu kính hội tụ có tiêu cự f = 10 cm. Đặt vật cao 2 cm vuông góc trục chính, cách kính d = 30 cm. Tìm nơi đặt màn để hứng ảnh rõ.\nTa có 1/d′ = 1/10 − 1/30 = 2/30 = 1/15 (cm⁻¹), nên d′ = 15 cm. Đặt màn phía đối diện vật, cách kính 15 cm.\nĐộ phóng đại có dấu là −d′/d = −15/30 = −0,5. Ảnh thật ngược chiều với vật và cao bằng nửa vật, tức 1 cm.",
+    formulasLatex: [],
+    methodHint: "Vẽ trục chính, quang tâm O và hai tiêu điểm. Dùng cùng một tỉ lệ cho mọi khoảng cách trên hình. Từ đỉnh vật, vẽ tia song song trục chính rồi đi qua tiêu điểm ảnh, và tia qua O truyền thẳng.\\nGiao điểm hai tia ló cho ảnh thật. Nếu hai tia ló phân kì, kéo dài chúng ngược về phía vật để tìm ảnh ảo. Từ đỉnh ảnh hạ vuông góc xuống trục chính.\\nĐọc vị trí và chiều cao ảnh trên sơ đồ rồi đổi lại theo tỉ lệ đã chọn.",
+    stepScaffold: "Thấu kính hội tụ có tiêu cự 10 cm. Đặt vật cao 2 cm cách kính 30 cm. Chọn 1 ô ứng với 2 cm. Trên hình, tiêu điểm cách O 5 ô, vật cách O 15 ô và cao 1 ô.\\nVẽ hai tia từ đỉnh vật. Chúng gặp nhau ở phía bên kia kính, cách O khoảng 7,5 ô và thấp hơn trục chính 0,5 ô.\\nSuy ra đặt màn cách kính khoảng 15 cm về phía đối diện vật. Ảnh thật, ngược chiều và cao khoảng 1 cm.",
     linkedModel: {
       domain: 'physics',
       id: 'phys-49',

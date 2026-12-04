@@ -1257,14 +1257,14 @@ export function PlaneLab() {
             const active = mode === name || children.includes(mode);
             const expanded = children.length > 0 && toolMenu === name;
             return (
-              <div key={name} className="relative flex"
+              <div key={name} className={"relative flex" + (name === "Điểm" ? " min-w-32" : "")}
                 onMouseEnter={() => { if (children.length) setToolMenu(name); }}
                 onMouseLeave={() => setToolMenu((current) => current === name ? null : current)}
                 onBlur={(event) => {
                   if (!event.currentTarget.contains(event.relatedTarget)) setToolMenu(null);
                 }}>
                 <button type="button" aria-pressed={active} aria-expanded={children.length ? expanded : undefined}
-                  className={button + (active ? " bg-violet-100 text-violet-800" : "")}
+                  className={button + " w-full" + (active ? " bg-violet-100 text-violet-800" : "")}
                   onKeyDown={(e) => { if (e.key === "ArrowDown" && children.length) { e.preventDefault(); setToolMenu(name); } }}
                   onClick={() => { chooseMode(name); if (children.length) setToolMenu(name); }}>
                   <Icon size={17} />
@@ -1282,7 +1282,7 @@ export function PlaneLab() {
                         <div className="rounded-lg border border-indigo-100 bg-white p-1 shadow-md">
                           {children.map((child) => (
                             <button key={child} type="button" tabIndex={expanded ? 0 : -1}
-                              className={button + " w-full px-1"} onClick={() => chooseMode(child)}>
+                              className={button + " w-full whitespace-nowrap px-1"} onClick={() => chooseMode(child)}>
                               {child}
                             </button>
                           ))}
