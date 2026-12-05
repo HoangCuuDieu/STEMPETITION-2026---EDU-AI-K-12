@@ -208,5 +208,75 @@
     "id": 30,
     "question": "Vì sao tai nghe chống ồn có thể làm giảm tiếng ồn?",
     "explanation": "Tai nghe chống ồn chủ động có micro, bộ xử lý tín hiệu và loa. Micro nhận một phần âm thanh bên ngoài hoặc bên trong chụp tai; bộ xử lý tính tín hiệu âm phù hợp để giảm dao động áp suất âm tại vùng tai. Khi hai sóng có biên độ tương tự và ngược pha gặp nhau, chúng có thể triệt tiêu một phần thông qua giao thoa phá hủy."
+  },
+  {
+    "extension": "Nước chanh chứa axit và chất chống oxy hóa có thể làm chậm quá trình bằng cách thay đổi pH và hạn chế sự hình thành sắc tố. Giảm tiếp xúc với không khí cũng có thể hạn chế oxy cung cấp cho phản ứng. Màu nâu xuất hiện nhanh trên táo mới cắt không đồng nghĩa táo đã bị vi sinh vật làm hỏng, nhưng thực phẩm vẫn cần bảo quản hợp vệ sinh. Hiện tượng này khác với hóa nâu khi nướng bánh, vốn liên quan đến các phản ứng do nhiệt.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 31,
+    "question": "Vì sao táo cắt ra lại chuyển màu nâu?",
+    "explanation": "Trong tế bào táo nguyên vẹn, enzyme và nhiều hợp chất phenolic được phân bố ở các vùng khác nhau. Khi cắt hoặc làm dập, màng tế bào bị phá vỡ, tạo điều kiện để enzyme polyphenol oxidase tiếp xúc cơ chất và oxy. Enzyme xúc tác quá trình oxy hóa tạo các quinone, sau đó các chất này tiếp tục phản ứng hình thành sắc tố màu nâu. Đây gọi là hóa nâu do enzyme."
+  },
+  {
+    "extension": "Các đầu dây thần kinh cảm giác phát hiện kích ứng, gửi tín hiệu kích hoạt phản xạ chớp mắt và tuyến lệ tiết nước mắt. Đây là cơ chế bảo vệ giúp pha loãng và loại bỏ chất gây khó chịu. Mức độ cay mắt phụ thuộc giống hành, lượng hợp chất và sự lưu thông không khí. Mùi cay và nước mắt không nhất thiết là dấu hiệu dị ứng; nếu kích ứng nghiêm trọng hoặc kéo dài thì cần thông báo cho người lớn. Hiện tượng cho thấy một phản ứng hóa học của thực vật có thể kích hoạt đáp ứng sinh lý của con người.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 32,
+    "question": "Vì sao hành tây khiến chúng ta chảy nước mắt?",
+    "explanation": "Cây hành chứa hợp chất lưu huỳnh và hệ enzyme nằm ở các phần khác nhau của tế bào. Khi thái hành, các cấu trúc này bị phá vỡ và enzyme tiếp xúc với cơ chất. Một chuỗi phản ứng tạo ra chất dễ bay hơi có tên syn-propanethial-S-oxide, thường được gọi là yếu tố gây chảy nước mắt. Chất này đi vào không khí và tới bề mặt mắt."
+  },
+  {
+    "extension": "Trong quá trình nướng, khí trong bọt nở thêm do nhiệt, nước bốc hơi, tinh bột hồ hóa và protein thay đổi cấu trúc. Các biến đổi đó làm ruột bánh định hình, để lại nhiều lỗ rỗng. Kích thước và độ phân bố lỗ phụ thuộc vào loại bột, lượng nước, thời gian lên men và thao tác làm bánh. Lỗ xốp không đơn giản là khí đi từ ngoài vào bánh; chúng chủ yếu hình thành và phát triển trong khối bột. Đây là một ứng dụng của sinh học vi sinh và hóa học thực phẩm.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 33,
+    "question": "Vì sao bánh mì có nhiều lỗ xốp?",
+    "explanation": "Bột bánh mì thường chứa bột mì, nước và nấm men. Khi có đường phù hợp, nấm men tạo CO₂ và ethanol qua quá trình lên men. Hai nhóm protein trong bột mì hình thành mạng gluten khi được phối hợp với nước và nhào trộn. Mạng đàn hồi này giữ các bọt khí và giãn ra khi khí tích tụ, làm khối bột nở."
+  },
+  {
+    "extension": "Dầu ăn thường có khối lượng riêng thấp hơn nước, nên lớp dầu nằm phía trên; tuy nhiên không hòa tan và nổi lên là hai đặc tính khác nhau. Chất nhũ hóa có phần tương tác với dầu và phần tương tác với nước, giúp ổn định các giọt dầu nhỏ phân tán trong nước. Ví dụ, lecithin trong lòng đỏ trứng giúp tạo cấu trúc của sốt mayonnaise. Xà phòng cũng sử dụng nguyên lý tương tự để hỗ trợ loại bỏ dầu mỡ, nhưng nhũ tương không nhất thiết là dung dịch đồng nhất ở cấp phân tử.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 34,
+    "question": "Vì sao dầu ăn không hòa tan vào nước?",
+    "explanation": "Phân tử nước có sự phân bố điện tích không đều nên có tính phân cực và dễ hình thành liên kết hydro với các phân tử nước khác. Phần lớn phân tử dầu có các chuỗi hydrocarbon dài, tương đối không phân cực, không tạo được tương tác với nước thuận lợi như nước với nước. Vì vậy, hệ có xu hướng giảm diện tích tiếp xúc giữa hai pha và tách thành lớp."
+  },
+  {
+    "extension": "Mạng protein hình thành giữ nước bên trong, khiến lòng trắng và lòng đỏ chuyển sang trạng thái đông đặc. Lòng trắng cũng từ trong suốt thành đục do cấu trúc mới tán xạ ánh sáng mạnh hơn. Đây là quá trình biến tính và đông tụ, thường không đảo ngược chỉ bằng cách làm nguội. Những protein khác nhau đông ở các khoảng nhiệt độ khác nhau, nên kết cấu lòng trắng và lòng đỏ có thể khác nhau. Vì vậy, luộc trứng không phải đơn thuần là làm nước trong trứng khô đi.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 35,
+    "question": "Vì sao trứng chuyển từ lỏng sang rắn khi luộc?",
+    "explanation": "Protein gồm các chuỗi amino acid được gấp thành cấu trúc không gian nhờ nhiều loại tương tác. Trong trứng sống, nhiều protein phân tán trong môi trường nước. Khi gia nhiệt, chuyển động nhiệt làm các tương tác duy trì hình dạng protein bị thay đổi. Protein mở ra một phần, để lộ những vùng có thể tương tác và liên kết với các phân tử protein khác."
+  },
+  {
+    "extension": "Bọt thường hình thành tại các vết xước hoặc hạt nhỏ có sẵn trong chất lỏng; chúng cung cấp vị trí thuận lợi cho bọt phát triển. Đồ uống ấm thường giữ CO₂ kém hơn đồ uống lạnh, nên dễ mất ga nhanh. Một phần CO₂ phản ứng với nước tạo axit carbonic yếu, góp phần tạo vị hơi chua. Sau khi mở lâu, lượng CO₂ giảm và đồ uống bớt sủi bọt. Không cần lắc hoặc làm nóng chai kín để quan sát vì áp suất tăng có thể gây sự cố.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 36,
+    "question": "Vì sao nước có ga tạo bọt khi mở nắp?",
+    "explanation": "Trong chai nước có ga còn đóng kín, khí CO₂ được giữ ở áp suất cao, tạo điều kiện cho nhiều CO₂ hòa tan hơn. Theo định luật Henry ở nhiệt độ cố định, lượng khí hòa tan có liên hệ với áp suất riêng phần của khí phía trên chất lỏng. Khi mở nắp, áp suất giảm, dung dịch trở nên quá bão hòa so với điều kiện mới và CO₂ thoát ra."
+  },
+  {
+    "extension": "Nếu nước chứa muối hòa tan, khả năng dẫn điện của lớp nước tăng và quá trình ăn mòn có thể nhanh hơn. Lớp gỉ xốp thường không bảo vệ tốt lớp sắt bên dưới. Vì vậy, xe đạp hoặc lan can gần biển có thể xuống cấp nhanh nếu thiếu bảo dưỡng. Sơn phủ, giữ bề mặt khô và dùng vật liệu chống ăn mòn giúp hạn chế tiếp xúc với nước và oxy. Gỉ không phải đất bẩn bám lên sắt mà là dấu hiệu chính vật liệu đã tham gia phản ứng hóa học.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 37,
+    "question": "Vì sao sắt bị gỉ nhanh hơn ở nơi ẩm ướt?",
+    "explanation": "Gỉ sắt là kết quả của nhiều phản ứng oxy hóa – khử xảy ra trên bề mặt kim loại. Ở một số vùng, nguyên tử sắt mất electron tạo ion; tại vùng khác, oxy hòa tan trong nước tham gia phản ứng nhận electron. Nước đóng vai trò môi trường cho ion di chuyển. Các sản phẩm tiếp tục biến đổi tạo hỗn hợp oxide và hydroxide sắt ngậm nước."
+  },
+  {
+    "extension": "Một số vi sinh vật vẫn có thể phát triển ở nhiệt độ tủ lạnh; cấp đông cũng không đảm bảo tiêu diệt toàn bộ chúng. Cần bảo quản theo hướng dẫn, đậy kín thực phẩm và tách đồ sống khỏi đồ đã nấu để giảm nhiễm chéo. Không nên dùng mùi hay màu sắc làm căn cứ duy nhất vì tác nhân gây bệnh có thể không làm thực phẩm đổi mùi rõ. Tủ lạnh là công cụ làm chậm quá trình hư hỏng, không phải thiết bị khử trùng.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 38,
+    "question": "Vì sao thực phẩm để trong tủ lạnh lâu hỏng hơn?",
+    "explanation": "Vi khuẩn, nấm men và nấm mốc cần điều kiện phù hợp để sinh trưởng. Nhiệt độ thấp làm nhiều quá trình enzyme, vận chuyển chất và phân chia tế bào diễn ra chậm hơn; các phản ứng hóa học làm thực phẩm biến chất cũng thường chậm lại. Vì vậy, bảo quản lạnh kéo dài thời gian thực phẩm còn phù hợp để sử dụng, nhưng không khôi phục được thực phẩm đã hỏng."
+  },
+  {
+    "extension": "Đặc tính này có ý nghĩa sinh thái lớn: ở hồ lạnh, băng thường hình thành trên bề mặt, tạo lớp cách nhiệt tương đối và nước bên dưới có thể vẫn tồn tại ở thể lỏng. Nước lỏng đạt khối lượng riêng lớn nhất gần 4°C ở áp suất thông thường. Sự nở khi đóng băng cũng giải thích vì sao nước đông trong vật chứa cứng, đầy có thể gây nứt vỡ. Không phải mọi chất rắn đều nhẹ hơn chất lỏng tương ứng; nước là ví dụ đặc biệt do cấu trúc liên kết hydro.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 39,
+    "question": "Vì sao nước đá nổi trên mặt nước?",
+    "explanation": "Ở trạng thái lỏng, các phân tử H₂O chuyển động và liên kết hydro liên tục hình thành, đứt rồi tái tạo. Khi nước kết tinh thành băng thông thường, liên kết hydro ổn định hơn và tạo mạng tinh thể có cấu trúc mở. Với cùng khối lượng, mạng băng chiếm thể tích lớn hơn, nên khối lượng riêng nhỏ hơn nước lỏng. Lực đẩy của nước do đó có thể cân bằng trọng lượng băng khi chỉ một phần băng chìm."
+  },
+  {
+    "extension": "Lượng axit tạo ra góp phần làm sữa chua có vị chua; loại vi khuẩn và điều kiện chế biến còn ảnh hưởng đến mùi, độ đặc. Sữa chua không chỉ là sữa bị hỏng ngẫu nhiên: quá trình sản xuất sử dụng chủng vi sinh vật và điều kiện được kiểm soát. Sản phẩm vẫn cần bảo quản theo nhãn, vì môi trường axit không loại trừ mọi nguy cơ nhiễm bẩn. Đây là ví dụ về cách con người tận dụng chuyển hóa của vi sinh vật để tạo thực phẩm có đặc tính mong muốn.",
+    "topic": "Hóa học và thực phẩm",
+    "id": 40,
+    "question": "Vì sao sữa chua có vị chua và sánh đặc?",
+    "explanation": "Trong sữa có đường lactose và các protein, đặc biệt là casein phân bố thành những cụm nhỏ gọi là micelle. Vi khuẩn lên men lactic sử dụng một phần lactose, tạo axit lactic. Khi độ axit tăng, điện tích và độ ổn định của micelle casein thay đổi. Gần điểm đẳng điện của casein, các cụm protein dễ kết tụ, hình thành mạng giữ nước và tạo kết cấu dạng gel."
   }
 ]
