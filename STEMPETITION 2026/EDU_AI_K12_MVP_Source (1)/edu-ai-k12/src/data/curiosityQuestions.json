@@ -348,5 +348,75 @@
     "id": 50,
     "question": "Vì sao cây trong nhà có xu hướng nghiêng về phía cửa sổ?",
     "explanation": "Hướng sáng là phản ứng sinh trưởng của cây trước ánh sáng có hướng. Ở thân non, các thụ thể ánh sáng, đặc biệt là phototropin nhạy với ánh sáng xanh lam, nhận diện sự chênh lệch ánh sáng hai phía. Tín hiệu làm thay đổi phân bố và tác động của hormone auxin. Trong nhiều trường hợp, tế bào phía ít sáng kéo dài mạnh hơn, khiến thân uốn về phía nguồn sáng."
+  },
+  {
+    "extension": "Mắt nhìn lên trời nhận ánh sáng đã tán xạ từ nhiều vùng khí quyển, tạo cảm giác bầu trời xanh. Ánh sáng tím cũng bị tán xạ mạnh, nhưng phổ ánh sáng đến mắt và độ nhạy thị giác khiến màu xanh lam thường nổi bật hơn. Trên Mặt Trăng, nơi gần như không có khí quyển, bầu trời vẫn tối ngay cả khi Mặt Trời chiếu sáng. Do đó màu xanh không phải là màu vốn có của không khí hay ánh sáng phản chiếu từ đại dương, mà chủ yếu là kết quả tương tác giữa ánh sáng và khí quyển.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 51,
+    "question": "Vì sao bầu trời ban ngày có màu xanh?",
+    "explanation": "Ánh sáng Mặt Trời gồm nhiều bước sóng mà mắt có thể cảm nhận thành các màu khác nhau. Khi đi qua khí quyển, ánh sáng tương tác với phân tử khí. Trong tán xạ Rayleigh, cường độ tán xạ tăng mạnh khi bước sóng giảm, gần tỷ lệ nghịch với lũy thừa bốn của bước sóng. Vì thế, ánh sáng xanh lam bị phân tán ra nhiều hướng hơn ánh sáng đỏ."
+  },
+  {
+    "extension": "Bụi, aerosol, độ ẩm và mây làm thay đổi màu sắc bằng cách tán xạ, hấp thụ hoặc phản chiếu ánh sáng. Vì vậy có ngày hoàng hôn đỏ đậm, có ngày chỉ vàng nhạt hay hồng. Những đám mây cao có thể vẫn nhận ánh sáng đỏ khi vùng dưới đã tối. Màu sắc đẹp không cho phép kết luận chắc chắn mức độ ô nhiễm chỉ bằng mắt. Cũng không nên nhìn thẳng vào Mặt Trời, kể cả lúc gần lặn, vì ánh sáng mạnh vẫn có thể gây hại cho mắt.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 52,
+    "question": "Vì sao hoàng hôn thường có màu đỏ cam?",
+    "explanation": "Khi Mặt Trời ở cao, ánh sáng đi qua một đoạn khí quyển tương đối ngắn trước khi đến mắt. Lúc bình minh hoặc hoàng hôn, Mặt Trời ở gần đường chân trời nên đường đi qua khí quyển dài hơn. Các bước sóng ngắn như xanh lam bị tán xạ khỏi chùm sáng trực tiếp nhiều hơn, khiến phần ánh sáng còn tới mắt giàu bước sóng dài như đỏ và cam."
+  },
+  {
+    "extension": "Để thấy cầu vồng chính, người quan sát thường có Mặt Trời ở phía sau và vùng giọt nước phía trước. Màu đỏ ở rìa ngoài cung, tím ở rìa trong. Cầu vồng thực chất có dạng vòng tròn quanh điểm đối diện Mặt Trời; từ mặt đất ta thường chỉ nhìn được một phần vì đường chân trời che khuất. Cầu vồng phụ xuất hiện do hai lần phản xạ bên trong giọt và có thứ tự màu đảo ngược. Không có một điểm cố định để đi tới chân cầu vồng, bởi hình ảnh phụ thuộc vị trí của người quan sát.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 53,
+    "question": "Vì sao cầu vồng xuất hiện sau mưa?",
+    "explanation": "Mỗi giọt nước trong không khí có thể hoạt động như một hệ quang học nhỏ. Tia sáng Mặt Trời đi vào giọt bị khúc xạ, các bước sóng lệch khác nhau do chiết suất phụ thuộc màu; một phần ánh sáng phản xạ ở mặt trong rồi khúc xạ lần nữa khi ra khỏi giọt. Các tia có màu khác nhau tập trung quanh những góc hơi khác nhau, tạo dải màu cầu vồng."
+  },
+  {
+    "extension": "Ví dụ, nếu nguồn sét cách vài kilômét, ánh sáng đến gần như tức thì trong trải nghiệm thông thường nhưng âm thanh cần nhiều giây. Tiếng sấm có thể kéo dài vì âm từ các phần khác nhau của đường phóng điện tới tai ở thời điểm khác nhau, đồng thời bị phản xạ hoặc khúc xạ. Không nên dùng việc thấy chớp mà chưa nghe sấm để cho rằng mình an toàn. Khi nghe sấm hoặc thấy dông gần, hãy vào công trình kiên cố và làm theo hướng dẫn an toàn thời tiết.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 54,
+    "question": "Vì sao thấy chớp trước khi nghe sấm?",
+    "explanation": "Ánh sáng và âm thanh sinh ra gần như đồng thời từ cùng một hiện tượng phóng điện trong khí quyển. Ánh sáng truyền trong không khí với tốc độ gần 300.000 km/s, còn âm thanh ở nhiệt độ khoảng 20°C chỉ khoảng 343 m/s. Khi sét làm nóng không khí rất nhanh, không khí giãn nở tạo sóng áp suất truyền thành tiếng sấm. Vì chênh lệch tốc độ rất lớn, ánh chớp đến trước."
+  },
+  {
+    "extension": "Mây dông thường phát triển mạnh theo chiều thẳng đứng và có lượng nước, băng lớn, tạo đường đi quang học dài. Phần đỉnh vẫn có thể trắng sáng trong khi phần đáy tối. Màu mây cũng phụ thuộc góc chiếu sáng và vị trí quan sát; mây lúc hoàng hôn có thể vàng hoặc đỏ. Màu tối không phải vì nước trong mây chuyển thành màu đen. Mây tối có thể báo thời tiết xấu nhưng không đủ để dự đoán chính xác mưa hoặc sét; nên theo dõi cảnh báo khí tượng.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 55,
+    "question": "Vì sao mây trắng nhưng mây dông thường tối màu?",
+    "explanation": "Mây gồm vô số giọt nước nhỏ hoặc tinh thể băng. Chúng tán xạ nhiều bước sóng ánh sáng nhìn thấy tương đối đồng đều, vì vậy mây được chiếu sáng tốt thường có màu trắng. Khi mây rất dày, nhiều ánh sáng bị tán xạ qua lại hoặc hướng ra các phía khác trước khi tới đáy mây. Người quan sát ở dưới nhận ít ánh sáng hơn, nên đáy mây có vẻ xám hoặc tối."
+  },
+  {
+    "extension": "Ban đêm, đất thường nguội nhanh hơn nước, nên trong điều kiện thích hợp vòng tuần hoàn có thể đổi chiều, tạo gió đất. Đây là dạng tuần hoàn địa phương do sự khác nhau trong quá trình hấp thụ và tỏa nhiệt, chứ không phải biển luôn thổi gió vào bờ. Gió mùa, địa hình và các hệ thống thời tiết lớn có thể làm yếu hoặc thay đổi hướng gió biển. Hiện tượng giải thích vì sao khu vực ven biển đôi khi có làn gió mát vào buổi chiều dù vùng sâu trong đất liền khá nóng.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 56,
+    "question": "Vì sao có gió biển vào ban ngày?",
+    "explanation": "Ban ngày, mặt đất thường nóng lên nhanh hơn mặt biển vì nước có nhiệt dung lớn, có sự trộn lẫn và bay hơi. Không khí gần đất nhận nhiệt, giãn nở và có thể bốc lên, tạo chênh lệch áp suất giữa vùng ven bờ và biển. Không khí mát hơn từ biển chuyển vào đất liền ở gần mặt đất để bù lại, hình thành gió biển; ở cao hơn có thể có dòng khí trở về phía biển."
+  },
+  {
+    "extension": "Nhiệt độ trung bình trong tầng đối lưu thường giảm theo độ cao, nhưng mức giảm thực tế tùy độ ẩm và điều kiện khí tượng. Khi hơi nước ngưng tụ trong khối khí đi lên, nhiệt ẩn được giải phóng làm tốc độ nguội khác với không khí khô. Đôi khi xuất hiện nghịch nhiệt, tức một lớp không khí phía trên ấm hơn phía dưới. Vì thế không thể dự báo nhiệt độ đỉnh núi chỉ dựa vào một công thức cố định. Độ cao, gió, mây và bức xạ đều cần được xem xét khi chuẩn bị trang phục phù hợp.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 57,
+    "question": "Vì sao càng lên núi cao thường càng lạnh?",
+    "explanation": "Trong tầng đối lưu, áp suất khí quyển giảm khi lên cao. Một khối không khí đi lên gặp áp suất thấp hơn sẽ giãn nở và thực hiện công lên môi trường xung quanh; nếu trao đổi nhiệt với bên ngoài ít, nội năng giảm và nhiệt độ hạ. Mặt đất cũng là nguồn làm ấm quan trọng cho tầng không khí thấp thông qua bức xạ và trao đổi nhiệt."
+  },
+  {
+    "extension": "Khi nước biển bay hơi, phần lớn muối không bay hơi cùng nước. Hơi nước trở thành mây và mưa, còn ion tiếp tục ở lại đại dương cho tới khi tham gia các quá trình loại bỏ như tạo khoáng hoặc trao đổi với đá và sinh vật. Độ mặn không giống nhau ở mọi vùng: nơi bốc hơi mạnh có thể mặn hơn, nơi nhận nhiều nước sông hoặc mưa có thể nhạt hơn. Đây là kết quả cân bằng dài hạn giữa nguồn ion, sự loại bỏ và chu trình nước, không phải biển được rắc muối từ một nguồn duy nhất.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 58,
+    "question": "Vì sao nước biển có vị mặn?",
+    "explanation": "Nước mưa hòa tan một lượng nhỏ CO₂ trong khí quyển, tạo môi trường hơi axit có thể góp phần phong hóa đá. Qua thời gian, dòng chảy mang các ion hòa tan từ đất đá ra sông rồi tới biển. Hoạt động địa chất dưới đáy biển và các suối thủy nhiệt cũng trao đổi chất với nước biển. Ion natri và chloride là hai thành phần hòa tan phổ biến nhất, tạo phần lớn vị mặn."
+  },
+  {
+    "extension": "Trái Đất quay đưa các vùng bờ biển đi qua mô hình thủy triều, nhưng số lần triều lên xuống và thời điểm thực tế còn phụ thuộc hình dạng bờ, độ sâu đáy biển và chuyển động của nước. Có nơi hai lần nước cao mỗi ngày triều, có nơi chỉ một hoặc có kiểu hỗn hợp. Không nên hiểu rằng thủy triều chỉ là nước bị hút về phía Mặt Trăng. Biết lịch thủy triều địa phương giúp các hoạt động ven biển và giao thông đường thủy an toàn hơn, nhưng vẫn cần chú ý sóng, gió và cảnh báo hiện hành.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 59,
+    "question": "Vì sao mực nước biển lên xuống theo thủy triều?",
+    "explanation": "Lực hấp dẫn của Mặt Trăng tác động lên toàn bộ Trái Đất, nhưng cường độ và hướng lực thay đổi nhẹ theo vị trí. Sự chênh lệch lực này tạo hiệu ứng thủy triều, khiến nước có xu hướng phân bố lại theo những vùng mực nước cao và thấp. Mặt Trời cũng tạo thủy triều; khi tác động của hai thiên thể phối hợp mạnh hơn vào khoảng trăng non và trăng tròn, biên độ triều thường lớn hơn."
+  },
+  {
+    "extension": "Các nhà khoa học có thể đánh giá khu vực có nguy cơ cao dựa vào đứt gãy, lịch sử động đất và đo đạc biến dạng. Tuy nhiên, hiện chưa thể dự đoán đáng tin cậy chính xác ngày, giờ, vị trí và độ lớn của một trận động đất cụ thể. Cảnh báo sớm khác dự báo: hệ thống phát hiện sóng ban đầu sau khi động đất đã khởi phát và có thể gửi thông báo trước khi rung mạnh đến một số nơi. Vì vậy, chuẩn bị kiến thức ứng phó và tuân thủ hướng dẫn địa phương quan trọng hơn tin vào các lời tiên đoán thiếu căn cứ.",
+    "topic": "Trái Đất và thời tiết",
+    "id": 60,
+    "question": "Vì sao động đất có thể xảy ra bất ngờ?",
+    "explanation": "Vỏ Trái Đất và phần trên của lớp phủ tạo thành các mảng kiến tạo chuyển động chậm. Tại nhiều đứt gãy, ma sát giữ các khối đá không trượt liên tục dù lực tác động vẫn tích lũy. Khi ứng suất vượt khả năng giữ của vùng đứt gãy, đá dịch chuyển nhanh và giải phóng năng lượng dưới dạng sóng địa chấn. Sóng truyền qua lòng đất và làm mặt đất rung."
   }
 ]
