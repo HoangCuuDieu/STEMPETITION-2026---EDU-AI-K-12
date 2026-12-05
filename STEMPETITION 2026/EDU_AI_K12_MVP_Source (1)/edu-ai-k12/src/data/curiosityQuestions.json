@@ -68,5 +68,75 @@
     "id": 10,
     "question": "Vì sao cần chớp mắt ngay cả khi không buồn ngủ?",
     "explanation": "Giác mạc cần một lớp nước mắt ổn định để bề mặt nhẵn, trong suốt và được bảo vệ. Mỗi lần mí mắt khép rồi mở, nước mắt được trải đều, bổ sung độ ẩm, cuốn các hạt nhỏ về phía khóe mắt. Lớp nước mắt còn có thành phần lipid giúp hạn chế bay hơi và các chất tham gia bảo vệ bề mặt mắt."
+  },
+  {
+    "extension": "Ví dụ, sau khi học từ vựng, việc ngủ đủ và ôn lại hôm sau thường hữu ích hơn cố thức đến khuya chỉ để đọc thêm. Thiếu ngủ khiến não khó tập trung ngay từ bước tiếp nhận thông tin, nên học lâu chưa chắc học hiệu quả. CDC dẫn khuyến nghị học sinh 13–18 tuổi ngủ 8–10 giờ mỗi ngày. Ngủ không thay thế việc luyện tập; nó là một phần của chu trình học, nghỉ và ôn tập.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 11,
+    "question": "Vì sao ngủ đủ giúp nhớ bài tốt hơn?",
+    "explanation": "Học tập tạo ra những thay đổi trong hoạt động và liên kết giữa các tế bào thần kinh. Sau khi tiếp nhận thông tin, não cần củng cố ký ức để thông tin có thể được truy hồi ổn định hơn. Trong các giai đoạn ngủ, những mạng thần kinh liên quan đến trí nhớ được tái tổ chức; giấc ngủ cũng hỗ trợ sự chú ý và khả năng điều chỉnh cảm xúc vào ngày hôm sau."
+  },
+  {
+    "extension": "Chẳng hạn, thay vì đọc một chương Hóa trong 60 phút vào tối trước kiểm tra, có thể chia thời gian thành vài buổi ngắn trong nhiều ngày, mỗi buổi tự kiểm tra nội dung cũ trước khi bổ sung kiến thức mới. Khoảng cách phù hợp phụ thuộc thời hạn và độ khó của bài. Ôn dồn đôi khi giúp làm bài ngay sau đó, nhưng học cách quãng thường có lợi hơn cho mục tiêu nhớ lâu và vận dụng sau nhiều tuần.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 12,
+    "question": "Vì sao ôn bài nhiều ngày hiệu quả hơn học dồn một đêm?",
+    "explanation": "Khi mới học xong, thông tin còn rất quen nên người học dễ nhầm sự quen thuộc với khả năng ghi nhớ lâu dài. Nếu quay lại sau một khoảng thời gian, việc nhớ lại đòi hỏi não tái truy cập kiến thức. Mỗi lần ôn có chủ đích và sửa những chỗ đã quên giúp tạo thêm cơ hội củng cố. Hiện tượng này được gọi là hiệu ứng giãn cách."
+  },
+  {
+    "extension": "Ví dụ, sau khi đọc về quang hợp, hãy tự giải thích cây lấy nguyên liệu ở đâu, ánh sáng có vai trò gì rồi so với sách. Nếu trả lời sai, sửa ngay bằng phản hồi đúng; chỉ lặp lại câu trả lời sai có thể củng cố hiểu lầm. Có thể kết hợp thẻ ghi nhớ, câu hỏi tự luận và bài tập mới. Mục tiêu không phải thử sức quá khó, mà là chủ động lấy kiến thức ra và vận dụng trong bối cảnh khác.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 13,
+    "question": "Vì sao tự trả lời câu hỏi giúp nhớ lâu hơn đọc đi đọc lại?",
+    "explanation": "Khi đọc lại, câu trả lời luôn ở trước mắt nên ta có thể nhận thấy nội dung quen mà chưa thật sự nhớ được nó. Luyện tập truy hồi buộc người học tự tái tạo kiến thức từ trí nhớ, chẳng hạn trả lời câu hỏi khi đã đóng sách. Nỗ lực truy hồi vừa giúp củng cố khả năng nhớ vừa cung cấp bằng chứng về phần còn thiếu."
+  },
+  {
+    "extension": "Ví dụ, một bài hình học đang làm dở có thể mất thêm thời gian vì bạn phải đọc lại giả thiết sau mỗi lần trả lời tin nhắn. Một số việc đơn giản đã thành thói quen có thể diễn ra song song, nhưng hai hoạt động cùng đòi hỏi suy luận thường cạnh tranh nguồn lực nhận thức. Tắt thông báo trong một khoảng học vừa sức, để tài liệu cần thiết sẵn và nghỉ có chủ đích là cách giảm gián đoạn mà không cần từ bỏ hoàn toàn công nghệ.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 14,
+    "question": "Vì sao vừa học vừa xem tin nhắn dễ mất tập trung?",
+    "explanation": "Trí nhớ làm việc là hệ thống giữ và xử lý một lượng thông tin giới hạn trong thời gian ngắn. Khi đang giải toán, nó phải duy trì dữ kiện, phép tính và mục tiêu của bài. Một thông báo mới khiến não phân bổ sự chú ý sang nội dung khác; khi quay lại, người học phải khôi phục mạch suy nghĩ. Điều đó tạo ra chi phí chuyển đổi nhiệm vụ."
+  },
+  {
+    "extension": "Ví dụ, nếu biết công thức lực đẩy Archimedes nhưng không giải thích được vì sao tàu thép nổi, có thể bạn chưa hiểu vai trò thể tích nước bị chiếm chỗ. Hãy thử diễn đạt bằng ngôn ngữ đơn giản, kiểm tra lại nguồn rồi điều chỉnh. Người nghe đặt câu hỏi giúp tìm điểm thiếu, nhưng ngay cả việc tự giảng cho mình cũng hữu ích. Giảng sai mà không đối chiếu có thể lan truyền hiểu lầm, nên luôn cần kiểm tra kết luận.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 15,
+    "question": "Vì sao giải thích bài cho người khác giúp bản thân hiểu hơn?",
+    "explanation": "Giải thích không chỉ là lặp lại câu chữ đã đọc. Người giảng phải xác định ý chính, sắp xếp quan hệ giữa các khái niệm, chọn ví dụ và trả lời các câu hỏi phát sinh. Quá trình tự diễn giải làm rõ cấu trúc kiến thức, đồng thời phơi bày những chỗ mình chỉ nhớ thuộc lòng mà chưa hiểu nguyên nhân."
+  },
+  {
+    "extension": "Chẳng hạn, mùi sách mới có thể làm một người nhớ ngày đầu năm học, còn mùi món ăn quen gợi nhớ một bữa cơm gia đình. Sự liên kết ấy phụ thuộc trải nghiệm riêng, nên một mùi không nhất thiết gây cảm xúc giống nhau ở mọi người. Ký ức được gợi lên cũng có thể không hoàn toàn chính xác. Đây là ví dụ cho thấy trí nhớ không lưu kiến thức tách rời mà thường gắn với giác quan và hoàn cảnh.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 16,
+    "question": "Vì sao một mùi hương có thể gợi lại ký ức cũ?",
+    "explanation": "Các phân tử mùi kích thích thụ thể trong mũi, gửi tín hiệu đến hành khứu giác rồi tới những vùng não có liên hệ với hạch hạnh nhân và hệ thống trí nhớ ở vùng thái dương trong. Những mạng này tham gia xử lý cảm xúc, bối cảnh và ký ức. Vì vậy, mùi có thể trở thành một dấu hiệu mạnh giúp gợi nhớ trải nghiệm từng gắn với nó."
+  },
+  {
+    "extension": "Ví dụ, để học lịch sử, việc hiểu bối cảnh, nguyên nhân, diễn biến và hệ quả của một sự kiện giúp hình thành mạch logic hơn học các năm rời rạc. Tuy nhiên, câu chuyện hấp dẫn không mặc nhiên chính xác; nó có thể làm người nghe nhớ chi tiết sai hoặc bỏ qua sự phức tạp. Hãy dùng kể chuyện để tổ chức kiến thức rồi kiểm tra lại ngày tháng và nguồn. Mẹo này đặc biệt hữu ích với kiến thức có mối liên hệ rõ ràng.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 17,
+    "question": "Vì sao ta dễ nhớ một câu chuyện hơn danh sách rời rạc?",
+    "explanation": "Não có thể tổ chức thông tin thành những nhóm có ý nghĩa. Một câu chuyện cung cấp nhân vật, mục tiêu, mốc thời gian và quan hệ nguyên nhân – kết quả; khi nhớ một chi tiết, các mối liên hệ giúp gợi ra chi tiết tiếp theo. Danh sách ngẫu nhiên ít có các dấu hiệu liên kết như vậy nên thường cần nỗ lực ghi nhớ nhiều hơn."
+  },
+  {
+    "extension": "Chẳng hạn, sau một phần bài tập, có thể đứng dậy, uống nước hoặc nhìn ra xa rồi quay lại. Một số người thích học theo khoảng 25 phút, số khác tập trung được lâu hơn; không có con số cố định tối ưu cho tất cả. Nghỉ giải lao không phải càng nhiều càng tốt, đặc biệt nếu hoạt động nghỉ khiến khó quay lại bài. Hãy theo dõi mình còn hiểu nội dung hay không và chọn nhịp học linh hoạt, đồng thời giữ thời gian ngủ và sinh hoạt đầy đủ.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 18,
+    "question": "Vì sao nghỉ giải lao ngắn đôi khi giúp học tốt hơn?",
+    "explanation": "Sự tập trung thay đổi theo thời gian, độ khó của nhiệm vụ, giấc ngủ và môi trường. Khi làm việc liên tục, người học có thể mỏi mắt, cảm thấy chán hoặc bắt đầu đọc mà không hiểu. Nghỉ ngắn tạo cơ hội thay đổi trạng thái, giảm sự mệt mỏi chủ quan và chuẩn bị cho lần tập trung tiếp theo."
+  },
+  {
+    "extension": "Hồi hộp không dự đoán chắc chắn kết quả kiểm tra, cũng không có nghĩa là học sinh thiếu năng lực. Ví dụ, luyện đề quen dạng, chuẩn bị đồ dùng từ trước và ngủ đủ giúp giảm sự bất định. Khi bắt đầu làm, đọc từng yêu cầu và chọn câu phù hợp để khởi động. Nếu lo lắng kéo dài hoặc thường xuyên cản trở sinh hoạt, việc trao đổi với cha mẹ, giáo viên hay chuyên viên tâm lý là một lựa chọn phù hợp.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 19,
+    "question": "Vì sao trước khi kiểm tra chúng ta có thể thấy hồi hộp?",
+    "explanation": "Khi dự đoán một việc quan trọng, não có thể kích hoạt hệ thần kinh giao cảm và các đáp ứng nội tiết liên quan đến căng thẳng. Tim đập nhanh, lòng bàn tay có thể ẩm và suy nghĩ hướng nhiều vào kết quả sắp tới. Những thay đổi này chuẩn bị cơ thể phản ứng trước thử thách, nhưng nếu quá mạnh, chúng có thể chiếm sự chú ý cần dành cho bài làm."
+  },
+  {
+    "extension": "Ví dụ, một học sinh nhầm mẫu số bằng không vẫn được chấp nhận cần ôn điều kiện xác định, chứ không chỉ chép lại đáp án. Hãy tự chỉ ra bước sai, giải thích vì sao sai, làm lại và thử một câu tương tự. Lỗi không tự động tạo tiến bộ; nếu không có thông tin sửa chữa, ta có thể lặp lại sai lầm. EduMind STUDY có thể hỗ trợ quá trình này bằng nhận xét có căn cứ và gợi ý, còn người học kiểm tra lại với nguồn đáng tin.",
+    "topic": "Não bộ và cách học hiệu quả",
+    "id": 20,
+    "question": "Vì sao mắc lỗi vẫn có thể giúp chúng ta tiến bộ?",
+    "explanation": "Học tập là quá trình hình thành và điều chỉnh mô hình hiểu biết. Khi kết quả dự đoán không khớp với đáp án đúng, sự khác biệt đó cung cấp thông tin: có thể người học hiểu nhầm một khái niệm, quên điều kiện áp dụng hoặc chỉ tính toán sai. Phản hồi cụ thể giúp phân biệt nguyên nhân và chọn cách khắc phục thay vì học lại mọi thứ."
   }
 ]

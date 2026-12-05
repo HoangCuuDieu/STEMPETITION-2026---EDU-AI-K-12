@@ -5,10 +5,7 @@ import { useContext } from 'react';
 import { RichMathText } from '../common/RichMathText';
 import questions from '../../data/curiosityQuestions.json';
 
-const backgrounds = [
-  "running.webp", "winter.webp", "question-3.jpg", "question-4.jpg", "question-5.jpg",
-  "question-6.jpg", "question-7.jpg", "question-8.jpg", "question-9.jpg", "question-10.jpg",
-];
+const earlyBackgrounds = ["running.webp", "winter.webp"];
 
 const topics = [...new Set(questions.map(({ topic }) => topic))];
 const storageKey = 'edumind.curiosity.lastQuestion';
@@ -63,7 +60,7 @@ export function CuriosityView() {
     normalize(entry.question).includes(normalize(query.trim())));
   const entry = results.find(({ id }) => id === selected) ?? results[0];
   const index = results.indexOf(entry);
-  const background = entry && backgrounds[entry.id - 1];
+  const background = entry && (earlyBackgrounds[entry.id - 1] ?? "question-" + entry.id + ".jpg");
   useEffect(() => {
     if (!entry) return;
     try { localStorage.setItem(storageKey, String(entry.id)); } catch { /* Reading remains available. */ }
