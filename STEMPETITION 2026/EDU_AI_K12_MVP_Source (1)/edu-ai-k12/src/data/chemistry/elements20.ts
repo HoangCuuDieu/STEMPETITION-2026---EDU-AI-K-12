@@ -7,6 +7,39 @@ import {
   computeMolarMass,
 } from './geometryBuilder';
 
+function buildDiamond(): { atoms: Atom3D[]; bonds: Bond3D[] } {
+  const latticeConstant = 3.567;
+  // The conventional cell joins an FCC lattice to a second FCC lattice shifted by a/4.
+  const sites: [number, number, number][] = [];
+  for (const x of [0, 2, 4]) {
+    for (const y of [0, 2, 4]) {
+      for (const z of [0, 2, 4]) {
+        if ((x + y + z) % 4 === 0) sites.push([x, y, z]);
+      }
+    }
+  }
+  sites.push([1, 1, 1], [1, 3, 3], [3, 1, 3], [3, 3, 1]);
+  // Omit boundary sites whose neighbors are all outside the displayed cell.
+  const adjacent = (a: number[], b: number[]) =>
+    a.every((coordinate, axis) => Math.abs(coordinate - b[axis]) === 1);
+  const connected = sites.filter((site) => sites.some((other) => adjacent(site, other)));
+  const atoms = connected.map(([x, y, z], index): Atom3D => ({
+    id: index + 1, element: 'C', atomicNumber: 6,
+    x: (x - 2) * latticeConstant / 4,
+    y: (y - 2) * latticeConstant / 4,
+    z: (z - 2) * latticeConstant / 4,
+  }));
+  const bonds: Bond3D[] = [];
+  connected.forEach((site, first) => {
+    for (let second = first + 1; second < connected.length; second++) {
+      if (adjacent(site, connected[second])) {
+        bonds.push({ fromAtomId: first + 1, toAtomId: second + 1, order: 1, type: 'covalent' });
+      }
+    }
+  });
+  return { atoms, bonds };
+}
+
 function diatomic(
   id: string,
   orderNumber: number,
@@ -249,17 +282,7 @@ export const ELEMENTS_20: ChemicalModel[] = [
     formula: 'C',
     category: 'element',
     structureType: 'covalent-network',
-    atoms: [
-      [-1.7835, -1.7835, -1.7835], [-1.7835, -1.7835, 1.7835], [-1.7835, 0, 0], [-1.7835, 1.7835, -1.7835],
-      [-1.7835, 1.7835, 1.7835], [-0.8918, -0.8918, -0.8918], [-0.8918, 0.8918, 0.8918], [0, -1.7835, 0],
-      [0, 0, -1.7835], [0, 0, 1.7835], [0, 1.7835, 0], [0.8918, -0.8918, 0.8918],
-      [0.8918, 0.8918, -0.8918], [1.7835, -1.7835, -1.7835], [1.7835, -1.7835, 1.7835], [1.7835, 0, 0],
-      [1.7835, 1.7835, -1.7835], [1.7835, 1.7835, 1.7835],
-    ].map(([x, y, z], i) => ({ id: i + 1, element: 'C', atomicNumber: 6, x, y, z })),
-    bonds: [
-      [0, 5], [2, 5], [2, 6], [4, 6], [5, 7], [5, 8], [6, 9], [6, 10],
-      [7, 11], [8, 12], [9, 11], [10, 12], [11, 14], [11, 15], [12, 15], [12, 16],
-    ].map(([a, b]) => ({ fromAtomId: a + 1, toAtomId: b + 1, order: 1 as const, type: 'covalent' as const })),
+    ...buildDiamond(),
     lattice: {
       crystalSystem: 'cubic',
       bravaisType: 'F',
@@ -269,7 +292,7 @@ export const ELEMENTS_20: ChemicalModel[] = [
       alpha: 90,
       beta: 90,
       gamma: 90,
-      cellRepresentationNote: 'Minh họa 1 ô cơ sở mạng tinh thể kim cương (a = 3.567 Å, d(C–C) = 1.545 Å) trích từ mạng cộng hóa trị 3D vô hạn.',
+      cellRepresentationNote: 'Minh họa một phần mạng lập phương kim cương (a = 3.567 Å, d(C–C) = 1.545 Å). Liên kết của các nguyên tử ở rìa tiếp tục trong tinh thể.',
     },
     molarMass: 12.01,
     geometryDescription: 'Mạng tinh thể cộng hóa trị sp³, mỗi nguyên tử C liên kết tứ diện đều với 4 nguyên tử C lân cận (góc 109.5°).',
