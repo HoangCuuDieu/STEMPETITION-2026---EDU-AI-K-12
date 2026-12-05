@@ -12,5 +12,61 @@
     "id": 2,
     "question": "Vì sao chúng ta nổi da gà khi lạnh hoặc xúc động?",
     "explanation": "Mỗi sợi lông có một cơ trơn rất nhỏ gắn với nang lông, gọi là cơ dựng lông. Khi cơ thể nhận tín hiệu lạnh hoặc cảm xúc mạnh, hệ thần kinh giao cảm kích thích cơ này co lại. Nang lông bị kéo khiến vùng da xung quanh nhô lên thành những nốt nhỏ. Đây là phản ứng tự động, không cần chúng ta chủ động điều khiển."
+  },
+  {
+    "extension": "Các giả thuyết từng đề cập đến sự đồng bộ trạng thái tỉnh táo trong nhóm, sự chú ý đến người khác và cơ chế bắt chước hành vi. Nghiên cứu chưa cho thấy một nguyên nhân duy nhất; đặc biệt không thể dùng việc một người có ngáp theo hay không để đánh giá lòng đồng cảm của họ. Ngáp lây không phải là một bệnh truyền nhiễm và cũng không chứng minh rằng người ngáp đang thiếu oxy. Đây là ví dụ về một hiện tượng quen thuộc mà khoa học vẫn đang nghiên cứu.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 3,
+    "question": "Vì sao ngáp có thể lây từ người này sang người khác?",
+    "explanation": "Ngáp là một mẫu vận động có phối hợp giữa nhiều cơ và hệ thần kinh. Khi nhìn thấy người khác ngáp, não nhận diện hành động ấy và đôi khi kích hoạt mẫu vận động tương tự. Chỉ nghe âm thanh ngáp hoặc nghĩ về ngáp cũng có thể gây phản ứng ở một số người. Tuy nhiên, không phải ai cũng nhạy với hiện tượng này như nhau."
+  },
+  {
+    "extension": "Một số nghiên cứu đề xuất nếp nhăn tạo ra các rãnh để nước thoát khỏi vùng tiếp xúc giữa da và vật, tương tự hoa lốp xe, nhờ đó có thể hỗ trợ cầm vật ướt trong một số điều kiện. Các kết quả về lợi ích này chưa hoàn toàn thống nhất. Sau khi ra khỏi nước, da thường trở lại trạng thái ban đầu. Hiện tượng này minh họa vai trò của mạch máu và hệ thần kinh trong thay đổi bề ngoài của da.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 4,
+    "question": "Vì sao ngón tay nhăn lại khi ngâm nước lâu?",
+    "explanation": "Da đầu ngón tay và ngón chân không chỉ thay đổi vì hút nước. Khi tiếp xúc với nước đủ lâu, hệ thần kinh giao cảm tham gia điều chỉnh các mạch máu nhỏ bên dưới da. Những mạch này co lại, làm thể tích mô bên trong giảm; lớp da phía ngoài không co theo tương ứng nên gấp thành nếp. Đó là lý do nếp nhăn thường rõ ở đầu ngón."
+  },
+  {
+    "extension": "Khi cảm lạnh, niêm mạc mũi sưng hoặc nhiều dịch nhầy làm luồng không khí mang mùi bị cản trở. Vì vậy, ta có thể vẫn nhận ra một quả cam có vị chua ngọt nhưng khó nhận rõ hương cam. Điều này giải thích vì sao không nên vội thêm nhiều gia vị chỉ vì đang nghẹt mũi. Nếu khứu giác hoặc vị giác thay đổi kéo dài, cần trao đổi với người lớn và nhân viên y tế.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 5,
+    "question": "Vì sao khi bị cảm, thức ăn thường có vẻ nhạt hơn?",
+    "explanation": "Hương vị của món ăn là kết quả phối hợp giữa vị giác, khứu giác, nhiệt độ và kết cấu. Lưỡi nhận các vị cơ bản như ngọt, mặn, chua, đắng và umami (vị đậm đà). Khi nhai, các phân tử dễ bay hơi từ thức ăn còn đi qua phía sau họng đến vùng cảm nhận mùi trong mũi. Não kết hợp các tín hiệu ấy thành trải nghiệm hương vị hoàn chỉnh."
+  },
+  {
+    "extension": "Mồ hôi nhỏ thành giọt nhưng không bay hơi sẽ làm mát kém hơn. Trong ngày nồm ẩm, không khí đã chứa nhiều hơi nước nên quá trình bay hơi khó hơn; luồng gió có thể giúp bằng cách đưa lớp không khí ẩm gần da ra xa. Khi trời nóng, nên uống nước đều, nghỉ ở nơi mát và chú ý dấu hiệu quá nóng; đổ mồ hôi nhiều không phải thước đo hiệu quả vận động hay sức khỏe.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 6,
+    "question": "Vì sao mồ hôi giúp cơ thể mát hơn?",
+    "explanation": "Cơ thể liên tục tạo nhiệt khi chuyển hóa chất dinh dưỡng. Khi nhiệt độ tăng, trung tâm điều hòa thân nhiệt ở não kích thích tuyến mồ hôi và tăng lưu lượng máu đến da. Để chuyển từ thể lỏng thành hơi, nước cần năng lượng; một phần năng lượng đó được lấy từ nhiệt của da. Vì thế, bay hơi có thể làm cơ thể mất nhiệt mà không cần tiếp xúc với một vật lạnh."
+  },
+  {
+    "extension": "Ma sát khi chà giúp làm sạch lòng bàn tay, mu bàn tay, kẽ ngón, đầu ngón và vùng quanh móng. CDC khuyến nghị chà tay với xà phòng ít nhất 20 giây, sau đó xả và lau khô. Ví dụ, sau khi đi vệ sinh hoặc trước khi ăn, rửa tay làm giảm khả năng chuyển tác nhân gây bệnh từ đồ vật sang miệng. Nước sạch và thao tác đúng quan trọng hơn việc chọn xà phòng có mùi thơm hay quảng cáo đặc biệt.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 7,
+    "question": "Vì sao rửa tay bằng xà phòng tốt hơn chỉ rửa bằng nước?",
+    "explanation": "Phân tử chất hoạt động bề mặt trong xà phòng có một phần ưa nước và một phần tương tác với dầu mỡ. Khi rửa tay, chúng bao quanh các giọt dầu và chất bẩn, giúp nước mang chúng ra khỏi da. Một số thành phần của xà phòng còn có thể làm mất ổn định màng lipid của một số virus, nhưng rửa tay không có nghĩa là tiêu diệt mọi vi sinh vật."
+  },
+  {
+    "extension": "Một bữa ăn quá nhanh hoặc dạ dày căng vì đồ uống có ga có thể kích thích các đường thần kinh tham gia phản xạ. Phần lớn cơn nấc tự hết trong thời gian ngắn; không có mẹo dân gian nào đảm bảo chữa được mọi trường hợp. Không cần thử các cách nín thở quá mức hoặc làm bản thân hoảng sợ. Nếu nấc kéo dài hơn 48 giờ hoặc ảnh hưởng ăn ngủ, nên được nhân viên y tế đánh giá.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 8,
+    "question": "Vì sao chúng ta bị nấc cụt?",
+    "explanation": "Cơ hoành là cơ lớn nằm giữa ngực và bụng, có vai trò quan trọng trong hô hấp. Bình thường, cơ co xuống giúp không khí đi vào phổi và giãn lên khi thở ra. Khi phản xạ nấc xuất hiện, cơ hoành cùng một số cơ hô hấp co không chủ ý, khiến không khí đi vào đột ngột. Khe giữa hai dây thanh âm đóng nhanh sau đó, tạo tiếng đặc trưng."
+  },
+  {
+    "extension": "Ráy tai có thể khô hoặc ướt và khác nhau về màu sắc, không nhất thiết là dấu hiệu vệ sinh kém. Dùng tăm bông đưa sâu vào tai có thể nén ráy thành nút hoặc làm tổn thương da, màng nhĩ. Chỉ cần vệ sinh nhẹ vùng tai ngoài; nếu cảm thấy tai bị bít, đau hoặc nghe kém, hãy hỏi nhân viên y tế thay vì cố lấy ráy bằng vật nhọn. Cơ thể có những cơ chế bảo vệ mà ta không cần loại bỏ hoàn toàn.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 9,
+    "question": "Vì sao tai có ráy tai?",
+    "explanation": "Ráy tai là hỗn hợp chất tiết từ các tuyến ở phần ngoài ống tai, tế bào da bong và một số chất khác. Nó tạo lớp bảo vệ có tính nhờn, giúp da ống tai không bị quá khô, giữ lại bụi và góp phần hạn chế tác nhân gây hại. Da ống tai thường dịch chuyển dần ra ngoài; hoạt động của hàm khi nói hoặc nhai cũng hỗ trợ quá trình tự làm sạch."
+  },
+  {
+    "extension": "Chớp mắt có thể diễn ra tự động, theo phản xạ khi có vật tiến gần hoặc theo ý muốn. Khi đọc sách hay sử dụng màn hình, sự tập trung đôi khi làm giảm tần suất chớp hoặc khiến mí khép không hoàn toàn. Bởi vậy, nghỉ mắt định kỳ, nhìn xa và chớp tự nhiên có thể giúp giảm khó chịu. Nếu mắt khô, đỏ hoặc nhìn mờ kéo dài, nên đi kiểm tra; chớp mắt không thay thế việc khám mắt khi có vấn đề.",
+    "topic": "Cơ thể và sức khỏe",
+    "id": 10,
+    "question": "Vì sao cần chớp mắt ngay cả khi không buồn ngủ?",
+    "explanation": "Giác mạc cần một lớp nước mắt ổn định để bề mặt nhẵn, trong suốt và được bảo vệ. Mỗi lần mí mắt khép rồi mở, nước mắt được trải đều, bổ sung độ ẩm, cuốn các hạt nhỏ về phía khóe mắt. Lớp nước mắt còn có thành phần lipid giúp hạn chế bay hơi và các chất tham gia bảo vệ bề mặt mắt."
   }
 ]

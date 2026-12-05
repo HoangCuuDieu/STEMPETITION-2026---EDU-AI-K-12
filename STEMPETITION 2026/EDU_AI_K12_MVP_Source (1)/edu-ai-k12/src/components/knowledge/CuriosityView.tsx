@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Activity, ArrowLeft, ArrowRight, Heart, Lightbulb, Repeat2, Sparkles } from 'lucide-react';
+import { Activity, Droplet, Droplets, Ear, Eye, Hand, Moon, Wind, ArrowLeft, ArrowRight, Heart, Lightbulb, Repeat2, Sparkles } from 'lucide-react';
 import { request, AccountContext } from '../../services/account';
 import { useContext } from 'react';
 import { RichMathText } from '../common/RichMathText';
 import questions from '../../data/curiosityQuestions.json';
+
+const illustrations = [Moon, Hand, Wind, Droplet, Droplets, Activity, Ear, Eye];
 
 const topics = [...new Set(questions.map(({ topic }) => topic))];
 const storageKey = 'edumind.curiosity.lastQuestion';
@@ -58,6 +60,7 @@ export function CuriosityView() {
     normalize(entry.question).includes(normalize(query.trim())));
   const entry = results.find(({ id }) => id === selected) ?? results[0];
   const index = results.indexOf(entry);
+  const Illustration = entry && illustrations[entry.id - 3];
   useEffect(() => {
     if (!entry) return;
     try { localStorage.setItem(storageKey, String(entry.id)); } catch { /* Reading remains available. */ }
@@ -125,8 +128,9 @@ export function CuriosityView() {
                         </span>
                       ) : (
                         <>
-                          <img alt="" aria-hidden="true" src={entry.id === 1 ? '/curiosity/running.webp' : '/curiosity/winter.webp'}
-                            className={'absolute inset-0 h-full w-full object-cover opacity-35 ' + (entry.id === 1 ? 'object-center' : 'object-[center_35%]')} />
+                          {entry.id <= 2 && <img alt="" aria-hidden="true" src={entry.id === 1 ? '/curiosity/running.webp' : '/curiosity/winter.webp'}
+                            className={'absolute inset-0 h-full w-full object-cover opacity-35 ' + (entry.id === 1 ? 'object-center' : 'object-[center_35%]')} />}
+                          {Illustration && <Illustration aria-hidden="true" className="absolute right-6 top-1/2 size-36 -translate-y-1/2 text-violet-300/60 sm:right-12 sm:size-52" strokeWidth={1} />}
                           <span className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-white/25" />
                           <span className="relative flex min-h-80 flex-col justify-center gap-4 px-6 py-10 sm:px-10">
                             <span className="text-sm font-bold text-violet-800">{entry.topic}</span>
