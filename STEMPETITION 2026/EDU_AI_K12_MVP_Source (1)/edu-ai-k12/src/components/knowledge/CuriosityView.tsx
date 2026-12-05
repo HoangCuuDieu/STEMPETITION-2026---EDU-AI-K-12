@@ -125,13 +125,19 @@ export function CuriosityView() {
                                 width={780} height={585} loading="lazy" decoding="async"
                                 className="aspect-[4/3] w-full rounded-xl object-cover" />
                             )}
-                            <span className="block space-y-4">
-                              <span className={'block leading-relaxed text-slate-700 ' + (entry.id <= 10 ? '' : 'rounded-2xl bg-slate-50 p-4')}>
-                                <strong className="mb-1 block text-violet-900">Giải thích</strong>{entry.explanation}
-                              </span>
-                              <span className="block rounded-2xl bg-violet-50 p-4 leading-relaxed text-slate-700">
+                            <span className={'block leading-relaxed text-slate-700 ' + (entry.id <= 10 ? '' : 'rounded-2xl bg-slate-50 p-4')}>
+                              <strong className="mb-1 block text-violet-900">Giải thích</strong>{entry.explanation}
+                            </span>
+                            <span className={'col-span-full grid items-center gap-4 rounded-2xl bg-violet-50 p-4 leading-relaxed text-slate-700 ' +
+                              (entry.id <= 10 ? 'md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'mt-4')}>
+                              <span>
                                 <strong className="mb-1 block text-violet-900">Liên hệ và mở rộng</strong>{entry.extension}
                               </span>
+                              {entry.id <= 10 && (
+                                <img src={'/curiosity/extension-' + entry.id + '.jpg'} alt=""
+                                  width={680} height={383} loading="lazy" decoding="async"
+                                  className="aspect-video w-full rounded-xl object-cover" />
+                              )}
                             </span>
                           </span>
                         </span>
