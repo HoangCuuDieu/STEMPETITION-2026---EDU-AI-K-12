@@ -20,6 +20,8 @@ import type {
 import { RichMathText } from '../common/RichMathText';
 import { QuizReply, quizTranscript, readReply } from './QuizReply';
 interface AssistantViewProps {
+  curiosityQuestion: string | null;
+  onRemoveCuriosity: (question: string) => void;
   lesson: KnowledgeEntry | null;
   onRemoveLesson: (lesson: KnowledgeEntry) => void;
   onOpenModel: (link: InternalModelLink) => void;
@@ -115,7 +117,7 @@ const QUICK_PROMPTS_BY_SUBJECT: Record<CurriculumSubject | 'ALL', string[]> = {
   ],
 };
 
-export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: AssistantViewProps) {
+export function AssistantView({ onOpenModel, lesson, onRemoveLesson, curiosityQuestion, onRemoveCuriosity }: AssistantViewProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [level, setLevel] = useState<SupportLevel>(2);
@@ -179,8 +181,8 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
   const handleSend = async (customText?: string, sourceQuiz = attachedQuiz) => {
     if (loadingHistory || sending || clearing || extractingFile) return;
     const text = (customText ?? input).trim();
-    if (!text && !fileId) return;
-    const query = text || `Hãy phân tích nội dung tệp ${attachedFileName} giúp em.`;
+    if (!text && !fileId && !curiosityQuestion) return;
+    const query = text || curiosityQuestion || `Hãy phân tích nội dung tệp ${attachedFileName} giúp em.`;
 
     const userMsg: ChatMessage = {
       id: `msg-u-${Date.now()}`,
@@ -202,7 +204,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
         quiz_context: sourceQuiz?.context.slice(0, 16000),
         subject: subjectFilter,
         level, file_id: fileId || null,
-        lesson_context: lesson ? [lesson.title, lesson.grade, lesson.summary, ...lesson.formulasLatex,
+        lesson_context: curiosityQuestion ? 'Câu hỏi lý thú: ' + curiosityQuestion : lesson ? [lesson.title, lesson.grade, lesson.summary, ...lesson.formulasLatex,
           lesson.methodHint, lesson.stepScaffold].join('\n') : '',
       }, () => setRetrying(true));
       if (!data.reply) throw new Error('Chưa nhận được phản hồi từ Gemini.');
@@ -210,6 +212,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
         level, timestamp: Date.now(), relatedModels: findRelatedModels(query, 4, subjectFilter) }]);
       setAttachedQuiz(null);
       if (lesson) onRemoveLesson(lesson);
+      if (curiosityQuestion) onRemoveCuriosity(curiosityQuestion);
       setAttachedFileName('');
       setFileId('');
     } catch (err) {
@@ -447,6 +450,10 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
 
         {/* Composer Bar */}
         <div className="shrink-0 p-3.5 sm:p-4 border-t border-violet-100 bg-gradient-to-r from-violet-50/50 via-white to-sky-50/50 space-y-2">
+          {curiosityQuestion && <div className="flex items-center justify-between gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-sm text-violet-800">
+            <span>Câu hỏi đính kèm: {curiosityQuestion}</span>
+            <button type="button" aria-label="Bỏ câu hỏi lý thú" disabled={sending} onClick={() => onRemoveCuriosity(curiosityQuestion)}>×</button>
+          </div>}
           {lesson && <div className="flex items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-800">
             <span>Chuyên đề đính kèm: {lesson.title}</span>
             <button type="button" aria-label="Bỏ chuyên đề" disabled={sending} onClick={() => onRemoveLesson(lesson)}>×</button>
