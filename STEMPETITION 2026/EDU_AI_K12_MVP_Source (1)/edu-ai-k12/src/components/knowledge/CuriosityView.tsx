@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Activity, ArrowLeft, ArrowRight, Footprints, Heart, Lightbulb, Music2, Repeat2, Snowflake, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Activity, ArrowLeft, ArrowRight, Heart, Lightbulb, Repeat2, Sparkles } from 'lucide-react';
+import { request, AccountContext } from '../../services/account';
+import { useContext } from 'react';
+import { RichMathText } from '../common/RichMathText';
 import questions from '../../data/curiosityQuestions.json';
 
 const topics = [...new Set(questions.map(({ topic }) => topic))];
@@ -14,7 +17,38 @@ function restoreQuestion() {
   }
 }
 
-export function CuriosityView({ onAsk }: { onAsk: (question: string) => void }) {
+export function CuriosityView() {
+  const account = useContext(AccountContext);
+  const composer = useRef<HTMLInputElement>(null);
+  const [attached, setAttached] = useState('');
+  const [draft, setDraft] = useState('');
+  const [reply, setReply] = useState('');
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [rotating, setRotating] = useState(false);
+  const flipTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(flipTimer.current), []);
+
+  async function sendQuestion(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending || (!draft.trim() && !attached)) return;
+    setSending(true);
+    setError('');
+    try {
+      const result = await request('chat', {
+        message: draft.trim() || attached,
+        lesson_context: attached ? 'Câu hỏi lý thú: ' + attached : '',
+        grade: account?.grade ?? 11,
+      });
+      setReply(result.reply);
+      setDraft('');
+      setAttached('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Chưa nhận được phản hồi.');
+    } finally {
+      setSending(false);
+    }
+  }
   const [selected, setSelected] = useState(restoreQuestion);
   const [flipped, setFlipped] = useState(false);
   const [query, setQuery] = useState('');
@@ -28,6 +62,18 @@ export function CuriosityView({ onAsk }: { onAsk: (question: string) => void }) 
     if (!entry) return;
     try { localStorage.setItem(storageKey, String(entry.id)); } catch { /* Reading remains available. */ }
   }, [entry]);
+  function finishFlip() {
+    clearTimeout(flipTimer.current);
+    setRotating(false);
+  }
+  function flip() {
+    if (rotating) return;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRotating(true);
+      flipTimer.current = setTimeout(finishFlip, 550);
+    }
+    setFlipped((value) => !value);
+  }
   function select(id: number) {
     setSelected(id);
     setFlipped(false);
@@ -49,56 +95,90 @@ export function CuriosityView({ onAsk }: { onAsk: (question: string) => void }) 
           {topics.map((name) => <option key={name}>{name}</option>)}
         </select>
       </div>
-      {entry ? (
-        <article className="overflow-hidden rounded-3xl border border-violet-300 bg-white shadow-sm">
-          <button type="button" aria-label={flipped ? 'Lật về câu hỏi' : 'Lật thẻ để xem giải thích'}
-            aria-pressed={flipped} onClick={() => setFlipped((value) => !value)}
-            className="block w-full text-left [perspective:1000px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-600">
-            <span className={'grid transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ' +
-              (flipped ? '[transform:rotateY(180deg)]' : '')}>
-              <span aria-hidden={flipped} className="col-start-1 row-start-1 flex min-h-80 flex-col items-center justify-center gap-6 bg-gradient-to-br from-amber-50 via-white to-violet-100 px-6 py-10 text-center [backface-visibility:hidden]">
-                <span className="text-sm font-semibold text-violet-800">{entry.topic}</span>
-                <span className="text-2xl font-extrabold text-slate-900 sm:text-4xl">{entry.question}</span>
-                <span aria-hidden="true" className="flex items-center gap-4 sm:gap-8">
-                  {entry.id === 1 ? <>
-                    <Footprints size={50} className="-rotate-12 text-violet-600" />
-                    <Activity size={40} className="text-violet-500" />
-                    <Heart size={58} className="fill-rose-200 text-rose-600" />
-                  </> : <>
-                    <Snowflake size={55} className="text-sky-600" />
-                    <Sparkles size={36} className="text-violet-500" />
-                    <Music2 size={50} className="rotate-12 text-indigo-600" />
-                  </>}
-                </span>
-              </span>
-              <span aria-hidden={!flipped} className="col-start-1 row-start-1 block space-y-4 bg-amber-50/60 p-5 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8">
-                <strong className="block text-xl text-slate-900">{entry.question}</strong>
-                <span className="block rounded-2xl bg-white p-4 leading-relaxed text-slate-700">
-                  <strong className="mb-1 block text-violet-900">Giải thích</strong>{entry.explanation}
-                </span>
-                <span className="block rounded-2xl bg-violet-50 p-4 leading-relaxed text-slate-700">
-                  <strong className="mb-1 block text-violet-900">Liên hệ và mở rộng</strong>{entry.extension}
-                </span>
-              </span>
-            </span>
-          </button>
-          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-violet-100 p-4">
-            <div className="flex flex-wrap gap-2">
-              <button className={control} type="button" onClick={() => setFlipped((value) => !value)}>
-                <Repeat2 size={16} /> Lật thẻ
-              </button>
-              <button className={control + ' bg-violet-100'} type="button" onClick={() => onAsk(entry.question)}>
-                <Sparkles size={16} /> Hỏi Trợ lý AI
-              </button>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
+        {entry ? (
+          <div className="[perspective:1200px]">
+            <article
+              onTransitionEnd={(event) => {
+                if (event.target === event.currentTarget && event.propertyName === 'transform') finishFlip();
+              }}
+              className={'grid transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ' +
+                (flipped ? '[transform:rotateY(180deg)]' : '')}>
+              {[false, true].map((back) => {
+                const hidden = flipped !== back;
+                const locked = hidden || rotating;
+                return (
+                  <div key={String(back)} inert={locked} aria-hidden={hidden}
+                    className={'col-start-1 row-start-1 flex min-w-0 flex-col overflow-hidden rounded-3xl border border-violet-300 shadow-sm [backface-visibility:hidden] ' +
+                      (back ? 'bg-white [transform:rotateY(180deg)]' : 'bg-amber-50')}>
+                    <button type="button" aria-label={back ? 'Lật về câu hỏi' : 'Lật thẻ để xem giải thích'}
+                      onClick={flip} className="relative block min-h-80 w-full flex-1 overflow-hidden text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-600">
+                      {back ? (
+                        <span className="block space-y-4 p-5 sm:p-8">
+                          <strong className="block text-xl text-slate-900">{entry.question}</strong>
+                          <span className="block rounded-2xl bg-slate-50 p-4 leading-relaxed text-slate-700">
+                            <strong className="mb-1 block text-violet-900">Giải thích</strong>{entry.explanation}
+                          </span>
+                          <span className="block rounded-2xl bg-violet-50 p-4 leading-relaxed text-slate-700">
+                            <strong className="mb-1 block text-violet-900">Liên hệ và mở rộng</strong>{entry.extension}
+                          </span>
+                        </span>
+                      ) : (
+                        <>
+                          <img alt="" aria-hidden="true" src={entry.id === 1 ? '/curiosity/running.webp' : '/curiosity/winter.webp'}
+                            className={'absolute inset-0 h-full w-full object-cover opacity-35 ' + (entry.id === 1 ? 'object-center' : 'object-[center_35%]')} />
+                          <span className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-white/25" />
+                          <span className="relative flex min-h-80 flex-col justify-center gap-4 px-6 py-10 sm:px-10">
+                            <span className="text-sm font-bold text-violet-800">{entry.topic}</span>
+                            <strong className="max-w-xl text-2xl font-extrabold text-slate-900 sm:text-4xl">{entry.question}</strong>
+                            {entry.id === 1 && <span aria-hidden="true" className="flex items-center gap-2 text-rose-700"><Heart size={24} /><Activity size={40} /></span>}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-violet-100 bg-white p-4">
+                      <div className="flex flex-wrap gap-2">
+                        <button className={control} type="button" onClick={flip}><Repeat2 size={16} /> Lật thẻ</button>
+                        <button className={control + ' bg-violet-100'} type="button" disabled={sending} onClick={() => {
+                          setAttached(entry.question);
+                          composer.current?.focus();
+                        }}><Sparkles size={16} /> Hỏi Trợ lý AI</button>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button className={control} type="button" disabled={index === 0} onClick={() => select(results[index - 1].id)}><ArrowLeft size={16} /> Câu trước</button>
+                        <span aria-live="polite" className="whitespace-nowrap px-1 text-sm font-bold text-violet-900">{index + 1} / {results.length}</span>
+                        <button className={control} type="button" disabled={index === results.length - 1} onClick={() => select(results[index + 1].id)}>Câu sau <ArrowRight size={16} /></button>
+                      </div>
+                    </footer>
+                  </div>
+                );
+              })}
+            </article>
+          </div>
+        ) : <p role="status" className="rounded-xl bg-white p-5 text-slate-700">Không tìm thấy câu hỏi phù hợp.</p>}
+        <aside aria-labelledby="curiosity-assistant" className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-violet-200 bg-white shadow-sm lg:min-h-96">
+          <h2 id="curiosity-assistant" className="flex items-center gap-2 bg-violet-50 p-4 text-lg font-bold text-violet-900">
+            <Sparkles size={20} aria-hidden="true" /> Trợ lý AI
+          </h2>
+          <div aria-live="polite" className="flex-1 space-y-2 break-words p-4 text-sm text-slate-700">
+            {sending ? <p>Đang trả lời…</p> : reply ? <RichMathText text={reply} /> : <p>Chọn «Hỏi Trợ lý AI» để đính kèm câu trên thẻ.</p>}
+            {error && <p role="alert" className="text-rose-700">{error}</p>}
+          </div>
+          <form onSubmit={sendQuestion} className="space-y-2 border-t border-violet-100 p-3">
+            {attached && <div className="flex items-start justify-between gap-2 rounded-xl bg-violet-50 px-3 py-2 text-xs text-violet-900">
+              <span>{attached}</span>
+              <button type="button" aria-label="Bỏ câu đính kèm" disabled={sending} onClick={() => setAttached('')}>×</button>
+            </div>}
+            <div className="flex gap-2">
+              <input ref={composer} value={draft} onChange={(event) => setDraft(event.target.value)}
+                disabled={sending} aria-label="Nhập câu hỏi cho Trợ lý AI" placeholder="Nhập câu hỏi…"
+                className="min-w-0 flex-1 rounded-xl border border-violet-200 px-3 py-2 text-sm" />
+              <button type="submit" disabled={sending || (!attached && !draft.trim())}
+                className="rounded-xl bg-violet-700 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">Gửi</button>
             </div>
-            <div className="flex items-center gap-2">
-              <button className={control} type="button" disabled={index === 0} onClick={() => select(results[index - 1].id)}><ArrowLeft size={16} /> Câu trước</button>
-              <span aria-live="polite" className="whitespace-nowrap px-1 text-sm font-bold text-violet-900">{index + 1} / {results.length}</span>
-              <button className={control} type="button" disabled={index === results.length - 1} onClick={() => select(results[index + 1].id)}>Câu sau <ArrowRight size={16} /></button>
-            </div>
-          </footer>
-        </article>
-      ) : <p role="status" className="rounded-xl bg-white p-5 text-slate-700">Không tìm thấy câu hỏi phù hợp.</p>}
+          </form>
+        </aside>
+      </div>
     </section>
   );
 }

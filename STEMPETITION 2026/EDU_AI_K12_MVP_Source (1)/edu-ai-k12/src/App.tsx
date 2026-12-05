@@ -141,7 +141,6 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
     try { await request('auth/logout', {}); onLogout(); }
     catch { setLogoutError('Đăng xuất chưa thành công. Vui lòng thử lại.'); setLoggingOut(false); }
   }
-  const [curiosityQuestion, setCuriosityQuestion] = useState<string | null>(null);
   const [lesson, setLesson] = useState<KnowledgeEntry | null>(null);
   const [visitedAssistant, setVisitedAssistant] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>(initialTab);
@@ -371,16 +370,16 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
         )}
 
         {((activeTab === 'assistant' && !showIntroduction) || visitedAssistant) && (
-          <div hidden={activeTab !== 'assistant'}><AssistantView onOpenModel={handleOpenModel} lesson={lesson} curiosityQuestion={curiosityQuestion} onRemoveCuriosity={question => setCuriosityQuestion(current => current === question ? null : current)} onRemoveLesson={item => setLesson(current => current === item ? null : current)} /></div>
+          <div hidden={activeTab !== 'assistant'}><AssistantView onOpenModel={handleOpenModel} lesson={lesson} onRemoveLesson={item => setLesson(current => current === item ? null : current)} /></div>
         )}
 
         {activeTab === 'grading' && <GradingView />}
 
         {activeTab === 'knowledge' && (
-          <KnowledgeBaseView onOpenModel={handleOpenModel} onAsk={item => { setCuriosityQuestion(null); setLesson(item); navigate('assistant'); }} />
+          <KnowledgeBaseView onOpenModel={handleOpenModel} onAsk={item => { setLesson(item); navigate('assistant'); }} />
         )}
 
-        {activeTab === 'curiosity' && <CuriosityView onAsk={question => { setLesson(null); setCuriosityQuestion(question); navigate('assistant'); }} />}
+        {activeTab === 'curiosity' && <CuriosityView />}
         {activeTab === 'progress' && <EncouragementView />}
       </main>
     </div>
