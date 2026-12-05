@@ -79,7 +79,7 @@ export function CuriosityView() {
     setFlipped(false);
   }
   return (
-    <section aria-labelledby="curiosity-heading" className="mx-auto max-w-5xl space-y-5">
+    <section aria-labelledby="curiosity-heading" className="w-full space-y-5">
       <header className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
         <Lightbulb size={26} className="shrink-0 text-amber-700" aria-hidden="true" />
         <h1 id="curiosity-heading" className="text-2xl font-extrabold text-slate-900">Câu hỏi lý thú</h1>
@@ -130,7 +130,7 @@ export function CuriosityView() {
                           <span className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-white/25" />
                           <span className="relative flex min-h-80 flex-col justify-center gap-4 px-6 py-10 sm:px-10">
                             <span className="text-sm font-bold text-violet-800">{entry.topic}</span>
-                            <strong className="max-w-xl text-2xl font-extrabold text-slate-900 sm:text-4xl">{entry.question}</strong>
+                            <strong className="max-w-3xl text-2xl font-extrabold text-slate-900 sm:text-4xl">{entry.question}</strong>
                             {entry.id === 1 && <span aria-hidden="true" className="flex items-center gap-2 text-rose-700"><Heart size={24} /><Activity size={40} /></span>}
                           </span>
                         </>
