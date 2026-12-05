@@ -488,5 +488,215 @@
     "id": 70,
     "question": "Vì sao vệ tinh GPS phải hiệu chỉnh thời gian rất chính xác?",
     "explanation": "Vệ tinh GPS phát tín hiệu chứa thông tin thời điểm truyền và vị trí vệ tinh. Máy thu dùng thời gian tín hiệu đi tới mình để ước tính khoảng cách biểu kiến đến nhiều vệ tinh, sau đó tính vị trí và sai lệch đồng hồ máy thu. Vì tín hiệu truyền gần tốc độ ánh sáng, sai số một phần triệu giây tương ứng gần 300 m về quãng đường truyền. Do đó đồng hồ trên vệ tinh phải cực kỳ ổn định."
+  },
+  {
+    "extension": "Kính bảo vệ không ngăn hoàn toàn trường điện, nhưng một số loại găng tay cách điện dày khiến thiết bị khó phát hiện ngón tay. Bút cảm ứng tương thích hoặc găng tay có phần dẫn điện giúp tín hiệu thay đổi rõ hơn. Nước trên màn hình có thể ảnh hưởng phép đo và gây thao tác nhầm. Màn hình điện trở là công nghệ khác, thường nhận lực ép khiến hai lớp dẫn tiếp xúc. Vì vậy, điện thoại không nhận biết ngón tay bằng nhiệt độ hay nhờ nhìn dấu vân tay ở mọi điểm trên màn hình.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 71,
+    "question": "Vì sao màn hình cảm ứng nhận biết được ngón tay?",
+    "explanation": "Màn hình cảm ứng điện dung phổ biến trên điện thoại sử dụng một mạng điện cực trong suốt tạo các điện trường nhỏ. Cơ thể người dẫn điện ở mức đủ để khi ngón tay đến gần hoặc chạm mặt kính, sự phân bố điện trường và điện dung đo được giữa các điện cực thay đổi. Bộ điều khiển quét mạng điện cực, xử lý tín hiệu rồi xác định tọa độ và số điểm chạm."
+  },
+  {
+    "extension": "Điện thoại truyền nhiệt từ linh kiện qua vật liệu dẫn nhiệt tới khung và bề mặt rồi tỏa ra môi trường. Khi nhiệt độ tăng quá mức thiết kế, hệ thống có thể giảm hiệu năng hoặc dừng một số chức năng để bảo vệ máy. Trời nóng và ốp giữ nhiệt có thể làm khả năng tỏa nhiệt kém hơn. Nếu máy nóng bất thường, hãy ngừng tác vụ và sạc, để nguội ở nơi thoáng, làm theo hướng dẫn hãng; không đặt vào tủ đông hoặc làm lạnh đột ngột. Nóng nhẹ khi hoạt động nặng có thể bình thường, nhưng nóng kéo dài cần được kiểm tra.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 72,
+    "question": "Vì sao điện thoại có thể nóng lên khi chơi game?",
+    "explanation": "Khi chơi game có đồ họa phức tạp, CPU và GPU phải xử lý nhiều phép tính mỗi giây, màn hình cập nhật liên tục và các linh kiện khác hoạt động mạnh hơn. Các mạch bán dẫn tiêu thụ điện khi chuyển trạng thái và có tổn hao điện, làm một phần năng lượng chuyển thành nhiệt. Pin và bộ điều chỉnh điện áp cũng có thể tỏa nhiệt, đặc biệt khi vừa sạc vừa sử dụng tác vụ nặng."
+  },
+  {
+    "extension": "Nhiệt độ cao, thời gian lưu trữ, mức sạc và đặc điểm sử dụng ảnh hưởng tốc độ lão hóa, nhưng mỗi thiết kế pin có cơ chế quản lý riêng. Các chế độ sạc tối ưu của hãng có thể hỗ trợ giảm hao mòn; nên dùng bộ sạc phù hợp và tránh để máy quá nóng. Pin phồng, rò rỉ hoặc nóng bất thường là dấu hiệu cần ngừng sử dụng và nhờ người lớn, đơn vị bảo hành xử lý; không tự mở hay chọc pin. Suy giảm dung lượng theo thời gian là quá trình vật lý – hóa học, không phải pin chỉ cần xóa dữ liệu là phục hồi.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 73,
+    "question": "Vì sao pin điện thoại giảm dung lượng theo thời gian?",
+    "explanation": "Pin lithium-ion lưu và giải phóng năng lượng nhờ ion lithium di chuyển giữa hai điện cực thông qua chất điện phân. Qua nhiều chu kỳ sử dụng và cả khi để lâu, phản ứng phụ làm thay đổi lớp bề mặt điện cực, tiêu hao một phần lithium có thể tham gia chu kỳ và làm tăng điện trở nội. Vật liệu điện cực cũng có thể thay đổi cấu trúc. Vì thế, dung lượng sử dụng và khả năng cung cấp công suất dần suy giảm."
+  },
+  {
+    "extension": "Dải 2,4 GHz thường có khả năng phủ xa và xuyên một số vật cản tốt hơn dải 5 GHz hoặc 6 GHz trong điều kiện tương đương, nhưng có thể đông thiết bị sử dụng hơn. Tốc độ thực tế còn phụ thuộc nhiễu, số người dùng, chuẩn thiết bị và chất lượng đường Internet. Đặt bộ phát ở vị trí thoáng, tương đối trung tâm và tránh vật chắn lớn có thể giúp phủ sóng phù hợp hơn. Vạch Wi-Fi mạnh không luôn đồng nghĩa Internet nhanh, vì kết nối từ bộ phát ra mạng bên ngoài cũng có thể là điểm nghẽn.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 74,
+    "question": "Vì sao Wi-Fi yếu hơn khi ở xa bộ phát hoặc sau nhiều bức tường?",
+    "explanation": "Wi-Fi truyền dữ liệu bằng sóng điện từ trong các dải tần vô tuyến. Khi sóng lan ra xa, năng lượng được phân bố trên vùng rộng hơn và tín hiệu nhận được thường yếu đi. Tường, kim loại và nước có thể hấp thụ, phản xạ hoặc làm thay đổi hướng truyền. Các tín hiệu tới máy theo nhiều đường còn có thể giao thoa, khiến có vị trí sóng yếu dù không quá xa bộ phát."
+  },
+  {
+    "extension": "Thuật toán sửa lỗi Reed–Solomon thêm thông tin dư để bộ đọc có thể khôi phục một số phần dữ liệu bị che hoặc hỏng. Khả năng phục hồi có giới hạn, không phải mã nào rách cũng đọc được. Một mã QR có thể chỉ chứa địa chỉ website chứ không chứa toàn bộ nội dung website; điện thoại truy cập nội dung qua mạng sau khi đọc địa chỉ. Vì hình dạng mã khó cho biết đích đến, hãy xem trước tên miền và tránh cung cấp thông tin cá nhân qua mã không rõ nguồn. Công nghệ tiện lợi nhưng không tự xác nhận độ tin cậy của nội dung.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 75,
+    "question": "Vì sao một mã QR có thể chứa cả đường dẫn dài?",
+    "explanation": "Mã QR là mã vạch hai chiều: dữ liệu được chuyển thành các mẫu ô sáng tối theo quy chuẩn. Các cụm hình vuông định vị giúp camera xác định hướng và kích thước mã. Phần dữ liệu lưu ký tự hoặc byte, còn thông tin định dạng cho biết cách đọc. Mã có nhiều kích thước và mức sửa lỗi; khi dữ liệu nhiều hơn, thường cần lưới nhiều ô hơn hoặc thay đổi lựa chọn mã hóa."
+  },
+  {
+    "extension": "Ví dụ, AI có thể nêu một tài liệu tham khảo nghe rất chuyên nghiệp mà tài liệu đó không tồn tại, hoặc thực hiện sai một bước biến đổi toán học. Công cụ tra cứu và kiểm chứng có thể giảm một phần lỗi, nhưng không đảm bảo đúng tuyệt đối. Với bài học, hãy yêu cầu giải thích từng bước, tự kiểm tra điều kiện và đối chiếu sách giáo khoa hoặc nguồn chính thức. Một giọng văn tự tin không phải thước đo độ chính xác. Điều này đặc biệt quan trọng với EduMind STUDY: AI cần hỗ trợ tư duy, không thay thế trách nhiệm xác minh của người học.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 76,
+    "question": "Vì sao AI đôi khi trả lời sai dù nghe rất thuyết phục?",
+    "explanation": "Nhiều hệ thống AI tạo sinh ngôn ngữ được huấn luyện để dự đoán những đơn vị văn bản phù hợp dựa trên dữ liệu và ngữ cảnh. Việc học mẫu giúp chúng hình thành câu trả lời mạch lạc và xử lý nhiều nhiệm vụ, nhưng cơ chế tạo văn bản không đồng nhất với một cơ sở dữ liệu đã xác minh mọi sự kiện. Khi câu hỏi mơ hồ, dữ liệu thiếu hoặc nhiệm vụ khó, AI có thể ghép các chi tiết hợp lý về ngôn ngữ nhưng sai về thực tế."
+  },
+  {
+    "extension": "Ví dụ, nếu bạn thường xem video thiên văn, hệ thống có thể tăng đề xuất về hành tinh và kính thiên văn. Tuy nhiên, thuật toán có thể tối ưu thời gian xem hay các mục tiêu kinh doanh chứ không chỉ lợi ích học tập. Việc tiếp xúc lặp lại với một nhóm quan điểm cũng có thể làm góc nhìn trở nên hẹp. Hãy chủ động tìm kiếm nguồn đa dạng, sử dụng tùy chọn điều chỉnh đề xuất nếu có và lựa chọn thời gian sử dụng phù hợp. Nội dung được gợi ý không phải kết luận rằng nó đúng hoặc tốt nhất với bạn.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 77,
+    "question": "Vì sao ứng dụng thường gợi ý những video hợp sở thích của ta?",
+    "explanation": "Nền tảng nội dung thường thu thập các tín hiệu tương tác như video được xem, thời gian xem, lượt thích hoặc nội dung bỏ qua. Mô hình đề xuất dùng các tín hiệu đó cùng đặc điểm của nội dung để ước tính khả năng người dùng quan tâm. Một số hệ thống so sánh các mẫu hành vi giữa nhiều người, một số phân tích nội dung hoặc kết hợp cả hai. Kết quả được xếp hạng để lựa chọn nội dung hiển thị."
+  },
+  {
+    "extension": "Sử dụng mật khẩu dài, duy nhất cho mỗi dịch vụ hoặc trình quản lý mật khẩu đáng tin giúp giảm tình trạng tái sử dụng. Xác thực nhiều yếu tố, như phương thức xác minh trên thiết bị tin cậy, bổ sung lớp bảo vệ. Nếu nhận được thông báo rò rỉ, hãy đổi mật khẩu tại dịch vụ liên quan và những nơi đã dùng trùng, kiểm tra phiên đăng nhập và nhờ người lớn hỗ trợ nếu cần. Không cung cấp mật khẩu cho người tự xưng là hỗ trợ kỹ thuật. Mỗi mật khẩu riêng giống một chìa khóa riêng: mất một chìa không nên khiến mọi cánh cửa cùng mở.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 78,
+    "question": "Vì sao không nên dùng một mật khẩu cho mọi tài khoản?",
+    "explanation": "Khi một website bị rò rỉ thông tin đăng nhập, mật khẩu có thể bị lộ hoặc bị suy đoán từ dữ liệu lưu trữ không an toàn. Nếu một người dùng cùng một mật khẩu tại nhiều dịch vụ, rủi ro của một sự cố có thể lan sang tài khoản khác. Vấn đề không chỉ nằm ở độ dài mật khẩu mà còn ở việc các tài khoản không được cách ly bằng thông tin đăng nhập riêng biệt."
+  },
+  {
+    "extension": "Người lừa đảo đôi khi giả danh nhân viên hỗ trợ hoặc người quen và yêu cầu đọc mã với lý do xác minh. Không nên gửi mã qua tin nhắn, cuộc gọi hoặc biểu mẫu không đáng tin. Chỉ nhập mã vào ứng dụng hay trang chính thức mà mình chủ động sử dụng và đọc kỹ nội dung thông báo để biết mã xác nhận việc gì. Nếu nhận OTP cho thao tác không thực hiện, không chuyển mã cho ai; có thể kiểm tra tài khoản qua kênh chính thức và báo người lớn. OTP là thông tin bảo mật, không phải mã tham khảo công khai.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 79,
+    "question": "Vì sao không nên chia sẻ mã OTP với người khác?",
+    "explanation": "OTP là mã dùng một lần, thường có thời hạn ngắn, được sử dụng để xác nhận rằng người thực hiện thao tác có quyền truy cập vào một thiết bị hoặc phương thức xác thực. Nó có thể tham gia đăng nhập, đổi mật khẩu hay xác nhận giao dịch. Nếu người khác nhận được mã đúng lúc, hệ thống có thể hiểu nhầm họ là chủ tài khoản trong thao tác đang diễn ra."
+  },
+  {
+    "extension": "Trước khi tin một video gây sốc, hãy tìm nguồn đăng đầu tiên, ngày ghi hình, bối cảnh và xem các nguồn độc lập có xác nhận không. Có thể dùng tìm kiếm ảnh ngược để phát hiện ảnh cũ bị đăng lại. Những dấu hiệu bất thường trong hình chỉ là gợi ý, không phải bằng chứng chắc chắn rằng nội dung do AI tạo ra; công cụ phát hiện cũng có thể nhầm. Nếu chưa kiểm chứng được, nên tránh chia sẻ như một sự thật. Năng lực đọc hiểu truyền thông giúp bảo vệ bản thân và người khác khỏi thông tin sai.",
+    "topic": "Công nghệ, AI và an toàn số",
+    "id": 80,
+    "question": "Vì sao ảnh và video trên mạng không phải lúc nào cũng là bằng chứng đáng tin?",
+    "explanation": "Ảnh và video chỉ ghi nhận một khung cảnh từ một góc nhìn và thời điểm nhất định. Việc cắt đoạn, chọn góc quay hoặc thêm chú thích có thể thay đổi cách người xem hiểu sự kiện mà không cần sửa từng pixel. Công cụ chỉnh sửa và AI tạo sinh còn có thể thay đổi khuôn hình, giọng nói hoặc tạo cảnh chưa từng xảy ra. Ngay cả hình ảnh thật cũng có thể bị dùng lại cho sự kiện khác."
+  },
+  {
+    "extension": "Một con đường có tán cây lớn có thể dễ chịu hơn đường trống dù hai nơi ở gần nhau, vì bóng râm làm giảm bức xạ nhiệt mà cơ thể nhận trực tiếp. Hiệu quả còn phụ thuộc loài cây, độ che phủ, nguồn nước, gió và thiết kế phố. Cây không chỉ giúp giảm nhiệt mà còn cung cấp sinh cảnh, giữ một phần nước mưa và làm đẹp không gian. Quy hoạch cây xanh cần chọn loài phù hợp với khí hậu, hạ tầng và điều kiện chăm sóc; trồng nhiều nhưng thiếu không gian sinh trưởng chưa chắc đạt hiệu quả lâu dài.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 81,
+    "question": "Vì sao cây xanh có thể giúp đường phố mát hơn?",
+    "explanation": "Tán cây chắn một phần bức xạ Mặt Trời trước khi ánh sáng tới mặt đường, tường nhà và cơ thể con người. Bề mặt dưới bóng râm vì thế thường hấp thụ ít năng lượng hơn. Cây còn lấy nước từ đất và thoát hơi qua khí khổng; khi nước chuyển thành hơi, nó sử dụng năng lượng dưới dạng nhiệt. Quá trình thoát hơi nước góp phần làm mát lá và không khí xung quanh trong điều kiện phù hợp."
+  },
+  {
+    "extension": "Hiệu ứng có thể rõ vào buổi tối vì vật liệu xây dựng tỏa nhiệt đã tích trữ ban ngày, trong khi vùng ngoại ô có nhiều cây và đất thường nguội nhanh hơn. Mức chênh lệch phụ thuộc thành phố, mùa và thời tiết. Đảo nhiệt đô thị là hiện tượng ở quy mô địa phương, khác với nóng lên toàn cầu, dù hai hiện tượng có thể làm trầm trọng ảnh hưởng của nhau. Tăng bóng râm, sử dụng mái phản xạ nhiệt phù hợp và quy hoạch thông gió là những cách có thể giúp giảm mức nóng tại đô thị.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 82,
+    "question": "Vì sao thành phố thường nóng hơn vùng ngoại ô?",
+    "explanation": "Đô thị thường có nhiều bê tông, nhựa đường và mái nhà hấp thụ bức xạ, tích trữ nhiệt rồi giải phóng dần. Diện tích bề mặt không thấm nước lớn và ít cây xanh làm giảm khả năng làm mát bằng bay hơi. Tòa nhà có thể cản lưu thông không khí hoặc làm thay đổi lượng bức xạ thoát ra, trong khi xe cộ, máy móc và hệ thống điều hòa bổ sung nhiệt thải. Tổng hợp những tác động này tạo nên đảo nhiệt đô thị."
+  },
+  {
+    "extension": "Nhiệt độ tăng cho tới khi sự phát năng lượng và các phản hồi khí hậu tiến tới cân bằng mới. Hiệu ứng nhà kính tự nhiên giúp Trái Đất có nhiệt độ phù hợp cho sự sống, nhưng việc con người làm tăng nồng độ khí nhà kính gây thêm sự nóng lên. Hơi nước cũng tham gia phản hồi: không khí ấm có thể chứa nhiều hơi nước hơn. Hiệu ứng nhà kính không phải lỗ thủng tầng ozone và không có nghĩa mọi nơi đều nóng lên giống nhau mỗi ngày. Tiết kiệm năng lượng, giảm phát thải và bảo vệ hệ sinh thái góp phần giải quyết vấn đề ở những quy mô khác nhau.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 83,
+    "question": "Vì sao khí nhà kính làm Trái Đất ấm lên?",
+    "explanation": "Bề mặt Trái Đất hấp thụ năng lượng từ Mặt Trời rồi phát năng lượng trở lại dưới dạng bức xạ hồng ngoại. Các phân tử như CO₂, methane và hơi nước có những trạng thái dao động cho phép chúng hấp thụ một số bước sóng hồng ngoại. Chúng phát lại bức xạ theo nhiều hướng, đồng thời trao đổi năng lượng với không khí. Khi lượng khí nhà kính tăng, ở nhiệt độ ban đầu, hệ thống Trái Đất có xu hướng mất ít năng lượng ra không gian hơn lượng nhận vào."
+  },
+  {
+    "extension": "Khi mảnh nhựa trở nên rất nhỏ, chúng có thể được gọi là vi nhựa, nhưng việc vỡ vụn khác với phân hủy hoàn toàn thành những chất đơn giản. Thời gian tồn tại phụ thuộc loại nhựa, độ dày, ánh sáng, nhiệt độ và môi trường, nên không nên gán một con số cố định cho mọi sản phẩm. Một số vật liệu được thiết kế để phân hủy trong điều kiện công nghiệp chuyên biệt, không nhất thiết phân hủy nhanh ngoài tự nhiên. Giảm đồ dùng một lần khi có lựa chọn phù hợp, tái sử dụng an toàn và phân loại đúng giúp hạn chế nhựa thất thoát ra môi trường.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 84,
+    "question": "Vì sao rác nhựa có thể tồn tại rất lâu trong môi trường?",
+    "explanation": "Nhựa gồm các polymer, tức các chuỗi phân tử dài. Nhiều loại nhựa thông dụng có khung liên kết hóa học khá bền và không dễ bị enzyme của sinh vật phân giải. Độ bền giúp nhựa có ích trong bao bì và thiết bị, nhưng cũng khiến nó tồn tại lâu khi bị thải ra môi trường. Tia cực tím, nhiệt, ma sát và các tác động thời tiết có thể làm vật liệu giòn, nứt và vỡ thành mảnh nhỏ hơn."
+  },
+  {
+    "extension": "Ví dụ, giấy khô được tách khỏi rác thực phẩm có khả năng phù hợp hơn với dòng thu hồi giấy, còn kim loại và một số loại nhựa cần được đưa đến đúng hệ thống tiếp nhận. Không phải mọi vật có ký hiệu nhựa đều được cơ sở địa phương chấp nhận, và rác điện tử, pin cần kênh thu gom phù hợp thay vì bỏ chung. Hãy làm theo hướng dẫn phân loại tại trường hoặc địa phương; không tự tháo thiết bị nguy hiểm. Phân loại chỉ là một bước trong chuỗi thu gom, vận chuyển và tái chế, không bảo đảm mọi vật đã tách đều được tái chế thành công.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 85,
+    "question": "Vì sao phân loại rác tại nguồn giúp tái chế hiệu quả hơn?",
+    "explanation": "Tái chế đòi hỏi vật liệu đầu vào đủ sạch và tương thích với quy trình xử lý. Nếu giấy bị dính dầu, bao bì chứa thức ăn hoặc nhiều loại vật liệu bị trộn vào nhau, việc phân tách khó hơn; một phần có thể bị loại bỏ thay vì tái chế. Phân loại từ nơi phát sinh giúp giữ chất lượng của nhóm vật liệu và giảm thời gian, công sức cần cho các công đoạn sau."
+  },
+  {
+    "extension": "Có thể giảm lãng phí bằng việc lên danh sách mua sắm, lấy lượng thức ăn phù hợp với nhu cầu, bảo quản theo hướng dẫn và dùng trước các thực phẩm có thời hạn ngắn hơn. Tuy nhiên, không nên cố ăn hết thức ăn đã hỏng hoặc ép bản thân ăn khi đã no chỉ để tránh bỏ phí. Thực phẩm còn an toàn có thể được chia sẻ theo quy định vệ sinh phù hợp; phần không ăn được có thể xử lý hữu cơ nếu địa phương hỗ trợ. Tiết kiệm thực phẩm là quản lý nguồn lực có trách nhiệm, không phải hạn chế ăn uống cần thiết.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 86,
+    "question": "Vì sao không nên lãng phí thực phẩm?",
+    "explanation": "Để một món ăn đến bàn, cần đất canh tác hoặc nguồn nguyên liệu, nước, năng lượng, nhân công, bao bì và vận chuyển. Khi thức ăn còn dùng được bị bỏ đi, những nguồn lực đã sử dụng cũng không tạo ra giá trị dinh dưỡng như dự định. Việc xử lý phần thải còn tốn thêm chi phí. Trong bãi chôn lấp, chất hữu cơ phân hủy thiếu oxy có thể tạo methane, một khí nhà kính mạnh."
+  },
+  {
+    "extension": "San hô bị tẩy trắng chưa chắc đã chết, nhưng mất nguồn năng lượng quan trọng khiến nó dễ suy yếu và dễ mắc bệnh hơn. Nếu điều kiện trở lại phù hợp đủ sớm, một số san hô có thể phục hồi; stress kéo dài hoặc lặp lại làm nguy cơ tử vong tăng. Rạn san hô cung cấp nơi sống cho nhiều loài biển và hỗ trợ sinh kế, bảo vệ bờ. Giảm phát thải khí nhà kính và hạn chế ô nhiễm địa phương là những phần quan trọng của bảo tồn. Tẩy trắng khác với việc san hô chỉ đổi màu tự nhiên do khác biệt loài hoặc ánh sáng.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 87,
+    "question": "Vì sao rạn san hô có thể bị tẩy trắng khi nước biển nóng lên?",
+    "explanation": "Nhiều loài san hô tạo rạn sống cộng sinh với các sinh vật quang hợp đơn bào thuộc họ Symbiodiniaceae trong mô. Sinh vật cộng sinh dùng ánh sáng tạo chất hữu cơ, cung cấp một phần đáng kể năng lượng cho vật chủ; san hô cung cấp nơi sống và chất dinh dưỡng. Khi nhiệt độ nước quá cao kéo dài hoặc gặp một số tác nhân gây stress khác, hoạt động quang hợp và quan hệ cộng sinh có thể bị rối loạn. San hô mất sinh vật cộng sinh hoặc sắc tố, làm bộ xương sáng màu bên dưới hiện rõ."
+  },
+  {
+    "extension": "Nhiều cây ăn quả, rau và cây lấy hạt hưởng lợi từ thụ phấn bằng động vật, nhưng mức độ phụ thuộc khác nhau. Lúa và nhiều loại ngũ cốc chủ yếu tự thụ phấn hoặc thụ phấn nhờ gió, nên không thể nói toàn bộ thực phẩm đều cần ong mật. Các loài thụ phấn hoang dã cũng quan trọng, không chỉ ong nuôi. Bảo vệ sinh cảnh có hoa đa dạng, sử dụng hóa chất nông nghiệp có trách nhiệm và tránh phá tổ giúp duy trì dịch vụ hệ sinh thái này. Nếu gặp ong ngoài tự nhiên, hãy quan sát từ xa thay vì chạm vào tổ.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 88,
+    "question": "Vì sao ong và các loài thụ phấn quan trọng đối với con người?",
+    "explanation": "Thụ phấn là quá trình chuyển hạt phấn tới bộ phận tiếp nhận phấn của hoa, tạo điều kiện để thụ tinh và phát triển hạt. Khi ong, bướm, ruồi hoặc một số động vật khác tìm mật và phấn, hạt phấn có thể bám lên cơ thể rồi được mang tới hoa khác. Sự chuyển phấn giữa các cây có thể góp phần duy trì đa dạng di truyền và giúp nhiều loài thực vật sinh sản."
+  },
+  {
+    "extension": "Nước sinh hoạt còn cần thu gom, xử lý, vận chuyển và duy trì hệ thống đường ống. Sản xuất nước ngọt từ nước biển có thể thực hiện bằng khử mặn, nhưng đòi hỏi hạ tầng, năng lượng và xử lý dòng thải phù hợp. Những việc như báo vòi rò rỉ, khóa nước khi không cần và sử dụng thiết bị tiết kiệm nước giúp giảm áp lực lên nguồn cung. Tiết kiệm nước không có nghĩa là hạn chế uống nước hay vệ sinh cần thiết; mục tiêu là tránh sử dụng lãng phí và bảo vệ chất lượng nguồn nước.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 89,
+    "question": "Vì sao nước ngọt cần được tiết kiệm dù Trái Đất có nhiều nước?",
+    "explanation": "Phần lớn nước trên Trái Đất nằm trong đại dương và có độ mặn cao, không thể dùng trực tiếp cho nhiều nhu cầu sinh hoạt. Một phần lớn nước ngọt bị giữ trong băng hoặc tồn tại dưới đất, không phải lúc nào cũng dễ tiếp cận. Các nguồn nước mặt và nước ngầm có thể bị ô nhiễm, phân bố không đều theo khu vực và thay đổi theo mùa. Vì thế, nước sạch có thể cung cấp ổn định chỉ là một phần nhỏ của tổng lượng nước."
+  },
+  {
+    "extension": "Khi so sánh hai bóng đèn, nên xem quang thông tính bằng lumen để biết độ sáng, và công suất tính bằng watt để biết tốc độ tiêu thụ điện. Nếu hai bóng cung cấp quang thông tương đương nhưng LED dùng ít watt hơn, nó sẽ tiêu thụ ít điện hơn trong cùng thời gian hoạt động. LED vẫn sinh nhiệt, cần bộ nguồn và thiết kế tản nhiệt tốt; tuổi thọ phụ thuộc chất lượng và điều kiện dùng. Tắt đèn khi không cần và chọn độ sáng phù hợp giúp tiết kiệm thêm. Tiết kiệm không phải vì LED tạo ánh sáng mà không cần năng lượng, mà nhờ hiệu suất chuyển đổi cao hơn.",
+    "topic": "Môi trường và lối sống bền vững",
+    "id": 90,
+    "question": "Vì sao đèn LED thường tiết kiệm điện hơn bóng đèn sợi đốt?",
+    "explanation": "Bóng đèn sợi đốt cho dòng điện chạy qua sợi kim loại có điện trở, làm sợi nóng đến mức phát bức xạ. Phần lớn năng lượng phát ra dưới dạng nhiệt và bức xạ hồng ngoại, chỉ một phần là ánh sáng nhìn thấy hữu ích. Đèn LED sử dụng linh kiện bán dẫn, trong đó electron và lỗ trống tái hợp và giải phóng năng lượng dưới dạng photon. Thiết kế phù hợp giúp chuyển tỷ lệ điện năng lớn hơn thành ánh sáng."
+  },
+  {
+    "extension": "Ví dụ, một chiếc áo giá niêm yết 400.000 đồng giảm 50% còn 200.000 đồng, nhưng nếu một sản phẩm tương đương ở cửa hàng khác có giá 180.000 đồng thì mức giảm 50% chưa phải lựa chọn rẻ nhất. Nếu vốn không cần áo mới, mua vì giảm giá vẫn phát sinh khoản chi 200.000 đồng. Có thể xem giá cuối cùng, chất lượng, chi phí giao hàng, độ bền và ngân sách trước khi chọn. Không phải khuyến mãi nào cũng xấu; vấn đề là dùng thông tin giá một cách tỉnh táo thay vì để con số giảm giá quyết định thay mình.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 91,
+    "question": "Vì sao một món đồ giảm giá chưa chắc đã tiết kiệm tiền?",
+    "explanation": "Mức phần trăm giảm giá được tính từ một mức giá tham chiếu. Nếu mức tham chiếu vốn cao, giảm mạnh vẫn có thể không rẻ hơn nơi bán khác. Mặt khác, khuyến mãi có thể khiến người mua cảm thấy đang bỏ lỡ cơ hội và quyết định trước khi xem xét nhu cầu. Số tiền thật sự tiết kiệm chỉ có ý nghĩa khi so với phương án mua phù hợp mà người đó vốn định lựa chọn."
+  },
+  {
+    "extension": "Ví dụ, nếu mua đồ uống giá 15.000 đồng vào 20 ngày đi học thì tổng là 300.000 đồng. Con số đó không tự động có nghĩa việc mua là lãng phí; nó giúp người học cân nhắc mức chi có phù hợp với số tiền được giao và sở thích hay không. Có thể dùng sổ hoặc bảng đơn giản với ngày, nội dung và số tiền, rồi xem lại theo tuần. Nên ưu tiên nhu cầu thiết yếu, trao đổi với gia đình về ngân sách và dành phần phù hợp cho những niềm vui cá nhân. Mục đích là hiểu dòng tiền, không phải cảm thấy có lỗi về mọi khoản chi nhỏ.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 92,
+    "question": "Vì sao nên ghi lại các khoản chi tiêu nhỏ?",
+    "explanation": "Một khoản chi nhỏ thường ít gây chú ý hơn khoản mua lớn. Tuy nhiên, các khoản lặp lại nhiều lần có thể cộng thành số tiền đáng kể. Nếu không ghi nhận, người sử dụng tiền khó biết tổng đã chi, nhóm chi nào chiếm nhiều nhất và còn bao nhiêu dành cho nhu cầu khác. Ghi chép tạo dữ liệu thực tế để điều chỉnh kế hoạch, thay vì chỉ dựa vào cảm giác."
+  },
+  {
+    "extension": "Ví dụ, trong ngày nóng, nhiều người muốn mua kem hơn. Nếu cửa hàng chưa thể bổ sung hàng nhanh, áp lực lên giá có thể tăng, nhưng người bán vẫn có thể giữ nguyên giá để duy trì lòng tin hoặc do quy định, cạnh tranh. Ngược lại, nếu nhiều đối thủ có sẵn hàng hoặc sản lượng tăng nhanh, giá không nhất thiết tăng đáng kể. Giá còn chịu ảnh hưởng bởi chi phí nguyên liệu, vận chuyển, thuế và chiến lược thương hiệu. Cung – cầu là công cụ giải thích xu hướng trong điều kiện nhất định, không phải quy luật nói mọi mặt hàng luôn tăng giá khi đông người mua.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 93,
+    "question": "Vì sao giá cả có thể tăng khi nhiều người muốn mua cùng một món hàng?",
+    "explanation": "Trong mô hình cung – cầu, đường cầu mô tả lượng hàng người mua muốn và có khả năng mua tại các mức giá, còn đường cung mô tả lượng người bán sẵn sàng cung cấp. Khi nhu cầu tăng trong lúc khả năng cung ứng không đổi, lượng hàng sẵn có tại mức giá cũ có thể không đủ cho mọi người muốn mua. Giá cân bằng mới thường cao hơn, tạo động lực cho một số người giảm mua và một số doanh nghiệp tăng sản lượng."
+  },
+  {
+    "extension": "Chẳng hạn, hai loại đồ uống có bao bì tương tự có thể khác nhau về thành phần hoặc có chất gây dị ứng mà người mua cần tránh. Khi đọc thông tin dinh dưỡng, hãy để ý đơn vị và khẩu phần dùng để công bố, vì các sản phẩm có thể ghi theo lượng khác nhau. Không cần phân loại thực phẩm thành tốt hoặc xấu chỉ theo một thành phần riêng lẻ; lựa chọn ăn uống cần xét sự đa dạng, nhu cầu và hướng dẫn phù hợp. Kiểm tra hạn sử dụng và điều kiện bảo quản đặc biệt có ích để tránh rủi ro an toàn thực phẩm.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 94,
+    "question": "Vì sao cần đọc kỹ nhãn thực phẩm thay vì chỉ nhìn bao bì?",
+    "explanation": "Mặt trước bao bì được thiết kế để thu hút sự chú ý và thường chỉ nhấn mạnh một vài đặc tính. Danh sách thành phần và thông tin dinh dưỡng cung cấp dữ liệu cụ thể hơn về sản phẩm. Nhãn còn có thể cho biết khối lượng, hạn sử dụng, cách bảo quản, thông tin nhà sản xuất và cảnh báo chất gây dị ứng. Một tuyên bố nổi bật không thay thế được việc xem toàn bộ các thông tin liên quan."
+  },
+  {
+    "extension": "Ví dụ, mục tiêu làm một bài thuyết trình có thể chia thành tìm tài liệu, chọn luận điểm, soạn nội dung, thiết kế slide và luyện nói. Mỗi bước có đầu ra quan sát được, nên nhóm biết mình đang thiếu gì. Tuy vậy, chia quá nhỏ hoặc lên kế hoạch quá chi tiết cũng có thể tốn thời gian hơn thực hiện; cần giữ các mốc đủ linh hoạt. Nếu chậm tiến độ, hãy sửa kế hoạch hoặc xin hỗ trợ thay vì tự gây áp lực. Giá trị của mục tiêu nhỏ nằm ở khả năng biến ý định thành hành động có thể kiểm tra.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 95,
+    "question": "Vì sao việc chia mục tiêu lớn thành bước nhỏ có ích?",
+    "explanation": "Một mục tiêu lớn thường chứa nhiều nhiệm vụ phụ, nhưng nếu chỉ nêu kết quả cuối cùng, người thực hiện có thể chưa biết bắt đầu từ đâu. Chia mục tiêu thành các bước cụ thể làm giảm sự mơ hồ và giúp ước lượng công sức. Mỗi bước hoàn thành cung cấp phản hồi về tiến độ, cho phép điều chỉnh thời gian và phương pháp khi gặp khó khăn thay vì tiếp tục theo kế hoạch không hiệu quả."
+  },
+  {
+    "extension": "Trước khi chia sẻ, hãy xem ai đưa thông tin, thời điểm công bố, bằng chứng gốc và liệu nguồn độc lập có xác nhận hay không. Nếu một bài đăng nói một trường đã thay đổi lịch học, thông báo chính thức từ nhà trường đáng tin hơn ảnh chụp không rõ nguồn. Với nội dung sức khỏe, nên ưu tiên cơ quan y tế hoặc chuyên gia phù hợp. Nếu đã chia sẻ nhầm, có thể đính chính bằng thông tin đã xác minh. Thói quen kiểm tra giúp tránh gây hiểu lầm, hoang mang hoặc làm tổn hại người khác chỉ vì một tin chưa được xác thực.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 96,
+    "question": "Vì sao cần kiểm tra nguồn tin trước khi chia sẻ?",
+    "explanation": "Thông tin trên mạng có thể được truyền nhanh hơn khả năng kiểm chứng. Những nội dung gây bất ngờ, sợ hãi hoặc phẫn nộ thường thúc đẩy phản ứng tức thời. Khi nhiều người chia sẻ, số lượt xem có thể tạo cảm giác rằng thông tin đáng tin, dù tất cả bản đăng đều bắt nguồn từ một nguồn chưa được xác minh. Mức độ phổ biến và độ chính xác là hai đặc tính khác nhau."
+  },
+  {
+    "extension": "Ví dụ, hai học sinh chứng kiến cùng một cuộc thảo luận có thể nhớ khác nhau về thứ tự phát biểu vì mỗi người tập trung vào một nhân vật khác. Việc nghe người khác kể sau sự kiện cũng có thể ảnh hưởng trí nhớ. Điều đó không có nghĩa một người chắc chắn đang nói dối khi họ nhớ sai. Khi cần xác định sự việc, nên đối chiếu ghi chép, thời điểm, bằng chứng và lời kể độc lập, đồng thời thừa nhận những điểm chưa chắc. Đây là lý do sự tự tin khi kể lại không thể thay thế hoàn toàn bằng chứng khách quan.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 97,
+    "question": "Vì sao hai người có thể nhớ cùng một sự việc theo hai cách khác nhau?",
+    "explanation": "Trí nhớ con người gồm quá trình mã hóa, lưu giữ và truy hồi thông tin. Khi một sự kiện diễn ra, mỗi người chú ý tới những chi tiết khác nhau tùy vị trí, mục tiêu và cảm xúc. Lúc nhớ lại, não tái dựng trải nghiệm dựa trên các dấu vết ký ức cùng kiến thức và thông tin hiện có. Quá trình này có thể bổ sung, bỏ qua hoặc thay đổi chi tiết mà người nhớ không nhận ra."
+  },
+  {
+    "extension": "Ví dụ, người đề xuất mở thêm đại lý có thể chỉ muốn thử ở vài khu vực, không phải mở rộng toàn quốc ngay lập tức. Nếu người phản đối dựa vào chi phí mở toàn quốc để bác bỏ, họ chưa đánh giá đúng đề xuất. Hỏi về phạm vi, tiêu chí thành công và dữ liệu hỗ trợ sẽ giúp phân tích thực chất. Lắng nghe không đồng nghĩa phải đồng ý; vẫn có thể phản đối mạnh bằng lập luận và chứng cứ. Tôn trọng người nói, tập trung vào vấn đề và sẵn sàng sửa quan điểm khi có bằng chứng tốt hơn là nền tảng của tư duy phản biện.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 98,
+    "question": "Vì sao lắng nghe trước khi phản bác giúp cuộc tranh luận hiệu quả hơn?",
+    "explanation": "Một cuộc tranh luận hiệu quả cần xác định đúng điều hai bên đang bất đồng. Nếu chỉ nghe để chuẩn bị phản bác, người đối thoại có thể bỏ qua điều kiện, định nghĩa hoặc bằng chứng mà đối phương đưa ra. Khi phản bác một phiên bản bị bóp méo hoặc đơn giản hóa quá mức của lập luận, ta mắc lỗi người rơm. Lắng nghe và diễn đạt lại giúp kiểm tra xem mình đã hiểu đúng trước khi đánh giá."
+  },
+  {
+    "extension": "Ví dụ, doanh số kem và số giờ sử dụng quạt có thể cùng tăng vào mùa nóng. Nhiệt độ cao là yếu tố có thể giải thích cả hai; mua kem không nhất thiết làm người ta bật quạt. Để đánh giá nhân quả, nhà nghiên cứu có thể dùng thí nghiệm đối chứng khi phù hợp, phân tích thời điểm và kiểm soát yếu tố gây nhiễu bằng các phương pháp thích hợp. Trong nghiên cứu kinh doanh, thấy lượt xem quảng cáo và doanh thu cùng tăng chưa đủ để khẳng định quảng cáo gây ra toàn bộ tăng trưởng. Cần xem các biến khác và giới hạn của dữ liệu.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 99,
+    "question": "Vì sao tương quan không có nghĩa là quan hệ nhân quả?",
+    "explanation": "Tương quan là mối liên hệ thống kê giữa hai biến, chẳng hạn khi một biến tăng thì biến kia thường tăng hoặc giảm. Quan hệ nhân quả đòi hỏi có căn cứ cho thấy thay đổi ở một yếu tố góp phần gây ra thay đổi ở yếu tố khác. Hai biến tương quan có thể do nguyên nhân chung, chiều tác động ngược hoặc ngẫu nhiên trong mẫu dữ liệu. Vì vậy, chỉ quan sát chúng biến đổi cùng nhau chưa đủ để xác định cơ chế."
+  },
+  {
+    "extension": "Ví dụ, khi quan sát cây ở hai chậu phát triển khác nhau, chưa thể khẳng định do ánh sáng nếu lượng nước, đất và giống cây cũng khác. Người học có thể nêu giả thuyết và tìm cách so sánh trong điều kiện thích hợp. Thừa nhận chưa biết không có nghĩa mọi lời giải thích đều đáng tin như nhau; giả thuyết có bằng chứng tốt cần được đánh giá cao hơn suy đoán không căn cứ. Sẵn sàng cập nhật quan điểm khi có dữ liệu mới là thế mạnh của phương pháp khoa học. Một câu hỏi được đặt đúng đôi khi có giá trị hơn một câu trả lời được đưa ra quá vội vàng.",
+    "topic": "Kỹ năng sống, tài chính và tư duy phản biện",
+    "id": 100,
+    "question": "Vì sao nói “tôi chưa biết” có thể là một cách tư duy khoa học?",
+    "explanation": "Khoa học xây dựng hiểu biết bằng việc đặt câu hỏi, đề xuất lời giải thích, thu thập bằng chứng và kiểm tra xem lời giải thích có phù hợp hay không. Nếu chưa có đủ dữ liệu, nói rõ mức độ chưa chắc giúp tránh biến suy đoán thành sự thật. Điều đó mở đường cho câu hỏi cụ thể hơn: thiếu bằng chứng nào, giả thuyết nào có thể kiểm tra và kết quả nào sẽ khiến ta thay đổi kết luận?"
   }
 ]
