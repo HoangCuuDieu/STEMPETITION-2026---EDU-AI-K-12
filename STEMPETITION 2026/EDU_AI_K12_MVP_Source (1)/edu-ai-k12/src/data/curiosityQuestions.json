@@ -278,5 +278,75 @@
     "id": 40,
     "question": "Vì sao sữa chua có vị chua và sánh đặc?",
     "explanation": "Trong sữa có đường lactose và các protein, đặc biệt là casein phân bố thành những cụm nhỏ gọi là micelle. Vi khuẩn lên men lactic sử dụng một phần lactose, tạo axit lactic. Khi độ axit tăng, điện tích và độ ổn định của micelle casein thay đổi. Gần điểm đẳng điện của casein, các cụm protein dễ kết tụ, hình thành mạng giữ nước và tạo kết cấu dạng gel."
+  },
+  {
+    "extension": "Ánh sáng xanh lục vẫn có thể tham gia quang hợp, nhất là khi xuyên xuống các lớp tế bào sâu hơn; lá không hoàn toàn bỏ phí ánh sáng này. Một số cây có lá đỏ, tím vì các sắc tố khác che lấp màu diệp lục. Vào mùa thu ở nhiều vùng ôn đới, diệp lục phân hủy làm màu vàng hoặc cam của carotenoid nổi bật hơn. Như vậy, màu lá phản ánh thành phần sắc tố và sự tương tác của ánh sáng với mô thực vật.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 41,
+    "question": "Vì sao lá cây thường có màu xanh?",
+    "explanation": "Trong lục lạp của tế bào lá có các sắc tố quang hợp, trong đó diệp lục a và b đóng vai trò quan trọng. Những sắc tố này hấp thụ năng lượng ánh sáng ở các vùng bước sóng khác nhau, đặc biệt là vùng đỏ và xanh lam. Năng lượng được dùng để khởi động các phản ứng quang hợp, từ đó cây tạo các hợp chất hữu cơ từ CO₂ và nước. Một phần ánh sáng xanh lục không được hấp thụ mạnh sẽ phản xạ hoặc truyền qua lá, tạo màu mà mắt nhìn thấy."
+  },
+  {
+    "extension": "Khi cây trưởng thành và thân ngừng kéo dài mạnh, sự chuyển động theo ngày thường chấm dứt, cụm hoa hay cố định về phía đông. Nghiên cứu của Atamian và cộng sự cho thấy hướng đông giúp hoa ấm lên sớm hơn và có thể thu hút nhiều côn trùng thụ phấn hơn trong điều kiện nghiên cứu. Vì thế không phải mọi bông hướng dương đều quay theo Mặt Trời suốt đời. Sự chuyển động của cây chủ yếu do sinh trưởng và điều hòa sinh lý, không phải do hệ cơ giống động vật.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 42,
+    "question": "Vì sao hoa hướng dương non có thể quay theo Mặt Trời?",
+    "explanation": "Ở cây hướng dương còn đang sinh trưởng, hai phía của thân có tốc độ kéo dài tế bào khác nhau. Trong ngày, phía đông của thân thường sinh trưởng nhanh hơn khiến ngọn dần hướng sang phía tây; vào ban đêm, sự sinh trưởng phía tây giúp ngọn quay lại phía đông. Hệ thống cảm nhận ánh sáng phối hợp với đồng hồ sinh học gần 24 giờ để duy trì chu kỳ này. Hiện tượng theo dõi Mặt Trời gọi là heliotropism."
+  },
+  {
+    "extension": "Lớp phản quang cũng giải thích vì sao mắt mèo có thể trông sáng khi được chiếu ánh sáng trong môi trường tối: chúng phản xạ ánh sáng bên ngoài, không tự phát sáng. Đổi lại, cấu tạo ưu tiên độ nhạy trong ánh sáng yếu có thể hạn chế độ sắc nét và khả năng phân biệt màu so với thị giác ban ngày của người. Trong bóng tối hoàn toàn không có photon tới mắt, mèo vẫn không thể nhìn bằng thị giác; khi đó, thính giác và ria xúc giác giúp chúng định hướng.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 43,
+    "question": "Vì sao mèo có thể nhìn khá tốt trong bóng tối?",
+    "explanation": "Võng mạc mèo chứa nhiều tế bào que, loại tế bào cảm quang nhạy với ánh sáng yếu nhưng không phân biệt màu tốt như tế bào nón. Đồng tử mèo có thể mở rộng để thu nhiều ánh sáng. Phía sau võng mạc còn có lớp phản quang gọi là tapetum lucidum, phản xạ một phần ánh sáng trở lại võng mạc, cho các thụ thể thêm cơ hội phát hiện photon."
+  },
+  {
+    "extension": "Tắc kè có thể điều chỉnh góc ngón chân để gắn hoặc tách các lông bám, nhờ đó di chuyển nhanh mà không cần tiết keo dính. Bề mặt quá gồ ghề, bẩn hoặc có điều kiện ẩm khác nhau có thể làm thay đổi hiệu quả bám. Cơ chế này truyền cảm hứng cho vật liệu bám dính có thể tháo ra và robot leo tường. Tắc kè không bám bằng nam châm hay chân hút chân không; yếu tố quan trọng là cấu trúc vi mô và tương tác giữa các bề mặt.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 44,
+    "question": "Vì sao tắc kè có thể bám trên tường và trần nhà?",
+    "explanation": "Bàn chân nhiều loài tắc kè có các phiến dưới ngón chứa vô số lông cực nhỏ gọi là setae. Mỗi lông lại phân nhánh thành nhiều đầu tiếp xúc kích thước rất nhỏ. Khi chúng áp sát bề mặt, khoảng cách giữa các phân tử giảm đủ để xuất hiện lực hút van der Waals. Mỗi tương tác riêng lẻ yếu, nhưng tổng của rất nhiều điểm tiếp xúc tạo lực bám đáng kể."
+  },
+  {
+    "extension": "Tùy loài, chim có thể sử dụng vị trí Mặt Trời, các vì sao, địa hình, mùi và thông tin từ từ trường Trái Đất để định hướng. Một phần hành vi di cư có cơ sở di truyền, phần khác được học qua kinh nghiệm hoặc đi theo đàn. Không phải loài chim nào cũng di cư, và cùng một loài có thể có quần thể di cư lẫn ở lại. Bảo vệ các vùng đất ngập nước và nơi dừng chân trên đường di cư có ý nghĩa vì mất một mắt xích sinh cảnh có thể ảnh hưởng cả hành trình.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 45,
+    "question": "Vì sao chim di cư qua những khoảng cách rất xa?",
+    "explanation": "Di cư giúp chim tiếp cận những nơi có nguồn thức ăn, nhiệt độ và điều kiện sinh sản thuận lợi hơn theo mùa. Nhiều vùng giàu côn trùng vào mùa ấm nhưng khan hiếm thức ăn khi lạnh. Các quần thể có lịch di cư thích hợp có thể tăng khả năng sống sót và sinh sản. Tuy nhiên, hành trình dài tiêu tốn năng lượng và đòi hỏi nhiều điểm dừng để nghỉ, bổ sung thức ăn."
+  },
+  {
+    "extension": "Nước ấm thường hòa tan ít oxy hơn nước lạnh trong cùng điều kiện; ô nhiễm hữu cơ cũng có thể làm vi sinh vật tiêu thụ nhiều oxy. Vì vậy, cá trong ao thiếu oxy có thể tập trung gần mặt nước. Khi bị đưa ra khỏi nước, mang của nhiều loài cá không giữ được bề mặt trao đổi thích hợp, khiến việc hô hấp trở nên khó khăn. Một số loài có cơ quan hô hấp bổ sung, nhưng chúng là những thích nghi riêng chứ không phải đặc điểm của tất cả cá.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 46,
+    "question": "Vì sao cá có thể thở dưới nước?",
+    "explanation": "Cá lấy oxy hòa tan trong nước bằng mang, không phải tách oxy ra khỏi phân tử H₂O. Mang có nhiều sợi và phiến mang mỏng, giàu mao mạch, tạo diện tích trao đổi khí lớn. Khi nước chảy qua mang, oxy khuếch tán từ nơi có áp suất riêng phần cao hơn vào máu, còn CO₂ đi theo chiều ngược lại. Ở nhiều loài cá, máu và nước chảy ngược chiều giúp duy trì chênh lệch nồng độ dọc bề mặt trao đổi."
+  },
+  {
+    "extension": "Pheromone bay hơi hoặc suy giảm theo thời gian; nếu nguồn thức ăn hết, tuyến đường có thể dần bị bỏ. Kiến cũng có thể sử dụng mốc địa hình, ánh sáng và thông tin khác để định hướng. Nhờ các quy tắc tương tác đơn giản giữa cá thể, cả đàn có thể tổ chức hoạt động mà không cần một con kiến chỉ huy mọi bước. Ý tưởng này truyền cảm hứng cho thuật toán tối ưu đàn kiến trong tin học. Không phải mọi loài kiến đều tìm đường theo cùng cơ chế, và tuyến được chọn không phải lúc nào cũng ngắn nhất.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 47,
+    "question": "Vì sao kiến thường đi thành hàng?",
+    "explanation": "Ở nhiều loài kiến, cá thể đi tìm thức ăn có thể để lại các chất tín hiệu hóa học gọi là pheromone trên đường. Những con kiến khác dùng râu phát hiện tín hiệu và có xu hướng đi theo. Khi đường dẫn tới nguồn thức ăn vẫn có lợi, nhiều kiến tiếp tục qua lại và bổ sung pheromone, tạo phản hồi dương làm dấu vết rõ hơn."
+  },
+  {
+    "extension": "Một số loài còn thay đổi cấu trúc bề mặt da để giống môi trường xung quanh. Sự phối hợp nhanh giữa mắt, não và cơ da giúp bạch tuộc tạo mẫu màu để ngụy trang, giao tiếp hoặc cảnh báo. Chúng không đơn giản là hấp thụ màu của vật chạm vào da, và màu tạo ra có giới hạn sinh học. Hiện tượng này là nguồn cảm hứng cho vật liệu ngụy trang thích ứng và màn hình linh hoạt, thể hiện cách cấu trúc sinh học kết hợp với điều khiển thần kinh để tạo hiệu ứng quang học.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 48,
+    "question": "Vì sao bạch tuộc có thể đổi màu nhanh chóng?",
+    "explanation": "Da của nhiều loài bạch tuộc chứa các cơ quan sắc tố gọi là chromatophore. Mỗi cơ quan có túi sắc tố được bao quanh bởi các cơ nhỏ; hệ thần kinh điều khiển cơ co làm túi giãn rộng, màu sắc hiện rõ hơn, hoặc thu nhỏ làm màu mờ đi. Các cấu trúc phản xạ ánh sáng khác trong da cũng góp phần tạo màu và hiệu ứng óng ánh."
+  },
+  {
+    "extension": "Nhiều loài còn sử dụng kiểu quang hợp CAM: khí khổng mở chủ yếu vào ban đêm khi trời mát hơn để lấy CO₂, lưu tạm dưới dạng hợp chất hữu cơ; ban ngày CO₂ được giải phóng cho quang hợp trong khi khí khổng thường đóng hơn. Cách này tiết kiệm nước nhưng có thể hạn chế tốc độ sinh trưởng. Xương rồng vẫn cần nước và điều kiện phù hợp, không sống được mãi nếu thiếu nước. Chăm sóc cây cần tùy loài, giá thể và khí hậu thay vì áp dụng một lịch tưới chung cho mọi xương rồng.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 49,
+    "question": "Vì sao cây xương rồng sống được ở nơi khô hạn?",
+    "explanation": "Nhiều loài xương rồng có thân mọng nước để dự trữ nước, lớp biểu bì có sáp giúp hạn chế thoát hơi và lá biến đổi thành gai, giảm diện tích bề mặt mất nước. Rễ của một số loài lan rộng gần mặt đất để nhanh chóng hấp thu nước sau mưa. Thân xanh đảm nhiệm phần lớn quá trình quang hợp thay cho lá thông thường."
+  },
+  {
+    "extension": "Nhờ hướng sáng, lá có thể tiếp cận ánh sáng thuận lợi cho quang hợp. Cây đặt cạnh cửa sổ thường có hướng phát triển lệch nếu ánh sáng chủ yếu tới từ một phía. Xoay chậu định kỳ có thể giúp tán cây nhận sáng cân đối hơn, nhưng cần bảo đảm cường độ ánh sáng phù hợp với loài. Rễ và thân có thể phản ứng khác nhau với ánh sáng và trọng lực. Hiện tượng này cho thấy cây tuy không di chuyển như động vật vẫn có thể cảm nhận môi trường và điều chỉnh hình dạng thông qua sinh trưởng.",
+    "topic": "Thế giới động vật và thực vật",
+    "id": 50,
+    "question": "Vì sao cây trong nhà có xu hướng nghiêng về phía cửa sổ?",
+    "explanation": "Hướng sáng là phản ứng sinh trưởng của cây trước ánh sáng có hướng. Ở thân non, các thụ thể ánh sáng, đặc biệt là phototropin nhạy với ánh sáng xanh lam, nhận diện sự chênh lệch ánh sáng hai phía. Tín hiệu làm thay đổi phân bố và tác động của hormone auxin. Trong nhiều trường hợp, tế bào phía ít sáng kéo dài mạnh hơn, khiến thân uốn về phía nguồn sáng."
   }
 ]
