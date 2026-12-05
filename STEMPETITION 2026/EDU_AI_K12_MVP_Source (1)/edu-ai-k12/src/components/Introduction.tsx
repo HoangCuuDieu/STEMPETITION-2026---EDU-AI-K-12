@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Heart,
   Layers,
+  Lightbulb,
   MessageCircle,
   Search,
 } from "lucide-react";
@@ -78,6 +79,13 @@ const features = [
     text: "Học theo môn, lớp và ví dụ có lời giải.",
     icon: BookOpen,
     tone: "teal",
+  },
+  {
+    tab: "curiosity",
+    title: "Câu hỏi lý thú",
+    text: "Lật thẻ để khám phá lời giải cho 100 câu hỏi vì sao.",
+    icon: Lightbulb,
+    tone: "orange",
   },
   {
     tab: "progress",

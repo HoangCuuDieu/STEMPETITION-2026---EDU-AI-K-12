@@ -365,9 +365,6 @@
   border-radius: 18px;
   background: linear-gradient(130deg, var(--tint), #fff);
 }
-.intro-feature:nth-child(n + 4) {
-  grid-column: span 3;
-}
 .intro-tone-blue {
   --tile: #5da7ea;
   --tone: #145dc1;
@@ -586,8 +583,7 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .intro-feature,
-  .intro-feature:nth-child(n + 4) {
+  .intro-feature {
     grid-column: auto;
     padding: 24px;
   }
