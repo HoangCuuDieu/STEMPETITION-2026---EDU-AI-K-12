@@ -138,5 +138,75 @@
     "id": 20,
     "question": "Vì sao mắc lỗi vẫn có thể giúp chúng ta tiến bộ?",
     "explanation": "Học tập là quá trình hình thành và điều chỉnh mô hình hiểu biết. Khi kết quả dự đoán không khớp với đáp án đúng, sự khác biệt đó cung cấp thông tin: có thể người học hiểu nhầm một khái niệm, quên điều kiện áp dụng hoặc chỉ tính toán sai. Phản hồi cụ thể giúp phân biệt nguyên nhân và chọn cách khắc phục thay vì học lại mọi thứ."
+  },
+  {
+    "extension": "Nếu đặt thìa kim loại và đũa gỗ trong cùng một phòng đủ lâu, chúng có thể có nhiệt độ gần như bằng nhau, nhưng thìa vẫn cho cảm giác lạnh hơn. Ngược lại, nếu cả hai đều nóng hơn da, kim loại thường cho cảm giác nóng hơn. Đây là lý do tay cầm nồi thường sử dụng gỗ hoặc vật liệu cách nhiệt. Cảm giác bằng tay không phải phép đo đáng tin cậy để so sánh nhiệt độ tuyệt đối.",
+    "topic": "Vật lý quanh ta",
+    "id": 21,
+    "question": "Vì sao kim loại có vẻ lạnh hơn gỗ dù cùng nhiệt độ?",
+    "explanation": "Khi chạm vào một vật lạnh hơn cơ thể, nhiệt truyền từ tay sang vật đó. Kim loại có nhiều electron có thể truyền năng lượng nhiệt hiệu quả; trong khi gỗ có cấu trúc chứa các khoảng rỗng và dẫn nhiệt kém. Vì thế, vùng tiếp xúc trên kim loại ít nóng lên hơn khi nhận nhiệt từ tay và nhiệt tiếp tục thoát khỏi da nhanh. Các thụ thể nhiệt ở da phản ứng với sự thay đổi nhiệt độ này."
+  },
+  {
+    "extension": "Hiện tượng tương tự xảy ra ở mặt ngoài cốc nước đá trong ngày nóng. Những giọt nước trên cốc không phải nước thấm xuyên qua thành cốc mà đến từ không khí xung quanh. Thông gió làm giảm lượng hơi nước trong phòng, còn gương có nhiệt độ cao hơn điểm sương sẽ ít đọng nước hơn. Qua đó có thể hiểu ba yếu tố liên quan: nhiệt độ bề mặt, độ ẩm không khí và quá trình ngưng tụ.",
+    "topic": "Vật lý quanh ta",
+    "id": 22,
+    "question": "Vì sao gương phòng tắm bị mờ sau khi tắm nước ấm?",
+    "explanation": "Không khí có thể chứa hơi nước, nhưng lượng hơi nước tối đa trước khi bão hòa phụ thuộc vào nhiệt độ. Khi tắm nước ấm, hơi nước làm tăng độ ẩm trong phòng. Lớp không khí sát gương bị làm lạnh bởi mặt kính; nếu nhiệt độ giảm tới điểm sương, một phần hơi nước chuyển thành những giọt chất lỏng nhỏ. Ánh sáng đi qua các giọt bị tán xạ theo nhiều hướng thay vì phản xạ rõ nét."
+  },
+  {
+    "extension": "Phần ống hút trong không khí và trong nước tạo ảnh biểu kiến ở các vị trí khác nhau, khiến chỗ giao với mặt nước trông như bị bẻ cong dù ống hút vẫn nguyên vẹn. Đáy bể bơi cũng thường trông nông hơn thực tế khi quan sát từ trên xuống. Đây là hiện tượng cần lưu ý khi đánh giá độ sâu bằng mắt; đồng thời là một nguyên lý được sử dụng trong kính mắt, ống kính máy ảnh và nhiều thiết bị quang học.",
+    "topic": "Vật lý quanh ta",
+    "id": 23,
+    "question": "Vì sao ống hút trông như bị gãy khi đặt trong cốc nước?",
+    "explanation": "Tốc độ truyền ánh sáng phụ thuộc môi trường. Khi tia sáng đi xiên từ nước sang không khí, nó thường lệch ra xa pháp tuyến của mặt nước; góc lệch được xác định bởi định luật khúc xạ Snell. Não có xu hướng diễn giải ánh sáng đến mắt như đã truyền theo đường thẳng, vì vậy nó xác định sai vị trí thật của phần vật nằm dưới mặt nước."
+  },
+  {
+    "extension": "Khi tàu nổi cân bằng, nó chìm đến độ sâu vừa đủ để lực đẩy bằng trọng lượng cả tàu và hàng hóa. Thêm hàng khiến tàu chìm sâu hơn, đẩy thêm nước ra ngoài. Nếu tải vượt giới hạn hoặc nước tràn vào các khoang, tàu có thể mất độ nổi hoặc mất ổn định. Vì thế, thiết kế thân tàu, phân bố hàng và vạch giới hạn mớn nước đều rất quan trọng. Điều quyết định không chỉ là vật liệu thép mà là toàn bộ cấu trúc, tải trọng và thể tích nước bị chiếm chỗ.",
+    "topic": "Vật lý quanh ta",
+    "id": 24,
+    "question": "Vì sao tàu bằng thép nặng hàng nghìn tấn vẫn nổi?",
+    "explanation": "Lực đẩy Archimedes bằng trọng lượng phần chất lỏng bị vật chiếm chỗ: F = ρgV, với ρ là khối lượng riêng của chất lỏng, g là gia tốc trọng trường và V là thể tích phần chìm. Một khối thép đặc có khối lượng riêng lớn hơn nước nên thường chìm. Tuy nhiên, thân tàu chứa nhiều khoảng rỗng làm tăng thể tích toàn tàu mà không tăng khối lượng tương ứng."
+  },
+  {
+    "extension": "Dây được thiết kế phân bố lực chủ yếu qua vùng vai, ngực và hông, đồng thời phối hợp với các hệ thống an toàn khác. Tăng thời gian giảm tốc trong phạm vi thiết kế cũng giúp hạn chế lực tác động cực đại. Túi khí không thay thế dây an toàn, và người ngồi ghế sau cũng cần thắt dây. Ví dụ này cho thấy kiến thức về quán tính và động lượng có thể được ứng dụng trực tiếp vào việc giảm nguy cơ chấn thương trong giao thông.",
+    "topic": "Vật lý quanh ta",
+    "id": 25,
+    "question": "Vì sao dây an toàn trên ô tô giúp bảo vệ người ngồi?",
+    "explanation": "Theo định luật quán tính, một vật có xu hướng duy trì vận tốc nếu không có hợp lực làm thay đổi chuyển động. Trong xe đang chạy, người ngồi có vận tốc gần bằng xe. Khi xe phanh hoặc va chạm, xe giảm tốc nhưng cơ thể vẫn có xu hướng tiến về phía trước. Dây an toàn tạo lực giữ người, giúp người giảm tốc cùng xe thay vì tiếp tục lao tự do."
+  },
+  {
+    "extension": "Quạt điện tiêu thụ điện năng, một phần chuyển thành nhiệt, vì thế quạt chạy trong phòng kín không có người không tự làm căn phòng lạnh như điều hòa. Khi không khí rất nóng hoặc ẩm, hiệu quả làm mát giảm và quạt không phải lúc nào cũng đủ để phòng quá nóng. Khi trời nóng, nên kết hợp thông gió phù hợp, nơi nghỉ mát và uống nước đều. Quạt có ích nhất khi luồng gió tác động lên người hoặc hỗ trợ trao đổi không khí.",
+    "topic": "Vật lý quanh ta",
+    "id": 26,
+    "question": "Vì sao quạt khiến ta mát dù không làm lạnh căn phòng?",
+    "explanation": "Không khí chuyển động làm lớp khí sát da liên tục được thay thế. Nếu da ấm hơn không khí, sự đối lưu có thể mang nhiệt ra xa nhanh hơn. Gió còn làm giảm lượng hơi nước tích tụ gần da, hỗ trợ mồ hôi bay hơi. Để bay hơi, nước lấy năng lượng từ da, tạo cảm giác mát dù nhiệt độ phòng không giảm đáng kể."
+  },
+  {
+    "extension": "Rèm dày, thảm và vật liệu tiêu âm có cấu trúc giúp tiêu hao một phần năng lượng dao động, làm giảm thời gian âm vang. Đồ nội thất cũng tán xạ âm theo nhiều hướng. Ví dụ, lớp học quá vang có thể khiến học sinh khó nghe rõ từng âm tiết dù giọng giáo viên đủ lớn. Các phòng thu và hội trường sử dụng vật liệu, hình dạng không gian phù hợp để cân bằng độ rõ và độ vang; tiêu âm khác với cách âm giữa hai phòng.",
+    "topic": "Vật lý quanh ta",
+    "id": 27,
+    "question": "Vì sao âm thanh trong phòng trống thường vang hơn?",
+    "explanation": "Khi âm thanh truyền tới bề mặt, năng lượng có thể bị phản xạ, hấp thụ hoặc truyền qua. Những bề mặt cứng, nhẵn như gạch và kính thường phản xạ nhiều âm. Trong phòng trống, các sóng phản xạ tiếp tục đi qua lại và đến tai sau âm trực tiếp, làm âm thanh kéo dài. Hiện tượng này thường được gọi là âm vang, khác với tiếng vọng tách biệt rõ ràng."
+  },
+  {
+    "extension": "Nếu xe rẽ, cơ thể cũng có xu hướng tiếp tục chuyển động theo hướng cũ. Những biểu hiện này minh họa định luật I Newton trong hệ quy chiếu đang tăng hoặc giảm tốc. Để đi xe buýt an toàn, nên ngồi khi có chỗ hoặc bám chắc tay vịn và đứng ổn định theo hướng dẫn. Không cần thực hiện thử nghiệm phanh hay đứng không bám để kiểm chứng; quan sát các chuyển động thông thường đã đủ để nhận ra tác dụng của quán tính.",
+    "topic": "Vật lý quanh ta",
+    "id": 28,
+    "question": "Vì sao khi xe buýt phanh, người đứng dễ chúi về phía trước?",
+    "explanation": "Trong xe đang chuyển động, chân và thân người có cùng vận tốc với xe. Khi phanh, ma sát giữa giày và sàn làm chân giảm tốc, nhưng phần thân phía trên có xu hướng giữ chuyển động cũ. Sự khác biệt này làm cơ thể nghiêng về trước. Khi xe tăng tốc từ trạng thái đứng yên, người đứng có thể có cảm giác ngược lại vì chân được sàn đẩy đi trước phần thân."
+  },
+  {
+    "extension": "Não suy ra ánh sáng đến từ vị trí theo đường thẳng, nên tạo cảm giác có ảnh bầu trời nằm thấp phía trên đường. Hình ảnh lung linh trông giống mặt nước vì nước thật cũng có thể phản chiếu bầu trời. Khi đến gần, vùng ảo ảnh thay đổi theo góc nhìn và không thể chạm tới. Hiện tượng gọi là ảo ảnh dưới, khác với nước đọng thực tế. Nó chứng minh không khí tuy trong suốt vẫn có thể làm lệch tia sáng khi nhiệt độ không đồng đều.",
+    "topic": "Vật lý quanh ta",
+    "id": 29,
+    "question": "Vì sao mặt đường xa vào ngày nóng đôi khi trông như có nước?",
+    "explanation": "Không khí nóng thường có mật độ thấp hơn không khí mát ở cùng áp suất. Vào ngày nắng, lớp khí ngay sát đường có thể nóng hơn nhiều so với lớp bên trên, khiến chiết suất thay đổi liên tục theo độ cao. Tia sáng từ bầu trời đi qua các lớp khí này bị khúc xạ dần, có thể uốn cong lên tới mắt người quan sát."
+  },
+  {
+    "extension": "Tiếng động cơ hoặc tiếng ù đều thường dễ xử lý hơn tiếng nói và tiếng va đập bất ngờ, vì hệ thống cần dự đoán tín hiệu và hoạt động với độ trễ rất nhỏ. Lớp đệm tai còn có thể chống ồn thụ động bằng cách cản âm. Chống ồn không tạo ra sự im lặng tuyệt đối và không phải thiết bị bảo vệ thính lực chuyên dụng trong mọi môi trường. Khi đi ngoài đường, cần giữ khả năng nhận biết xe cộ và tín hiệu cảnh báo; không nên tăng âm lượng quá cao để lấn át tiếng ồn.",
+    "topic": "Vật lý quanh ta",
+    "id": 30,
+    "question": "Vì sao tai nghe chống ồn có thể làm giảm tiếng ồn?",
+    "explanation": "Tai nghe chống ồn chủ động có micro, bộ xử lý tín hiệu và loa. Micro nhận một phần âm thanh bên ngoài hoặc bên trong chụp tai; bộ xử lý tính tín hiệu âm phù hợp để giảm dao động áp suất âm tại vùng tai. Khi hai sóng có biên độ tương tự và ngược pha gặp nhau, chúng có thể triệt tiêu một phần thông qua giao thoa phá hủy."
   }
 ]
