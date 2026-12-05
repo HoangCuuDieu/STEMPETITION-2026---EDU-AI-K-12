@@ -418,5 +418,75 @@
     "id": 60,
     "question": "Vì sao động đất có thể xảy ra bất ngờ?",
     "explanation": "Vỏ Trái Đất và phần trên của lớp phủ tạo thành các mảng kiến tạo chuyển động chậm. Tại nhiều đứt gãy, ma sát giữ các khối đá không trượt liên tục dù lực tác động vẫn tích lũy. Khi ứng suất vượt khả năng giữ của vùng đứt gãy, đá dịch chuyển nhanh và giải phóng năng lượng dưới dạng sóng địa chấn. Sóng truyền qua lòng đất và làm mặt đất rung."
+  },
+  {
+    "extension": "Một chu kỳ pha kéo dài khoảng 29,5 ngày. Khi trăng tròn, Mặt Trăng ở gần hướng đối diện Mặt Trời trên bầu trời; khi trăng non, nó ở gần hướng Mặt Trời. Phần tối của Mặt Trăng trong những pha thông thường không phải do bóng Trái Đất che, mà là phần chưa được ánh sáng Mặt Trời chiếu tới. Chỉ nguyệt thực mới liên quan đến bóng Trái Đất. Pha Mặt Trăng có thể dùng để giải thích nguyên lý hình học ánh sáng và lịch âm.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 61,
+    "question": "Vì sao Mặt Trăng có lúc tròn, lúc khuyết?",
+    "explanation": "Mặt Trăng không tự phát ánh sáng nhìn thấy đáng kể mà chủ yếu phản xạ ánh sáng Mặt Trời. Tại một thời điểm thông thường, Mặt Trời chiếu sáng gần một nửa Mặt Trăng. Khi Mặt Trăng chuyển động quanh Trái Đất, góc giữa Mặt Trời, Mặt Trăng và người quan sát thay đổi, làm phần nửa sáng mà chúng ta nhìn thấy lớn lên hoặc nhỏ đi. Các pha lần lượt gồm trăng non, lưỡi liềm, bán nguyệt, trăng khuyết lớn và trăng tròn, rồi giảm dần."
+  },
+  {
+    "extension": "Hãy hình dung một người đi quanh chiếc bàn và luôn quay mặt về phía tâm bàn: sau khi đi hết một vòng, người ấy cũng đã xoay một vòng so với căn phòng. Nếu Mặt Trăng không tự quay, ta sẽ lần lượt thấy các phía khác nhau trong một quỹ đạo. Do quỹ đạo không tròn hoàn toàn và các hiệu ứng góc nhìn, từ Trái Đất có thể quan sát tổng cộng khoảng 59% bề mặt qua thời gian. Mặt xa không phải mặt tối vĩnh viễn; nó cũng có ngày và đêm.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 62,
+    "question": "Vì sao Mặt Trăng thường chỉ cho ta thấy một mặt?",
+    "explanation": "Mặt Trăng thực sự tự quay quanh trục, nhưng chu kỳ tự quay gần bằng chu kỳ quay quanh Trái Đất, khoảng 27,3 ngày tính theo các sao xa. Trong quá khứ, sự khác biệt lực hấp dẫn của Trái Đất trên các phần Mặt Trăng gây biến dạng thủy triều. Tác động đó cùng sự tiêu hao năng lượng bên trong dần thay đổi tốc độ quay, đưa Mặt Trăng đến trạng thái khóa thủy triều ổn định tương đối."
+  },
+  {
+    "extension": "Các hành tinh gần hơn thường hiện ra dưới dạng đĩa nhỏ khi quan sát đủ độ phân giải. Ánh sáng từ những phần khác nhau của đĩa có thể trung bình hóa một phần nhiễu động, nên hành tinh thường ít nhấp nháy hơn sao, dù vẫn có thể nhấp nháy trong điều kiện khí quyển mạnh. Kính thiên văn mặt đất dùng kỹ thuật quang học thích ứng để giảm biến dạng ảnh do khí quyển; kính đặt ngoài không gian tránh được phần lớn hiệu ứng này. Sao không thực sự bật tắt liên tục theo nhịp mắt ta quan sát.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 63,
+    "question": "Vì sao các ngôi sao trông như đang nhấp nháy?",
+    "explanation": "Khí quyển gồm các khối không khí liên tục chuyển động, với nhiệt độ và mật độ không đồng đều. Chiết suất của không khí thay đổi theo những đặc tính đó. Khi ánh sáng từ sao đi qua các vùng nhiễu động, đường truyền và mức ánh sáng tập trung tới mắt thay đổi nhanh. Sao ở quá xa nên kích thước góc rất nhỏ, gần như một điểm sáng, khiến biến động cường độ dễ nhận thấy."
+  },
+  {
+    "extension": "Sóng điện từ như ánh sáng và sóng vô tuyến không cần môi trường vật chất để truyền, nên phi hành gia có thể giao tiếp bằng thiết bị vô tuyến. Bên trong tàu có không khí, họ vẫn nói chuyện và nghe âm thanh bình thường. Một số vùng plasma hoặc khí trong vũ trụ có thể mang dao động, nhưng không phải âm thanh truyền trực tiếp qua chân không tới tai. Các bản ghi âm vũ trụ thường là dữ liệu được chuyển đổi thành âm thanh nghe được (sonification), không phải micro thu âm theo cách thông thường.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 64,
+    "question": "Vì sao chúng ta không nghe được âm thanh truyền trực tiếp trong vũ trụ?",
+    "explanation": "Âm thanh thông thường là sóng cơ học: các phần tử vật chất dao động và truyền sự biến thiên áp suất hoặc biến dạng sang phần tử lân cận. Trong không khí, sự nén và giãn lan truyền tới tai làm màng nhĩ rung. Trong nước và chất rắn cũng có thể truyền sóng cơ học. Tuy nhiên, phần lớn khoảng không giữa các thiên thể có mật độ vật chất quá thấp để truyền âm thanh giống không khí trên Trái Đất."
+  },
+  {
+    "extension": "Ở độ cao quỹ đạo trạm, lực hấp dẫn vẫn khá mạnh, không biến mất. Trạng thái được gọi là vi trọng lực vì còn tồn tại những gia tốc nhỏ do lực cản, chuyển động và các tác động khác. Nước có thể tạo giọt gần hình cầu do sức căng bề mặt, và vật thả ra có thể lơ lửng tương đối với phi hành gia. Các nghiên cứu trong vi trọng lực giúp quan sát những quá trình bị trọng lực chi phối trên mặt đất. Không trọng lượng biểu kiến là do rơi tự do cùng nhau, không phải do ở ngoài phạm vi hút của Trái Đất.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 65,
+    "question": "Vì sao phi hành gia trên trạm vũ trụ có vẻ lơ lửng?",
+    "explanation": "Trạm Vũ trụ Quốc tế chuyển động ngang rất nhanh quanh Trái Đất và luôn chịu lực hấp dẫn hướng về tâm hành tinh. Chính lực này làm quỹ đạo cong, thay vì để trạm đi thẳng ra xa. Trạm, phi hành gia và các đồ vật bên trong cùng gia tốc gần như nhau do trọng lực. Vì sàn không cần tạo lực đỡ lớn lên người như khi đứng trên mặt đất, họ có cảm giác không trọng lượng."
+  },
+  {
+    "extension": "Vào thời điểm gần xuân phân và thu phân, hai bán cầu nhận ánh sáng cân đối hơn. Khu vực gần xích đạo ít biến đổi độ dài ngày trong năm, nên mùa có thể biểu hiện rõ qua lượng mưa thay vì bốn mùa nhiệt độ như ở ôn đới. Trái Đất thực tế gần Mặt Trời nhất vào khoảng đầu tháng Một, khi Bắc bán cầu đang mùa đông. Điều này giúp bác bỏ quan niệm khoảng cách là nguyên nhân chính của các mùa. Khí hậu địa phương còn phụ thuộc địa hình, đại dương và hoàn lưu khí quyển.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 66,
+    "question": "Vì sao một năm có bốn mùa ở nhiều nơi?",
+    "explanation": "Trục quay Trái Đất nghiêng khoảng 23,4° so với phương vuông góc mặt phẳng quỹ đạo. Khi một bán cầu nghiêng về phía Mặt Trời, tia sáng chiếu trực diện hơn, năng lượng trên một đơn vị diện tích mặt đất thường cao hơn và thời gian ban ngày dài hơn. Bán cầu đó có mùa hè trong khi bán cầu còn lại có mùa đông. Sau khoảng nửa vòng quỹ đạo, vai trò hai bán cầu đảo ngược."
+  },
+  {
+    "extension": "Ngay cả ánh sáng Mặt Trời cũng mất khoảng 8 phút 20 giây để tới Trái Đất, còn ánh sáng từ thiên hà Andromeda mất khoảng 2,5 triệu năm. Kính thiên văn quan sát các thiên thể xa vì thế giúp nghiên cứu những giai đoạn trước đây của vũ trụ. Với các thiên hà rất xa, sự giãn nở vũ trụ làm quan hệ giữa khoảng cách và thời gian ánh sáng truyền phức tạp hơn phép chia thông thường. Việc nhìn về quá khứ không phải du hành thời gian; ta đang nhận thông tin đã khởi hành từ một thời điểm trước đó.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 67,
+    "question": "Vì sao nhìn sao là nhìn về quá khứ?",
+    "explanation": "Ánh sáng có tốc độ hữu hạn, khoảng 299.792 km/s trong chân không. Khi một ngôi sao phát ra ánh sáng, photon phải vượt khoảng cách từ ngôi sao tới người quan sát mới được phát hiện. Năm ánh sáng là đơn vị đo khoảng cách bằng quãng đường ánh sáng đi trong một năm, không phải đơn vị thời gian. Vì vậy, sao ở cách 10 năm ánh sáng xuất hiện trước mắt ta dưới dạng ánh sáng được phát khoảng 10 năm trước."
+  },
+  {
+    "extension": "Gió có thể đưa bụi vào khí quyển, làm màu bầu trời và hình ảnh bề mặt thay đổi. Cách ánh sáng tương tác với bụi sao Hỏa cũng khác với tán xạ bởi phân tử khí trong khí quyển Trái Đất; đôi khi vùng gần Mặt Trời lúc lặn có sắc xanh. Các nhà khoa học phân tích phổ phản xạ và mẫu khoáng vật bằng thiết bị trên tàu thăm dò để tìm hiểu lịch sử địa chất, nước và các quá trình oxy hóa. Màu đỏ là dấu hiệu về thành phần vật chất, không có nghĩa toàn bộ hành tinh là một khối sắt gỉ.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 68,
+    "question": "Vì sao sao Hỏa có màu đỏ?",
+    "explanation": "Sao Hỏa có nhiều vật liệu chứa sắt trong đá và bụi. Các quá trình oxy hóa đã tạo những khoáng vật oxide sắt, trong đó nhiều loại có màu đỏ hoặc nâu đỏ. Những hạt bụi nhỏ phân bố rộng trên bề mặt làm màu đỏ cam trở thành đặc điểm nổi bật của hành tinh khi nhìn từ xa. Không phải mọi vùng đất hay mọi tảng đá của sao Hỏa đều có màu đỏ giống nhau."
+  },
+  {
+    "extension": "Nhật thực chỉ có thể xảy ra khi trăng non nằm đủ gần một trong hai nút quỹ đạo, tức nơi hai mặt phẳng quỹ đạo giao nhau. Tùy khoảng cách và vị trí, người quan sát có thể thấy nhật thực toàn phần, hình khuyên hoặc một phần. Vùng quan sát khác nhau trên Trái Đất vì bóng chỉ phủ một phạm vi nhất định. Không bao giờ nhìn trực tiếp Mặt Trời trong pha nhật thực một phần bằng mắt thường hoặc kính râm; cần phương tiện quan sát nhật thực đạt chuẩn và hướng dẫn an toàn thích hợp.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 69,
+    "question": "Vì sao nhật thực không xảy ra mỗi tháng?",
+    "explanation": "Nhật thực xảy ra khi Mặt Trăng đi vào giữa Mặt Trời và Trái Đất, đồng thời bóng của nó chiếu tới một phần bề mặt Trái Đất. Trăng non là điều kiện cần nhưng chưa đủ, vì mặt phẳng quỹ đạo Mặt Trăng nghiêng khoảng 5° so với mặt phẳng quỹ đạo Trái Đất. Trong phần lớn các kỳ trăng non, Mặt Trăng đi hơi phía trên hoặc dưới hướng thẳng tới Mặt Trời nhìn từ Trái Đất."
+  },
+  {
+    "extension": "Theo thuyết tương đối hẹp, đồng hồ chuyển động nhanh có xu hướng chạy chậm hơn so với hệ tham chiếu phù hợp; theo thuyết tương đối rộng, đồng hồ ở nơi có thế hấp dẫn cao hơn, như quỹ đạo GPS so với mặt đất, có xu hướng chạy nhanh hơn. Tổng hiệu ứng đối với GPS là khoảng 38 microgiây mỗi ngày nếu không hiệu chỉnh. Hệ thống bù các tác động này và còn xử lý nhiều nguồn sai số khác như khí quyển. GPS là minh chứng rằng lý thuyết vật lý tưởng như xa vời có ứng dụng ngay trong bản đồ điện thoại.",
+    "topic": "Vũ trụ và thiên văn học",
+    "id": 70,
+    "question": "Vì sao vệ tinh GPS phải hiệu chỉnh thời gian rất chính xác?",
+    "explanation": "Vệ tinh GPS phát tín hiệu chứa thông tin thời điểm truyền và vị trí vệ tinh. Máy thu dùng thời gian tín hiệu đi tới mình để ước tính khoảng cách biểu kiến đến nhiều vệ tinh, sau đó tính vị trí và sai lệch đồng hồ máy thu. Vì tín hiệu truyền gần tốc độ ánh sáng, sai số một phần triệu giây tương ứng gần 300 m về quãng đường truyền. Do đó đồng hồ trên vệ tinh phải cực kỳ ổn định."
   }
 ]
