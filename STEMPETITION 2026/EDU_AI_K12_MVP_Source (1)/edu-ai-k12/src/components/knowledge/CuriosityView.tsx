@@ -119,11 +119,20 @@ export function CuriosityView() {
                       {back ? (
                         <span className="block space-y-4 p-5 sm:p-8">
                           <strong className="block text-xl text-slate-900">{entry.question}</strong>
-                          <span className="block rounded-2xl bg-slate-50 p-4 leading-relaxed text-slate-700">
-                            <strong className="mb-1 block text-violet-900">Giải thích</strong>{entry.explanation}
-                          </span>
-                          <span className="block rounded-2xl bg-violet-50 p-4 leading-relaxed text-slate-700">
-                            <strong className="mb-1 block text-violet-900">Liên hệ và mở rộng</strong>{entry.extension}
+                          <span className={entry.id <= 10 ? 'grid items-start gap-5 border-t border-violet-100 pt-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : 'block'}>
+                            {entry.id <= 10 && (
+                              <img src={'/curiosity/answer-' + entry.id + '.jpg'} alt=""
+                                width={780} height={585} loading="lazy" decoding="async"
+                                className="aspect-[4/3] w-full rounded-xl object-cover" />
+                            )}
+                            <span className="block space-y-4">
+                              <span className={'block leading-relaxed text-slate-700 ' + (entry.id <= 10 ? '' : 'rounded-2xl bg-slate-50 p-4')}>
+                                <strong className="mb-1 block text-violet-900">Giải thích</strong>{entry.explanation}
+                              </span>
+                              <span className="block rounded-2xl bg-violet-50 p-4 leading-relaxed text-slate-700">
+                                <strong className="mb-1 block text-violet-900">Liên hệ và mở rộng</strong>{entry.extension}
+                              </span>
+                            </span>
                           </span>
                         </span>
                       ) : (
