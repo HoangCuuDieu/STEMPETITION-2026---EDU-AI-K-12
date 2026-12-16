@@ -588,6 +588,7 @@ export function PlaneLab() {
     neighbors: number[];
     attachment?: Extract<Rule, { kind: "ratio" }> | CircleRule;
     lineDrag?: PointDrag;
+    circle?: number;
     moved: boolean;
   } | null>(null);
 
@@ -621,6 +622,7 @@ export function PlaneLab() {
     setNotice("");
     setFailed(null);
     const raw = { x: (start.x - offset.x) / zoom, y: (start.y - offset.y) / zoom };
+    const rim = (e.target as Element).closest("[data-circle]");
     const lineTarget = lineFrom(e.target as Element);
     if (mode === "Điểm" && !firstLine && index < 0) {
       const matrix = e.currentTarget.getScreenCTM()!;
@@ -709,11 +711,12 @@ export function PlaneLab() {
         mode === "Kéo đối tượng" &&
         index < 0 &&
         !edgeNode &&
-        !heightNode
+        !heightNode && !rim
       )
         return;
       drag.current = {
         pointer: e.pointerId,
+        circle: mode === "Kéo đối tượng" && rim && !node ? Number(rim.getAttribute("data-circle")) : undefined,
         start,
         kind: node
           ? "point"
@@ -916,7 +919,7 @@ export function PlaneLab() {
     return points;
   }
   const [radiusGuide, setRadiusGuide] = useState<{ center: Position; point: Position } | null>(null);
-  function dragCirclePoint(before: Model, index: number, target: Position) {
+  function dragCirclePoint(before: Model, index: number, target: Position, scale: number) {
     const original = before.points[index];
     const rule = original.rule?.kind === "circle" ? original.rule : undefined;
     const line = rule?.line ?? before.circles.find((pair) => pair.includes(index));
@@ -925,39 +928,45 @@ export function PlaneLab() {
     const { center, radius, rotation } = circleGeometry(a, b);
     if (radius < 0.001) return null;
     const angle = Math.atan2(target.y - center.y, target.x - center.x);
+    let position = circlePoint(center, radius, angle);
     if (rule?.track) {
       const crossing = circleCrossing(before.points[rule.track[0]], before.points[rule.track[1]], center, radius, target);
       if (!crossing) return null;
-      const nextAngle = Math.atan2(crossing.y - center.y, crossing.x - center.x) - rotation;
-      return resolve(before.points.map((p, i) => i === index ? { ...p, rule: { ...rule, angle: nextAngle } } : p));
+      position = crossing;
+    } else {
+      let closest = 7 / scale;
+      for (const [first, second] of before.edges) {
+        const peer = first === index ? second : second === index ? first : -1;
+        if (peer < 0) continue;
+        const point = before.points[peer];
+        if (point.error || Math.abs(Math.hypot(point.x - center.x, point.y - center.y) - radius) > 0.001) continue;
+        for (const candidate of [
+          { x: 2 * center.x - point.x, y: point.y },
+          { x: point.x, y: 2 * center.y - point.y },
+          { x: 2 * center.x - point.x, y: 2 * center.y - point.y },
+        ]) {
+          const distance = Math.hypot(position.x - candidate.x, position.y - candidate.y);
+          if (distance > closest || Math.hypot(candidate.x - point.x, candidate.y - point.y) < 0.001) continue;
+          closest = distance;
+          target = candidate;
+        }
+      }
+      if (closest < 7 / scale) position = target;
     }
-    const opposite = circlePoint(center, radius, Math.atan2(original.y - center.y, original.x - center.x) + Math.PI);
-    const chord = before.edges.find(([u, v]) => {
-      const other = u === index ? v : v === index ? u : -1;
-      return other >= 0 && Math.hypot(before.points[other].x - opposite.x, before.points[other].y - opposite.y) < 0.01;
-    });
-    if (chord) {
-      const from = subtract(original, opposite), to = subtract(target, opposite);
-      const squared = from.x ** 2 + from.y ** 2;
-      const real = (from.x * to.x + from.y * to.y) / squared;
-      const imaginary = cross(from, to) / squared;
-      const moved = line.filter((i) => Math.hypot(before.points[i].x - opposite.x, before.points[i].y - opposite.y) > 0.01);
-      if (Math.hypot(to.x, to.y) < 0.01 || moved.some((i) => before.points[i].rule)) return null;
-      return resolve(before.points.map((p, i) => {
-        if (!moved.includes(i)) return p;
-        const rel = subtract(p, opposite);
-        return { ...p, x: opposite.x + real * rel.x - imaginary * rel.y,
-          y: opposite.y + imaginary * rel.x + real * rel.y };
-      }));
-    }
-    const radialAngle = Math.atan2(original.y - center.y, original.x - center.x);
-    const nextRadius = Math.max(2, (target.x - center.x) * Math.cos(radialAngle) +
-      (target.y - center.y) * Math.sin(radialAngle));
+    const nextAngle = Math.atan2(position.y - center.y, position.x - center.x);
+    if (rule) return resolve(before.points.map((p, i) =>
+      i === index ? { ...p, rule: { ...rule, angle: nextAngle - rotation } } : p));
     if (a.rule || b.rule) return null;
-    setRadiusGuide({ center, point: circlePoint(center, nextRadius, radialAngle) });
-    return resolve(before.points.map((p, i) => line.includes(i)
-      ? { ...p, x: center.x + (p.x - center.x) * nextRadius / radius,
-          y: center.y + (p.y - center.y) * nextRadius / radius } : p));
+    const turn = nextAngle - Math.atan2(original.y - center.y, original.x - center.x);
+    const opposite = line.find((i) => i !== index);
+    return resolve(before.points.map((p, i) => {
+      if (i === index) return { ...p, ...position };
+      if (i === opposite) return { ...p, x: 2 * center.x - position.x, y: 2 * center.y - position.y };
+      if (p.rule?.kind === "circle" && sameLine(p.rule.line, line)) {
+        return { ...p, rule: { ...p.rule, angle: p.rule.angle - turn } };
+      }
+      return p;
+    }));
   }
   function move(e: PointerEvent<SVGSVGElement>) {
     const d = drag.current;
@@ -971,6 +980,30 @@ export function PlaneLab() {
     const pos = local(e),
       dx = pos.x - d.start.x,
       dy = pos.y - d.start.y;
+    if (d.circle !== undefined) {
+      const line = d.before.circles[d.circle];
+      const [a, b] = line.map((i) => d.before.points[i]);
+      const { center, radius } = circleGeometry(a, b);
+      if (a.rule || b.rule || radius < 0.001) {
+        setNotice("Đường tròn có đầu đường kính bị ràng buộc.");
+        return;
+      }
+      const delta = { x: dx / zoom, y: dy / zoom };
+      const start = { x: (d.start.x - d.offset.x) / zoom, y: (d.start.y - d.offset.y) / zoom };
+      const target = { x: start.x + delta.x, y: start.y + delta.y };
+      const distance = Math.hypot(target.x - center.x, target.y - center.y);
+      const nextRadius = Math.max(2, radius + distance - Math.hypot(start.x - center.x, start.y - center.y));
+      setRadiusGuide(e.shiftKey ? { center, point: circlePoint(center, nextRadius,
+        Math.atan2(target.y - center.y, target.x - center.x)) } : null);
+      const points = resolve(d.before.points.map((p, i) => {
+        if (!line.includes(i)) return p;
+        return { ...p, ...(e.shiftKey ? interpolate(center, p, nextRadius / radius) :
+          { x: p.x + delta.x, y: p.y + delta.y }) };
+      }));
+      d.moved = true;
+      setModel({ ...d.before, points });
+      return;
+    }
     if (d.index < 0) setOffset({ x: d.offset.x + dx, y: d.offset.y + dy });
     else {
       const delta = { x: dx / zoom, y: dy / zoom };
@@ -1004,23 +1037,16 @@ export function PlaneLab() {
       }
       const original = d.before.points[d.index];
       setNotice("");
-      if (e.shiftKey) {
-        const points = dragCirclePoint(d.before, d.index, { x: original.x + delta.x, y: original.y + delta.y });
-        if (points !== undefined) {
-          if (!points) setRadiusGuide(null);
-          if (!points) setNotice(original.rule?.kind === "circle" && original.rule.track
-            ? "Đường thẳng không cắt đường tròn." : "Điểm dựng đang cố định hoặc đường tròn quá nhỏ.");
-          else {
-            d.moved = true;
-            d.attachment = undefined;
-            setModel({ ...d.before, points });
-          }
-          return;
+      const circleMatrix = e.currentTarget.getScreenCTM()!;
+      const circlePoints = dragCirclePoint(d.before, d.index,
+        { x: original.x + delta.x, y: original.y + delta.y }, Math.hypot(circleMatrix.a, circleMatrix.b) * zoom);
+      if (circlePoints !== undefined) {
+        if (!circlePoints) setNotice(original.rule?.kind === "circle" && original.rule.track
+          ? "Đường thẳng không cắt đường tròn." : "Điểm dựng đang cố định hoặc đường tròn quá nhỏ.");
+        else {
+          d.moved = true;
+          setModel({ ...d.before, points: circlePoints });
         }
-      }
-      setRadiusGuide(null);
-      if (original.rule?.kind === "circle") {
-        setNotice("Giữ Shift để kéo điểm trên đường tròn.");
         return;
       }
       const direction = original.rule;
@@ -1479,6 +1505,9 @@ export function PlaneLab() {
             const a = model.points[first], b = model.points[second];
             return !a.error && !b.error && (
               <g key={index} pointerEvents="none" fill="none" stroke="#3148ac">
+                <circle data-circle={index} pointerEvents={mode === "Kéo đối tượng" ? "stroke" : "none"}
+                  cx={(a.x + b.x) / 2} cy={(a.y + b.y) / 2}
+                  r={Math.hypot(a.x - b.x, a.y - b.y) / 2} stroke="transparent" strokeWidth="14" />
                 <circle cx={(a.x + b.x) / 2} cy={(a.y + b.y) / 2}
                   r={Math.hypot(a.x - b.x, a.y - b.y) / 2} strokeWidth="2.5" />
                 <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeDasharray="6 5" />
