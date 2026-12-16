@@ -8,7 +8,7 @@ type ShapeMode = "Tam giác" | "Hình tròn" | "Hình vuông";
 function isShape(mode: string): mode is ShapeMode {
   return mode === "Tam giác" || mode === "Hình tròn" || mode === "Hình vuông";
 }
-type CircleRule = { kind: "circle"; line: Line; angle: number; track?: Line };
+type CircleRule = { kind: "circle"; line: Line; angle: number; track?: Line; diameterEnd?: boolean };
 type Rule =
   | CircleRule
   | { kind: "shape"; line: Line; along: number; across: number }
@@ -972,7 +972,7 @@ export function PlaneLab() {
     const diameter: Line = [before.points.length, before.points.length + 1];
     const points = before.points.map((p, i): Point => {
       if (line.includes(i)) {
-        return { ...p, rule: { kind: "circle", line: diameter,
+        return { ...p, rule: { kind: "circle", line: diameter, diameterEnd: true,
           angle: (i === index ? nextAngle : Math.atan2(p.y - center.y, p.x - center.x)) - rotation } };
       }
       if (p.rule?.kind === "circle" && sameLine(p.rule.line, line)) {
@@ -1522,6 +1522,9 @@ export function PlaneLab() {
           </g>}
           {model.circles.map(([first, second], index) => {
             const a = model.points[first], b = model.points[second];
+            const ends = model.points.filter(({ rule }) =>
+              rule?.kind === "circle" && rule.diameterEnd && sameLine(rule.line, [first, second]));
+            const [from, to] = ends.length === 2 ? ends : [a, b];
             return !a.error && !b.error && (
               <g key={index} pointerEvents="none" fill="none" stroke="#3148ac">
                 <circle data-circle={index} pointerEvents={mode === "Kéo đối tượng" ? "stroke" : "none"}
@@ -1529,7 +1532,7 @@ export function PlaneLab() {
                   r={Math.hypot(a.x - b.x, a.y - b.y) / 2} stroke="transparent" strokeWidth="14" />
                 <circle cx={(a.x + b.x) / 2} cy={(a.y + b.y) / 2}
                   r={Math.hypot(a.x - b.x, a.y - b.y) / 2} strokeWidth="2.5" />
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeDasharray="6 5" />
+                <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} strokeDasharray="6 5" />
               </g>
             );
           })}
@@ -1733,12 +1736,21 @@ export function PlaneLab() {
           {hintsEnabled ? "Tắt gợi ý" : "Bật gợi ý"}
         </button>
         {(error || notice || firstLine) && (
-          <p role="status" className={"rounded bg-white/95 px-2 py-1 text-xs font-semibold " +
+          <p role="status" tabIndex={errors.length > 1 ? 0 : undefined} className={"group pointer-events-auto flex items-center px-2 py-1 text-xs font-semibold " +
             ((error || notice) ? "text-red-700" : "text-violet-800")}>
             {errors.length > 1 && <span className="mr-2 inline-flex items-center gap-1 align-middle">
               <TriangleAlert size="1em" aria-hidden="true" />x{errors.length}
             </span>}
-            {error || "Chọn đường thứ hai để dựng giao điểm."}
+            <span className="relative">
+              {errors.length > 1 && (
+                <span className="absolute bottom-full left-0 grid w-full grid-rows-[0fr] opacity-0 transition-all duration-200 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus:grid-rows-[1fr] group-focus:opacity-100 motion-reduce:transition-none">
+                  <span className="min-h-0 overflow-hidden">
+                    {errors.slice(1).map((message, i) => <span key={i} className="block pb-1">{message}</span>)}
+                  </span>
+                </span>
+              )}
+              {error || "Chọn đường thứ hai để dựng giao điểm."}
+            </span>
           </p>
         )}
       </div>

@@ -49,8 +49,8 @@ export function studentQuestion(raw: string) {
   return 'Bạn giải thích thêm về ' + topic + ' được không?';
 }
 
-export function QuizReply({ content, number, busy, onAsk, onSimilar }: {
-  content: string; number?: number; busy: boolean; onAsk: (s: string) => void; onSimilar: () => void;
+export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey }: {
+  storageKey: string; content: string; number?: number; busy: boolean; onAsk: (s: string) => void; onSimilar: () => void;
 }) {
   const { text, quiz } = readReply(content);
   const [choice, setChoice] = useState('');
@@ -88,7 +88,7 @@ export function QuizReply({ content, number, busy, onAsk, onSimilar }: {
             <button disabled={busy} onClick={() => onAsk(followUp)} className="inline-flex items-center gap-2 rounded-lg border border-violet-200 px-2 py-2 text-left"><CircleHelp size={15} className="shrink-0"/>{followUp}</button>
             <button disabled={busy} onClick={onSimilar} className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 px-2 py-2"><RotateCw size={15}/>Thử câu tương tự</button>
           </div>
-        </> : <button disabled={!choice} onClick={() => setChecked(true)} className="rounded-lg bg-violet-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">Kiểm tra đáp án</button>}
+        </> : <button disabled={!choice} onClick={checkAnswer} className="rounded-lg bg-violet-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">Kiểm tra đáp án</button>}
       </div>
     </section>
   </>;

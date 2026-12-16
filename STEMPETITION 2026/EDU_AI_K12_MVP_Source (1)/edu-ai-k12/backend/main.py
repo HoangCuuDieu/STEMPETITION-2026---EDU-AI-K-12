@@ -328,11 +328,12 @@ async def chat(data: ChatIn, request: Request):
         guidance = {1: 'Gợi ý kiến thức liên quan.', 2: 'Hướng dẫn phương pháp giải.', 3: 'Phân tích từng bước.'}
         instruction += ' Khi phù hợp, ' + guidance[data.level] + ' Nếu câu hỏi chưa rõ, hỏi lại ngắn gọn theo ngữ cảnh.'
     reply = await verify_quiz(await generate(parts, instruction, hist))
+    reply_id = uid()
     shown_message = data.message.strip() or f'[Đã gửi tệp {attachment["filename"]}]'
     with connection() as db:
         db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(uid(),user['id'],'user',shown_message))
-        db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(uid(),user['id'],'assistant',reply))
-    return {'reply':reply}
+        db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(reply_id,user['id'],'assistant',reply))
+    return {'reply':reply, 'id':reply_id}
 
 @app.post('/api/classes')
 def create_class(data: ClassIn, request: Request):

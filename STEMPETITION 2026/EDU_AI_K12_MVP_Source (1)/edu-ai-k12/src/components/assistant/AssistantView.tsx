@@ -206,7 +206,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
           lesson.methodHint, lesson.stepScaffold].join('\n') : '',
       }, () => setRetrying(true));
       if (!data.reply) throw new Error('Chưa nhận được phản hồi từ Gemini.');
-      setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: data.reply,
+      setMessages(prev => [...prev, { id: data.id ?? crypto.randomUUID(), role: 'assistant', content: data.reply,
         level, timestamp: Date.now(), relatedModels: findRelatedModels(query, 4, subjectFilter) }]);
       setAttachedQuiz(null);
       if (lesson) onRemoveLesson(lesson);
@@ -320,7 +320,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
               <button
                 key={idx}
                 type="button"
-                disabled={loadingHistory || sending || clearing || extractingFile} onClick={() => handleSend(q)}
+                disabled={loadingHistory || sending || clearing || extractingFile} onClick={() => { setInput(q); questionInput.current?.focus(); }}
                 className="w-full text-left text-xs font-medium text-slate-700 hover:text-indigo-900 hover:bg-gradient-to-r hover:from-violet-50 hover:to-sky-50 p-2.5 rounded-xl border border-violet-100/90 transition-colors leading-relaxed"
               >
                 {q}
@@ -399,7 +399,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                     </div>
                   )}
                   {msg.role === 'user' ? <RichMathText text={msg.content} isUser /> :
-                    <QuizReply content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} number={quizNumbers.get(msg.id)}
+                    <QuizReply storageKey={`edumind.quiz.${account?.id}.${msg.id}`} content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} number={quizNumbers.get(msg.id)}
                       onAsk={question => {
                         setAttachedQuiz({ number: quizNumbers.get(msg.id)!, context: quizTranscript(msg.content) });
                         setInput(question);
