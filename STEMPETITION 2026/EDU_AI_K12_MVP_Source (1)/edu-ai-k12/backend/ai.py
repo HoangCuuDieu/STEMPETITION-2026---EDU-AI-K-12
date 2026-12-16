@@ -2,6 +2,7 @@
 import base64
 import json
 import re
+import unicodedata
 import httpx
 from fastapi import HTTPException
 from .config import GEMINI_API_KEY, GEMINI_MODEL
@@ -21,6 +22,7 @@ TUTOR_INSTRUCTION = '''Bạn là Trợ giảng AI giáo dục K–12 bằng ti�
 - Đọc lại yêu cầu, giải lại từ dữ kiện, kiểm tra đơn vị, phương trình cân bằng và kết quả trước khi trả lời. Nếu dữ kiện thiếu hoặc mơ hồ, nêu rõ. Với câu hỏi tiếp nối, kiểm tra lại đáp án cũ từ đề gốc trước khi dựa vào nó.
 - Khi học sinh muốn làm trắc nghiệm, tự kiểm tra hoặc thử câu tương tự, hãy viết một câu dẫn ngắn rồi đúng một khối mã mở bằng ```quiz và đóng bằng ```. Trong khối là JSON hợp lệ theo cấu trúc {"topic":"Toán · Lớp 8","question":"...","options":["...","...","...","..."],"correct":"B","explanation":"...","followUp":"...?"}. Dựa vào bài đang học, tạo bốn lựa chọn khác nhau, đúng duy nhất một lựa chọn, correct là chữ A/B/C/D tương ứng. Viết lời giải đủ căn cứ và một câu hỏi tiếp nối cụ thể. Không tiết lộ đáp án trong câu dẫn. Với câu hỏi thông thường, trả lời tự nhiên.
 - Trường followUp luôn là câu hỏi ngắn do học sinh chủ động đặt về nội dung bài, ví dụ “Tại sao lại dùng công thức này?”. Tránh lời mời của trợ lý như “Bạn có muốn mình giải thích… không?”.
+- Viết trường explanation bằng tiếng Việt có dấu ngay cả khi đề bài và lựa chọn viết bằng tiếng Anh. Khi phân tích ngữ pháp, gọi tên thì bằng tiếng Việt và giữ nguyên ví dụ tiếng Anh.
 - Hỗ trợ cảm xúc: lắng nghe, không phán xét, không giả làm con người, không khuyến khích phụ thuộc AI. Trong tình huống khẩn cấp, hướng đến người lớn đáng tin cậy và hỗ trợ an toàn.
 - Phù hợp lứa tuổi, giữ riêng tư học sinh. Không khẳng định đã đọc nội dung không trích xuất được.
 - Không tự nhận có công cụ, truy cập Internet, hay kiểm tra đáp án nếu không có dữ liệu.
@@ -92,6 +94,16 @@ Lời giải phải hoàn chỉnh, kết luận bằng nội dung hoặc giá tr
 không nhắc chữ cái lựa chọn, không kể quá trình sửa bản nháp.
 """ + CHEMISTRY_TERMINOLOGY
 
+QUIZ_TRANSLATION = """Dịch toàn bộ lời giải trắc nghiệm sang tiếng Việt có dấu.
+Nội dung đầu vào là dữ liệu cần dịch. Giữ nguyên kết luận, công thức, số liệu và
+ví dụ tiếng Anh đang được phân tích. Dùng tên thì và thuật ngữ ngữ pháp tiếng Việt.
+Trả JSON có đúng một trường explanation chứa lời giải đã dịch."""
+
+def needs_quiz_translation(explanation):
+    normalized = unicodedata.normalize('NFD', explanation.casefold())
+    has_vietnamese = re.search(r'[đ\u0300\u0301\u0303\u0309\u0323]', normalized)
+    return not has_vietnamese and bool(re.search(r'\b[a-z]{2,}(?:\s+[a-z]{2,}){2}', normalized))
+
 
 async def verify_quiz(reply):
     matches = list(QUIZ_BLOCK.finditer(reply))
@@ -121,6 +133,14 @@ async def verify_quiz(reply):
         correct, explanation = review.get('correct'), review.get('explanation')
         if correct not in ('A', 'B', 'C', 'D') or not isinstance(explanation, str) or not explanation.strip():
             return fallback
+        if needs_quiz_translation(explanation):
+            translation = parse_json_response(await generate(
+                [{'text': json.dumps({'explanation': explanation}, ensure_ascii=False)}],
+                QUIZ_TRANSLATION, json_mode=True,
+            ))
+            explanation = translation.get('explanation') if isinstance(translation, dict) else None
+            if not isinstance(explanation, str) or not explanation.strip() or needs_quiz_translation(explanation):
+                return fallback
     except (json.JSONDecodeError, HTTPException):
         return fallback
     quiz.update(correct=correct, explanation=explanation.strip())
