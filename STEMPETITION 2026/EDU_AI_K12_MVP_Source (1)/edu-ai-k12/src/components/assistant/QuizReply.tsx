@@ -53,8 +53,26 @@ export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey 
   storageKey: string; content: string; number?: number; busy: boolean; onAsk: (s: string) => void; onSimilar: () => void;
 }) {
   const { text, quiz } = readReply(content);
-  const [choice, setChoice] = useState('');
-  const [checked, setChecked] = useState(false);
+  const [savedChoice, setSavedChoice] = useState(() => {
+    if (!quiz) return '';
+    try {
+      const saved = localStorage.getItem(storageKey);
+      return saved && letters.includes(saved) ? saved : '';
+    } catch {
+      return '';
+    }
+  });
+  const [choice, setChoice] = useState(savedChoice);
+  const checked = Boolean(savedChoice);
+  function checkAnswer() {
+    if (!choice || checked) return;
+    setSavedChoice(choice);
+    try {
+      localStorage.setItem(storageKey, choice);
+    } catch {
+      // The answer still works for this visit if browser storage is unavailable.
+    }
+  }
   if (!quiz) return <RichMathText text={text} />;
   const right = choice === quiz.correct;
   const followUp = studentQuestion(quiz.followUp);
