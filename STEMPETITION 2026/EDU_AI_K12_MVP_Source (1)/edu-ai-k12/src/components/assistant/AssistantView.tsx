@@ -18,7 +18,7 @@ import type {
   SupportLevel,
 } from '../../types/assistant';
 import { RichMathText } from '../common/RichMathText';
-import { QuizReply, quizTranscript, readReply } from './QuizReply';
+import { QuizReply, quizReference, quizTranscript, readReply } from './QuizReply';
 interface AssistantViewProps {
   lesson: KnowledgeEntry | null;
   onRemoveLesson: (lesson: KnowledgeEntry) => void;
@@ -184,6 +184,20 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     const text = (customText ?? input).trim();
     if (!text && !fileId) return;
     const query = text || `Hãy phân tích nội dung tệp ${attachedFileName} giúp em.`;
+    const references = [...new Set(Array.from(query.matchAll(
+      /\b(?:kiểm tra nhanh|trả lời ngắn|trắc nghiệm|đúng\s*\/\s*sai|ghép nối|sắp xếp|câu|thẻ)\s*(?:số\s*)?(?:[-–—#]\s*)?(\d+)(?!\d)/giu,
+    ), match => Number(match[1])))];
+    const referenceContexts = references.map(number => {
+      for (const msg of messages) {
+        const first = quizNumbers.get(msg.id);
+        if (first === undefined || number < first) continue;
+        const index = number - first;
+        const card = readReply(msg.content).cards[index];
+        if (card) return quizReference(card, number, `edumind.quiz.${account?.id}.${msg.id}`, index);
+      }
+      return `Không tìm thấy Kiểm tra nhanh - ${number} trong lịch sử đang mở.`;
+    });
+    const quizContext = referenceContexts.length ? referenceContexts.join('\n\n') : sourceQuiz?.context;
 
     const userMsg: ChatMessage = {
       id: `msg-u-${Date.now()}`,
@@ -202,7 +216,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     try {
       const data = await request('chat', {
         message: query, grade: account?.grade || 11,
-        quiz_context: sourceQuiz?.context.slice(0, 16000),
+        quiz_context: quizContext?.slice(0, 16000),
         subject: subjectFilter,
         level, file_id: fileId || null,
         lesson_context: lesson ? [lesson.title, lesson.grade, lesson.summary, ...lesson.formulasLatex,

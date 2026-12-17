@@ -72,13 +72,13 @@ function cardChoices(quiz: QuizCard) {
   return quiz.options.map((option, i) => [letters[i], option]);
 }
 
-function answerLabel(quiz: QuizCard) {
-  if (quiz.type === 'true_false') return truthChoices[quiz.correct];
-  if (quiz.type === 'ordering') return quiz.correct.split(',').map(value => quiz.items[Number(value) - 1]).join(' ');
+function answerLabel(quiz: QuizCard, answer = quiz.correct) {
+  if (quiz.type === 'true_false') return answer === 'true' ? truthChoices.true : truthChoices.false;
+  if (quiz.type === 'ordering') return answer.split(',').map(value => quiz.items[Number(value) - 1]).join(' ');
   if (quiz.type === 'matching') {
-    return quiz.correct.split(',').map((value, i) => quiz.items[i] + ' ↔ ' + quiz.targets[Number(value) - 1]).join(' · ');
+    return answer.split(',').map((value, i) => quiz.items[i] + ' ↔ ' + quiz.targets[Number(value) - 1]).join(' · ');
   }
-  return quiz.correct;
+  return answer;
 }
 
 const cardTitles = {short_answer: 'Trả lời ngắn', true_false: 'Đúng/Sai', matching: 'Ghép nối', ordering: 'Sắp xếp'};
@@ -94,6 +94,20 @@ function cardTranscript(quiz: QuizCard) {
 export function quizTranscript(content: string) {
   const { text, cards } = readReply(content);
   return [text, ...cards.map(cardTranscript)].filter(Boolean).join('\n');
+}
+
+export function quizReference(quiz: QuizCard, number: number, storageKey: string, index: number) {
+  const context = [`Kiểm tra nhanh - ${number}`, cardTranscript(quiz)];
+  try {
+    const saved = localStorage.getItem(index === 0 ? storageKey : storageKey + '.' + index);
+    if (saved) {
+      context.push('Học sinh đã nộp: ' + answerLabel(quiz, saved));
+    }
+  } catch {
+    // The card remains available when browser storage is blocked.
+  }
+  if (context.length === 2) context.push('Chưa có đáp án học sinh đã nộp trong trình duyệt này.');
+  return context.join('\n');
 }
 
 function normalizeAnswer(answer: string) {
@@ -143,7 +157,7 @@ export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey 
       const cardNumber = (number ?? 1) + index;
       const key = index === 0 ? storageKey : storageKey + '.' + index;
       return <QuizCardView key={key} quiz={quiz} number={cardNumber} busy={busy} storageKey={key}
-        onAsk={question => onAsk(question, cardNumber, cardTranscript(quiz))}
+        onAsk={question => onAsk(question, cardNumber, quizReference(quiz, cardNumber, storageKey, index))}
         onSimilar={() => onSimilar(cardNumber, cardTranscript(quiz))} />;
     })}
   </>;
@@ -183,7 +197,7 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
   const followUp = studentQuestion(quiz.followUp);
   return <section className="mt-3 overflow-hidden rounded-2xl border border-violet-300 bg-white whitespace-normal">
       <header className="flex flex-wrap items-center gap-2 bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 px-4 py-2 text-white">
-        <ClipboardCheck size={20}/><strong>{!quiz.type || quiz.type === 'multiple_choice' ? 'Kiểm tra nhanh' : cardTitles[quiz.type]} - {number}</strong>
+        <ClipboardCheck size={20}/><strong>Kiểm tra nhanh - {number}</strong>
         <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-800">{quiz.topic}</span>
       </header>
       <form className="space-y-3 p-4" onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
