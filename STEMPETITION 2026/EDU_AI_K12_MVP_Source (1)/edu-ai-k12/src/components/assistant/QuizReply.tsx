@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ClipboardCheck, CircleHelp, RotateCw } from 'lucide-react';
 import { RichMathText } from '../common/RichMathText';
+import { QuizArrangement, isCompleteArrangement, type Arrangement } from './QuizArrangement';
 
 const letters = ['A', 'B', 'C', 'D'];
 const truthChoices = { true: 'Đúng', false: 'Sai' };
@@ -16,7 +17,8 @@ interface Quiz {
 type QuizCard = Quiz & (
   { type?: 'multiple_choice'; options: string[] } |
   { type: 'short_answer'; alternatives: string[]; answerKind: 'number' | 'text' } |
-  { type: 'true_false'; correct: keyof typeof truthChoices }
+  { type: 'true_false'; correct: keyof typeof truthChoices } |
+  Arrangement
 );
 
 function readCard(content: string): { text: string; quiz?: QuizCard } {
@@ -28,6 +30,14 @@ function readCard(content: string): { text: string; quiz?: QuizCard } {
     const q = JSON.parse(block[1]);
     const filled = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
     if (!q || ![q.question, q.explanation, q.followUp, q.topic, q.correct].every(filled)) return invalid;
+    if (q.type === 'matching' || q.type === 'ordering') {
+      const items = (values: unknown, min: number, max: number): values is string[] =>
+        Array.isArray(values) && values.length >= min && values.length <= max && values.every(filled);
+      if (!items(q.items, 3, q.type === 'matching' ? 5 : 8) ||
+          (q.type === 'matching' && !items(q.targets, q.items.length, q.items.length)) ||
+          !isCompleteArrangement(q.correct, q.items.length)) return invalid;
+      return { text, quiz: q };
+    }
     if (q.type === 'true_false') {
       return q.correct === 'true' || q.correct === 'false' ? { text, quiz: q } : invalid;
     }
@@ -57,18 +67,24 @@ export function readReply(content: string) {
 }
 
 function cardChoices(quiz: QuizCard) {
-  if (quiz.type === 'short_answer') return [];
+  if (quiz.type === 'short_answer' || quiz.type === 'matching' || quiz.type === 'ordering') return [];
   if (quiz.type === 'true_false') return Object.entries(truthChoices);
   return quiz.options.map((option, i) => [letters[i], option]);
 }
 
 function answerLabel(quiz: QuizCard) {
-  return quiz.type === 'true_false' ? truthChoices[quiz.correct] : quiz.correct;
+  if (quiz.type === 'true_false') return truthChoices[quiz.correct];
+  if (quiz.type === 'ordering') return quiz.correct.split(',').map(value => quiz.items[Number(value) - 1]).join(' ');
+  if (quiz.type === 'matching') {
+    return quiz.correct.split(',').map((value, i) => quiz.items[i] + ' ↔ ' + quiz.targets[Number(value) - 1]).join(' · ');
+  }
+  return quiz.correct;
 }
 
+const cardTitles = {short_answer: 'Trả lời ngắn', true_false: 'Đúng/Sai', matching: 'Ghép nối', ordering: 'Sắp xếp'};
+
 function cardTranscript(quiz: QuizCard) {
-  const kind = quiz.type === 'short_answer' ? 'Trả lời ngắn'
-    : quiz.type === 'true_false' ? 'Đúng/Sai' : 'Trắc nghiệm bốn lựa chọn';
+  const kind = !quiz.type || quiz.type === 'multiple_choice' ? 'Trắc nghiệm bốn lựa chọn' : cardTitles[quiz.type];
   const options = cardChoices(quiz).map(([value, label]) => quiz.type === 'true_false' ? label : value + '. ' + label);
   return ['Dạng: ' + kind,
     'Chủ đề: ' + quiz.topic, quiz.question, ...options,
@@ -139,19 +155,23 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
 }) {
   const short = quiz.type === 'short_answer';
   const truth = quiz.type === 'true_false';
+  const arrangement = quiz.type === 'matching' || quiz.type === 'ordering' ? quiz : null;
   const choices = cardChoices(quiz);
   const [savedChoice, setSavedChoice] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
-      return saved && (short || choices.some(([value]) => value === saved)) ? saved : '';
+      if (!saved) return '';
+      if (arrangement) return isCompleteArrangement(saved, arrangement.items.length) ? saved : '';
+      return short || choices.some(([value]) => value === saved) ? saved : '';
     } catch {
       return '';
     }
   });
   const [choice, setChoice] = useState(savedChoice);
   const checked = Boolean(savedChoice);
+  const canCheck = arrangement ? isCompleteArrangement(choice, arrangement.items.length) : Boolean(choice.trim());
   function checkAnswer() {
-    if (!choice.trim() || checked) return;
+    if (!canCheck || checked) return;
     setSavedChoice(choice);
     try {
       localStorage.setItem(storageKey, choice);
@@ -163,12 +183,13 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
   const followUp = studentQuestion(quiz.followUp);
   return <section className="mt-3 overflow-hidden rounded-2xl border border-violet-300 bg-white whitespace-normal">
       <header className="flex flex-wrap items-center gap-2 bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 px-4 py-2 text-white">
-        <ClipboardCheck size={20}/><strong>{short ? 'Trả lời ngắn' : truth ? 'Đúng/Sai' : 'Kiểm tra nhanh'} - {number}</strong>
+        <ClipboardCheck size={20}/><strong>{!quiz.type || quiz.type === 'multiple_choice' ? 'Kiểm tra nhanh' : cardTitles[quiz.type]} - {number}</strong>
         <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-800">{quiz.topic}</span>
       </header>
       <form className="space-y-3 p-4" onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
         <div className="font-bold text-slate-900"><RichMathText text={quiz.question}/></div>
-        {short ? <input aria-label="Đáp án của bạn" placeholder="Nhập đáp án" value={choice}
+        {arrangement ? <QuizArrangement quiz={arrangement} value={choice} onChange={setChoice} checked={checked} />
+          : short ? <input aria-label="Đáp án của bạn" placeholder="Nhập đáp án" value={choice}
           readOnly={checked} maxLength={160} onChange={event => setChoice(event.target.value)}
           className="w-full rounded-lg border border-violet-200 px-3 py-2" /> :
         <div className="grid gap-2 sm:grid-cols-2">
@@ -192,7 +213,7 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
             <button type="button" disabled={busy} onClick={() => onAsk(followUp)} className="inline-flex items-center gap-2 rounded-lg border border-violet-200 px-2 py-2 text-left"><CircleHelp size={15} className="shrink-0"/>{followUp}</button>
             <button type="button" disabled={busy} onClick={onSimilar} className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 px-2 py-2"><RotateCw size={15}/>Thử câu tương tự</button>
           </div>
-        </> : <button type="submit" disabled={!choice.trim()} className="rounded-lg bg-violet-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">Kiểm tra đáp án</button>}
+        </> : <button type="submit" disabled={!canCheck} className={'rounded-lg bg-violet-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50' + (arrangement ? ' w-full' : '')}>Kiểm tra đáp án</button>}
       </form>
     </section>;
 }

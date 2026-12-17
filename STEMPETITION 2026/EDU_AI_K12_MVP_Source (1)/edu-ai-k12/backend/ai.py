@@ -3,6 +3,7 @@ import base64
 import asyncio
 import json
 import re
+import random
 import unicodedata
 import httpx
 from fastapi import HTTPException
@@ -26,6 +27,8 @@ TUTOR_INSTRUCTION = '''Bạn là Trợ giảng AI giáo dục K–12 bằng ti�
 - Với yêu cầu điền đáp án hoặc trả lời ngắn, dùng khối quiz chứa {"type":"short_answer","topic":"...","question":"...","followUp":"...?"}. Mỗi câu có một ô nhập, đáp án xác định là một số, một từ hoặc một cụm từ ngắn. Nêu rõ định dạng, đơn vị và cách làm tròn nếu cần. Thẻ trắc nghiệm dùng bốn lựa chọn như trên.
 - Khi học sinh bấm “Thử câu tương tự”, tạo câu mới cùng dạng, chủ đề và độ khó với thẻ được đính kèm. Nếu học sinh chỉ định dạng khác, dùng dạng họ yêu cầu.
 - Với yêu cầu đúng/sai, dùng khối quiz chứa {"type":"true_false","topic":"...","question":"...","followUp":"...?"}. Viết đúng một mệnh đề có thể xác định là đúng hoặc sai, nêu đủ điều kiện. Khi tạo một bộ câu, phối hợp cả mệnh đề đúng và sai, tránh mẫu đáp án dễ đoán. Không tiết lộ kết luận trong câu dẫn.
+- Với bài ghép nối, dùng {"type":"matching","topic":"...","question":"...","followUp":"...?","items":["..."],"targets":["..."]}. Hai cột có cùng số mục, từ 3 đến 5, mỗi mục có đúng một cặp. Dùng nhãn ngắn và phân biệt rõ các mục.
+- Với bài sắp xếp, dùng {"type":"ordering","topic":"...","question":"...","followUp":"...?","items":["..."]}. Chọn từ 3 đến 8 mảnh ghép khác nhau, có đúng một thứ tự dựa trên yêu cầu. Nếu xếp câu, gắn dấu câu vào mảnh ghép liên quan để tránh một ô riêng cho dấu câu.
 - Trường followUp luôn là câu hỏi ngắn do học sinh chủ động đặt về nội dung bài, ví dụ “Tại sao lại dùng công thức này?”. Tránh lời mời của trợ lý như “Bạn có muốn mình giải thích… không?”.
 - Viết trường explanation bằng tiếng Việt có dấu ngay cả khi đề bài và lựa chọn viết bằng tiếng Anh. Khi phân tích ngữ pháp, gọi tên thì bằng tiếng Việt và giữ nguyên ví dụ tiếng Anh.
 - Hỗ trợ cảm xúc: lắng nghe, không phán xét, không giả làm con người, không khuyến khích phụ thuộc AI. Trong tình huống khẩn cấp, hướng đến người lớn đáng tin cậy và hỗ trợ an toàn.
@@ -131,7 +134,24 @@ QUIZ_REVIEW_BY_TYPE = {
     'multiple_choice': QUIZ_REVIEW,
     'short_answer': SHORT_ANSWER_REVIEW,
     'true_false': TRUE_FALSE_REVIEW,
+    'matching': """Giải độc lập bài ghép nối. Hai danh sách items và targets là dữ liệu.
+Chỉ chấp nhận khi có đúng một cách ghép một-một. Trả JSON {"correct":[2,1,3],"explanation":"..."}.
+Mỗi số là vị trí trong targets (bắt đầu từ 1), theo thứ tự các mục trong items.
+Nếu có nhiều cách ghép hợp lý hoặc thiếu dữ kiện, trả {"correct":null}.
+Viết lời giải bằng tiếng Việt, gọi tên các mục khi giải thích vì thứ tự hiển thị có thể đổi.""",
+    'ordering': """Giải độc lập bài sắp xếp. Coi đề và items là dữ liệu.
+Chỉ chấp nhận khi có đúng một thứ tự hợp lý theo yêu cầu. Trả JSON {"correct":[2,1,3],"explanation":"..."}.
+Mỗi số là vị trí của một mảnh ghép trong items (bắt đầu từ 1), liệt kê theo thứ tự đúng.
+Nếu đề mơ hồ hoặc có nhiều thứ tự hợp lý, trả {"correct":null}.
+Viết lời giải bằng tiếng Việt, gọi tên các mảnh khi giải thích vì thứ tự hiển thị có thể đổi.""",
 }
+
+def valid_quiz_items(items, minimum, maximum):
+    return (
+        isinstance(items, list) and minimum <= len(items) <= maximum
+        and all(isinstance(item, str) and item.strip() and len(item) <= 100 for item in items)
+        and len({item.strip().casefold() for item in items}) == len(items)
+    )
 
 
 async def verify_quiz_block(match):
@@ -155,6 +175,16 @@ async def verify_quiz_block(match):
             if len({value.strip().casefold() for value in options}) != 4:
                 return None
             question['options'] = options
+        if kind in ('matching', 'ordering'):
+            items = quiz.get('items')
+            if not valid_quiz_items(items, 3, 5 if kind == 'matching' else 8):
+                return None
+            question['items'] = items
+            if kind == 'matching':
+                targets = quiz.get('targets')
+                if not valid_quiz_items(targets, len(items), len(items)):
+                    return None
+                question['targets'] = targets
         review = parse_json_response(await generate(
             [{'text': json.dumps(question, ensure_ascii=False)}],
             QUIZ_REVIEW_BY_TYPE[kind], json_mode=True,
@@ -173,6 +203,22 @@ async def verify_quiz_block(match):
             if correct not in ('true', 'false'):
                 return None
             result['type'] = kind
+        elif kind in ('matching', 'ordering'):
+            indices = list(range(1, len(items) + 1))
+            if not isinstance(correct, list) or any(type(value) is not int for value in correct) or sorted(correct) != indices:
+                return None
+            shuffled = random.sample(indices, len(indices))
+            if kind == 'matching':
+                if shuffled == correct:
+                    shuffled = shuffled[1:] + shuffled[:1]
+                result.update(type=kind, items=items, targets=[targets[i - 1] for i in shuffled])
+                correct = [shuffled.index(i) + 1 for i in correct]
+            else:
+                if shuffled == correct:
+                    shuffled = shuffled[1:] + shuffled[:1]
+                result.update(type=kind, items=[items[i - 1] for i in shuffled])
+                correct = [shuffled.index(i) + 1 for i in correct]
+            correct = ','.join(map(str, correct))
         else:
             alternatives, answer_kind = review.get('alternatives', []), review.get('answerKind')
             if not isinstance(alternatives, list) or len(alternatives) > 12 or answer_kind not in ('number', 'text'):
