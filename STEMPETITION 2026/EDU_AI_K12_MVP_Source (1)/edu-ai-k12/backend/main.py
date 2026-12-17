@@ -281,7 +281,12 @@ def chat_history(request: Request):
         rows = db.execute(f'SELECT id,role,content,created_at,{CHAT_ORDER_COLUMN} AS sequence FROM chat_messages WHERE user_id=? ORDER BY {CHAT_ORDER_COLUMN} DESC LIMIT 80',(user['id'],)).fetchall()
         previous = 0
         if len(rows) == 80:
-            previous = db.execute(f"SELECT COUNT(*) AS n FROM chat_messages WHERE user_id=? AND {CHAT_ORDER_COLUMN} < ? AND role='assistant' AND LOWER(content) LIKE ?", (user['id'], rows[-1]['sequence'], '%```quiz%')).fetchone()['n']
+            marker = chr(96) * 3 + 'quiz\n'
+            previous = db.execute(
+                f"""SELECT COALESCE(SUM(LENGTH(content) - LENGTH(REPLACE(LOWER(content), ?, ''))), 0) AS n
+                FROM chat_messages WHERE user_id=? AND {CHAT_ORDER_COLUMN} < ? AND role='assistant'""",
+                (marker, user['id'], rows[-1]['sequence']),
+            ).fetchone()['n'] // len(marker)
     return [dict(row, quiz_offset=previous) for row in reversed(rows)]
 
 @app.delete('/api/chat')

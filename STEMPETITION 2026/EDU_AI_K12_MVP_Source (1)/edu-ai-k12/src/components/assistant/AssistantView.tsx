@@ -136,7 +136,10 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     const result = new Map<string, number>();
     let count = quizOffset;
     for (const msg of messages) {
-      if (msg.role === 'assistant' && readReply(msg.content).quiz) result.set(msg.id, ++count);
+      if (msg.role !== 'assistant') continue;
+      const { cards } = readReply(msg.content);
+      if (cards.length) result.set(msg.id, count + 1);
+      count += cards.length;
     }
     return result;
   }, [messages, quizOffset]);
@@ -400,12 +403,12 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                   )}
                   {msg.role === 'user' ? <RichMathText text={msg.content} isUser /> :
                     <QuizReply storageKey={`edumind.quiz.${account?.id}.${msg.id}`} content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} number={quizNumbers.get(msg.id)}
-                      onAsk={question => {
-                        setAttachedQuiz({ number: quizNumbers.get(msg.id)!, context: quizTranscript(msg.content) });
+                      onAsk={(question, number, context) => {
+                        setAttachedQuiz({ number, context });
                         setInput(question);
                         questionInput.current?.focus();
                       }}
-                      onSimilar={() => handleSend('Thử câu tương tự', { number: quizNumbers.get(msg.id)!, context: quizTranscript(msg.content) })} />}
+                      onSimilar={(number, context) => handleSend('Thử câu tương tự', { number, context })} />}
 
                   {msg.limitationNotice && (
                     <div className="mt-3 pt-2.5 border-t border-amber-200/70 flex items-start gap-2 text-[11px] text-amber-800">
