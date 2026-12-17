@@ -3,6 +3,7 @@ import { ClipboardCheck, CircleHelp, RotateCw } from 'lucide-react';
 import { RichMathText } from '../common/RichMathText';
 
 const letters = ['A', 'B', 'C', 'D'];
+const truthChoices = { true: 'Đúng', false: 'Sai' };
 interface Quiz {
   topic: string;
   question: string;
@@ -14,7 +15,8 @@ interface Quiz {
 
 type QuizCard = Quiz & (
   { type?: 'multiple_choice'; options: string[] } |
-  { type: 'short_answer'; alternatives: string[]; answerKind: 'number' | 'text' }
+  { type: 'short_answer'; alternatives: string[]; answerKind: 'number' | 'text' } |
+  { type: 'true_false'; correct: keyof typeof truthChoices }
 );
 
 function readCard(content: string): { text: string; quiz?: QuizCard } {
@@ -26,6 +28,9 @@ function readCard(content: string): { text: string; quiz?: QuizCard } {
     const q = JSON.parse(block[1]);
     const filled = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
     if (!q || ![q.question, q.explanation, q.followUp, q.topic, q.correct].every(filled)) return invalid;
+    if (q.type === 'true_false') {
+      return q.correct === 'true' || q.correct === 'false' ? { text, quiz: q } : invalid;
+    }
     if (q.type === 'short_answer') {
       if (!Array.isArray(q.alternatives) || !q.alternatives.every(filled) ||
           !['text', 'number'].includes(q.answerKind)) return invalid;
@@ -51,12 +56,23 @@ export function readReply(content: string) {
   return { text, cards };
 }
 
+function cardChoices(quiz: QuizCard) {
+  if (quiz.type === 'short_answer') return [];
+  if (quiz.type === 'true_false') return Object.entries(truthChoices);
+  return quiz.options.map((option, i) => [letters[i], option]);
+}
+
+function answerLabel(quiz: QuizCard) {
+  return quiz.type === 'true_false' ? truthChoices[quiz.correct] : quiz.correct;
+}
+
 function cardTranscript(quiz: QuizCard) {
-  const short = quiz.type === 'short_answer';
-  const options = short ? [] : quiz.options.map((option, i) => letters[i] + '. ' + option);
-  return [short ? 'Dạng: Trả lời ngắn' : 'Dạng: Trắc nghiệm bốn lựa chọn',
+  const kind = quiz.type === 'short_answer' ? 'Trả lời ngắn'
+    : quiz.type === 'true_false' ? 'Đúng/Sai' : 'Trắc nghiệm bốn lựa chọn';
+  const options = cardChoices(quiz).map(([value, label]) => quiz.type === 'true_false' ? label : value + '. ' + label);
+  return ['Dạng: ' + kind,
     'Chủ đề: ' + quiz.topic, quiz.question, ...options,
-    'Đáp án: ' + quiz.correct, quiz.explanation].join('\n');
+    'Đáp án: ' + answerLabel(quiz), quiz.explanation].join('\n');
 }
 
 export function quizTranscript(content: string) {
@@ -122,10 +138,12 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
   onAsk: (question: string) => void; onSimilar: () => void;
 }) {
   const short = quiz.type === 'short_answer';
+  const truth = quiz.type === 'true_false';
+  const choices = cardChoices(quiz);
   const [savedChoice, setSavedChoice] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
-      return saved && (short || letters.includes(saved)) ? saved : '';
+      return saved && (short || choices.some(([value]) => value === saved)) ? saved : '';
     } catch {
       return '';
     }
@@ -145,7 +163,7 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
   const followUp = studentQuestion(quiz.followUp);
   return <section className="mt-3 overflow-hidden rounded-2xl border border-violet-300 bg-white whitespace-normal">
       <header className="flex flex-wrap items-center gap-2 bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 px-4 py-2 text-white">
-        <ClipboardCheck size={20}/><strong>{short ? 'Trả lời ngắn' : 'Kiểm tra nhanh'} - {number}</strong>
+        <ClipboardCheck size={20}/><strong>{short ? 'Trả lời ngắn' : truth ? 'Đúng/Sai' : 'Kiểm tra nhanh'} - {number}</strong>
         <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-800">{quiz.topic}</span>
       </header>
       <form className="space-y-3 p-4" onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
@@ -154,20 +172,20 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
           readOnly={checked} maxLength={160} onChange={event => setChoice(event.target.value)}
           className="w-full rounded-lg border border-violet-200 px-3 py-2" /> :
         <div className="grid gap-2 sm:grid-cols-2">
-          {quiz.options.map((option, i) => {
-            const selected = choice === letters[i];
+          {choices.map(([value, option]) => {
+            const selected = choice === value;
             const style = selected && checked ? (right ? 'border-green-500 bg-green-50' : 'border-amber-500 bg-amber-50') :
               selected ? 'border-violet-500 bg-violet-50' : 'border-slate-300';
-            return <label key={letters[i]} className={'flex min-w-0 items-center gap-2 rounded-lg border px-3 py-2 ' + style}>
-              <input type="radio" aria-label={letters[i] + '. ' + option} checked={selected} disabled={checked}
-                onChange={() => setChoice(letters[i])} className="accent-violet-600"/>
-              <b>{letters[i]}</b><span className="min-w-0 break-words"><RichMathText text={option}/></span>
+            return <label key={value} className={'flex min-w-0 items-center gap-2 rounded-lg border px-3 py-2 ' + style}>
+              <input type="radio" aria-label={truth ? option : value + '. ' + option} checked={selected} disabled={checked}
+                onChange={() => setChoice(value)} className="accent-violet-600"/>
+              {!truth && <b>{value}</b>}<span className="min-w-0 break-words"><RichMathText text={option}/></span>
             </label>;
           })}
         </div>}
         {checked ? <>
           <div role="status" className={'rounded-xl p-3 ' + (right ? 'bg-green-50 text-green-900' : 'bg-amber-50 text-amber-900')}>
-            <strong>{right ? '✓ Chính xác!' : 'Đáp án đúng là ' + quiz.correct}</strong>
+            <strong>{right ? '✓ Chính xác!' : 'Đáp án đúng là ' + answerLabel(quiz)}</strong>
             <div><RichMathText text={quiz.explanation}/></div>
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-bold text-violet-800">
