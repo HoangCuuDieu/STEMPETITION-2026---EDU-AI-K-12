@@ -29,17 +29,17 @@ const LEVEL_OPTIONS: { level: SupportLevel; title: string; desc: string }[] = [
   {
     level: 1,
     title: 'Mức 1 · Gợi ý kiến thức',
-    desc: 'Chỉ nêu khái niệm, định lý và công thức nền tảng liên quan.',
+    desc: 'Gợi ý kiến thức và đặt câu hỏi để bạn tự tìm hướng giải.',
   },
   {
     level: 2,
     title: 'Mức 2 · Phương pháp giải',
-    desc: 'Hướng dẫn hướng tiếp cận và thiết lập phương trình, chưa thay số.',
+    desc: 'Hướng dẫn phương pháp và lập phương trình để bạn tự tìm đáp án.',
   },
   {
     level: 3,
     title: 'Mức 3 · Phân tích từng bước',
-    desc: 'Tách từng bước tư duy để bạn tự tính ra đáp số cuối cùng.',
+    desc: 'Giải thích đầy đủ từng bước, kết quả và cách kiểm tra.',
   },
 ];
 
