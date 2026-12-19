@@ -330,7 +330,7 @@ async def chat(data: ChatIn, request: Request):
     if config.GEMINI_API_KEY: check_ai_quota(user['id'],'chat',8)
     level = data.level or 2
     instruction = tutor_instruction(level)
-    reply = await generate_tutor_reply(parts, instruction, hist, data.message.strip(), level)
+    reply = await generate_tutor_reply(parts, instruction, hist, data.message.strip())
     reply_id = uid()
     shown_message = data.message.strip() or f'[Đã gửi tệp {attachment["filename"]}]'
     with connection() as db:
