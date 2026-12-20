@@ -48,7 +48,7 @@ def user_for_request(request: Request, db=None):
     if not token:
         raise HTTPException(401, 'Bạn cần đăng nhập.')
     with (connection() if db is None else nullcontext(db)) as db:
-        user = db.execute('''SELECT u.id,u.name,u.email,u.role,u.grade
+        user = db.execute('''SELECT u.id,u.name,u.email,u.role,u.grade,u.ui_language
             FROM users u JOIN sessions s ON u.id=s.user_id
             WHERE s.token_hash=? AND s.expires_at>?''',
             (session_digest(token), int(time.time()))).fetchone()

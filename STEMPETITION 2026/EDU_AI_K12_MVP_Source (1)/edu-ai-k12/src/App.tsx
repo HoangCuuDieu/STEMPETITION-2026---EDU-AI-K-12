@@ -25,6 +25,7 @@ import { SpatialGeometryLab } from './components/math/SpatialGeometryLab';
 import { PhysicsLabView } from './components/physics/PhysicsLabView';
 import { CuriosityView } from './components/knowledge/CuriosityView';
 import { EncouragementView } from './components/progress/EncouragementView';
+import { SettingsView } from './components/SettingsView';
 import type { AppTab, InternalModelLink, LabDomain } from './types/assistant';
 
 const NAV_TABS: {
@@ -130,10 +131,13 @@ export default function App() {
     <Introduction onNavigate={enter}/>
   </div>;
   if (!user) return <SignIn checking={checking} initialRegister={registerFirst} onLogin={account => {setRegisterFirst(false); setUser(account);}}/>;
-  return <AccountContext.Provider value={user}><Workspace key={user.id} user={user} initialTab={entryTab} onLogout={() => setUser(null)}/></AccountContext.Provider>;
+  return <AccountContext.Provider value={user}><Workspace key={user.id} user={user} initialTab={entryTab} onLogout={() => setUser(null)} onAccountChange={setUser}/></AccountContext.Provider>;
 }
 
-function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: AppTab; onLogout: () => void}) {
+function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account; initialTab: AppTab; onLogout: () => void; onAccountChange: (account: Account) => void}) {
+  const en = user.ui_language === 'en';
+  const englishTabs: Record<AppTab, string> = {assistant:'AI Tutor', lab:'Laboratory', grading:'Grading', knowledge:'Knowledge Base', curiosity:'Curious Questions', progress:'Encouragement', settings:'Settings'};
+  useEffect(() => { document.documentElement.lang = en ? 'en' : 'vi'; }, [en]);
   const [logoutError, setLogoutError] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
   async function logout() {
@@ -166,8 +170,9 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
   const accountMenu = (
           <details className="relative min-w-0 text-center text-sm" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
             <summary title={user.name} className="block max-w-32 truncate cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 font-semibold">{user.name}</summary>
-            <div className="absolute inset-x-0 top-full mt-1">
-              <button disabled={loggingOut} aria-busy={loggingOut} onClick={logout} className="w-full rounded-xl border border-slate-200 bg-white py-2 shadow">Đăng xuất</button>
+            <div className="absolute right-0 top-full mt-1 min-w-full w-36 rounded-xl border border-slate-200 bg-white p-1 shadow">
+              <button type="button" onClick={e => { e.currentTarget.closest('details')!.open = false; navigate('settings'); }} className="w-full rounded-lg px-3 py-2 text-left hover:bg-violet-50">{en ? 'Settings' : 'Cài đặt'}</button>
+              <button disabled={loggingOut} aria-busy={loggingOut} onClick={logout} className="w-full rounded-lg px-3 py-2 text-left font-semibold text-red-600 hover:bg-red-50">{en ? 'Sign out' : 'Đăng xuất'}</button>
             </div>
           </details>
   );
@@ -210,7 +215,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
-                  {tab.label}
+                  {en ? englishTabs[tab.id] : tab.label}
                   {active && (
                     <span
                       aria-hidden="true"
@@ -229,7 +234,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
             className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 text-white hover:brightness-110 transition-all whitespace-nowrap shrink-0 shadow-sm shadow-indigo-500/25"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            {activeTab === 'lab' ? 'Hỏi Trợ lý' : 'Mở Thí nghiệm'}
+            {activeTab === 'lab' ? (en ? 'Ask Tutor' : 'Hỏi Trợ lý') : (en ? 'Open Lab' : 'Mở Thí nghiệm')}
           </button>
           {accountMenu}
           </div>
@@ -251,7 +256,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
                   active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                {tab.label}
+                {en ? englishTabs[tab.id] : tab.label}
                 {active && (
                   <span
                     aria-hidden="true"
@@ -381,6 +386,7 @@ function Workspace({user, initialTab, onLogout}: {user: Account; initialTab: App
 
         {activeTab === 'curiosity' && <CuriosityView />}
         {activeTab === 'progress' && <EncouragementView />}
+        {activeTab === 'settings' && <SettingsView user={user} onSave={onAccountChange}/>}
       </main>
     </div>
   );

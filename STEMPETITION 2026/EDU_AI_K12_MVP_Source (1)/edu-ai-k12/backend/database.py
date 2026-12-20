@@ -26,6 +26,11 @@ CREATE TABLE IF NOT EXISTS sessions (
  token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
  expires_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS student_profiles (
+ user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ profile_text TEXT NOT NULL DEFAULT '',
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 CREATE TABLE IF NOT EXISTS classrooms (
  id TEXT PRIMARY KEY, teacher_id TEXT NOT NULL REFERENCES users(id),
  title TEXT NOT NULL, grade INTEGER NOT NULL, join_code TEXT NOT NULL UNIQUE,
@@ -121,6 +126,12 @@ def init_db():
         with connection() as db:
             db.execute('ALTER TABLE chat_messages ADD COLUMN IF NOT EXISTS file_id TEXT REFERENCES files(id) ON DELETE SET NULL')
             db.execute('ALTER TABLE files ADD COLUMN IF NOT EXISTS chat_upload INTEGER NOT NULL DEFAULT 0')
+            db.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS ui_language TEXT NOT NULL DEFAULT 'vi'")
+            db.execute("""CREATE TABLE IF NOT EXISTS student_profiles (
+                user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+                profile_text TEXT NOT NULL DEFAULT '',
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )""")
         return
     with connection() as db:
         db.executescript(SCHEMA)
@@ -130,4 +141,7 @@ def init_db():
         file_columns = {row['name'] for row in db.execute('PRAGMA table_info(files)')}
         if 'chat_upload' not in file_columns:
             db.execute('ALTER TABLE files ADD COLUMN chat_upload INTEGER NOT NULL DEFAULT 0')
+        user_columns = {row['name'] for row in db.execute('PRAGMA table_info(users)')}
+        if 'ui_language' not in user_columns:
+            db.execute("ALTER TABLE users ADD COLUMN ui_language TEXT NOT NULL DEFAULT 'vi'")
 
