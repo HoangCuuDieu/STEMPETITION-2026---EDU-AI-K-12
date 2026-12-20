@@ -145,10 +145,11 @@ export function studentQuestion(raw: string) {
   return 'Bạn giải thích thêm về ' + topic + ' được không?';
 }
 
-export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey }: {
+export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey, onAnswer }: {
   storageKey: string; content: string; number?: number; busy: boolean;
   onAsk: (question: string, number: number, context: string) => void;
   onSimilar: (number: number, context: string) => void;
+  onAnswer: (index: number, answer: string, question: string) => void;
 }) {
   const { text, cards } = readReply(content);
   return <>
@@ -157,15 +158,17 @@ export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey 
       const cardNumber = (number ?? 1) + index;
       const key = index === 0 ? storageKey : storageKey + '.' + index;
       return <QuizCardView key={key} quiz={quiz} number={cardNumber} busy={busy} storageKey={key}
+        onAnswer={answer => onAnswer(index, answer, quiz.question)}
         onAsk={question => onAsk(question, cardNumber, quizReference(quiz, cardNumber, storageKey, index))}
         onSimilar={() => onSimilar(cardNumber, cardTranscript(quiz))} />;
     })}
   </>;
 }
 
-function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
+function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey, onAnswer }: {
   quiz: QuizCard; storageKey: string; number: number; busy: boolean;
   onAsk: (question: string) => void; onSimilar: () => void;
+  onAnswer: (answer: string) => void;
 }) {
   const short = quiz.type === 'short_answer';
   const truth = quiz.type === 'true_false';
@@ -187,6 +190,7 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey }: {
   function checkAnswer() {
     if (!canCheck || checked) return;
     setSavedChoice(choice);
+    onAnswer(choice);
     try {
       localStorage.setItem(storageKey, choice);
     } catch {

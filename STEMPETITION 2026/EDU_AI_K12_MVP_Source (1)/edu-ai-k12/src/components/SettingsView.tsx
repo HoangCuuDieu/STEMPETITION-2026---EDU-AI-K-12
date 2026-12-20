@@ -37,6 +37,18 @@ export function SettingsView({ user, onSave }: { user: Account; onSave: (account
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    if (!profileReady || busy || profile !== savedProfile) return;
+    let active = true;
+    const refresh = () => {
+      request('learning-profile').then(data => {
+        if (active) { setProfile(data.profile_text); setSavedProfile(data.profile_text); }
+      }).catch(() => {});
+    };
+    window.addEventListener('learning-profile-updated', refresh);
+    return () => { active = false; window.removeEventListener('learning-profile-updated', refresh); };
+  }, [profileReady, busy, profile, savedProfile]);
+
   const emailChanged = email.trim().toLowerCase() !== (user.email ?? '').toLowerCase();
   const accountDirty = name.trim() !== user.name || grade !== (user.grade ?? null) || emailChanged ||
     language !== (user.ui_language ?? 'vi') || Boolean(newPassword);
@@ -123,10 +135,11 @@ export function SettingsView({ user, onSave }: { user: Account; onSave: (account
           </div>
         </> : <>
           <h2 className="text-2xl font-extrabold">{tr('Cá nhân hóa trợ lý','Personalize your assistant')}</h2>
-          <p className="text-slate-600">{tr('Trợ lý AI sử dụng hồ sơ học tập để điều chỉnh cách hướng dẫn phù hợp với bạn. Bạn có thể xem và chỉnh sửa nội dung này bất cứ lúc nào.','The AI assistant uses your learning profile to tailor its guidance. You can view and edit this information at any time.')}</p>
-          <textarea aria-label={tr('Hồ sơ học tập','Learning profile')} value={profile} onChange={e => setProfile(e.target.value)} maxLength={4000} disabled={!profileReady || busy}
+          <p className="text-slate-600">{tr('Trợ lý AI cập nhật hồ sơ từ bài làm và tiến độ học tập để hướng dẫn phù hợp với bạn. Bạn có thể xem, chỉnh sửa hoặc xóa nội dung bất cứ lúc nào.','The AI assistant updates your profile from learning activity to tailor its guidance. You can view, edit, or clear it at any time.')}</p>
+          <textarea aria-label={tr('Hồ sơ học tập','Learning profile')} value={profile} onChange={e => setProfile(e.target.value)} maxLength={2000} disabled={!profileReady || busy}
             placeholder={tr('Nhập mục tiêu, kiến thức cần luyện và cách học bạn ưu tiên…','Describe your goals, topics to practice, and learning preferences…')}
             className="min-h-[22rem] flex-1 resize-y rounded-xl border border-indigo-200 bg-slate-50/70 p-4 leading-relaxed outline-none focus:border-violet-500"/>
+          <p className="text-right text-xs text-slate-500">{profile.length}/2000</p>
         </>}
         <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-indigo-100 pt-4">
           {error && <p role="alert" className="mr-auto text-sm text-red-700">{error}</p>}

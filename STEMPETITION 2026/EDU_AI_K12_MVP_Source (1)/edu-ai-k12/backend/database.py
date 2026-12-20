@@ -51,6 +51,12 @@ CREATE TABLE IF NOT EXISTS chat_messages (
  role TEXT NOT NULL CHECK(role IN ('user','assistant')),
  content TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS learning_profile_events (
+ user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ message_id TEXT NOT NULL REFERENCES chat_messages(id) ON DELETE CASCADE,
+ card_index INTEGER NOT NULL,
+ PRIMARY KEY(user_id,message_id,card_index)
+);
 CREATE TABLE IF NOT EXISTS favorites (
     owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     domain TEXT NOT NULL CHECK (domain IN ('physics', 'chemistry')),
@@ -131,6 +137,12 @@ def init_db():
                 user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
                 profile_text TEXT NOT NULL DEFAULT '',
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS learning_profile_events (
+                user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                message_id TEXT NOT NULL REFERENCES chat_messages(id) ON DELETE CASCADE,
+                card_index INTEGER NOT NULL,
+                PRIMARY KEY(user_id,message_id,card_index)
             )""")
         return
     with connection() as db:

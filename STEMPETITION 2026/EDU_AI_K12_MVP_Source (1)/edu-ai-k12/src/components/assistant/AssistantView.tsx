@@ -19,6 +19,7 @@ import type {
 } from '../../types/assistant';
 import { RichMathText } from '../common/RichMathText';
 import { QuizReply, quizReference, quizTranscript, readReply } from './QuizReply';
+import { observeLearning } from '../../services/learningProfile';
 interface AssistantViewProps {
   lesson: KnowledgeEntry | null;
   onRemoveLesson: (lesson: KnowledgeEntry) => void;
@@ -225,6 +226,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
           lesson.methodHint, lesson.stepScaffold].join('\n') : '',
       }, () => setRetrying(true));
       if (!data.reply) throw new Error('Chưa nhận được phản hồi từ Gemini.');
+      if (data.user_message_id && account?.role === 'student') observeLearning(data.user_message_id);
       setMessages(prev => [...prev, { id: data.id ?? crypto.randomUUID(), role: 'assistant', content: data.reply,
         level, timestamp: Date.now(), relatedModels: findRelatedModels(query, 4, subjectFilter) }]);
       setAttachedQuiz(null);
@@ -426,6 +428,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                   )}
                   {msg.role === 'user' ? <RichMathText text={msg.content} isUser /> :
                     <QuizReply storageKey={`edumind.quiz.${account?.id}.${msg.id}`} content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} number={quizNumbers.get(msg.id)}
+                      onAnswer={(index, answer, question) => { if (account?.role === 'student') observeLearning(msg.id, index, answer, question); }}
                       onAsk={(question, number, context) => {
                         setAttachedQuiz({ number, context });
                         setInput(question);

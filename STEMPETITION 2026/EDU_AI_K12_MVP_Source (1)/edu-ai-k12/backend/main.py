@@ -5,6 +5,9 @@ import json
 import secrets
 import time
 import sqlite3
+import re
+import unicodedata
+from decimal import Decimal
 from psycopg.errors import UniqueViolation
 from pathlib import Path
 from typing import Any, Literal
@@ -18,7 +21,7 @@ from .security import (uid, make_code, hash_password, verify_password,
                        new_session, session_digest, COOKIE_NAME, user_for_request, require_role)
 from .parsers import extract, IMAGE_TYPES
 from .grading import format_assessment
-from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply
+from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply, propose_learning_profile, QUIZ_BLOCK
 from .storage import read_object, upload_object, delete_object
 
 app = FastAPI(title='AI Education Platform K-12', version='0.1.0', docs_url='/api/docs', openapi_url='/api/openapi.json')
@@ -58,7 +61,13 @@ class AccountSettings(BaseModel):
     new_password: str = Field(default='', max_length=200)
 
 class LearningProfile(BaseModel):
-    profile_text: str = Field(default='', max_length=4000)
+    profile_text: str = Field(default='', max_length=2000)
+
+class LearningObservation(BaseModel):
+    message_id: str = Field(max_length=100)
+    card_index: int = Field(default=-1, ge=-1, le=3)
+    answer: str = Field(default='', max_length=160)
+    question: str = Field(default='', max_length=3000)
 
 class ChatIn(BaseModel):
     quiz_context: str = Field(default="", max_length=16000)
@@ -289,6 +298,78 @@ def update_learning_profile(data: LearningProfile, request: Request):
             (user['id'],data.profile_text))
     return {'profile_text':data.profile_text}
 
+def quiz_answer_matches(card, value):
+    if card.get('type') != 'short_answer':
+        return value == card['correct']
+    def normalize(text):
+        return ' '.join(unicodedata.normalize('NFC', text).strip().replace('−','-').split())
+    def number(text):
+        if re.fullmatch(r'[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)', text):
+            return Decimal(text.replace(',','.'))
+        return None
+    actual = normalize(value)
+    for expected in [card['correct'], *card.get('alternatives', [])]:
+        expected = normalize(expected)
+        if actual == expected or (card.get('answerKind') == 'number' and number(actual) is not None and number(actual) == number(expected)):
+            return True
+    return False
+
+@app.post('/api/learning-profile/observe')
+async def observe_learning(data: LearningObservation, request: Request):
+    user = user_for_request(request)
+    if user['role'] != 'student':
+        return {'updated':False}
+    with connection() as db:
+        row = db.execute(f'SELECT role,content,{CHAT_ORDER_COLUMN} AS sequence FROM chat_messages WHERE id=? AND user_id=?',
+            (data.message_id,user['id'])).fetchone()
+        if not row:
+            return {'updated':False}
+        args = (user['id'],data.message_id,data.card_index)
+        if db.execute('SELECT 1 FROM learning_profile_events WHERE user_id=? AND message_id=? AND card_index=?',args).fetchone():
+            return {'updated':False}
+        profile = db.execute('SELECT profile_text FROM student_profiles WHERE user_id=?',(user['id'],)).fetchone()
+        previous = profile['profile_text'] if profile else ''
+        if data.card_index == -1:
+            if row['role'] != 'user':
+                return {'updated':False}
+            last = db.execute(f'''SELECT content FROM chat_messages WHERE user_id=? AND role='assistant'
+                AND {CHAT_ORDER_COLUMN}<? ORDER BY {CHAT_ORDER_COLUMN} DESC LIMIT 1''',(user['id'],row['sequence'])).fetchone()
+            evidence = {'learner_message':row['content'], 'previous_assistant_context':last['content'][:6000] if last else ''}
+        else:
+            if row['role'] != 'assistant' or not data.answer.strip():
+                return {'updated':False}
+            blocks = list(QUIZ_BLOCK.finditer(row['content']))
+            if data.card_index >= len(blocks):
+                return {'updated':False}
+            try:
+                card = json.loads(blocks[data.card_index].group(1))
+                if card['question'] != data.question:
+                    return {'updated':False}
+                right = quiz_answer_matches(card,data.answer)
+                evidence = {'quiz':card,'learner_answer':data.answer,'correct':right}
+            except (ValueError, KeyError, TypeError):
+                return {'updated':False}
+    try:
+        check_ai_quota(user['id'],'learning-profile',12)
+        updated = await propose_learning_profile(previous,user['grade'],evidence)
+    except HTTPException:
+        return {'updated':False}
+    with connection() as db:
+        if not db.execute('SELECT 1 FROM chat_messages WHERE id=? AND user_id=?',(data.message_id,user['id'])).fetchone():
+            return {'updated':False}
+        event = db.execute('INSERT INTO learning_profile_events(user_id,message_id,card_index) VALUES (?,?,?) ON CONFLICT DO NOTHING',args)
+        if event.rowcount != 1 or not updated or updated == previous:
+            return {'updated':False}
+        if profile:
+            result = db.execute('UPDATE student_profiles SET profile_text=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND profile_text=?',
+                (updated,user['id'],previous))
+        else:
+            result = db.execute('INSERT INTO student_profiles(user_id,profile_text) VALUES (?,?) ON CONFLICT DO NOTHING',(user['id'],updated))
+        if result.rowcount != 1:
+            db.execute('DELETE FROM learning_profile_events WHERE user_id=? AND message_id=? AND card_index=?',args)
+            return {'updated':False, 'retry':True}
+    return {'updated':True}
+
 @app.post('/api/files')
 async def upload_file(request: Request, file: UploadFile = File(...)):
     user = user_for_request(request)
@@ -407,11 +488,12 @@ async def chat(data: ChatIn, request: Request):
     instruction = tutor_instruction(level)
     reply = await generate_tutor_reply(parts, instruction, hist, data.message.strip())
     reply_id = uid()
+    user_message_id = uid()
     shown_message = data.message.strip() or f'[Đã gửi tệp {attachment["filename"]}]'
     with connection() as db:
-        db.execute('INSERT INTO chat_messages(id,user_id,role,content,file_id) VALUES (?,?,?,?,?)',(uid(),user['id'],'user',shown_message,data.file_id))
+        db.execute('INSERT INTO chat_messages(id,user_id,role,content,file_id) VALUES (?,?,?,?,?)',(user_message_id,user['id'],'user',shown_message,data.file_id))
         db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(reply_id,user['id'],'assistant',reply))
-    return {'reply':reply, 'id':reply_id}
+    return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/classes')
 def create_class(data: ClassIn, request: Request):
