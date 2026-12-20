@@ -118,7 +118,16 @@ def connection():
 
 def init_db():
     if USE_POSTGRES:
+        with connection() as db:
+            db.execute('ALTER TABLE chat_messages ADD COLUMN IF NOT EXISTS file_id TEXT REFERENCES files(id) ON DELETE SET NULL')
+            db.execute('ALTER TABLE files ADD COLUMN IF NOT EXISTS chat_upload INTEGER NOT NULL DEFAULT 0')
         return
     with connection() as db:
         db.executescript(SCHEMA)
+        columns = {row['name'] for row in db.execute('PRAGMA table_info(chat_messages)')}
+        if 'file_id' not in columns:
+            db.execute('ALTER TABLE chat_messages ADD COLUMN file_id TEXT REFERENCES files(id) ON DELETE SET NULL')
+        file_columns = {row['name'] for row in db.execute('PRAGMA table_info(files)')}
+        if 'chat_upload' not in file_columns:
+            db.execute('ALTER TABLE files ADD COLUMN chat_upload INTEGER NOT NULL DEFAULT 0')
 

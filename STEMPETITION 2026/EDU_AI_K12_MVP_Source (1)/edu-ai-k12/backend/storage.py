@@ -27,6 +27,8 @@ async def storage_request(method, path, *, content=None, mime=None):
             response = await client.request(
                 method, url, headers=headers, content=content,
             )
+            if method == 'DELETE' and response.status_code == 404:
+                return b''
             response.raise_for_status()
     except httpx.HTTPError:
         raise HTTPException(502, 'Kho tệp tạm thời không xử lý được yêu cầu.') from None
@@ -40,3 +42,7 @@ async def upload_object(path, content, mime):
 
 async def read_object(path):
     return await storage_request('GET', path)
+
+
+async def delete_object(path):
+    await storage_request('DELETE', path)

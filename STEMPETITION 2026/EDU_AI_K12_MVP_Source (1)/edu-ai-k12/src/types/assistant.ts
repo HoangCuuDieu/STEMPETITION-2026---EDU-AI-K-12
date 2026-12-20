@@ -54,6 +54,7 @@ export interface ChatMessage {
   limitationNotice?: string;
   relatedModels?: InternalModelLink[];
   attachedFileName?: string;
+  attachedFileId?: string;
 }
 
 export type GradingMode = 'analyze' | 'rubric';

@@ -151,8 +151,8 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     let active = true;
     request('chat').then(rows => {
       if (active) setQuizOffset(rows[0]?.quiz_offset ?? 0);
-      if (active) setMessages(rows.map((row: { id: string; role: ChatMessage['role']; content: string; created_at: string }) => ({
-        id: row.id, role: row.role, content: row.content, timestamp: Date.parse(row.created_at), level: 2,
+      if (active) setMessages(rows.map((row: { id: string; role: ChatMessage['role']; content: string; created_at: string; attached_filename?: string; file_id?: string }) => ({
+        id: row.id, role: row.role, content: row.content, timestamp: Date.parse(row.created_at), level: 2, attachedFileName: row.attached_filename, attachedFileId: row.file_id,
       })));
     }).catch(err => { if (active) setFileError(err.message); })
       .finally(() => { if (active) setLoadingHistory(false); });
@@ -173,6 +173,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
       form.set('file', file);
       const data = await request('files', form);
       if (!data.id) throw new Error('Chưa tải được tệp.');
+      if (fileId) await request('files/' + fileId + '/discard', {}).catch(() => {});
       setFileId(data.id);
       setAttachedFileName(file.name);
     } catch (err) { setFileError(err instanceof Error ? err.message : 'Chưa tải được tệp.'); }
@@ -206,6 +207,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
       level,
       timestamp: Date.now(),
       attachedFileName: attachedFileName || undefined,
+      attachedFileId: fileId || undefined,
     };
 
     const nextHistory = [...messages, userMsg];
@@ -411,9 +413,16 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                   }`}
                 >
                   {msg.attachedFileName && (
-                    <div className="text-[11px] text-sky-200 mb-1.5 font-semibold">
+                    <button type="button" disabled={!msg.attachedFileId || sending || clearing || extractingFile}
+                      onClick={() => {
+                        if (fileId && fileId !== msg.attachedFileId) void request('files/' + fileId + '/discard', {}).catch(() => {});
+                        setFileId(msg.attachedFileId || '');
+                        setAttachedFileName(msg.attachedFileName || '');
+                        questionInput.current?.focus();
+                      }}
+                      className="block text-left text-[11px] text-sky-200 mb-1.5 font-semibold hover:underline">
                       Tệp đính kèm: {msg.attachedFileName}
-                    </div>
+                    </button>
                   )}
                   {msg.role === 'user' ? <RichMathText text={msg.content} isUser /> :
                     <QuizReply storageKey={`edumind.quiz.${account?.id}.${msg.id}`} content={msg.content} busy={sending || loadingHistory || clearing || extractingFile} number={quizNumbers.get(msg.id)}
@@ -484,7 +493,9 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
               {attachedFileName && (
                 <button
                   type="button"
+                  disabled={sending || clearing || extractingFile}
                   onClick={() => {
+                    if (fileId) void request('files/' + fileId + '/discard', {}).catch(() => {});
                     setAttachedFileName('');
                     setFileId('');
                   }}

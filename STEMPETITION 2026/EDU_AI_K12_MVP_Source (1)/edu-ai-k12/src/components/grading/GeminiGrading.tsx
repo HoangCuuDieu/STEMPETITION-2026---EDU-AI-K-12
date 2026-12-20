@@ -3,14 +3,6 @@ import {GradingReport} from './GradingReport';
 import { ClipboardCheck, FileText } from 'lucide-react';
 import { useContext, useEffect, useState, type FormEvent } from 'react';
 import { AccountContext, request } from '../../services/account';
-async function upload(file: File) {
-  const form = new FormData();
-  form.set('file', file);
-  const data = await request('files', form);
-  if (!data.id) throw new Error('Máy chủ chưa xác nhận đã nhận tệp.');
-  return String(data.id);
-}
-
 function GradingHeading({result = false}: {result?: boolean}) {
   const Icon = result ? ClipboardCheck : FileText;
   return <h2 className={'relative isolate -mx-5 -mt-5 flex items-center gap-3 overflow-hidden rounded-t-2xl px-5 py-4 text-xl font-bold text-slate-950 sm:-mx-6 sm:-mt-6 sm:px-6 ' + (result ? 'bg-gradient-to-b from-orange-50 to-transparent' : 'bg-gradient-to-b from-violet-50 to-transparent')}>
@@ -54,8 +46,8 @@ export function GeminiGrading() {
         const work = fields.get('work') as File;
         const rubric = fields.get('rubric') as File;
         const grading = new FormData();
-        grading.set('work_id', await upload(work));
-        if (rubric?.size) grading.set('rubric_id', await upload(rubric));
+        grading.set('work', work);
+        if (rubric?.size) grading.set('rubric', rubric);
         grading.set('grade', String(fields.get('grade')));
         grading.set('subject', String(fields.get('subject') || 'Tự động'));
         const data = await request('grade', grading, () => setRetrying(true));
