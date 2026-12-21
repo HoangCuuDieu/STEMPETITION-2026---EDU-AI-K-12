@@ -10,7 +10,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { AccountContext, request } from '../../services/account';
-import { findRelatedModels } from '../../services/localAI';
+import { RESOURCE_CATALOG, readAssistantResources } from '../../services/assistantResources';
 import type {
   ChatMessage,
   CurriculumSubject,
@@ -24,6 +24,7 @@ interface AssistantViewProps {
   lesson: KnowledgeEntry | null;
   onRemoveLesson: (lesson: KnowledgeEntry) => void;
   onOpenModel: (link: InternalModelLink) => void;
+  onOpenKnowledge: (lesson: KnowledgeEntry) => void;
 }
 
 const LEVEL_OPTIONS: { level: SupportLevel; title: string; desc: string }[] = [
@@ -116,7 +117,7 @@ const QUICK_PROMPTS_BY_SUBJECT: Record<CurriculumSubject | 'ALL', string[]> = {
   ],
 };
 
-export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: AssistantViewProps) {
+export function AssistantView({ onOpenModel, onOpenKnowledge, lesson, onRemoveLesson }: AssistantViewProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [level, setLevel] = useState<SupportLevel>(2);
@@ -152,9 +153,12 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     let active = true;
     request('chat').then(rows => {
       if (active) setQuizOffset(rows[0]?.quiz_offset ?? 0);
-      if (active) setMessages(rows.map((row: { id: string; role: ChatMessage['role']; content: string; created_at: string; attached_filename?: string; file_id?: string }) => ({
-        id: row.id, role: row.role, content: row.content, timestamp: Date.parse(row.created_at), level: 2, attachedFileName: row.attached_filename, attachedFileId: row.file_id,
-      })));
+      if (active) setMessages(rows.map((row: { id: string; role: ChatMessage['role']; content: string; created_at: string; attached_filename?: string; file_id?: string }) => {
+        const resources = row.role === 'assistant' ? readAssistantResources(row.content) : null;
+        return {id: row.id, role: row.role, content: resources?.text ?? row.content,
+          relatedModels: resources?.relatedModels, relatedKnowledge: resources?.relatedKnowledge,
+          timestamp: Date.parse(row.created_at), level: 2, attachedFileName: row.attached_filename, attachedFileId: row.file_id};
+      }));
     }).catch(err => { if (active) setFileError(err.message); })
       .finally(() => { if (active) setLoadingHistory(false); });
     return () => { active = false; };
@@ -219,6 +223,7 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
     try {
       const data = await request('chat', {
         message: query, grade: account?.grade || 11,
+        resource_catalog: RESOURCE_CATALOG,
         quiz_context: quizContext?.slice(0, 16000),
         subject: subjectFilter,
         level, file_id: fileId || null,
@@ -227,8 +232,9 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
       }, () => setRetrying(true));
       if (!data.reply) throw new Error('Chưa nhận được phản hồi từ Gemini.');
       if (data.user_message_id && account?.role === 'student') observeLearning(data.user_message_id);
-      setMessages(prev => [...prev, { id: data.id ?? crypto.randomUUID(), role: 'assistant', content: data.reply,
-        level, timestamp: Date.now(), relatedModels: findRelatedModels(query, 4, subjectFilter) }]);
+      const resources = readAssistantResources(data.reply);
+      setMessages(prev => [...prev, { id: data.id ?? crypto.randomUUID(), role: 'assistant', content: resources.text,
+        level, timestamp: Date.now(), relatedModels: resources.relatedModels, relatedKnowledge: resources.relatedKnowledge }]);
       setAttachedQuiz(null);
       if (lesson) onRemoveLesson(lesson);
       setAttachedFileName('');
@@ -443,6 +449,17 @@ export function AssistantView({ onOpenModel, lesson, onRemoveLesson }: Assistant
                     </div>
                   )}
 
+                  {msg.relatedKnowledge && msg.relatedKnowledge.length > 0 && (
+                    <div className="mt-3 pt-2.5 border-t border-violet-100 space-y-2">
+                      <div className="text-[11px] font-bold text-teal-700">Chuyên đề trong Kho kiến thức:</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {msg.relatedKnowledge.map(item => <button key={item.id} type="button" onClick={() => onOpenKnowledge(item)}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100">
+                          <ExternalLink className="w-3 h-3"/>{item.title} · {item.grade}
+                        </button>)}
+                      </div>
+                    </div>
+                  )}
                   {msg.relatedModels && msg.relatedModels.length > 0 && (
                     <div className="mt-3 pt-2.5 border-t border-violet-100 space-y-2">
                       <div className="text-[11px] font-bold text-indigo-700">

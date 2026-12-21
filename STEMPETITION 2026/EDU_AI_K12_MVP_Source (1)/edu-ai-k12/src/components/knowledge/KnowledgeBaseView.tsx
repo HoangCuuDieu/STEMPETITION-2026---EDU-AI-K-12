@@ -48,6 +48,7 @@ const index = new Map(
 interface KnowledgeBaseViewProps {
   onAsk: (lesson: KnowledgeEntry) => void;
   onOpenModel: (link: InternalModelLink) => void;
+  initialSelectedId?: string;
 }
 
 function InlineCodeText({ text }: { text: string }) {
@@ -86,11 +87,12 @@ const ALL_SUBJECTS: CurriculumSubject[] = [
 export function KnowledgeBaseView({
   onOpenModel,
   onAsk,
+  initialSelectedId,
 }: KnowledgeBaseViewProps) {
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState<"ALL" | CurriculumSubject>("ALL");
   const [grade, setGrade] = useState("ALL");
-  const [selectedId, setSelectedId] = useState("");
+  const [selectedId, setSelectedId] = useState(initialSelectedId ?? "");
   const filtered = useMemo(() => {
     const q = words(search);
     return KNOWLEDGE_BASE.filter((item) => {

@@ -54,6 +54,7 @@ export interface ChatMessage {
   engineUsed?: 'webllm-local' | 'structured-knowledge-fallback';
   limitationNotice?: string;
   relatedModels?: InternalModelLink[];
+  relatedKnowledge?: KnowledgeEntry[];
   attachedFileName?: string;
   attachedFileId?: string;
 }

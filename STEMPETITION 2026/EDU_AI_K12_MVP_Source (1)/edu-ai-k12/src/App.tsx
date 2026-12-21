@@ -146,6 +146,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
     catch { setLogoutError('Đăng xuất chưa thành công. Vui lòng thử lại.'); setLoggingOut(false); }
   }
   const [lesson, setLesson] = useState<KnowledgeEntry | null>(null);
+  const [selectedKnowledgeId, setSelectedKnowledgeId] = useState('');
   const [visitedAssistant, setVisitedAssistant] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>(initialTab);
   const [showIntroduction, setShowIntroduction] = useState(false);
@@ -159,9 +160,9 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
   const [selectedChemistryId, setSelectedChemistryId] = useState<string>('chem-072');
 
   const handleOpenModel = (link: InternalModelLink) => {
-    setPlane(false);
+    setPlane(link.domain === 'math' && link.id === 'math-plane');
     setLabDomain(link.domain);
-    if (link.domain === 'math') setSelectedMathId(link.id);
+    if (link.domain === 'math' && link.id !== 'math-plane') setSelectedMathId(link.id);
     if (link.domain === 'physics') setSelectedPhysicsId(link.id);
     if (link.domain === 'chemistry') setSelectedChemistryId(link.id);
     setActiveTab('lab');
@@ -375,13 +376,13 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
         )}
 
         {((activeTab === 'assistant' && !showIntroduction) || visitedAssistant) && (
-          <div hidden={activeTab !== 'assistant'}><AssistantView onOpenModel={handleOpenModel} lesson={lesson} onRemoveLesson={item => setLesson(current => current === item ? null : current)} /></div>
+          <div hidden={activeTab !== 'assistant'}><AssistantView onOpenModel={handleOpenModel} onOpenKnowledge={item => {setSelectedKnowledgeId(item.id); navigate('knowledge');}} lesson={lesson} onRemoveLesson={item => setLesson(current => current === item ? null : current)} /></div>
         )}
 
         {activeTab === 'grading' && <GradingView />}
 
         {activeTab === 'knowledge' && (
-          <KnowledgeBaseView onOpenModel={handleOpenModel} onAsk={item => { setLesson(item); navigate('assistant'); }} />
+          <KnowledgeBaseView key={selectedKnowledgeId} initialSelectedId={selectedKnowledgeId} onOpenModel={handleOpenModel} onAsk={item => { setLesson(item); navigate('assistant'); }} />
         )}
 
         {activeTab === 'curiosity' && <CuriosityView />}
