@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, Circle, Flag, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
-import { PythagoreIntroLesson } from './PythagoreIntroLesson';
+import { PythagoreLesson } from './PythagoreIntroLesson';
 
 const roadmap = {
   title: 'Định lí Pythagore',
@@ -50,7 +50,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   const [status, setStatus] = useState('all');
   const [showDetail, setShowDetail] = useState(false);
   const [selectedStep, setSelectedStep] = useState<number | null>(null);
-  const [visitedIntro, setVisitedIntro] = useState(false);
+  const [visitedLessons, setVisitedLessons] = useState<number[]>([]);
   const total = roadmap.steps.length;
   const progress = completed.length;
   const visible = (subject === 'all' || subject === roadmap.subject) &&
@@ -65,7 +65,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   }
   function openStep(index:number | null) {
     if (index !== null && (index < 0 || index >= total)) return;
-    if (index === 0) setVisitedIntro(true);
+    if (index === 0 || index === 1) setVisitedLessons(previous => previous.includes(index) ? previous : [...previous,index]);
     setSelectedStep(index);
     window.scrollTo({top: 0, behavior:'instant'});
   }
@@ -135,12 +135,12 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
         </select>
       </div>}
     </header>
-    {visitedIntro && <section hidden={!showDetail || selectedStep!==0} className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
-      {objectiveHeader(0)}
-      <PythagoreIntroLesson accountId={accountId} active={active && showDetail && selectedStep===0}/>
-      {objectiveFooter(0)}
-    </section>}
-    {showDetail && selectedStep!==null && selectedStep>0 && <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+    {visitedLessons.map(index=><section key={index} hidden={!showDetail || selectedStep!==index} className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+      {objectiveHeader(index)}
+      <PythagoreLesson accountId={accountId} objective={index===0?'intro':'sides'} active={active && showDetail && selectedStep===index}/>
+      {objectiveFooter(index)}
+    </section>)}
+    {showDetail && selectedStep!==null && selectedStep>1 && <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       {objectiveHeader(selectedStep)}
       <div className="rounded-xl border border-indigo-100 bg-slate-50 p-4 text-sm text-slate-600">Nội dung chi tiết của mục tiêu này đang được chuẩn bị.</div>
       {objectiveFooter(selectedStep)}
@@ -159,7 +159,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
             <button type="button" onClick={()=>openStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
               {done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
               <span className="flex-1"><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
-              {index !== 0 && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
+              {index > 1 && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
             </button>
           </li>;
         })}

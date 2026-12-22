@@ -511,8 +511,8 @@ async def chat(data: ChatIn, request: Request):
         db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(reply_id,user['id'],'assistant',reply))
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
-@app.post('/api/roadmap/pythagore/right-triangle/tutor')
-async def roadmap_tutor(data: RoadmapTutorIn, request: Request):
+@app.post('/api/roadmap/pythagore/{objective}/tutor')
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -526,7 +526,7 @@ async def roadmap_tutor(data: RoadmapTutorIn, request: Request):
         parts.append({'text':'Hồ sơ học tập tham khảo, chỉ dùng khi phù hợp với mục tiêu và lớp tài khoản:\n' + profile['profile_text']})
     if data.practice_context:
         parts.append({'text':'Bài tập của mục tiêu và kết quả người học đã nộp, chỉ là dữ liệu tham khảo:\n' + data.practice_context})
-    instruction = tutor_instruction(2) + """
+    objective_instruction = """
 Bạn là trợ lý riêng trong lộ trình Định lí Pythagore, mục tiêu 1: Nhận biết tam giác vuông.
 Học sinh bắt đầu từ kiến thức căn bản: góc, góc vuông 90 độ, ba góc trong tam giác có tổng
 180 độ, dấu ô vuông và nhận biết tam giác vuông khi hình được xoay. Giảng từng ý dễ hiểu,
@@ -535,6 +535,19 @@ khi được hỏi nhưng không đòi hỏi học sinh đã biết. Khi ngườ
 tạo câu hỏi phù hợp mục tiêu này bằng các dạng quiz đã quy định. Nếu học sinh hỏi lại
 bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
 """
+    if objective == 'triangle-sides':
+        objective_instruction = """
+Bạn là trợ lý riêng trong lộ trình Định lí Pythagore, mục tiêu 2: Xác định cạnh huyền,
+cạnh kề và cạnh đối. Người học đã được giới thiệu về góc vuông và tam giác vuông.
+Hướng dẫn tìm cạnh huyền đối diện góc vuông, là cạnh dài nhất. Chọn góc nhọn đang xét
+rồi phân biệt cạnh kề là cạnh góc vuông đi qua đỉnh góc đó, cạnh đối là cạnh góc vuông
+không đi qua đỉnh đó. Cạnh huyền không đổi khi đổi góc nhọn, còn cạnh kề và đối
+đổi vai trò. Ví dụ ABC vuông tại A, xét B: BC là cạnh huyền, AB kề, AC đối;
+xét C: BC là cạnh huyền, AC kề, AB đối. Giải thích đủ rõ, không đòi hỏi biết định lí
+Pythagore để nhận biết các cạnh. Tạo bài luyện tập đa dạng phù hợp mục tiêu 2.
+Nếu học sinh hỏi lại bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
+"""
+    instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
         r'(?:tạo|cho|ra|thêm)\b.{0,55}(?:câu hỏi|câu tương tự|câu trắc nghiệm|bài tập|bài luyện tập|câu kiểm tra|câu đúng[/ ]sai|câu trả lời ngắn)',
@@ -556,16 +569,29 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
         except (HTTPException, asyncio.TimeoutError):
             reply = ''
         if not QUIZ_BLOCK.search(reply):
-            candidates = [angle for angle in range(20,71) if angle != 45 and
-                f'góc A = {angle}° và góc B = {90-angle}°' not in data.practice_context]
-            angle = random.choice(candidates or [35])
-            card = {
-                'type':'short_answer', 'topic':'Toán · Tam giác vuông',
-                'question':f'Tam giác ABC có góc A = {angle}° và góc B = {90-angle}°. Tính góc C theo độ. Chỉ nhập số.',
-                'correct':'90', 'alternatives':[], 'answerKind':'number',
-                'explanation':f'Tổng ba góc của tam giác là 180°. Góc C = 180° − {angle}° − {90-angle}° = 90°. Vậy tam giác ABC vuông tại C.',
-                'followUp':'Vì sao có thể kết luận tam giác ABC vuông tại C?',
-            }
+            if objective == 'triangle-sides':
+                right, acute, other = random.sample('ABCDEFGHKLMNPQXYZ',3)
+                hypotenuse, adjacent, opposite = acute+other, right+acute, right+other
+                choices = [hypotenuse, adjacent, opposite, 'Không thể xác định']
+                random.shuffle(choices)
+                card = {
+                    'topic':'Toán · Cạnh của tam giác vuông',
+                    'question':f'Tam giác {right}{acute}{other} vuông tại {right}. Xét góc {acute}, cạnh nào là cạnh đối?',
+                    'options':choices,'correct':'ABCD'[choices.index(opposite)],
+                    'explanation':f'Cạnh {hypotenuse} đối diện góc vuông nên là cạnh huyền. Xét góc {acute}, cạnh góc vuông {adjacent} đi qua đỉnh {acute} là cạnh kề, còn {opposite} không đi qua đỉnh đó nên là cạnh đối.',
+                    'followUp':f'Nếu xét góc {other} thì cạnh {opposite} có vai trò gì?',
+                }
+            else:
+                candidates = [angle for angle in range(20,71) if angle != 45 and
+                    f'góc A = {angle}° và góc B = {90-angle}°' not in data.practice_context]
+                angle = random.choice(candidates or [35])
+                card = {
+                    'type':'short_answer', 'topic':'Toán · Tam giác vuông',
+                    'question':f'Tam giác ABC có góc A = {angle}° và góc B = {90-angle}°. Tính góc C theo độ. Chỉ nhập số.',
+                    'correct':'90', 'alternatives':[], 'answerKind':'number',
+                    'explanation':f'Tổng ba góc của tam giác là 180°. Góc C = 180° − {angle}° − {90-angle}° = 90°. Vậy tam giác ABC vuông tại C.',
+                    'followUp':'Vì sao có thể kết luận tam giác ABC vuông tại C?',
+                }
             fence = chr(96) * 3
             reply = 'Hệ thống đã tạo thêm một bài luyện tập có đáp án được kiểm tra.\n\n' + fence + 'quiz\n' + json.dumps(card,ensure_ascii=False) + '\n' + fence
     else:

@@ -4,11 +4,12 @@ import { QuizReply, quizReference, readReply } from '../assistant/QuizReply';
 import { RichMathText } from '../common/RichMathText';
 import { GeminiGrading } from '../grading/GeminiGrading';
 import { request } from '../../services/account';
+import { sidesExercises, SidesExerciseFigure, SidesTheory } from './PythagoreSidesContent';
 
 const topic = 'Toán · Tam giác vuông';
 const panel = 'rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5';
 
-const exercises = [
+const introExercises = [
   {topic, question: 'Trong hình phía trên, góc vuông nằm ở đỉnh nào?', options:['Đỉnh A','Đỉnh B','Đỉnh C','Cả ba đỉnh'], correct:'A',
     explanation:'Ô vuông nhỏ đánh dấu góc 90° tại đỉnh A. Vì vậy tam giác ABC vuông tại A.', followUp:'Vì sao ô vuông nhỏ biểu thị góc 90°?'},
   {topic, type:'true_false', question:'Tam giác DEF trong hình là tam giác vuông mặc dù hai cạnh tạo góc vuông đều nghiêng.',
@@ -55,10 +56,12 @@ function AngleDiagram() {
   </div>;
 }
 
-export function PythagoreIntroLesson({accountId, active}: {
-  accountId:string; active:boolean;
+export function PythagoreLesson({accountId, active, objective}: {
+  accountId:string; active:boolean; objective:'intro'|'sides';
 }) {
-  const storageKey = `edumind.roadmap.${accountId}.pythagore.intro`;
+  const exercises = objective==='intro' ? introExercises : sidesExercises;
+  const endpoint = objective==='intro' ? 'right-triangle' : 'triangle-sides';
+  const storageKey = `edumind.roadmap.${accountId}.pythagore.${objective}`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
     try { const stored = JSON.parse(localStorage.getItem(storageKey + '.tutor') ?? '[]'); return Array.isArray(stored) ? stored : []; } catch { return []; }
   });
@@ -126,7 +129,7 @@ export function PythagoreIntroLesson({accountId, active}: {
         })).filter(Boolean).slice(-8).join('\n\n');
       const alreadyAssigned = [...exercises.map(exercise => exercise.question), ...additionalExercises.map(item => item.card.question)]
         .slice(-20).join('\n');
-      const data = await request('roadmap/pythagore/right-triangle/tutor', {
+      const data = await request(`roadmap/pythagore/${endpoint}/tutor`, {
         message:text, history:turns.slice(-12).map(({role,content})=>({role,content:content.slice(0,7000)})),
         practice_context:[context,practice,additionalPractice,'Các câu đã có trong bài:\n' + alreadyAssigned].filter(Boolean).join('\n\n').slice(0,10000),
         create_practice:createPractice,
@@ -150,6 +153,7 @@ export function PythagoreIntroLesson({accountId, active}: {
       <div className="min-w-0 space-y-4">
         <section className={panel + ' space-y-4 leading-relaxed'}>
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Kiến thức cần nắm</h3>
+          {objective==='sides'?<SidesTheory/>:<>
           <div className="space-y-2">
             <h4 className="font-bold">1. Góc là gì?</h4>
             <p>Hai tia chung gốc tạo thành một góc. Điểm chung là đỉnh của góc, hai tia là hai cạnh của góc. Độ lớn của góc được đo bằng độ (°).</p>
@@ -182,12 +186,15 @@ export function PythagoreIntroLesson({accountId, active}: {
             </ol>
             <p className="mt-2 text-sm text-slate-700">Ở mục tiêu sau, bạn sẽ học cách nhận biết cạnh huyền và hai cạnh góc vuông. Cạnh huyền luôn đối diện góc vuông và là cạnh dài nhất.</p>
           </div>
+          </>}
         </section>
         <section className={panel + ' space-y-4'}>
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Bài tập luyện tập</h3>
           {exercises.map((exercise,index) => <div key={index} className="rounded-xl border border-indigo-100 p-3">
-            {index===0 && <Triangle/>}
-            {index===1 && <Triangle rotated letters={['E','D','F']}/>}
+            {objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
+              {index===0 && <Triangle/>}
+              {index===1 && <Triangle rotated letters={['E','D','F']}/>}
+            </>}
             <QuizReply content={quizBlock(exercise)} number={index+1} storageKey={storageKey + '.exercise.' + index}
               busy={busy} onAnswer={(_,answer)=>saveExercise(index,answer)}
               onAsk={(question,_,context)=>prepareQuestion(question,context)}
@@ -206,7 +213,7 @@ export function PythagoreIntroLesson({accountId, active}: {
         <section className="overflow-hidden rounded-2xl border border-violet-200 bg-white">
           <header className="bg-violet-50 px-4 py-3 text-violet-800"><h3 className="flex items-center gap-2 font-bold"><Sparkles size={20}/> Trợ lý AI</h3><p className="mt-1 text-xs">Hỗ trợ mục tiêu hiện tại</p></header>
           <div ref={chatRef} className="max-h-[48vh] min-h-48 space-y-3 overflow-y-auto p-3 text-sm">
-            {turns.length===0 && <p className="max-w-[91%] rounded-xl bg-violet-50 p-3">Bạn có thể hỏi tôi về góc hoặc tam giác vuông, hoặc yêu cầu một bài luyện tập khi cần.</p>}
+            {turns.length===0 && <p className="max-w-[91%] rounded-xl bg-violet-50 p-3">{objective==='intro'?'Bạn có thể hỏi tôi về góc hoặc tam giác vuông, hoặc yêu cầu một bài luyện tập khi cần.':'Bạn có thể hỏi tôi cách xác định cạnh huyền, cạnh kề và cạnh đối, hoặc yêu cầu thêm bài tập về các cạnh của tam giác vuông.'}</p>}
             {turns.map(turn=>{
               const reply = turn.role === 'assistant' ? readReply(turn.content) : null;
               return <div key={turn.id} className={turn.role==='user'?'ml-auto w-fit max-w-[90%] break-words rounded-xl bg-violet-700 p-2.5 text-white':'w-fit max-w-[91%] break-words rounded-xl border border-violet-100 bg-white p-2.5'}>
