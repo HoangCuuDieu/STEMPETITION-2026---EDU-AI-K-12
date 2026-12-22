@@ -40,14 +40,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-.workspace-actions > button {
+.workspace-actions > .workspace-quick-action {
   width: 8.5rem;
   justify-content: center;
 }
 .workspace-actions > details { width: 8rem; }
 .workspace-actions summary { width: 100%; }
 @media (max-width: 32rem) {
-  .workspace-actions > button { width: 7.25rem; padding-inline: .25rem; }
+  .workspace-actions > .workspace-quick-action { width: 7.25rem; padding-inline: .25rem; }
   .workspace-actions > details { width: 5.25rem; }
   .workspace-header [aria-label="Mở giới thiệu EduMind STUDY"] > span:last-child { display: none; }
 }

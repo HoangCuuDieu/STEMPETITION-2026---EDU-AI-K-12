@@ -2,6 +2,7 @@ export type SupportLevel = 1 | 2 | 3;
 
 export type AppTab =
   | 'assistant'
+  | 'roadmap'
   | 'lab'
   | 'grading'
   | 'knowledge'

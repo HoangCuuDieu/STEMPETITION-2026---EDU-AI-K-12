@@ -13,6 +13,7 @@ import {
   Box,
   ClipboardCheck,
   FlaskConical,
+  Flag,
   GraduationCap,
   Sparkles,
   Waves,
@@ -26,6 +27,7 @@ import { PhysicsLabView } from './components/physics/PhysicsLabView';
 import { CuriosityView } from './components/knowledge/CuriosityView';
 import { EncouragementView } from './components/progress/EncouragementView';
 import { SettingsView } from './components/SettingsView';
+import { LearningRoadmapView } from './components/learning/LearningRoadmapView';
 import type { AppTab, InternalModelLink, LabDomain } from './types/assistant';
 
 const NAV_TABS: {
@@ -41,6 +43,13 @@ const NAV_TABS: {
     icon: Sparkles,
     activeClass: 'text-violet-700',
     underlineClass: 'bg-gradient-to-r from-violet-600 to-fuchsia-500',
+  },
+  {
+    id: 'roadmap',
+    label: 'Lộ trình học tập',
+    icon: Flag,
+    activeClass: 'text-amber-700',
+    underlineClass: 'bg-gradient-to-r from-yellow-400 to-amber-500',
   },
   {
     id: 'lab',
@@ -69,13 +78,6 @@ const NAV_TABS: {
     icon: Lightbulb,
     activeClass: 'text-amber-800',
     underlineClass: 'bg-gradient-to-r from-amber-500 to-orange-500',
-  },
-  {
-    id: 'progress',
-    label: 'Động viên khích lệ',
-    icon: Heart,
-    activeClass: 'text-indigo-700',
-    underlineClass: 'bg-gradient-to-r from-indigo-500 to-purple-500',
   },
 ];
 
@@ -136,7 +138,7 @@ export default function App() {
 
 function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account; initialTab: AppTab; onLogout: () => void; onAccountChange: (account: Account) => void}) {
   const en = user.ui_language === 'en';
-  const englishTabs: Record<AppTab, string> = {assistant:'AI Tutor', lab:'Laboratory', grading:'Grading', knowledge:'Knowledge Base', curiosity:'Curious Questions', progress:'Encouragement', settings:'Settings'};
+  const englishTabs: Record<AppTab, string> = {assistant:'AI Tutor', roadmap:'Learning Paths', lab:'Laboratory', grading:'Grading', knowledge:'Knowledge Base', curiosity:'Curious Questions', progress:'Encouragement', settings:'Settings'};
   useEffect(() => { document.documentElement.lang = en ? 'en' : 'vi'; }, [en]);
   const [logoutError, setLogoutError] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
@@ -182,7 +184,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
       {/* Top Rainbow Accent Ribbon + Friendly Sticky Header */}
       {showIntroduction ? <WelcomeHeader user={user} onEnter={() => navigate('assistant')} accountControl={accountMenu}/> : <header className="workspace-header sticky top-0 z-30 shrink-0 border-b border-indigo-100/90 bg-white/92 backdrop-blur-md shadow-[0_2px_12px_rgba(79,70,229,0.06)]">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-15 shrink-0 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[90rem] mx-auto px-3 sm:px-5 h-14 sm:h-15 shrink-0 flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Friendly Brand Emblem + Gradient Wordmark */}
           <button
             type="button"
@@ -201,7 +203,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
           {/* Zone 2 (Desktop): Colorful Icon + Typographic Nav */}
           <nav
             aria-label="Điều hướng chính"
-            className="hidden xl:flex items-center gap-4 h-full"
+            className="hidden min-[1360px]:flex items-center gap-3 lg:gap-4 h-full"
           >
             {NAV_TABS.map((tab) => {
               const active = activeTab === tab.id;
@@ -215,7 +217,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                     active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  {tab.id === 'roadmap' ? <span className="grid size-5 shrink-0 place-items-center rounded-md bg-gradient-to-br from-yellow-300 to-amber-500 text-white"><Icon className="size-3.5" /></span> : <Icon className="w-4 h-4 shrink-0" />}
                   {en ? englishTabs[tab.id] : tab.label}
                   {active && (
                     <span
@@ -232,19 +234,24 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
           <button
             type="button"
             onClick={() => navigate(activeTab === 'lab' ? 'assistant' : 'lab')}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 text-white hover:brightness-110 transition-all whitespace-nowrap shrink-0 shadow-sm shadow-indigo-500/25"
+            className="workspace-quick-action inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 text-white hover:brightness-110 transition-all whitespace-nowrap shrink-0 shadow-sm shadow-indigo-500/25"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {activeTab === 'lab' ? (en ? 'Ask Tutor' : 'Hỏi Trợ lý') : (en ? 'Open Lab' : 'Mở Thí nghiệm')}
           </button>
           {accountMenu}
+          <button type="button" onClick={() => navigate('progress')} aria-label={en ? 'Encouragement' : 'Động viên khích lệ'} title={en ? 'Encouragement' : 'Động viên khích lệ'}
+            aria-current={activeTab === 'progress' ? 'page' : undefined}
+            className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-400 to-rose-500 text-white shadow-sm shadow-pink-300/60 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500 ${activeTab === 'progress' ? 'ring-2 ring-pink-400 ring-offset-2' : ''}`}>
+            <Heart className="size-[18px]" />
+          </button>
           </div>
         </div>
 
         {/* Mobile sub-navigation bar keeps the tabs scrollable on narrow screens */}
         <nav
           aria-label="Điều hướng di động"
-          className="xl:hidden border-t border-indigo-100/70 px-2.5 h-10 flex items-center justify-between gap-1 overflow-x-auto bg-white/80"
+          className="min-[1360px]:hidden border-t border-indigo-100/70 px-2.5 h-10 flex items-center justify-between gap-2 overflow-x-auto bg-white/80"
         >
           {NAV_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -257,6 +264,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                   active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
+                {tab.id === 'roadmap' && <span className="mr-1 grid size-4 shrink-0 place-items-center rounded bg-gradient-to-br from-yellow-300 to-amber-500 text-white"><Flag className="size-3"/></span>}
                 {en ? englishTabs[tab.id] : tab.label}
                 {active && (
                   <span
@@ -380,6 +388,9 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
         )}
 
         {activeTab === 'grading' && <GradingView />}
+        {activeTab === 'roadmap' && <LearningRoadmapView accountId={user.id}
+          onOpenKnowledge={item => {setSelectedKnowledgeId(item.id); navigate('knowledge');}}
+          onOpenModel={handleOpenModel}/>}
 
         {activeTab === 'knowledge' && (
           <KnowledgeBaseView key={selectedKnowledgeId} initialSelectedId={selectedKnowledgeId} onOpenModel={handleOpenModel} onAsk={item => { setLesson(item); navigate('assistant'); }} />

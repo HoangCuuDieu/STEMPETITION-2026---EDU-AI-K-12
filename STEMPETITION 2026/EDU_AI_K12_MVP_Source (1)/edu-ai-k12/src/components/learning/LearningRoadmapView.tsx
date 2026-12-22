@@ -1,0 +1,122 @@
+import { useState } from 'react';
+import { ArrowLeft, Calculator, CheckCircle2, Circle, Flag, Search } from 'lucide-react';
+import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
+import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
+
+const roadmap = {
+  title: 'Định lí Pythagore',
+  subject: 'Toán',
+  goal: 'Hiểu định lí Pythagore và vận dụng để giải các bài toán hình học, thực tế.',
+  steps: [
+    {title: 'Nhận biết tam giác vuông', detail: 'Xác định góc vuông và nhận biết tam giác vuông trong các hình vẽ khác nhau.'},
+    {title: 'Xác định cạnh huyền và cạnh góc vuông', detail: 'Nhận biết cạnh đối diện góc vuông và hai cạnh tạo thành góc vuông, kể cả khi hình được xoay.'},
+    {title: 'Hiểu định lí Pythagore', detail: 'Phát biểu định lí và viết hệ thức a² + b² = c² khi c là cạnh huyền.'},
+    {title: 'Khám phá qua hình minh họa', detail: 'So sánh diện tích các hình vuông dựng trên ba cạnh của một tam giác vuông.'},
+    {title: 'Tính độ dài cạnh huyền', detail: 'Từ hai cạnh góc vuông, tính tổng bình phương rồi lấy căn bậc hai.'},
+    {title: 'Tính độ dài cạnh góc vuông', detail: 'Từ cạnh huyền và cạnh góc vuông đã biết, tính hiệu hai bình phương để tìm cạnh còn lại.'},
+    {title: 'Nhận biết bộ ba Pythagore', detail: 'Kiểm tra những bộ số như 3, 4, 5 và 5, 12, 13 thỏa mãn hệ thức.'},
+    {title: 'Vận dụng định lí Pythagore đảo', detail: 'Dùng độ dài ba cạnh của tam giác để kiểm tra xem tam giác có vuông hay không.'},
+    {title: 'Luyện tập bài toán hình học', detail: 'Tìm đường chéo hình chữ nhật, đường cao tam giác cân và các đoạn thẳng chưa biết.'},
+    {title: 'Giải bài toán thực tế', detail: 'Mô hình hóa bài toán chiếc thang, khoảng cách hoặc đường chéo thành tam giác vuông.'},
+    {title: 'Ôn tập kiến thức còn chưa hiểu', detail: 'Xem lại từng dạng đã học và làm thêm bài ở các bước còn vướng mắc.'},
+    {title: 'Kiểm tra tổng hợp', detail: 'Tự giải các bài kết hợp nhận biết, tính độ dài, định lí đảo và vận dụng thực tế.'},
+  ],
+};
+
+const subjects = ['Toán', 'Vật lý', 'Hóa học', 'Sinh học', 'Tin học', 'Ngữ văn', 'Tiếng Anh', 'Lịch sử', 'Địa lý', 'GDCD'];
+const filterStyle = 'rounded-xl border border-indigo-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-violet-500';
+
+function normalize(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+}
+
+export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
+  accountId: string;
+  onOpenKnowledge: (lesson: KnowledgeEntry) => void;
+  onOpenModel: (model: InternalModelLink) => void;
+}) {
+  const storageKey = `edumind.roadmap.${accountId}.pythagore`;
+  const [completed, setCompleted] = useState<number[]>(() => {
+    try {
+      const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+      if (Array.isArray(value)) return [...new Set(value.filter(item => Number.isInteger(item) && item >= 0 && item < roadmap.steps.length))];
+    } catch { /* Browser storage may be unavailable. */ }
+    return [];
+  });
+  const [query, setQuery] = useState('');
+  const [subject, setSubject] = useState('all');
+  const [status, setStatus] = useState('all');
+  const [showDetail, setShowDetail] = useState(false);
+  const total = roadmap.steps.length;
+  const progress = completed.length;
+  const visible = (subject === 'all' || subject === roadmap.subject) &&
+    (status === 'all' || status === (progress === 0 ? 'new' : progress === total ? 'done' : 'active')) &&
+    normalize(roadmap.title + ' ' + roadmap.goal).includes(normalize(query.trim()));
+  const lesson = KNOWLEDGE_BASE.find(item => item.id === 'kb-math-02');
+
+  function toggleStep(index: number) {
+    const next = completed.includes(index) ? completed.filter(item => item !== index) : [...completed, index];
+    setCompleted(next);
+    try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Keep progress in this session. */ }
+  }
+
+  const progressBar = <div>
+    <div className="mb-2 flex items-center justify-between text-sm"><span>Tiến độ</span><strong>{progress}/{total}</strong></div>
+    <div role="progressbar" aria-label="Tiến độ Định lí Pythagore" aria-valuemin={0} aria-valuemax={total} aria-valuenow={progress}
+      className="h-2.5 overflow-hidden rounded-full bg-violet-200">
+      <div className="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-500 transition-all" style={{width:`${progress / total * 100}%`}}/>
+    </div>
+  </div>;
+
+  return <div className="space-y-5">
+    <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-white/85 p-5 shadow-sm">
+      <div className="flex items-center gap-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 text-white shadow-sm"><Flag size={24}/></span>
+        <div><h1 className="text-lg font-extrabold">Lộ trình học tập</h1><p className="text-xs font-medium text-amber-800">{visible ? 1 : 0} lộ trình</p></div>
+      </div>
+      {!showDetail && <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto">
+        <label className="relative min-w-[12rem] flex-1 lg:w-56 lg:flex-none">
+          <Search size={16} className="pointer-events-none absolute left-3 top-3 text-amber-600"/>
+          <input aria-label="Tìm lộ trình" placeholder="Tìm lộ trình..." value={query} onChange={event => setQuery(event.target.value)} className={filterStyle + ' w-full pl-9'}/>
+        </label>
+        <select aria-label="Môn học" value={subject} onChange={event => setSubject(event.target.value)} className={filterStyle}>
+          <option value="all">Tất cả môn</option>{subjects.map(item => <option key={item}>{item}</option>)}
+        </select>
+        <select aria-label="Trạng thái" value={status} onChange={event => setStatus(event.target.value)} className={filterStyle}>
+          <option value="all">Tất cả trạng thái</option><option value="new">Chưa bắt đầu</option><option value="active">Đang học</option><option value="done">Hoàn thành</option>
+        </select>
+      </div>}
+    </header>
+    {showDetail ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+      <button type="button" onClick={() => setShowDetail(false)} className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline"><ArrowLeft size={17}/> Tất cả lộ trình</button>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div><h2 className="text-2xl font-extrabold">{roadmap.title}</h2><p className="mt-2 max-w-xl text-slate-600">{roadmap.goal}</p></div>
+        <div className="w-full max-w-56">{progressBar}</div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {lesson && <button type="button" onClick={() => onOpenKnowledge(lesson)} className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-bold text-teal-800">Mở chuyên đề</button>}
+        <button type="button" onClick={() => onOpenModel({domain:'math',id:'math-plane',label:'Toán học 2D'})} className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-bold text-violet-800">Mở Toán học 2D</button>
+      </div>
+      <ol className="space-y-2">
+        {roadmap.steps.map((step,index) => {
+          const done = completed.includes(index);
+          return <li key={step.title}>
+            <button type="button" aria-pressed={done} onClick={() => toggleStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
+              {done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
+              <span><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
+            </button>
+          </li>;
+        })}
+      </ol>
+    </section> : <section className="min-h-[18rem] rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+      {visible ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <button type="button" onClick={() => setShowDetail(true)} className="flex min-h-[15rem] flex-col gap-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50/70 p-4 text-left transition hover:border-violet-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-600">
+          <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-violet-100 px-3 py-1.5 text-sm font-bold text-violet-800"><Calculator size={17}/> Toán</span>
+          <h2 className="text-lg font-extrabold">{roadmap.title}</h2>
+          <div className="flex-1"><p className="text-sm font-semibold text-slate-700">Mục tiêu trọng tâm</p><p className="mt-1 text-sm leading-relaxed text-slate-600">{roadmap.goal}</p></div>
+          <div className="border-t border-violet-200 pt-3">{progressBar}</div>
+        </button>
+      </div> : <p className="py-12 text-center text-slate-500">Không tìm thấy lộ trình phù hợp.</p>}
+    </section>}
+  </div>;
+}
