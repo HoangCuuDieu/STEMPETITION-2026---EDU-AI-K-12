@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ClipboardCheck, Sparkles, Send } from 'lucide-react';
+import { ClipboardCheck, Sparkles, Send } from 'lucide-react';
 import { QuizReply, quizReference, readReply } from '../assistant/QuizReply';
 import { RichMathText } from '../common/RichMathText';
 import { GeminiGrading } from '../grading/GeminiGrading';
 import { request } from '../../services/account';
 
-const title = 'Nhận biết tam giác vuông';
 const topic = 'Toán · Tam giác vuông';
 const panel = 'rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5';
 
@@ -56,8 +55,8 @@ function AngleDiagram() {
   </div>;
 }
 
-export function PythagoreIntroLesson({accountId, active, onBack}: {
-  accountId:string; active:boolean; onBack:()=>void;
+export function PythagoreIntroLesson({accountId, active}: {
+  accountId:string; active:boolean;
 }) {
   const storageKey = `edumind.roadmap.${accountId}.pythagore.intro`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
@@ -147,8 +146,6 @@ export function PythagoreIntroLesson({accountId, active, onBack}: {
     inputRef.current?.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
   return <div className="space-y-5">
-    <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline"><ArrowLeft size={17}/> Định lí Pythagore</button>
-    <div><span className="rounded-lg bg-violet-100 px-2.5 py-1 text-xs font-bold text-violet-800">Mục tiêu 1/12</span><h2 className="mt-2 text-2xl font-extrabold">{title}</h2></div>
     <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-4">
         <section className={panel + ' space-y-4 leading-relaxed'}>
