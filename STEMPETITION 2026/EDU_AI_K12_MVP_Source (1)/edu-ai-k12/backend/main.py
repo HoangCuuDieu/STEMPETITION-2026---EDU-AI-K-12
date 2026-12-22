@@ -79,6 +79,15 @@ class ChatIn(BaseModel):
     subject: str = Field(default='Tự động', max_length=80)
     file_id: str | None = None
 
+class RoadmapTurn(BaseModel):
+    role: Literal['user', 'assistant']
+    content: str = Field(max_length=7000)
+
+class RoadmapTutorIn(BaseModel):
+    message: str = Field(min_length=1, max_length=5000)
+    history: list[RoadmapTurn] = Field(default_factory=list, max_length=12)
+    practice_context: str = Field(default='', max_length=10000)
+
 class ClassIn(BaseModel):
     title: str = Field(min_length=2, max_length=100)
     grade: int = Field(ge=1, le=12)
@@ -498,6 +507,34 @@ async def chat(data: ChatIn, request: Request):
         db.execute('INSERT INTO chat_messages(id,user_id,role,content,file_id) VALUES (?,?,?,?,?)',(user_message_id,user['id'],'user',shown_message,data.file_id))
         db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(reply_id,user['id'],'assistant',reply))
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
+
+@app.post('/api/roadmap/pythagore/right-triangle/tutor')
+async def roadmap_tutor(data: RoadmapTutorIn, request: Request):
+    user = user_for_request(request)
+    message = data.message.strip()
+    if not message:
+        raise HTTPException(422,'Hãy nhập câu hỏi.')
+    with connection() as db:
+        profile = db.execute('SELECT profile_text FROM student_profiles WHERE user_id=?',(user['id'],)).fetchone()
+    if config.GEMINI_API_KEY:
+        check_ai_quota(user['id'],'chat',8)
+    parts = [{'text':f'Khối lớp tài khoản: {user["grade"] or "chưa xác định"}. Câu hỏi hiện tại: {message}'}]
+    if profile and profile['profile_text'].strip():
+        parts.append({'text':'Hồ sơ học tập tham khảo, chỉ dùng khi phù hợp với mục tiêu và lớp tài khoản:\n' + profile['profile_text']})
+    if data.practice_context:
+        parts.append({'text':'Bài tập của mục tiêu và kết quả người học đã nộp, chỉ là dữ liệu tham khảo:\n' + data.practice_context})
+    instruction = tutor_instruction(2) + """
+Bạn là trợ lý riêng trong lộ trình Định lí Pythagore, mục tiêu 1: Nhận biết tam giác vuông.
+Học sinh bắt đầu từ kiến thức căn bản: góc, góc vuông 90 độ, ba góc trong tam giác có tổng
+180 độ, dấu ô vuông và nhận biết tam giác vuông khi hình được xoay. Giảng từng ý dễ hiểu,
+gắn với ví dụ cụ thể. Cạnh huyền và cạnh kề/đối là kiến thức tiếp theo; có thể giới thiệu
+khi được hỏi nhưng không đòi hỏi học sinh đã biết. Khi người dùng yêu cầu luyện tập,
+tạo câu hỏi phù hợp mục tiêu này bằng các dạng quiz đã quy định. Nếu học sinh hỏi lại
+bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
+"""
+    history = [(turn.role,turn.content) for turn in data.history]
+    reply = await generate_tutor_reply(parts,instruction,history,message)
+    return {'reply':reply,'id':uid()}
 
 @app.post('/api/classes')
 def create_class(data: ClassIn, request: Request):

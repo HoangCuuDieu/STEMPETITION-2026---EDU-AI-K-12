@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, Calculator, CheckCircle2, Circle, Flag, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
+import { PythagoreIntroLesson } from './PythagoreIntroLesson';
 
 const roadmap = {
   title: 'Định lí Pythagore',
@@ -9,7 +10,7 @@ const roadmap = {
   goal: 'Hiểu định lí Pythagore và vận dụng để giải các bài toán hình học, thực tế.',
   steps: [
     {title: 'Nhận biết tam giác vuông', detail: 'Xác định góc vuông và nhận biết tam giác vuông trong các hình vẽ khác nhau.'},
-    {title: 'Xác định cạnh huyền và cạnh góc vuông', detail: 'Nhận biết cạnh đối diện góc vuông và hai cạnh tạo thành góc vuông, kể cả khi hình được xoay.'},
+    {title: 'Xác định cạnh huyền, cạnh kề và cạnh đối', detail: 'Nhận biết cạnh huyền là cạnh dài nhất, rồi phân biệt cạnh kề và cạnh đối theo góc nhọn được chọn.'},
     {title: 'Hiểu định lí Pythagore', detail: 'Phát biểu định lí và viết hệ thức a² + b² = c² khi c là cạnh huyền.'},
     {title: 'Khám phá qua hình minh họa', detail: 'So sánh diện tích các hình vuông dựng trên ba cạnh của một tam giác vuông.'},
     {title: 'Tính độ dài cạnh huyền', detail: 'Từ hai cạnh góc vuông, tính tổng bình phương rồi lấy căn bậc hai.'},
@@ -47,6 +48,7 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
   const [subject, setSubject] = useState('all');
   const [status, setStatus] = useState('all');
   const [showDetail, setShowDetail] = useState(false);
+  const [openIntro, setOpenIntro] = useState(false);
   const total = roadmap.steps.length;
   const progress = completed.length;
   const visible = (subject === 'all' || subject === roadmap.subject) &&
@@ -54,10 +56,12 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
     normalize(roadmap.title + ' ' + roadmap.goal).includes(normalize(query.trim()));
   const lesson = KNOWLEDGE_BASE.find(item => item.id === 'kb-math-02');
 
-  function toggleStep(index: number) {
-    const next = completed.includes(index) ? completed.filter(item => item !== index) : [...completed, index];
+  function finishIntro() {
+    const next = completed.includes(0) ? completed : [...completed, 0];
     setCompleted(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Keep progress in this session. */ }
+    setOpenIntro(false);
+    window.scrollTo({top: 0, behavior:'instant'});
   }
 
   const progressBar = <div>
@@ -87,7 +91,10 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
         </select>
       </div>}
     </header>
-    {showDetail ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+    {showDetail && openIntro ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+      <div className="ml-auto w-full max-w-56">{progressBar}</div>
+      <PythagoreIntroLesson accountId={accountId} completed={completed.includes(0)} onBack={()=>{setOpenIntro(false);window.scrollTo({top:0,behavior:'instant'});}} onComplete={finishIntro}/>
+    </section> : showDetail ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       <button type="button" onClick={() => setShowDetail(false)} className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline"><ArrowLeft size={17}/> Tất cả lộ trình</button>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><h2 className="text-2xl font-extrabold">{roadmap.title}</h2><p className="mt-2 max-w-xl text-slate-600">{roadmap.goal}</p></div>
@@ -101,9 +108,10 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
         {roadmap.steps.map((step,index) => {
           const done = completed.includes(index);
           return <li key={step.title}>
-            <button type="button" aria-pressed={done} onClick={() => toggleStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
+            <button type="button" disabled={index !== 0} onClick={() => {setOpenIntro(true);window.scrollTo({top:0,behavior:'instant'});}} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'} disabled:cursor-default disabled:hover:bg-white`}>
               {done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
-              <span><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
+              <span className="flex-1"><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
+              {index !== 0 && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
             </button>
           </li>;
         })}

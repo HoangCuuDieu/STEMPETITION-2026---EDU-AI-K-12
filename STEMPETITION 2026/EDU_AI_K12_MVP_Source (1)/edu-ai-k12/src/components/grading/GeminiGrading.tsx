@@ -14,7 +14,7 @@ function GradingHeading({result = false}: {result?: boolean}) {
   </h2>;
 }
 
-export function GeminiGrading() {
+export function GeminiGrading({compact = false}: {compact?: boolean} = {}) {
   const user = useContext(AccountContext)!;
   const [retrying, setRetrying] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -63,7 +63,7 @@ export function GeminiGrading() {
   const uploadStyle = 'mt-2 block w-full min-w-0 rounded-xl border border-indigo-200 bg-indigo-50/40 p-3 text-sm font-normal text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-100 file:px-3 file:py-2 file:font-semibold file:text-indigo-800';
   const fieldStyle = 'mt-2 block w-full rounded-xl border border-indigo-200 bg-white px-3 py-2.5 font-normal text-slate-900';
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.83fr)_minmax(0,1.17fr)]">
+    <div className={`grid items-start gap-5 ${compact ? '' : 'lg:grid-cols-[minmax(0,0.83fr)_minmax(0,1.17fr)]'}`}>
       <form onChange={() => {setReport(''); setAssessment(null); setError('');}} onSubmit={submit} className="min-w-0">
         <fieldset disabled={busy} className="space-y-4">
           <section className="space-y-5 rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm sm:p-6">
@@ -81,7 +81,7 @@ export function GeminiGrading() {
               </button>}
             </div>
             <div className="grid grid-cols-2 gap-4 border-t border-indigo-100 pt-4 text-sm font-semibold">
-              <label>Môn học<select name="subject" defaultValue="Tự động" className={fieldStyle}>{["Tự động","Toán học","Vật lý","Hóa học","Sinh học","Tin học","Ngữ văn","Tiếng Anh","Lịch sử","Địa lý","Giáo dục công dân","Giáo dục kinh tế và pháp luật"].map(subject => <option key={subject}>{subject}</option>)}</select></label>
+              <label>Môn học<select name="subject" defaultValue={compact ? "Toán học" : "Tự động"} className={fieldStyle}>{["Tự động","Toán học","Vật lý","Hóa học","Sinh học","Tin học","Ngữ văn","Tiếng Anh","Lịch sử","Địa lý","Giáo dục công dân","Giáo dục kinh tế và pháp luật"].map(subject => <option key={subject}>{subject}</option>)}</select></label>
               <label>Khối lớp<select name="grade" defaultValue={user?.grade || 11} className={fieldStyle}>{Array.from({length: 12}, (_, i) => <option key={i} value={i + 1}>Lớp {i + 1}</option>)}</select></label>
             </div>
           </section>
@@ -92,9 +92,9 @@ export function GeminiGrading() {
         </fieldset>
         {error && <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</p>}
       </form>
-      <section aria-live="polite" className="min-w-0 rounded-2xl border border-amber-200 bg-gradient-to-br from-white to-amber-50/60 p-5 shadow-sm sm:p-6">
+      <section aria-live="polite" className="min-w-0 rounded-2xl border border-amber-200 bg-gradient-to-br from-white to-amber-50/60 p-5 shadow-sm sm:p-6" hidden={compact && !busy && !report}>
         <GradingHeading result/>
-        <div className={report ? undefined : "flex min-h-80 flex-col items-center justify-center gap-3 py-6 text-center"}>
+        <div className={report ? undefined : `flex ${compact ? 'min-h-24' : 'min-h-80'} flex-col items-center justify-center gap-3 py-6 text-center`}>
           {!report && <picture className="w-60 max-w-full sm:w-72">
             {busy && <source media="(prefers-reduced-motion: no-preference)" srcSet="/assets/illustrations/grading-in-progress.gif"/>}
             <img src="/assets/illustrations/grading-checklist-9b34fb851cf5.webp" width={300} height={255} alt=""
