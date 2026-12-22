@@ -68,25 +68,41 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
   const [error,setError] = useState('');
   const [gradingOpen,setGradingOpen] = useState(false);
   const [followUp,setFollowUp] = useState('');
+  const [newPracticeTurn,setNewPracticeTurn] = useState('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
+  const newPracticeRef = useRef<HTMLDivElement>(null);
   const [submitted,setSubmitted] = useState<Record<number,string>>(() => {
     try { return JSON.parse(localStorage.getItem(storageKey + '.practice') ?? '{}'); } catch { return {}; }
   });
   useEffect(() => {
     chatRef.current?.scrollTo({top:chatRef.current.scrollHeight,behavior:'smooth'});
   },[turns,busy]);
+  useEffect(() => {
+    if (!newPracticeTurn || !newPracticeRef.current) return;
+    newPracticeRef.current.scrollIntoView({block:'start',behavior:'smooth'});
+    setNewPracticeTurn('');
+  },[newPracticeTurn]);
+
+  let nextQuizNumber = exercises.length + 1;
+  const additionalExercises = turns.flatMap(turn => {
+    if (turn.role !== 'assistant') return [];
+    return readReply(turn.content).cards.map((card,index) => ({
+      card, turnId:turn.id, index, number:nextQuizNumber++,
+      key:storageKey + '.tutor.' + turn.id + (index ? '.' + index : ''),
+    }));
+  });
 
   function saveTurns(next:TutorTurn[]) {
     setTurns(next);
-    try { localStorage.setItem(storageKey + '.tutor',JSON.stringify(next.slice(-24))); } catch { /* Keep the current session. */ }
+    try { localStorage.setItem(storageKey + '.tutor',JSON.stringify(next)); } catch { /* Keep the current session. */ }
   }
   function saveExercise(index:number, answer:string) {
     const next = {...submitted,[index]:answer};
     setSubmitted(next);
     try { localStorage.setItem(storageKey + '.practice',JSON.stringify(next)); } catch { /* Keep the current session. */ }
   }
-  async function ask(question = input, context = followUp) {
+  async function ask(question = input, context = followUp, createPractice = false) {
     const text = question.trim();
     if (!text || busy) return;
     const userTurn:TutorTurn = {id:crypto.randomUUID(),role:'user',content:text};
@@ -109,12 +125,17 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
           } catch { /* Browser storage may be unavailable. */ }
           return '';
         })).filter(Boolean).slice(-8).join('\n\n');
+      const alreadyAssigned = [...exercises.map(exercise => exercise.question), ...additionalExercises.map(item => item.card.question)]
+        .slice(-20).join('\n');
       const data = await request('roadmap/pythagore/right-triangle/tutor', {
         message:text, history:turns.slice(-12).map(({role,content})=>({role,content:content.slice(0,7000)})),
-        practice_context:[context,practice,additionalPractice].filter(Boolean).join('\n\n').slice(0,10000),
+        practice_context:[context,practice,additionalPractice,'Các câu đã có trong bài:\n' + alreadyAssigned].filter(Boolean).join('\n\n').slice(0,10000),
+        create_practice:createPractice,
       });
       if (!data.reply) throw new Error('Chưa nhận được phản hồi.');
-      saveTurns([...next,{id:data.id ?? crypto.randomUUID(),role:'assistant',content:data.reply}]);
+      const id = data.id ?? crypto.randomUUID();
+      saveTurns([...next,{id,role:'assistant',content:data.reply}]);
+      if (readReply(data.reply).cards.length) setNewPracticeTurn(id);
     } catch (err) {
       saveTurns(turns);
       setInput(text); setFollowUp(context); setError(err instanceof Error ? err.message : 'Không gửi được câu hỏi.');
@@ -173,7 +194,14 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
             <QuizReply content={quizBlock(exercise)} number={index+1} storageKey={storageKey + '.exercise.' + index}
               busy={busy} onAnswer={(_,answer)=>saveExercise(index,answer)}
               onAsk={(question,_,context)=>prepareQuestion(question,context)}
-              onSimilar={(_,context)=>{void ask('Tạo một câu tương tự để tôi luyện tập.',context);}}/>
+              onSimilar={(_,context)=>{void ask('Tạo một câu tương tự để tôi luyện tập.',context,true);}}/>
+          </div>)}
+          {additionalExercises.map(({card,turnId,index,number,key}) => <div key={key}
+            ref={turnId===newPracticeTurn && index===0 ? newPracticeRef : undefined}
+            className="scroll-mt-24 rounded-xl border border-indigo-100 p-3">
+            <QuizReply content={quizBlock(card)} number={number} storageKey={key} busy={busy} onAnswer={()=>{}}
+              onAsk={(question,_,context)=>prepareQuestion(question,context)}
+              onSimilar={(_,context)=>{void ask('Tạo một câu tương tự để tôi luyện tập.',context,true);}}/>
           </div>)}
         </section>
       </div>
@@ -181,15 +209,19 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
         <section className="overflow-hidden rounded-2xl border border-violet-200 bg-white">
           <header className="bg-violet-50 px-4 py-3 text-violet-800"><h3 className="flex items-center gap-2 font-bold"><Sparkles size={20}/> Trợ lý AI</h3><p className="mt-1 text-xs">Hỗ trợ mục tiêu hiện tại</p></header>
           <div ref={chatRef} className="max-h-[48vh] min-h-48 space-y-3 overflow-y-auto p-3 text-sm">
-            {turns.length===0 && <p className="rounded-xl bg-violet-50 p-3">Bạn có thể hỏi tôi về góc hoặc tam giác vuông, hoặc yêu cầu một bài luyện tập khi cần.</p>}
-            {turns.map((turn,index)=><div key={turn.id} className={turn.role==='user'?'ml-auto w-fit rounded-xl bg-violet-700 p-2.5 text-white':'rounded-xl border border-violet-100 p-2.5'}>
-              {turn.role==='user'?<RichMathText text={turn.content} isUser/>:
-                <QuizReply content={turn.content} number={exercises.length+1+turns.slice(0,index).filter(item=>item.role==='assistant').reduce((count,item)=>count+readReply(item.content).cards.length,0)}
-                  storageKey={storageKey + '.tutor.' + turn.id} busy={busy} onAnswer={()=>{}}
-                  onAsk={(question,_,context)=>prepareQuestion(question,context)}
-                  onSimilar={(_,context)=>{void ask('Tạo một câu tương tự để tôi luyện tập.',context);}}/>}
-            </div>)}
-            {busy && <p role="status" className="text-violet-600">Trợ lý đang trả lời…</p>}
+            {turns.length===0 && <p className="max-w-[91%] rounded-xl bg-violet-50 p-3">Bạn có thể hỏi tôi về góc hoặc tam giác vuông, hoặc yêu cầu một bài luyện tập khi cần.</p>}
+            {turns.map(turn=>{
+              const reply = turn.role === 'assistant' ? readReply(turn.content) : null;
+              return <div key={turn.id} className={turn.role==='user'?'ml-auto w-fit max-w-[90%] break-words rounded-xl bg-violet-700 p-2.5 text-white':'w-fit max-w-[91%] break-words rounded-xl border border-violet-100 bg-white p-2.5'}>
+                {turn.role==='user'?<RichMathText text={turn.content} isUser/>:<>
+                  {reply?.text && <RichMathText text={reply.text}/>}
+                  {!!reply?.cards.length && <p className="mt-1 text-sm text-violet-700">Đã thêm {reply.cards.length} câu vào phần Bài tập luyện tập.</p>}
+                </>}
+              </div>;
+            })}
+            {busy && <div role="status" aria-label="Trợ lý đang trả lời" className="flex w-fit gap-1.5 rounded-2xl border border-violet-200 bg-white px-4 py-3 shadow-xs">
+              {[0,1,2].map(index=><span key={index} aria-hidden="true" className="size-2.5 rounded-full bg-violet-500 motion-safe:animate-pulse" style={{animationDelay:`${index*150}ms`}}/>)}
+            </div>}
           </div>
           <form onSubmit={event=>{event.preventDefault(); void ask();}} className="space-y-2 border-t border-violet-100 p-3">
             {followUp && <p className="text-xs text-violet-700">Đã đính kèm câu kiểm tra đang hỏi.</p>}

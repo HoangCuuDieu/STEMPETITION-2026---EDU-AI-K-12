@@ -2,10 +2,12 @@
 Run: uvicorn backend.main:app --reload
 """
 import json
+import asyncio
 import secrets
 import time
 import sqlite3
 import re
+import random
 import unicodedata
 from decimal import Decimal
 from psycopg.errors import UniqueViolation
@@ -21,7 +23,7 @@ from .security import (uid, make_code, hash_password, verify_password,
                        new_session, session_digest, COOKIE_NAME, user_for_request, require_role)
 from .parsers import extract, IMAGE_TYPES
 from .grading import format_assessment
-from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply, propose_learning_profile, QUIZ_BLOCK
+from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply, propose_learning_profile, QUIZ_BLOCK, verify_quiz
 from .storage import read_object, upload_object, delete_object
 
 app = FastAPI(title='AI Education Platform K-12', version='0.1.0', docs_url='/api/docs', openapi_url='/api/openapi.json')
@@ -87,6 +89,7 @@ class RoadmapTutorIn(BaseModel):
     message: str = Field(min_length=1, max_length=5000)
     history: list[RoadmapTurn] = Field(default_factory=list, max_length=12)
     practice_context: str = Field(default='', max_length=10000)
+    create_practice: bool = False
 
 class ClassIn(BaseModel):
     title: str = Field(min_length=2, max_length=100)
@@ -533,7 +536,40 @@ tạo câu hỏi phù hợp mục tiêu này bằng các dạng quiz đã quy đ
 bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
 """
     history = [(turn.role,turn.content) for turn in data.history]
-    reply = await generate_tutor_reply(parts,instruction,history,message)
+    explicit_practice = data.create_practice or bool(re.search(
+        r'(?:tạo|cho|ra|thêm)\b.{0,55}(?:câu hỏi|câu tương tự|câu trắc nghiệm|bài tập|bài luyện tập|câu kiểm tra|câu đúng[/ ]sai|câu trả lời ngắn)',
+        message, re.I,
+    ))
+    if explicit_practice:
+        practice_instruction = instruction + """
+Lượt này người học yêu cầu tạo bài luyện tập mới. Bắt buộc xuất ít nhất một
+khối quiz đúng cấu trúc. Câu phải đủ dữ kiện để tự làm và để xác minh độc lập:
+nếu câu tương tự dùng hình cũ, hãy chuyển thành câu mô tả góc và đỉnh bằng chữ
+rõ ràng, không tham chiếu hình ảnh chưa cung cấp. Đổi dữ kiện để tránh lặp lại.
+Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của mục tiêu.
+"""
+        async def generate_practice():
+            draft = await generate(parts,practice_instruction,history)
+            return await verify_quiz(draft)
+        try:
+            reply = await asyncio.wait_for(generate_practice(),timeout=40)
+        except (HTTPException, asyncio.TimeoutError):
+            reply = ''
+        if not QUIZ_BLOCK.search(reply):
+            candidates = [angle for angle in range(20,71) if angle != 45 and
+                f'góc A = {angle}° và góc B = {90-angle}°' not in data.practice_context]
+            angle = random.choice(candidates or [35])
+            card = {
+                'type':'short_answer', 'topic':'Toán · Tam giác vuông',
+                'question':f'Tam giác ABC có góc A = {angle}° và góc B = {90-angle}°. Tính góc C theo độ. Chỉ nhập số.',
+                'correct':'90', 'alternatives':[], 'answerKind':'number',
+                'explanation':f'Tổng ba góc của tam giác là 180°. Góc C = 180° − {angle}° − {90-angle}° = 90°. Vậy tam giác ABC vuông tại C.',
+                'followUp':'Vì sao có thể kết luận tam giác ABC vuông tại C?',
+            }
+            fence = chr(96) * 3
+            reply = 'Gemini chưa tạo được câu đã xác minh. Tôi đã thêm một câu luyện tập dự phòng có đáp án tính sẵn.\n\n' + fence + 'quiz\n' + json.dumps(card,ensure_ascii=False) + '\n' + fence
+    else:
+        reply = await generate_tutor_reply(parts,instruction,history,message)
     return {'reply':reply,'id':uid()}
 
 @app.post('/api/classes')
