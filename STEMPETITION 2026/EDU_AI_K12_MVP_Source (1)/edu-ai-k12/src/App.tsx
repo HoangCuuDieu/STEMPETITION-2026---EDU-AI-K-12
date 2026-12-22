@@ -217,7 +217,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                     active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  {tab.id === 'roadmap' ? <span className="grid size-5 shrink-0 place-items-center rounded-md bg-gradient-to-br from-yellow-300 to-amber-500 text-white"><Icon className="size-3.5" /></span> : <Icon className="w-4 h-4 shrink-0" />}
+                  <Icon className="w-4 h-4 shrink-0" />
                   {en ? englishTabs[tab.id] : tab.label}
                   {active && (
                     <span
@@ -264,7 +264,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                   active ? tab.activeClass : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                {tab.id === 'roadmap' && <span className="mr-1 grid size-4 shrink-0 place-items-center rounded bg-gradient-to-br from-yellow-300 to-amber-500 text-white"><Flag className="size-3"/></span>}
+                {tab.id === 'roadmap' && <Flag className="mr-1 size-3.5 shrink-0"/>}
                 {en ? englishTabs[tab.id] : tab.label}
                 {active && (
                   <span
