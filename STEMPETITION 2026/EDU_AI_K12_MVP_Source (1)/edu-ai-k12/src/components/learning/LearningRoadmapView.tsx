@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Calculator, CheckCircle2, Circle, Flag, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, Circle, Flag, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
 import { PythagoreIntroLesson } from './PythagoreIntroLesson';
@@ -31,8 +31,9 @@ function normalize(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 }
 
-export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
+export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenModel}: {
   accountId: string;
+  active: boolean;
   onOpenKnowledge: (lesson: KnowledgeEntry) => void;
   onOpenModel: (model: InternalModelLink) => void;
 }) {
@@ -48,7 +49,8 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
   const [subject, setSubject] = useState('all');
   const [status, setStatus] = useState('all');
   const [showDetail, setShowDetail] = useState(false);
-  const [openIntro, setOpenIntro] = useState(false);
+  const [selectedStep, setSelectedStep] = useState<number | null>(null);
+  const [visitedIntro, setVisitedIntro] = useState(false);
   const total = roadmap.steps.length;
   const progress = completed.length;
   const visible = (subject === 'all' || subject === roadmap.subject) &&
@@ -56,12 +58,32 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
     normalize(roadmap.title + ' ' + roadmap.goal).includes(normalize(query.trim()));
   const lesson = KNOWLEDGE_BASE.find(item => item.id === 'kb-math-02');
 
-  function finishIntro() {
-    const next = completed.includes(0) ? completed : [...completed, 0];
+  function setStepComplete(index:number, done:boolean) {
+    const next = done ? [...new Set([...completed,index])] : completed.filter(item=>item!==index);
     setCompleted(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Keep progress in this session. */ }
-    setOpenIntro(false);
+  }
+  function openStep(index:number | null) {
+    if (index !== null && (index < 0 || index >= total)) return;
+    if (index === 0) setVisitedIntro(true);
+    setSelectedStep(index);
     window.scrollTo({top: 0, behavior:'instant'});
+  }
+  function objectiveFooter(index:number) {
+    const done = completed.includes(index);
+    const navStyle = 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-40';
+    return <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-indigo-100 pt-4">
+      <button type="button" disabled={!done} onClick={()=>setStepComplete(index,false)}
+        className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-4 py-2.5 text-sm font-bold text-white hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40">Chưa học xong</button>
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+        <button type="button" disabled={index===0} onClick={()=>openStep(index-1)} className={navStyle}><ArrowLeft size={16}/> Mục tiêu trước</button>
+        <button type="button" disabled={index===total-1} onClick={()=>openStep(index+1)} className={navStyle}>Mục tiêu sau <ArrowRight size={16}/></button>
+        <button type="button" disabled={done} onClick={()=>setStepComplete(index,true)}
+          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white enabled:hover:bg-emerald-700 disabled:cursor-default">
+          <CheckCircle2 size={18}/>{done?'Đã hoàn thành':'Xác nhận hoàn thành'}
+        </button>
+      </div>
+    </footer>;
   }
 
   const progressBar = <div>
@@ -91,10 +113,23 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
         </select>
       </div>}
     </header>
-    {showDetail && openIntro ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+    {visitedIntro && <section hidden={!showDetail || selectedStep!==0} className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       <div className="ml-auto w-full max-w-56">{progressBar}</div>
-      <PythagoreIntroLesson accountId={accountId} completed={completed.includes(0)} onBack={()=>{setOpenIntro(false);window.scrollTo({top:0,behavior:'instant'});}} onComplete={finishIntro}/>
-    </section> : showDetail ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+      <PythagoreIntroLesson accountId={accountId} active={active && showDetail && selectedStep===0} onBack={()=>openStep(null)}/>
+      {objectiveFooter(0)}
+    </section>}
+    {showDetail && selectedStep!==null && selectedStep>0 && <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+      <button type="button" onClick={()=>openStep(null)} className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline"><ArrowLeft size={17}/> Định lí Pythagore</button>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div><span className="rounded-lg bg-violet-100 px-2.5 py-1 text-xs font-bold text-violet-800">Mục tiêu {selectedStep+1}/{total}</span>
+          <h2 className="mt-2 text-2xl font-extrabold">{roadmap.steps[selectedStep].title}</h2>
+          <p className="mt-2 text-slate-600">{roadmap.steps[selectedStep].detail}</p></div>
+        <div className="w-full max-w-56">{progressBar}</div>
+      </div>
+      <div className="rounded-xl border border-indigo-100 bg-slate-50 p-4 text-sm text-slate-600">Nội dung chi tiết của mục tiêu này đang được chuẩn bị.</div>
+      {objectiveFooter(selectedStep)}
+    </section>}
+    {showDetail && selectedStep===null ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       <button type="button" onClick={() => setShowDetail(false)} className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline"><ArrowLeft size={17}/> Tất cả lộ trình</button>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><h2 className="text-2xl font-extrabold">{roadmap.title}</h2><p className="mt-2 max-w-xl text-slate-600">{roadmap.goal}</p></div>
@@ -108,7 +143,7 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
         {roadmap.steps.map((step,index) => {
           const done = completed.includes(index);
           return <li key={step.title}>
-            <button type="button" disabled={index !== 0} onClick={() => {setOpenIntro(true);window.scrollTo({top:0,behavior:'instant'});}} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'} disabled:cursor-default disabled:hover:bg-white`}>
+            <button type="button" onClick={()=>openStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
               {done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
               <span className="flex-1"><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
               {index !== 0 && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
@@ -116,7 +151,7 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
           </li>;
         })}
       </ol>
-    </section> : <section className="min-h-[18rem] rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+    </section> : !showDetail ? <section className="min-h-[18rem] rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
       {visible ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <button type="button" onClick={() => setShowDetail(true)} className="flex min-h-[15rem] flex-col gap-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50/70 p-4 text-left transition hover:border-violet-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-600">
           <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-violet-100 px-3 py-1.5 text-sm font-bold text-violet-800"><Calculator size={17}/> Toán</span>
@@ -125,6 +160,6 @@ export function LearningRoadmapView({accountId, onOpenKnowledge, onOpenModel}: {
           <div className="border-t border-violet-200 pt-3">{progressBar}</div>
         </button>
       </div> : <p className="py-12 text-center text-slate-500">Không tìm thấy lộ trình phù hợp.</p>}
-    </section>}
+    </section> : null}
   </div>;
 }

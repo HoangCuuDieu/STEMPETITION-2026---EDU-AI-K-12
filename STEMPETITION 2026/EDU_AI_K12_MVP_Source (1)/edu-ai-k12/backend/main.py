@@ -567,7 +567,7 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                 'followUp':'Vì sao có thể kết luận tam giác ABC vuông tại C?',
             }
             fence = chr(96) * 3
-            reply = 'Gemini chưa tạo được câu đã xác minh. Tôi đã thêm một câu luyện tập dự phòng có đáp án tính sẵn.\n\n' + fence + 'quiz\n' + json.dumps(card,ensure_ascii=False) + '\n' + fence
+            reply = 'Hệ thống đã tạo thêm một bài luyện tập có đáp án được kiểm tra.\n\n' + fence + 'quiz\n' + json.dumps(card,ensure_ascii=False) + '\n' + fence
     else:
         reply = await generate_tutor_reply(parts,instruction,history,message)
     return {'reply':reply,'id':uid()}

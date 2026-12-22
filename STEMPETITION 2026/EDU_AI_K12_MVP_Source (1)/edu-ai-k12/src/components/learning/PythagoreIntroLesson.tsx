@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CheckCircle2, ClipboardCheck, Sparkles, Send } from 'lucide-react';
+import { ArrowLeft, ClipboardCheck, Sparkles, Send } from 'lucide-react';
 import { QuizReply, quizReference, readReply } from '../assistant/QuizReply';
 import { RichMathText } from '../common/RichMathText';
 import { GeminiGrading } from '../grading/GeminiGrading';
@@ -56,8 +56,8 @@ function AngleDiagram() {
   </div>;
 }
 
-export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}: {
-  accountId:string; completed:boolean; onBack:()=>void; onComplete:()=>void;
+export function PythagoreIntroLesson({accountId, active, onBack}: {
+  accountId:string; active:boolean; onBack:()=>void;
 }) {
   const storageKey = `edumind.roadmap.${accountId}.pythagore.intro`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
@@ -76,13 +76,13 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
     try { return JSON.parse(localStorage.getItem(storageKey + '.practice') ?? '{}'); } catch { return {}; }
   });
   useEffect(() => {
-    chatRef.current?.scrollTo({top:chatRef.current.scrollHeight,behavior:'smooth'});
-  },[turns,busy]);
+    if (active) chatRef.current?.scrollTo({top:chatRef.current.scrollHeight,behavior:'smooth'});
+  },[turns,busy,active]);
   useEffect(() => {
-    if (!newPracticeTurn || !newPracticeRef.current) return;
+    if (!active || !newPracticeTurn || !newPracticeRef.current) return;
     newPracticeRef.current.scrollIntoView({block:'start',behavior:'smooth'});
     setNewPracticeTurn('');
-  },[newPracticeTurn]);
+  },[newPracticeTurn,active]);
 
   let nextQuizNumber = exercises.length + 1;
   const additionalExercises = turns.flatMap(turn => {
@@ -214,8 +214,8 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
               const reply = turn.role === 'assistant' ? readReply(turn.content) : null;
               return <div key={turn.id} className={turn.role==='user'?'ml-auto w-fit max-w-[90%] break-words rounded-xl bg-violet-700 p-2.5 text-white':'w-fit max-w-[91%] break-words rounded-xl border border-violet-100 bg-white p-2.5'}>
                 {turn.role==='user'?<RichMathText text={turn.content} isUser/>:<>
-                  {reply?.text && <RichMathText text={reply.text}/>}
-                  {!!reply?.cards.length && <p className="mt-1 text-sm text-violet-700">Đã thêm {reply.cards.length} câu vào phần Bài tập luyện tập.</p>}
+                  {reply?.cards.length ? <p className="text-sm text-violet-700">Đã thêm {reply.cards.length} câu vào phần Bài tập luyện tập.</p> :
+                    reply?.text && <RichMathText text={reply.text}/>}
                 </>}
               </div>;
             })}
@@ -226,7 +226,12 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
           <form onSubmit={event=>{event.preventDefault(); void ask();}} className="space-y-2 border-t border-violet-100 p-3">
             {followUp && <p className="text-xs text-violet-700">Đã đính kèm câu kiểm tra đang hỏi.</p>}
             {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
-            <div className="flex items-end gap-2"><textarea ref={inputRef} rows={1} maxLength={5000} value={input} onChange={event=>setInput(event.target.value)} placeholder="Nhập câu hỏi..." aria-label="Nhập câu hỏi cho Trợ lý AI" className="min-w-0 flex-1 resize-y rounded-xl border border-violet-200 p-2.5 text-sm"/>
+            <div className="flex items-end gap-2"><textarea ref={inputRef} rows={1} maxLength={5000} value={input} onChange={event=>setInput(event.target.value)} onKeyDown={event=>{
+              if (event.key==='Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                void ask();
+              }
+            }} placeholder="Nhập câu hỏi..." aria-label="Nhập câu hỏi cho Trợ lý AI" className="min-w-0 flex-1 resize-y rounded-xl border border-violet-200 p-2.5 text-sm"/>
               <button type="submit" disabled={busy||!input.trim()} className="rounded-xl bg-violet-700 p-2.5 text-white disabled:opacity-40" aria-label="Gửi"><Send size={18}/></button></div>
           </form>
         </section>
@@ -236,10 +241,5 @@ export function PythagoreIntroLesson({accountId, completed, onBack, onComplete}:
         </section>
       </aside>
     </div>
-    <footer className="flex justify-end border-t border-indigo-100 pt-4">
-      <button type="button" onClick={onComplete} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 font-bold text-white hover:bg-emerald-700">
-        <CheckCircle2 size={19}/>{completed?'Đã hoàn thành · Quay lại':'Xác nhận hoàn thành'}
-      </button>
-    </footer>
   </div>;
 }
