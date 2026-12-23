@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -547,6 +547,18 @@ xét C: BC là cạnh huyền, AC kề, AB đối. Giải thích đủ rõ, khô
 Pythagore để nhận biết các cạnh. Tạo bài luyện tập đa dạng phù hợp mục tiêu 2.
 Nếu học sinh hỏi lại bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
 """
+    if objective == 'theorem':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 3: Hiểu định lí Pythagore.
+Người học đã được giới thiệu góc vuông, cạnh huyền và cạnh góc vuông. Giải thích
+bình phương độ dài, mối liên hệ a²+b²=c² khi a,b là độ dài hai cạnh góc vuông
+và c là độ dài cạnh huyền. Ví dụ tam giác ABC vuông tại A có AB=3, AC=4, BC=5:
+AB²+AC²=BC² vì 9+16=25. Nhấn mạnh điều kiện tam giác vuông và không nhầm với
+AB+AC=BC. Đây là ví dụ minh họa định lí; chứng minh bằng hình và áp dụng để tìm
+độ dài cạnh được phát triển ở những mục tiêu sau. Tạo bài tập đa dạng về nhận diện
+điều kiện, viết đúng hệ thức, so sánh hai vế và tính bình phương, không đòi hỏi
+học sinh đã học cách tìm độ dài cạnh bằng căn bậc hai. Giải thích bài đã nộp khi được hỏi.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -580,6 +592,16 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'options':choices,'correct':'ABCD'[choices.index(opposite)],
                     'explanation':f'Cạnh {hypotenuse} đối diện góc vuông nên là cạnh huyền. Xét góc {acute}, cạnh góc vuông {adjacent} đi qua đỉnh {acute} là cạnh kề, còn {opposite} không đi qua đỉnh đó nên là cạnh đối.',
                     'followUp':f'Nếu xét góc {other} thì cạnh {opposite} có vai trò gì?',
+                }
+            elif objective == 'theorem':
+                a,b = random.choice([(3,4),(5,12),(6,8),(7,24),(8,15),(9,12),(12,16)])
+                answer = a*a+b*b
+                card = {
+                    'type':'short_answer','topic':'Toán · Định lí Pythagore',
+                    'question':f'Tam giác vuông có hai cạnh góc vuông dài {a} cm và {b} cm. Bình phương độ dài cạnh huyền bằng bao nhiêu cm²? Chỉ nhập số.',
+                    'correct':str(answer),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Theo định lí Pythagore, bình phương cạnh huyền bằng {a}² + {b}² = {a*a} + {b*b} = {answer} cm².',
+                    'followUp':'Cần xác định cạnh nào trước khi viết hệ thức Pythagore?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and

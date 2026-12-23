@@ -5,6 +5,7 @@ import { RichMathText } from '../common/RichMathText';
 import { GeminiGrading } from '../grading/GeminiGrading';
 import { request } from '../../services/account';
 import { sidesExercises, SidesExerciseFigure, SidesTheory } from './PythagoreSidesContent';
+import { theoremExercises, TheoremExerciseFigure, TheoremTheory } from './PythagoreTheoremContent';
 
 const topic = 'Toán · Tam giác vuông';
 const panel = 'rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5';
@@ -57,10 +58,10 @@ function AngleDiagram() {
 }
 
 export function PythagoreLesson({accountId, active, objective}: {
-  accountId:string; active:boolean; objective:'intro'|'sides';
+  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem';
 }) {
-  const exercises = objective==='intro' ? introExercises : sidesExercises;
-  const endpoint = objective==='intro' ? 'right-triangle' : 'triangle-sides';
+  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises}[objective];
+  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem'}[objective];
   const storageKey = `edumind.roadmap.${accountId}.pythagore.${objective}`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
     try { const stored = JSON.parse(localStorage.getItem(storageKey + '.tutor') ?? '[]'); return Array.isArray(stored) ? stored : []; } catch { return []; }
@@ -153,7 +154,7 @@ export function PythagoreLesson({accountId, active, objective}: {
       <div className="min-w-0 space-y-4">
         <section className={panel + ' space-y-4 leading-relaxed'}>
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Kiến thức cần nắm</h3>
-          {objective==='sides'?<SidesTheory/>:<>
+          {objective==='theorem'?<TheoremTheory/>:objective==='sides'?<SidesTheory/>:<>
           <div className="space-y-2">
             <h4 className="font-bold">1. Góc là gì?</h4>
             <p>Hai tia chung gốc tạo thành một góc. Điểm chung là đỉnh của góc, hai tia là hai cạnh của góc. Độ lớn của góc được đo bằng độ (°).</p>
@@ -191,7 +192,7 @@ export function PythagoreLesson({accountId, active, objective}: {
         <section className={panel + ' space-y-4'}>
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Bài tập luyện tập</h3>
           {exercises.map((exercise,index) => <div key={index} className="rounded-xl border border-indigo-100 p-3">
-            {objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
+            {objective==='theorem' ? <TheoremExerciseFigure index={index}/> : objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
               {index===0 && <Triangle/>}
               {index===1 && <Triangle rotated letters={['E','D','F']}/>}
             </>}
@@ -213,7 +214,11 @@ export function PythagoreLesson({accountId, active, objective}: {
         <section className="overflow-hidden rounded-2xl border border-violet-200 bg-white">
           <header className="bg-violet-50 px-4 py-3 text-violet-800"><h3 className="flex items-center gap-2 font-bold"><Sparkles size={20}/> Trợ lý AI</h3><p className="mt-1 text-xs">Hỗ trợ mục tiêu hiện tại</p></header>
           <div ref={chatRef} className="max-h-[48vh] min-h-48 space-y-3 overflow-y-auto p-3 text-sm">
-            {turns.length===0 && <p className="max-w-[91%] rounded-xl bg-violet-50 p-3">{objective==='intro'?'Bạn có thể hỏi tôi về góc hoặc tam giác vuông, hoặc yêu cầu một bài luyện tập khi cần.':'Bạn có thể hỏi tôi cách xác định cạnh huyền, cạnh kề và cạnh đối, hoặc yêu cầu thêm bài tập về các cạnh của tam giác vuông.'}</p>}
+            {turns.length===0 && <p className="max-w-[91%] rounded-xl bg-violet-50 p-3">{{
+              intro:'Bạn có thể hỏi tôi về góc hoặc tam giác vuông, hoặc yêu cầu một bài luyện tập khi cần.',
+              sides:'Bạn có thể hỏi tôi cách xác định cạnh huyền, cạnh kề và cạnh đối, hoặc yêu cầu thêm bài tập về các cạnh của tam giác vuông.',
+              theorem:'Bạn có thể hỏi tôi về hệ thức Pythagore, điều kiện áp dụng hoặc yêu cầu thêm bài tập viết và kiểm tra hệ thức.',
+            }[objective]}</p>}
             {turns.map(turn=>{
               const reply = turn.role === 'assistant' ? readReply(turn.content) : null;
               return <div key={turn.id} className={turn.role==='user'?'ml-auto w-fit max-w-[90%] break-words rounded-xl bg-violet-700 p-2.5 text-white':'w-fit max-w-[91%] break-words rounded-xl border border-violet-100 bg-white p-2.5'}>
