@@ -1,3 +1,4 @@
+import { Info } from 'lucide-react';
 import { PythagoreTriangle } from './PythagoreHypotenuseContent';
 
 const topic = 'Toán · Bài toán thực tế';
@@ -55,10 +56,20 @@ export function RealWorldExerciseFigure({index}:{index:number}) {
   if (!photo) return null;
   return <figure className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-indigo-100 bg-slate-50">
     <img src={'/assets/pythagore/'+photo.file} alt={photo.alt} loading="lazy" decoding="async" className="mx-auto max-h-64 w-full object-contain"/>
-    <figcaption className="px-3 py-2 text-center text-xs leading-relaxed text-slate-500">
-      <a href={'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.source)} target="_blank" rel="noreferrer" className="underline hover:text-violet-700">{photo.author}</a>
-      {' · '}{photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-violet-700">{photo.license}</a> : photo.license}
-      {' · Ảnh đã tối ưu dung lượng'}
+    <figcaption className="px-2.5 py-1.5 text-xs leading-relaxed text-slate-500">
+      <details>
+        <summary className="ml-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded px-1 py-0.5 hover:text-violet-700 focus-visible:outline focus-visible:outline-violet-500 [&::-webkit-details-marker]:hidden">
+          <Info size={13} aria-hidden="true"/> Nguồn ảnh
+        </summary>
+        <div className="mt-1.5 space-y-1 rounded-lg border border-indigo-100 bg-white p-2.5 text-left">
+          <p className="font-medium text-slate-700">{photo.author}</p>
+          <p className="break-words">
+            <a href={'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.source)} target="_blank" rel="noreferrer" className="underline hover:text-violet-700">{photo.source.replaceAll('_',' ')}</a>
+          </p>
+          <p>{photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-violet-700">{photo.license}</a> : photo.license}</p>
+          {photo.license.startsWith('CC BY') && <p>Đã thu nhỏ ảnh.</p>}
+        </div>
+      </details>
     </figcaption>
   </figure>;
 }
