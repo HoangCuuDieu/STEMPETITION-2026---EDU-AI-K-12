@@ -48,6 +48,7 @@ Lịch sử lộ trình được tổ chức theo quyền sở hữu và tách k
 - Giới hạn tối đa là 7 câu có sẵn cho mỗi mục tiêu. Chọn các dạng bài phù hợp với nội dung, đi từ nhận biết đến vận dụng, ưu tiên mỗi câu kiểm tra một kĩ năng hữu ích.
 - Học sinh có thể yêu cầu trợ lý tạo thêm bài khi cần. Bài tập phát sinh không tính vào giới hạn bài có sẵn.
 - Sau này, bộ tạo lộ trình tùy chỉnh cần kiểm tra số câu có sẵn của từng mục tiêu trước khi lưu. Nếu vượt giới hạn, yêu cầu Gemini chọn lọc lại, bảo đảm không bỏ sót kĩ năng trọng tâm.
+- Với mẫu Pythagore, mục tiêu ôn tập thích ứng (11) mở khóa khi người học xác nhận hoàn thành toàn bộ mục tiêu 1–10. Mục tiêu kiểm tra tổng hợp (12) mở sau khi hoàn thành mục tiêu 11. Nếu người học đánh dấu lại một mục tiêu tiên quyết là chưa hoàn thành, các mục tiêu phụ thuộc được khóa lại và cần xác nhận hoàn thành lại sau khi đủ điều kiện.
 
 ## Nguồn kiến thức và liên kết giao diện
 

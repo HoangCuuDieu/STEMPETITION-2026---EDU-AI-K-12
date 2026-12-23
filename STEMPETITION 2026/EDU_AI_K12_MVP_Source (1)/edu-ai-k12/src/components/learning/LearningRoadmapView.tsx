@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, ChevronDown, Circle, Flag, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, ChevronDown, Circle, Flag, Lock, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
 import { PythagoreLesson } from './PythagoreIntroLesson';
@@ -27,7 +27,17 @@ const roadmap = {
 
 const subjects = ['Toán', 'Vật lý', 'Hóa học', 'Sinh học', 'Tin học', 'Ngữ văn', 'Tiếng Anh', 'Lịch sử', 'Địa lý', 'GDCD'];
 const lessonObjectives = ['intro','sides','theorem','squares','hypotenuse','leg','triples','converse','geometry','real-world'] as const;
+const reviewStepIndex = 10;
 const filterStyle = 'rounded-xl border border-indigo-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-violet-500';
+
+export function isPythagoreStepUnlocked(index:number, completed:readonly number[]) {
+  return index>=0 && index<roadmap.steps.length &&
+    (index<reviewStepIndex || roadmap.steps.slice(0,index).every((_,previous)=>completed.includes(previous)));
+}
+
+function lockMessage(index:number) {
+  return index===reviewStepIndex ? 'Hoàn thành 10 mục tiêu đầu để mở khóa' : 'Hoàn thành mục tiêu 11 để mở khóa';
+}
 
 function normalize(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
@@ -86,7 +96,10 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   const [completed, setCompleted] = useState<number[]>(() => {
     try {
       const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-      if (Array.isArray(value)) return [...new Set(value.filter(item => Number.isInteger(item) && item >= 0 && item < roadmap.steps.length))];
+      if (Array.isArray(value)) {
+        const steps = [...new Set(value.filter(item => Number.isInteger(item) && item >= 0 && item < lessonObjectives.length))];
+        return steps.filter(index=>isPythagoreStepUnlocked(index,steps));
+      }
     } catch { /* Browser storage may be unavailable. */ }
     return [];
   });
@@ -107,27 +120,31 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   });
 
   function setStepComplete(index:number, done:boolean) {
-    const next = done ? [...new Set([...completed,index])] : completed.filter(item=>item!==index);
+    if (done && (index>=lessonObjectives.length || !isPythagoreStepUnlocked(index,completed))) return;
+    const changed = done ? [...new Set([...completed,index])] : completed.filter(item=>item!==index);
+    const next = changed.filter(item=>isPythagoreStepUnlocked(item,changed));
     setCompleted(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Keep progress in this session. */ }
   }
   function openStep(index:number | null) {
-    if (index !== null && (index < 0 || index >= total)) return;
+    if (index !== null && !isPythagoreStepUnlocked(index,completed)) return;
     if (index !== null && index < lessonObjectives.length) setVisitedLessons(previous => previous.includes(index) ? previous : [...previous,index]);
     setSelectedStep(index);
     window.scrollTo({top: 0, behavior:'instant'});
   }
   function objectiveFooter(index:number) {
     const done = completed.includes(index);
+    const nextUnlocked = isPythagoreStepUnlocked(index+1,completed);
+    const ready = index<lessonObjectives.length;
     const navStyle = 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-40';
     return <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-indigo-100 pt-4">
       <button type="button" disabled={!done} onClick={()=>setStepComplete(index,false)}
         className="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-4 py-2.5 text-sm font-bold text-white hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40">Chưa học xong</button>
       <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
         <button type="button" disabled={index===0} onClick={()=>openStep(index-1)} className={navStyle}><ArrowLeft size={16}/> Mục tiêu trước</button>
-        <button type="button" disabled={index===total-1} onClick={()=>openStep(index+1)} className={navStyle}>Mục tiêu sau <ArrowRight size={16}/></button>
-        <button type="button" onClick={()=>done ? openStep(null) : setStepComplete(index,true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
+        <button type="button" disabled={!nextUnlocked} onClick={()=>openStep(index+1)} className={navStyle} title={!nextUnlocked&&index<total-1?lockMessage(index+1):undefined}>Mục tiêu sau <ArrowRight size={16}/></button>
+        <button type="button" disabled={!ready} onClick={()=>done ? openStep(null) : setStepComplete(index,true)}
+          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40">
           <CheckCircle2 size={18}/>{done?'Đã hoàn thành - Quay lại':'Xác nhận hoàn thành'}
         </button>
       </div>
@@ -203,11 +220,12 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
       <ol className="space-y-2">
         {roadmap.steps.map((step,index) => {
           const done = completed.includes(index);
+          const locked = !isPythagoreStepUnlocked(index,completed);
           return <li key={step.title}>
-            <button type="button" onClick={()=>openStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
-              {done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
+            <button type="button" disabled={locked} title={locked?lockMessage(index):undefined} onClick={()=>openStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${locked?'cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500':done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
+              {locked ? <Lock className="mt-0.5 shrink-0 text-slate-400" size={20}/> : done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
               <span className="flex-1"><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
-              {index >= lessonObjectives.length && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
+              {locked ? <span className="mt-1 max-w-[10rem] text-right text-xs font-medium text-slate-500">{lockMessage(index)}</span> : index >= lessonObjectives.length && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
             </button>
           </li>;
         })}
