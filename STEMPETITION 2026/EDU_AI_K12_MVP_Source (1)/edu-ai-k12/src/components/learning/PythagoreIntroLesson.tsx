@@ -14,6 +14,7 @@ import { converseExercises, ConverseExerciseFigure, ConverseTheory } from './Pyt
 import { geometryExercises, GeometryExerciseFigure, GeometryTheory } from './PythagoreGeometryContent';
 import { realWorldExercises, RealWorldExerciseFigure, RealWorldTheory } from './PythagoreRealWorldContent';
 import { reviewExercises, ReviewExerciseFigure, ReviewTheory } from './PythagoreReviewContent';
+import { assessmentExercises, AssessmentExerciseFigure, AssessmentTheory } from './PythagoreAssessmentContent';
 
 const topic = 'Toán · Tam giác vuông';
 const panel = 'rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5';
@@ -66,12 +67,12 @@ function AngleDiagram() {
 }
 
 export function PythagoreLesson({accountId, active, objective}: {
-  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem'|'squares'|'hypotenuse'|'leg'|'triples'|'converse'|'geometry'|'real-world'|'review';
+  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem'|'squares'|'hypotenuse'|'leg'|'triples'|'converse'|'geometry'|'real-world'|'review'|'assessment';
 }) {
-  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises,squares:squaresExercises,hypotenuse:hypotenuseExercises,leg:legExercises,triples:triplesExercises,converse:converseExercises,geometry:geometryExercises,'real-world':realWorldExercises,review:reviewExercises}[objective];
-  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem',squares:'squares',hypotenuse:'hypotenuse',leg:'leg',triples:'triples',converse:'converse',geometry:'geometry','real-world':'real-world',review:'review'}[objective];
-  const Theory = {intro:null,sides:SidesTheory,theorem:TheoremTheory,squares:SquaresTheory,hypotenuse:HypotenuseTheory,leg:LegTheory,triples:TriplesTheory,converse:ConverseTheory,geometry:GeometryTheory,'real-world':RealWorldTheory,review:ReviewTheory}[objective];
-  const ExerciseFigure = {intro:null,sides:SidesExerciseFigure,theorem:TheoremExerciseFigure,squares:SquaresExerciseFigure,hypotenuse:HypotenuseExerciseFigure,leg:LegExerciseFigure,triples:TriplesExerciseFigure,converse:ConverseExerciseFigure,geometry:GeometryExerciseFigure,'real-world':RealWorldExerciseFigure,review:ReviewExerciseFigure}[objective];
+  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises,squares:squaresExercises,hypotenuse:hypotenuseExercises,leg:legExercises,triples:triplesExercises,converse:converseExercises,geometry:geometryExercises,'real-world':realWorldExercises,review:reviewExercises,assessment:assessmentExercises}[objective];
+  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem',squares:'squares',hypotenuse:'hypotenuse',leg:'leg',triples:'triples',converse:'converse',geometry:'geometry','real-world':'real-world',review:'review',assessment:'assessment'}[objective];
+  const Theory = {intro:null,sides:SidesTheory,theorem:TheoremTheory,squares:SquaresTheory,hypotenuse:HypotenuseTheory,leg:LegTheory,triples:TriplesTheory,converse:ConverseTheory,geometry:GeometryTheory,'real-world':RealWorldTheory,review:ReviewTheory,assessment:AssessmentTheory}[objective];
+  const ExerciseFigure = {intro:null,sides:SidesExerciseFigure,theorem:TheoremExerciseFigure,squares:SquaresExerciseFigure,hypotenuse:HypotenuseExerciseFigure,leg:LegExerciseFigure,triples:TriplesExerciseFigure,converse:ConverseExerciseFigure,geometry:GeometryExerciseFigure,'real-world':RealWorldExerciseFigure,review:ReviewExerciseFigure,assessment:AssessmentExerciseFigure}[objective];
   const storageKey = `edumind.roadmap.${accountId}.pythagore.${objective}`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
     try { const stored = JSON.parse(localStorage.getItem(storageKey + '.tutor') ?? '[]'); return Array.isArray(stored) ? stored : []; } catch { return []; }
@@ -236,6 +237,7 @@ export function PythagoreLesson({accountId, active, objective}: {
               geometry:'Bạn có thể hỏi tôi gợi ý dựng đường phụ, chọn tam giác vuông, kiểm tra lời giải hoặc tạo thêm bài hình học để luyện tập.',
               'real-world':'Bạn có thể hỏi tôi cách chuyển tình huống thực tế thành tam giác vuông, xác định đại lượng cần tìm, hoặc yêu cầu thêm bài toán tương tự.',
               review:'Bạn có thể hỏi tôi về bất kỳ kiến thức nào trong lộ trình Pythagore, yêu cầu giải thích lỗi sai hoặc luyện tập thêm chủ đề muốn nâng cao.',
+              assessment:'Bạn có thể hỏi tôi về các bước giải hoặc lỗi sai sau khi tự làm bài kiểm tra tổng hợp, hoặc yêu cầu thêm bài luyện tập cùng phạm vi.',
             }[objective]}</p>}
             {turns.map(turn=>{
               const reply = turn.role === 'assistant' ? readReply(turn.content) : null;

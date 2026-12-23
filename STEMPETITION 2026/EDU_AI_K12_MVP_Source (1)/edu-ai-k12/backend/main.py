@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse','geometry','real-world','review'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse','geometry','real-world','review','assessment'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -693,6 +693,21 @@ chủ đề người học yêu cầu hoặc kỹ năng cần luyện, đủ d�
 Tuân thủ mức hỗ trợ và hướng dẫn tự giải. Không khẳng định đang đọc hồ sơ
 lộ trình hoặc kết quả các mục tiêu khác nếu dữ liệu đó chưa được cung cấp.
 """
+    if objective == 'assessment':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 12: Kiểm tra tổng hợp.
+Học sinh đã học các kiến thức từ 11 mục tiêu trước. Kiểm tra nhận diện cạnh
+trong tam giác vuông, hệ thức Pythagore và diện tích, tính cạnh, bộ ba số,
+định lí đảo và vận dụng nhiều bước trong hình học và tình huống thực tế.
+Ưu tiên để học sinh tự giải. Khi học sinh hỏi trong lúc chưa nộp bài, đưa
+gợi ý theo mức hỗ trợ: xác định cạnh hoặc tam giác vuông, chọn công thức,
+tìm đoạn phụ hoặc đại lượng trung gian. Chỉ nhận xét và giải thích đầy đủ
+lời giải của bài đã nộp khi được hỏi, dựa trên dữ liệu cung cấp.
+Khi tạo thêm câu kiểm tra, chia độ khó và dạng thức phù hợp, ưu tiên bài
+kết hợp nhiều kiến thức, có đơn vị và dữ kiện đủ xác định, hình cấu trúc nếu
+hữu ích. Xác minh phép tính và đáp án trước khi xuất. Không khẳng định
+người học thành thạo toàn bộ lộ trình khi chưa có đủ bằng chứng về kết quả.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -845,6 +860,15 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'correct':str(a*b),'alternatives':[],'answerKind':'number',
                     'explanation':f'Độ dài cạnh còn lại bằng √({c*c} − {a*a}) = {b} cm. Diện tích hình chữ nhật bằng {a} × {b} = {a*b} cm².',
                     'followUp':'Cần xác định tam giác vuông và cạnh chưa biết như thế nào?',
+                }
+            elif objective == 'assessment':
+                a,b,c = random.choice([(5,12,13),(8,15,17),(7,24,25),(12,16,20),(20,21,29)])
+                card = {
+                    'type':'short_answer','topic':'Toán · Kiểm tra tổng hợp Pythagore',
+                    'question':f'Tam giác ABC cân tại A, hai cạnh bên dài {c} cm, đáy BC dài {2*a} cm. Đường cao từ A đi qua trung điểm BC. Tính diện tích ABC theo cm². Chỉ nhập số.',
+                    'correct':str(a*b),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Nửa đáy dài {a} cm. Đường cao dài √({c*c} − {a*a}) = {b} cm. Diện tích ABC bằng {2*a} × {b} ÷ 2 = {a*b} cm².',
+                    'followUp':'Có thể kiểm tra độ dài đường cao bằng định lí Pythagore như thế nào?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and
