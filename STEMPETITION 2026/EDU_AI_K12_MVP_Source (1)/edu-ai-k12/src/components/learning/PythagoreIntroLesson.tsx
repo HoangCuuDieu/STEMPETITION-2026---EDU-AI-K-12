@@ -7,6 +7,7 @@ import { request } from '../../services/account';
 import { sidesExercises, SidesExerciseFigure, SidesTheory } from './PythagoreSidesContent';
 import { theoremExercises, TheoremExerciseFigure, TheoremTheory } from './PythagoreTheoremContent';
 import { squaresExercises, SquaresExerciseFigure, SquaresTheory } from './PythagoreSquaresContent';
+import { hypotenuseExercises, HypotenuseExerciseFigure, HypotenuseTheory } from './PythagoreHypotenuseContent';
 
 const topic = 'Toán · Tam giác vuông';
 const panel = 'rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5';
@@ -59,10 +60,10 @@ function AngleDiagram() {
 }
 
 export function PythagoreLesson({accountId, active, objective}: {
-  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem'|'squares';
+  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem'|'squares'|'hypotenuse';
 }) {
-  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises,squares:squaresExercises}[objective];
-  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem',squares:'squares'}[objective];
+  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises,squares:squaresExercises,hypotenuse:hypotenuseExercises}[objective];
+  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem',squares:'squares',hypotenuse:'hypotenuse'}[objective];
   const storageKey = `edumind.roadmap.${accountId}.pythagore.${objective}`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
     try { const stored = JSON.parse(localStorage.getItem(storageKey + '.tutor') ?? '[]'); return Array.isArray(stored) ? stored : []; } catch { return []; }
@@ -155,7 +156,7 @@ export function PythagoreLesson({accountId, active, objective}: {
       <div className="min-w-0 space-y-4">
         <section className={panel + ' space-y-4 leading-relaxed'}>
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Kiến thức cần nắm</h3>
-          {objective==='squares'?<SquaresTheory/>:objective==='theorem'?<TheoremTheory/>:objective==='sides'?<SidesTheory/>:<>
+          {objective==='hypotenuse'?<HypotenuseTheory/>:objective==='squares'?<SquaresTheory/>:objective==='theorem'?<TheoremTheory/>:objective==='sides'?<SidesTheory/>:<>
           <div className="space-y-2">
             <h4 className="font-bold">1. Góc là gì?</h4>
             <p>Hai tia chung gốc tạo thành một góc. Điểm chung là đỉnh của góc, hai tia là hai cạnh của góc. Độ lớn của góc được đo bằng độ (°).</p>
@@ -194,7 +195,7 @@ export function PythagoreLesson({accountId, active, objective}: {
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Bài tập luyện tập</h3>
           {exercises.map((exercise,index) => <div key={index} className="rounded-xl border border-indigo-100 p-3">
             <QuizReply content={quizBlock(exercise)} number={index+1} storageKey={storageKey + '.exercise.' + index}
-              figure={objective==='squares' ? <SquaresExerciseFigure index={index}/> : objective==='theorem' ? <TheoremExerciseFigure index={index}/> : objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
+              figure={objective==='hypotenuse' ? <HypotenuseExerciseFigure index={index}/> : objective==='squares' ? <SquaresExerciseFigure index={index}/> : objective==='theorem' ? <TheoremExerciseFigure index={index}/> : objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
               {index===0 && <Triangle/>}
               {index===1 && <Triangle rotated letters={['E','D','F']}/>}
             </>}
@@ -220,6 +221,7 @@ export function PythagoreLesson({accountId, active, objective}: {
               sides:'Bạn có thể hỏi tôi cách xác định cạnh huyền, cạnh kề và cạnh đối, hoặc yêu cầu thêm bài tập về các cạnh của tam giác vuông.',
               theorem:'Bạn có thể hỏi tôi về hệ thức Pythagore, điều kiện áp dụng hoặc yêu cầu thêm bài tập viết và kiểm tra hệ thức.',
               squares:'Bạn có thể hỏi tôi vì sao diện tích ba hình vuông liên hệ với nhau, cách ghép hình chứng minh định lí hoặc yêu cầu thêm bài tập diện tích.',
+              hypotenuse:'Bạn có thể hỏi tôi cách tính cạnh huyền, lấy căn bậc hai, làm tròn kết quả hoặc yêu cầu thêm bài tập phù hợp với mục tiêu này.',
             }[objective]}</p>}
             {turns.map(turn=>{
               const reply = turn.role === 'assistant' ? readReply(turn.content) : null;

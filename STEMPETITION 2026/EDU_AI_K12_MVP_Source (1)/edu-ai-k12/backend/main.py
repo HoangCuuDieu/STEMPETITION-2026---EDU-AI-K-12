@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -573,6 +573,21 @@ diện tích bằng nhau nên c²=a²+b². Các ví dụ số minh họa quan h�
 giải thích vì sao quan hệ luôn đúng. Tập trung luyện đọc và so sánh diện tích,
 tránh yêu cầu tìm cạnh huyền bằng căn bậc hai trước mục tiêu 5.
 """
+    if objective == 'hypotenuse':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 5: Tính độ dài cạnh huyền.
+Học sinh đã học cách nhận biết cạnh, hệ thức Pythagore và quan hệ diện tích.
+Phát triển tiếp cách tính c = √(a²+b²) với a, b là hai cạnh góc vuông và c > 0.
+Hướng dẫn tính tổng bình phương trước, lấy căn bậc hai không âm sau, rồi ghi đơn vị
+độ dài. Ví dụ 9 cm và 12 cm cho c²=225 cm², c=15 cm; hai cạnh 2 cm và 3 cm
+cho c=√13 cm ≈ 3,61 cm nếu làm tròn đến hàng phần trăm.
+Thống nhất đơn vị trước khi thay số. Giữ dạng căn ở kết quả chính xác, dùng dấu
+xấp xỉ và làm tròn ở bước cuối khi đề yêu cầu. Kiểm tra c lớn hơn mỗi cạnh góc
+vuông và nhỏ hơn tổng hai cạnh. Khi luyện tập, ưu tiên các dạng tính cạnh huyền,
+phát hiện lỗi tính, ghép nối và sắp xếp bước giải, có hình minh họa khi phù hợp.
+Đề bài phải đủ dữ kiện, nêu rõ đơn vị và cách làm tròn nếu cần. Tuân thủ mức
+hướng dẫn, giải thích bài đã nộp khi được hỏi. Cách tìm cạnh góc vuông sẽ học ở mục tiêu 6.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -627,6 +642,18 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'correct':str(answer),'alternatives':[],'answerKind':'number',
                     'explanation':f'Theo định lí Pythagore, diện tích hình vuông cạnh huyền bằng tổng diện tích hai hình vuông cạnh góc vuông: {area_a} + {area_b} = {answer} cm².',
                     'followUp':'Vì sao diện tích các hình vuông được cộng trong định lí Pythagore?',
+                }
+            elif objective == 'hypotenuse':
+                triples = [(3,4,5),(8,15,17),(10,24,26),(15,20,25),(20,21,29),(9,40,41),(12,35,37),(16,63,65)]
+                candidates = [(a,b,c) for a,b,c in triples if
+                    f'{a} cm và {b} cm' not in data.practice_context]
+                a,b,c = random.choice(candidates or triples)
+                card = {
+                    'type':'short_answer','topic':'Toán · Tính độ dài cạnh huyền',
+                    'question':f'Một tam giác vuông có hai cạnh góc vuông dài {a} cm và {b} cm. Tính độ dài cạnh huyền theo cm. Chỉ nhập số.',
+                    'correct':str(c),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Theo định lí Pythagore, c² = {a}² + {b}² = {a*a} + {b*b} = {c*c}. Vì c là độ dài dương nên c = √{c*c} = {c} cm.',
+                    'followUp':'Vì sao phải lấy căn bậc hai sau khi cộng hai bình phương?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and
