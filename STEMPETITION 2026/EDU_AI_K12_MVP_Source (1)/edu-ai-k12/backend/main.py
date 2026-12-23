@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse','geometry'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -640,6 +640,25 @@ góc vuông thì không vẽ dấu góc vuông sẵn tại đỉnh cần tìm. T
 hỗ trợ và giải thích bài đã nộp khi được hỏi. Mục tiêu 9 mới luyện bài hình
 học kết hợp phức tạp hơn.
 """
+    if objective == 'geometry':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 9: Luyện tập bài toán hình học.
+Người học đã học định lí thuận, định lí đảo, tính cạnh, bộ ba Pythagore.
+Chỉ nhắc ngắn gọn công thức khi cần. Hướng dẫn xác định hoặc dựng tam giác
+vuông từ bài toán hình chữ nhật, tam giác cân, hình thoi, hình thang vuông,
+đường cao và các đoạn thẳng liên quan. Tăng dần từ tính cạnh đến bài nhiều bước
+kết hợp tìm đoạn phụ, chu vi hoặc diện tích. Mọi tính chất ngoài phạm vi định lí
+đã học cần được nêu trong đề hoặc gợi ý, như đường cao từ đỉnh tam giác cân
+đi qua trung điểm đáy, hai đường chéo hình thoi vuông góc và chia đôi nhau.
+Ưu tiên quiz trả lời ngắn có đáp số kiểm tra được, yêu cầu học sinh tự lập luận
+và viết cách giải trước khi nhập đáp số. Gợi ý theo mức hỗ trợ: hỏi nên chọn
+tam giác nào, dựng thêm đoạn gì, tìm đại lượng trung gian nào; tránh cho ngay
+kết quả cuối. Khi học sinh muốn xem lại bài đã nộp, giải thích từng bước đúng
+dữ kiện. Bài luyện tập phải có dữ kiện đầy đủ, hình minh họa hình học bằng
+figure có tọa độ, nhãn và quan hệ đúng với đề; không hiện đáp số hoặc đường
+phụ khiến câu hỏi mất phần suy luận nếu chưa cần. Kiểm tra phép tính và đơn vị.
+Mục tiêu tiếp theo mới tập trung vào mô hình hóa tình huống thực tế.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -753,6 +772,26 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'question':f'Cho ba đoạn thẳng dài {a} cm, {b} cm và {c} cm. Kết luận nào đúng?',
                     'options':choices,'correct':decision,'explanation':explanation,
                     'followUp':'Vì sao cần kiểm tra điều kiện tạo thành tam giác trước khi so sánh hai bình phương?',
+                }
+            elif objective == 'geometry':
+                triples = [(5,12,13),(9,12,15),(8,15,17),(12,16,20),(10,24,26),(20,21,29)]
+                candidates = [(a,b,c) for a,b,c in triples if
+                    f'AB = {a} cm, AC = {c} cm' not in data.practice_context]
+                a,b,c = random.choice(candidates or triples)
+                scale = 70/max(a,b)
+                right, top = 15+a*scale, 80-b*scale
+                card = {
+                    'type':'short_answer','topic':'Toán · Luyện tập hình học',
+                    'question':f'Hình chữ nhật ABCD có AB = {a} cm, AC = {c} cm. Tính chu vi hình chữ nhật theo cm. Chỉ nhập số.',
+                    'correct':str(2*(a+b)),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Tam giác ABC vuông tại B nên BC² = AC² − AB² = {c*c} − {a*a} = {b*b}. Suy ra BC = {b} cm. Chu vi bằng 2 × ({a} + {b}) = {2*(a+b)} cm.',
+                    'followUp':'Cần tìm đoạn thẳng nào trước khi tính chu vi?',
+                    'figure':{
+                        'kind':'diagram','caption':'Hình chữ nhật ABCD và đường chéo AC.',
+                        'points':[{'id':'A','x':15,'y':80,'label':'A'},{'id':'B','x':right,'y':80,'label':'B'},{'id':'C','x':right,'y':top,'label':'C'},{'id':'D','x':15,'y':top,'label':'D'}],
+                        'segments':[{'from':'A','to':'B','label':f'{a} cm'},{'from':'B','to':'C'},{'from':'C','to':'D'},{'from':'D','to':'A'},{'from':'A','to':'C','label':f'{c} cm'}],
+                        'rightAngles':[{'vertex':'B','from':'A','to':'C'}],
+                    },
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and
