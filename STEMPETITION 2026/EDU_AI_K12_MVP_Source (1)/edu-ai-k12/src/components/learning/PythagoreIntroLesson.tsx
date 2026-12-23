@@ -10,6 +10,7 @@ import { squaresExercises, SquaresExerciseFigure, SquaresTheory } from './Pythag
 import { hypotenuseExercises, HypotenuseExerciseFigure, HypotenuseTheory } from './PythagoreHypotenuseContent';
 import { legExercises, LegExerciseFigure, LegTheory } from './PythagoreLegContent';
 import { triplesExercises, TriplesExerciseFigure, TriplesTheory } from './PythagoreTriplesContent';
+import { converseExercises, ConverseExerciseFigure, ConverseTheory } from './PythagoreConverseContent';
 
 const topic = 'Toán · Tam giác vuông';
 const panel = 'rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5';
@@ -62,12 +63,12 @@ function AngleDiagram() {
 }
 
 export function PythagoreLesson({accountId, active, objective}: {
-  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem'|'squares'|'hypotenuse'|'leg'|'triples';
+  accountId:string; active:boolean; objective:'intro'|'sides'|'theorem'|'squares'|'hypotenuse'|'leg'|'triples'|'converse';
 }) {
-  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises,squares:squaresExercises,hypotenuse:hypotenuseExercises,leg:legExercises,triples:triplesExercises}[objective];
-  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem',squares:'squares',hypotenuse:'hypotenuse',leg:'leg',triples:'triples'}[objective];
-  const Theory = {intro:null,sides:SidesTheory,theorem:TheoremTheory,squares:SquaresTheory,hypotenuse:HypotenuseTheory,leg:LegTheory,triples:TriplesTheory}[objective];
-  const ExerciseFigure = {intro:null,sides:SidesExerciseFigure,theorem:TheoremExerciseFigure,squares:SquaresExerciseFigure,hypotenuse:HypotenuseExerciseFigure,leg:LegExerciseFigure,triples:TriplesExerciseFigure}[objective];
+  const exercises = {intro:introExercises,sides:sidesExercises,theorem:theoremExercises,squares:squaresExercises,hypotenuse:hypotenuseExercises,leg:legExercises,triples:triplesExercises,converse:converseExercises}[objective];
+  const endpoint = {intro:'right-triangle',sides:'triangle-sides',theorem:'theorem',squares:'squares',hypotenuse:'hypotenuse',leg:'leg',triples:'triples',converse:'converse'}[objective];
+  const Theory = {intro:null,sides:SidesTheory,theorem:TheoremTheory,squares:SquaresTheory,hypotenuse:HypotenuseTheory,leg:LegTheory,triples:TriplesTheory,converse:ConverseTheory}[objective];
+  const ExerciseFigure = {intro:null,sides:SidesExerciseFigure,theorem:TheoremExerciseFigure,squares:SquaresExerciseFigure,hypotenuse:HypotenuseExerciseFigure,leg:LegExerciseFigure,triples:TriplesExerciseFigure,converse:ConverseExerciseFigure}[objective];
   const storageKey = `edumind.roadmap.${accountId}.pythagore.${objective}`;
   const [turns,setTurns] = useState<TutorTurn[]>(() => {
     try { const stored = JSON.parse(localStorage.getItem(storageKey + '.tutor') ?? '[]'); return Array.isArray(stored) ? stored : []; } catch { return []; }
@@ -228,6 +229,7 @@ export function PythagoreLesson({accountId, active, objective}: {
               hypotenuse:'Bạn có thể hỏi tôi cách tính cạnh huyền, lấy căn bậc hai, làm tròn kết quả hoặc yêu cầu thêm bài tập phù hợp với mục tiêu này.',
               leg:'Bạn có thể hỏi tôi cách tìm cạnh góc vuông, chọn đúng thứ tự hai bình phương, kiểm tra dữ kiện hoặc yêu cầu thêm bài tập phù hợp.',
               triples:'Bạn có thể hỏi tôi cách kiểm tra, ghi nhớ hoặc tạo các bộ ba Pythagore từ những bộ số đã biết, và luyện tập tính nhanh.',
+              converse:'Bạn có thể hỏi tôi cách dùng định lí Pythagore đảo, xác định đỉnh góc vuông, kiểm tra điều kiện tạo thành tam giác hoặc luyện tập thêm.',
             }[objective]}</p>}
             {turns.map(turn=>{
               const reply = turn.role === 'assistant' ? readReply(turn.content) : null;

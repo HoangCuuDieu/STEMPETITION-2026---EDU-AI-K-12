@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -621,6 +621,25 @@ Không coi việc nhận diện bộ số là phần chứng minh định lí đ
 sẽ hướng dẫn kiểm tra một tam giác bất kỳ có vuông hay không. Tuân thủ mức
 hướng dẫn; giải thích bài đã nộp với dữ kiện và kết quả chính xác.
 """
+    if objective == 'converse':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 8: Vận dụng định lí Pythagore đảo.
+Học sinh đã học hệ thức Pythagore, tính cạnh, nhận biết bộ ba Pythagore. Giờ
+hướng dẫn dùng độ dài ba cạnh để xác định tam giác vuông. Nếu tam giác ABC
+có AB²+AC²=BC² thì vuông tại A. Chứng minh bằng cách dựng tam giác DEF vuông
+tại D, DE=AB và DF=AC; theo định lí thuận EF²=AB²+AC²=BC², do đó EF=BC.
+Hai tam giác bằng nhau theo cạnh-cạnh-cạnh nên góc A bằng góc D=90°.
+Nếu chỉ cho ba độ dài dương, thống nhất đơn vị, sắp xếp a≤b≤c và kiểm tra
+a+b>c. Nếu a+b≤c, không tạo thành tam giác. Khi tam giác tồn tại, so sánh
+a²+b² với c² trước khi làm tròn; bằng nhau thì vuông tại đỉnh đối diện cạnh
+dài nhất, khác nhau thì không vuông. Điều kiện áp dụng không yêu cầu độ dài
+nguyên. Ví dụ AB=5, AC=13, BC=12 thì vuông tại B; nhóm độ dài 4,5,6 tạo
+tam giác không vuông; 2,3,5 không tạo tam giác.
+Tạo bài luyện tập đa dạng đúng mục tiêu này; đề đủ dữ kiện, hình chưa xác định
+góc vuông thì không vẽ dấu góc vuông sẵn tại đỉnh cần tìm. Tôn trọng mức
+hỗ trợ và giải thích bài đã nộp khi được hỏi. Mục tiêu 9 mới luyện bài hình
+học kết hợp phức tạp hơn.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -716,6 +735,24 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'correct':'true' if correct else 'false',
                     'explanation':f'Số lớn nhất là {proposed}. Ta có {a}² + {b}² = {a*a+b*b}, còn {proposed}² = {proposed*proposed}. Hai vế ' + ('bằng nhau nên đây là bộ ba Pythagore.' if correct else 'khác nhau nên đây không phải bộ ba Pythagore.'),
                     'followUp':'Vì sao phải xác định số lớn nhất trước khi kiểm tra?',
+                }
+            elif objective == 'converse':
+                a,b,c = random.choice([(3,4,5),(5,12,13),(7,24,25),(8,15,17),(12,35,37)])
+                case = random.choice(['right','nonright','invalid'])
+                if case == 'nonright':
+                    c = c+1
+                elif case == 'invalid':
+                    c = a+b
+                choices = ['Tam giác vuông','Tam giác không vuông','Không tạo thành tam giác','Chưa đủ dữ kiện']
+                decision = {'right':'A','nonright':'B','invalid':'C'}[case]
+                explanation = (f'{a} + {b} = {c}, nên không thỏa mãn bất đẳng thức tam giác.' if case == 'invalid' else
+                    f'{a} + {b} > {c}, nên ba cạnh tạo thành một tam giác. {a}² + {b}² = {a*a+b*b}, còn {c}² = {c*c}. ' +
+                    ('Hai giá trị bằng nhau nên theo định lí Pythagore đảo, tam giác vuông.' if case == 'right' else 'Hai giá trị khác nhau nên tam giác không vuông.'))
+                card = {
+                    'topic':'Toán · Định lí Pythagore đảo',
+                    'question':f'Cho ba đoạn thẳng dài {a} cm, {b} cm và {c} cm. Kết luận nào đúng?',
+                    'options':choices,'correct':decision,'explanation':explanation,
+                    'followUp':'Vì sao cần kiểm tra điều kiện tạo thành tam giác trước khi so sánh hai bình phương?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and
