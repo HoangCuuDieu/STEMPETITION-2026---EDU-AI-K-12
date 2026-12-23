@@ -4,6 +4,7 @@ import asyncio
 import json
 import re
 import random
+import math
 import unicodedata
 import httpx
 from fastapi import HTTPException
@@ -35,6 +36,7 @@ TUTOR_INSTRUCTION = '''Bạn là Trợ giảng AI giáo dục K–12 bằng ti�
 - Với yêu cầu đúng/sai, dùng khối quiz chứa {"type":"true_false","topic":"...","question":"...","followUp":"...?"}. Viết đúng một mệnh đề có thể xác định là đúng hoặc sai, nêu đủ điều kiện. Khi tạo một bộ câu, phối hợp cả mệnh đề đúng và sai, tránh mẫu đáp án dễ đoán. Không tiết lộ kết luận trong câu dẫn.
 - Với bài ghép nối, dùng {"type":"matching","topic":"...","question":"...","followUp":"...?","items":["..."],"targets":["..."]}. Hai cột có cùng số mục, từ 3 đến 5, mỗi mục có đúng một cặp. Dùng nhãn ngắn và phân biệt rõ các mục.
 - Với bài sắp xếp, dùng {"type":"ordering","topic":"...","question":"...","followUp":"...?","items":["..."]}. Chọn từ 3 đến 8 mảnh ghép khác nhau, có đúng một thứ tự dựa trên yêu cầu. Nếu xếp câu, gắn dấu câu vào mảnh ghép liên quan để tránh một ô riêng cho dấu câu.
+- Khi câu kiểm tra cần hình minh họa, đặc biệt bài hình học, sơ đồ hoặc đồ thị đơn giản, thêm trường figure ngay trong JSON của thẻ quiz. Ứng dụng vẽ hình từ dữ liệu tọa độ; không xuất HTML, SVG thô, đường dẫn ảnh hay hình giả. Dùng cấu trúc {"kind":"diagram","caption":"Tam giác ABC","points":[{"id":"A","x":20,"y":80,"label":"A"},{"id":"B","x":20,"y":20,"label":"B"},{"id":"C","x":85,"y":80,"label":"C"}],"segments":[{"from":"A","to":"B"},{"from":"B","to":"C"},{"from":"C","to":"A"}],"rightAngles":[{"vertex":"A","from":"B","to":"C"}]}. Tọa độ x,y trong khoảng 0–100, y tăng xuống dưới. Mỗi điểm có id duy nhất, label tùy chọn. Segment nối hai id và có label tùy chọn. Có thể bổ sung circles [{"center":"A","radius":15,"label":"..."}] hoặc labels [{"x":50,"y":15,"text":"..."}]. Nếu có kí hiệu góc vuông, hai tia tại đỉnh phải thực sự vuông góc theo tọa độ. Hình phải nhất quán với dữ kiện, tỉ lệ khi cần, và không ghi sẵn đáp án đang hỏi. Câu hỏi nhắc hình phải có trường figure phù hợp. Chỉ dùng dữ liệu cần thiết để minh họa.
 - Trường followUp luôn là câu hỏi ngắn do học sinh chủ động đặt về nội dung bài, ví dụ “Tại sao lại dùng công thức này?”. Tránh lời mời của trợ lý như “Bạn có muốn mình giải thích… không?”.
 - Viết trường explanation bằng tiếng Việt có dấu ngay cả khi đề bài và lựa chọn viết bằng tiếng Anh. Khi phân tích ngữ pháp, gọi tên thì bằng tiếng Việt và giữ nguyên ví dụ tiếng Anh.
 - Hỗ trợ cảm xúc: lắng nghe, không phán xét, không giả làm con người, không khuyến khích phụ thuộc AI. Trong tình huống khẩn cấp, hướng đến người lớn đáng tin cậy và hỗ trợ an toàn.
@@ -284,6 +286,58 @@ def valid_quiz_items(items, minimum, maximum):
         and len({item.strip().casefold() for item in items}) == len(items)
     )
 
+def valid_quiz_figure(figure):
+    if not isinstance(figure, dict) or figure.get('kind') != 'diagram':
+        return False
+    if set(figure) - {'kind','caption','points','segments','rightAngles','circles','labels'}:
+        return False
+    def coordinate(value):
+        return type(value) in (int,float) and 0 <= value <= 100
+    def text(value):
+        return isinstance(value,str) and len(value)<=100
+    def item_list(key, maximum):
+        values=figure.get(key,[])
+        return isinstance(values,list) and len(values)<=maximum and all(isinstance(item,dict) for item in values)
+    if not text(figure.get('caption')) or not item_list('points',24) or not figure.get('points'):
+        return False
+    points={}
+    for point in figure['points']:
+        pid=point.get('id')
+        if (set(point)-{'id','x','y','label'} or not isinstance(pid,str) or
+            not re.fullmatch(r'[A-Za-z0-9_-]{1,12}',pid) or pid in points or
+            not coordinate(point.get('x')) or not coordinate(point.get('y')) or not text(point.get('label',''))):
+            return False
+        points[pid]=(point['x'],point['y'])
+    def known(value):
+        return isinstance(value,str) and value in points
+    if not all(item_list(key,cap) for key,cap in [('segments',36),('rightAngles',12),('circles',10),('labels',24)]):
+        return False
+    for segment in figure.get('segments',[]):
+        if (set(segment)-{'from','to','label'} or not known(segment.get('from')) or not known(segment.get('to')) or
+            segment['from']==segment['to'] or points[segment['from']]==points[segment['to']] or not text(segment.get('label',''))):
+            return False
+    for angle in figure.get('rightAngles',[]):
+        if set(angle)-{'vertex','from','to'} or not all(known(angle.get(key)) for key in ('vertex','from','to')):
+            return False
+        vertex,arm1,arm2=(points[angle[key]] for key in ('vertex','from','to'))
+        dx1,dy1=arm1[0]-vertex[0],arm1[1]-vertex[1]
+        dx2,dy2=arm2[0]-vertex[0],arm2[1]-vertex[1]
+        product=math.hypot(dx1,dy1)*math.hypot(dx2,dy2)
+        if not product or abs((dx1*dx2+dy1*dy2)/product)>.02:
+            return False
+    for circle in figure.get('circles',[]):
+        radius=circle.get('radius')
+        if (set(circle)-{'center','radius','label'} or not known(circle.get('center')) or
+            not coordinate(radius) or not 0<radius<=50 or not text(circle.get('label',''))):
+            return False
+        x,y=points[circle['center']]
+        if not (radius<=x<=100-radius and radius<=y<=100-radius):
+            return False
+    for label in figure.get('labels',[]):
+        if set(label)-{'x','y','text'} or not coordinate(label.get('x')) or not coordinate(label.get('y')) or not text(label.get('text')):
+            return False
+    return True
+
 
 async def verify_quiz_block(match):
     try:
@@ -297,6 +351,13 @@ async def verify_quiz_block(match):
         ):
             return None
         question = {key: quiz[key] for key in ('topic', 'question')}
+        figure = quiz.get('figure')
+        if figure is not None:
+            if not valid_quiz_figure(figure):
+                return None
+            question['figure'] = figure
+        elif re.search(r'(?:hình|đồ thị|biểu đồ|sơ đồ)\s+(?:dưới|trên|bên dưới|bên trên|sau đây|đính kèm)',quiz['question'],re.I):
+            return None
         if kind == 'multiple_choice':
             options = quiz.get('options')
             if not isinstance(options, list) or len(options) != 4 or any(
@@ -318,7 +379,7 @@ async def verify_quiz_block(match):
                 question['targets'] = targets
         review = parse_json_response(await generate(
             [{'text': json.dumps(question, ensure_ascii=False)}],
-            QUIZ_REVIEW_BY_TYPE[kind] + '\nĐối chiếu công thức, phép tính và phát biểu bằng chữ. Nếu cần xưng hô, xưng tôi và gọi bạn.', json_mode=True,
+            QUIZ_REVIEW_BY_TYPE[kind] + '\nĐối chiếu công thức, phép tính và phát biểu bằng chữ. Nếu có figure, kiểm tra tọa độ, điểm, kí hiệu và nhãn của hình có phù hợp với đề và đủ dữ kiện. Hình có thể chứa dữ kiện để học sinh quan sát và suy luận, nhưng không ghi kết luận cần tìm. Nếu hình sai hoặc thiếu dữ kiện trả correct:null. Nếu cần xưng hô, xưng tôi và gọi bạn.', json_mode=True,
         ))
         if not isinstance(review, dict):
             return None
@@ -326,6 +387,8 @@ async def verify_quiz_block(match):
         if not isinstance(explanation, str) or not explanation.strip():
             return None
         result = {key: quiz[key] for key in fields}
+        if figure is not None:
+            result['figure'] = figure
         if kind == 'multiple_choice':
             if correct not in ('A', 'B', 'C', 'D'):
                 return None

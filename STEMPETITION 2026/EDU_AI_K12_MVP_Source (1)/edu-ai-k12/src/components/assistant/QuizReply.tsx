@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { ClipboardCheck, CircleHelp, RotateCw } from 'lucide-react';
 import { RichMathText } from '../common/RichMathText';
 import { QuizArrangement, isCompleteArrangement, type Arrangement } from './QuizArrangement';
+import { QuizDiagram, type Diagram } from './QuizDiagram';
 
 const letters = ['A', 'B', 'C', 'D'];
 const truthChoices = { true: 'Đúng', false: 'Sai' };
@@ -12,6 +13,7 @@ interface Quiz {
   correct: string;
   explanation: string;
   followUp: string;
+  figure?: Diagram;
 }
 
 type QuizCard = Quiz & (
@@ -87,7 +89,7 @@ function cardTranscript(quiz: QuizCard) {
   const kind = !quiz.type || quiz.type === 'multiple_choice' ? 'Trắc nghiệm bốn lựa chọn' : cardTitles[quiz.type];
   const options = cardChoices(quiz).map(([value, label]) => quiz.type === 'true_false' ? label : value + '. ' + label);
   return ['Dạng: ' + kind,
-    'Chủ đề: ' + quiz.topic, quiz.question, ...options,
+    'Chủ đề: ' + quiz.topic, quiz.question, ...(quiz.figure ? ['Dữ liệu hình: ' + JSON.stringify(quiz.figure)] : []), ...options,
     'Đáp án: ' + answerLabel(quiz), quiz.explanation].join('\n');
 }
 
@@ -145,11 +147,12 @@ export function studentQuestion(raw: string) {
   return 'Bạn giải thích thêm về ' + topic + ' được không?';
 }
 
-export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey, onAnswer }: {
+export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey, onAnswer, figure }: {
   storageKey: string; content: string; number?: number; busy: boolean;
   onAsk: (question: string, number: number, context: string) => void;
   onSimilar: (number: number, context: string) => void;
   onAnswer: (index: number, answer: string, question: string) => void;
+  figure?: ReactNode;
 }) {
   const { text, cards } = readReply(content);
   return <>
@@ -158,6 +161,7 @@ export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey,
       const cardNumber = (number ?? 1) + index;
       const key = index === 0 ? storageKey : storageKey + '.' + index;
       return <QuizCardView key={key} quiz={quiz} number={cardNumber} busy={busy} storageKey={key}
+        figure={index===0 ? figure : undefined}
         onAnswer={answer => onAnswer(index, answer, quiz.question)}
         onAsk={question => onAsk(question, cardNumber, quizReference(quiz, cardNumber, storageKey, index))}
         onSimilar={() => onSimilar(cardNumber, cardTranscript(quiz))} />;
@@ -165,11 +169,13 @@ export function QuizReply({ content, number, busy, onAsk, onSimilar, storageKey,
   </>;
 }
 
-function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey, onAnswer }: {
+function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey, onAnswer, figure }: {
   quiz: QuizCard; storageKey: string; number: number; busy: boolean;
   onAsk: (question: string) => void; onSimilar: () => void;
   onAnswer: (answer: string) => void;
+  figure?: ReactNode;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
   const short = quiz.type === 'short_answer';
   const truth = quiz.type === 'true_false';
   const arrangement = quiz.type === 'matching' || quiz.type === 'ordering' ? quiz : null;
@@ -199,14 +205,15 @@ function QuizCardView({ quiz, number, busy, onAsk, onSimilar, storageKey, onAnsw
   }
   const right = matchesAnswer(quiz, choice);
   const followUp = studentQuestion(quiz.followUp);
-  return <section className="mt-3 overflow-hidden rounded-2xl border border-violet-300 bg-white whitespace-normal">
+  return <section ref={cardRef} className="relative mt-3 overflow-hidden rounded-2xl border border-violet-300 bg-white whitespace-normal">
       <header className="flex flex-wrap items-center gap-2 bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 px-4 py-2 text-white">
         <ClipboardCheck size={20}/><strong>Kiểm tra nhanh - {number}</strong>
         <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-800">{quiz.topic}</span>
       </header>
       <form className="space-y-3 p-4" onSubmit={event => { event.preventDefault(); checkAnswer(); }}>
+        {figure ?? (quiz.figure ? <QuizDiagram figure={quiz.figure}/> : null)}
         <div className="font-bold text-slate-900"><RichMathText text={quiz.question}/></div>
-        {arrangement ? <QuizArrangement quiz={arrangement} value={choice} onChange={setChoice} checked={checked} />
+        {arrangement ? <QuizArrangement quiz={arrangement} value={choice} onChange={setChoice} checked={checked} cardRef={cardRef} />
           : short ? <input aria-label="Đáp án của bạn" placeholder="Nhập đáp án" value={choice}
           readOnly={checked} maxLength={160} onChange={event => setChoice(event.target.value)}
           className="w-full rounded-lg border border-violet-200 px-3 py-2" /> :

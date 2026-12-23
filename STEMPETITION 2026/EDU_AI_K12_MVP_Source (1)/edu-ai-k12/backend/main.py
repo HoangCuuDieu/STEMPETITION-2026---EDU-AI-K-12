@@ -583,8 +583,8 @@ tránh yêu cầu tìm cạnh huyền bằng căn bậc hai trước mục tiêu
         practice_instruction = instruction + """
 Lượt này người học yêu cầu tạo bài luyện tập mới. Bắt buộc xuất ít nhất một
 khối quiz đúng cấu trúc. Câu phải đủ dữ kiện để tự làm và để xác minh độc lập:
-nếu câu tương tự dùng hình cũ, hãy chuyển thành câu mô tả góc và đỉnh bằng chữ
-rõ ràng, không tham chiếu hình ảnh chưa cung cấp. Đổi dữ kiện để tránh lặp lại.
+nếu câu tương tự dùng hình cũ, hãy tạo figure mới đúng định dạng quiz hoặc mô tả
+đủ góc và đỉnh bằng chữ. Không tham chiếu hình chưa cung cấp. Đổi dữ kiện để tránh lặp lại.
 Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của mục tiêu.
 """
         async def generate_practice():

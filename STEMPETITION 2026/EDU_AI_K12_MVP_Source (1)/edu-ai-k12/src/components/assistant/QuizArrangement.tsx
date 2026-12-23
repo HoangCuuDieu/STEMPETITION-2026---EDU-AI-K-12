@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { GripVertical } from 'lucide-react';
 import { RichMathText } from '../common/RichMathText';
 
@@ -12,94 +13,231 @@ export function isCompleteArrangement(value: string, count: number) {
     parts.every(part => /^[1-8]$/.test(part) && Number(part) <= count);
 }
 
-type Props = { quiz: Arrangement; value: string; checked: boolean; onChange: (value: string) => void };
+type Props = { quiz: Arrangement; value: string; checked: boolean; onChange: (value: string) => void; cardRef: RefObject<HTMLElement|null> };
+type Position = {x:number;y:number};
+const contains = (rect:DOMRect,x:number,y:number) => x>=rect.left && x<=rect.right && y>=rect.top && y<=rect.bottom;
+
+function slotsFromValue(value:string,count:number) {
+  const parts = value ? value.split(',').map(Number) : [];
+  return Array.from({length:count},(_,index)=>parts[index] || 0);
+}
 
 export function QuizArrangement(props: Props) {
   return props.quiz.type === 'matching'
-    ? <Matching {...props} quiz={props.quiz} />
-    : <Ordering {...props} quiz={props.quiz} />;
+    ? <Matching {...props} quiz={props.quiz}/>
+    : <Ordering {...props} quiz={props.quiz}/>;
 }
 
 const tile = 'min-w-0 break-words rounded-xl border px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-violet-600';
 
-function Matching({ quiz, value, checked, onChange }: Props & { quiz: Extract<Arrangement, { type: 'matching' }> }) {
-  const [active, setActive] = useState<number | null>(null);
-  const pairs = value ? value.split(',').map(Number) : quiz.items.map(() => 0);
-  function pair(target: number) {
-    if (active === null) return;
-    onChange(pairs.map((existing, i) => i === active ? target : existing === target ? 0 : existing).join(','));
-    setActive(null);
+function Matching({ quiz,value,checked,onChange,cardRef }: Props & { quiz: Extract<Arrangement,{type:'matching'}> }) {
+  const [active,setActive] = useState<number|null>(null);
+  const [pointer,setPointer] = useState<Position|null>(null);
+  const [snapped,setSnapped] = useState<number|null>(null);
+  const [anchors,setAnchors] = useState<{left:Position[];right:Position[]}>({left:[],right:[]});
+  const leftDots = useRef<(HTMLSpanElement|null)[]>([]);
+  const rightDots = useRef<(HTMLSpanElement|null)[]>([]);
+  const rightButtons = useRef<(HTMLButtonElement|null)[]>([]);
+  const detached = useRef<number|null>(null);
+  const pairs = slotsFromValue(value,quiz.items.length);
+
+  useLayoutEffect(()=>{
+    const card=cardRef.current;
+    if (!card) return;
+    const measure=()=>{
+      const cardBounds=card.getBoundingClientRect();
+      const center=(dot:HTMLSpanElement|null)=>{
+        const bounds=dot?.getBoundingClientRect();
+        return bounds ? {x:bounds.left+bounds.width/2-cardBounds.left,y:bounds.top+bounds.height/2-cardBounds.top} : {x:0,y:0};
+      };
+      setAnchors({left:leftDots.current.map(center),right:rightDots.current.map(center)});
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(card);
+    leftDots.current.forEach(dot=>{if(dot) observer.observe(dot);});
+    rightDots.current.forEach(dot=>{if(dot) observer.observe(dot);});
+    window.addEventListener('resize',measure);
+    return ()=>{observer.disconnect();window.removeEventListener('resize',measure);};
+  },[cardRef,quiz.items.length]);
+
+  function cancelWire() {
+    setActive(null);setPointer(null);setSnapped(null);detached.current=null;
+  }
+  useEffect(()=>{
+    if (active===null || checked) return;
+    const card=cardRef.current;
+    function move(event:PointerEvent) {
+      const card=cardRef.current;
+      if (!card) return;
+      const bounds=card.getBoundingClientRect();
+      if (!contains(bounds,event.clientX,event.clientY)) {
+        cancelWire();
+        return;
+      }
+      setPointer({x:event.clientX-bounds.left,y:event.clientY-bounds.top});
+      const target=rightButtons.current.findIndex(button=>button && contains(button.getBoundingClientRect(),event.clientX,event.clientY));
+      if (detached.current!==null && target!==detached.current) detached.current=null;
+      setSnapped(target>=0 && target!==detached.current ? target : null);
+    }
+    function escape(event:KeyboardEvent) { if(event.key==='Escape') cancelWire(); }
+    function leave(event:PointerEvent) { if(event.pointerType==='mouse') cancelWire(); }
+    window.addEventListener('pointermove',move);
+    window.addEventListener('keydown',escape);
+    window.addEventListener('blur',cancelWire);
+    card?.addEventListener('pointerleave',leave);
+    return ()=>{
+      window.removeEventListener('pointermove',move);
+      window.removeEventListener('keydown',escape);
+      window.removeEventListener('blur',cancelWire);
+      card?.removeEventListener('pointerleave',leave);
+    };
+  },[active,checked,cardRef]);
+
+  function startWire(left:number,event:React.MouseEvent,detachedTarget:number|null=null) {
+    if (pairs[left]) onChange(pairs.map((pair,index)=>index===left?0:pair).join(','));
+    const bounds=cardRef.current?.getBoundingClientRect();
+    setActive(left);
+    detached.current=detachedTarget;
+    setSnapped(null);
+    setPointer(bounds && event.detail!==0 ? {x:event.clientX-bounds.left,y:event.clientY-bounds.top} : anchors.left[left] ?? null);
+  }
+  function chooseTarget(index:number,event:React.MouseEvent) {
+    if (active!==null) {
+      onChange(pairs.map((pair,left)=>left===active?index+1:pair===index+1?0:pair).join(','));
+      cancelWire();
+    } else {
+      const left=pairs.indexOf(index+1);
+      if (left>=0) startWire(left,event,index);
+    }
   }
 
+  const wireEnd=snapped!==null?anchors.right[snapped]:pointer;
   return <div className="space-y-2">
-    {!checked && <p className="text-sm text-slate-600">Chọn một mục ở cột trái, rồi chọn mục tương ứng ở cột phải.</p>}
+    {!checked && <p className="text-sm text-slate-600">Bấm một mục bên trái để nối dây. Bấm mục bên phải để ghép hoặc tháo dây đã nối.</p>}
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full">
+      {pairs.map((target,index)=>{
+        const start=anchors.left[index],end=anchors.right[target-1];
+        return target && start && end ? <line key={index} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="#7c3aed" strokeWidth="2.3" strokeLinecap="round"/> : null;
+      })}
+      {!checked && active!==null && anchors.left[active] && wireEnd && <line x1={anchors.left[active].x} y1={anchors.left[active].y} x2={wireEnd.x} y2={wireEnd.y} stroke="#7c3aed" strokeWidth="2.3" strokeLinecap="round"/>}
+    </svg>
     <div className="grid auto-rows-fr grid-cols-[minmax(0,1fr)_clamp(1.75rem,12%,5rem)_minmax(0,1fr)] gap-y-2">
-      <div aria-hidden="true" className="pointer-events-none relative col-start-2 row-start-1" style={{ gridRowEnd: quiz.items.length + 1 }}>
-        {pairs.map((target, i) => {
-          if (!target) return null;
-          const row = 100 / quiz.items.length;
-          const padding = (quiz.items.length - 1) * 0.5 / quiz.items.length;
-          const left = `calc(${(i + 0.5) * row}% + ${(i - (quiz.items.length - 1) / 2) * (0.5 - padding)}rem)`;
-          const right = `calc(${(target - 0.5) * row}% + ${(target - 1 - (quiz.items.length - 1) / 2) * (0.5 - padding)}rem)`;
-          return <div key={i} className="absolute inset-0 bg-violet-600"
-            style={{ clipPath: `polygon(0 calc(${left} - 1px), 100% calc(${right} - 1px), 100% calc(${right} + 1px), 0 calc(${left} + 1px))` }} />;
-        })}
-      </div>
-      {quiz.items.map((item, i) => <button key={i} type="button" disabled={checked}
-        aria-pressed={active === i}
-        aria-label={pairs[i] ? `${item}, đã ghép với ${quiz.targets[pairs[i] - 1]}` : item}
-        onClick={() => setActive(active === i ? null : i)}
-        style={{ gridRow: i + 1 }}
-        className={`col-start-1 flex items-center justify-between gap-2 text-left ${tile} ${active === i ? 'border-violet-600 bg-violet-100' : 'border-violet-200 bg-white'}`}>
-        <span className="min-w-0"><RichMathText text={item} /></span>
-        <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full border border-violet-600 ${pairs[i] ? 'bg-violet-600' : ''}`} />
+      {quiz.items.map((item,index)=><button key={index} type="button" disabled={checked} aria-pressed={active===index}
+        aria-label={pairs[index] ? `${item}, đã ghép với ${quiz.targets[pairs[index]-1]}` : item}
+        onClick={event=>startWire(index,event)} style={{gridRow:index+1}}
+        className={`col-start-1 flex items-center justify-between gap-2 text-left ${tile} ${active===index?'border-violet-600 bg-violet-100':'border-violet-200 bg-white'}`}>
+        <span className="min-w-0"><RichMathText text={item}/></span>
+        <span ref={element=>{leftDots.current[index]=element;}} aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full border border-violet-600 ${pairs[index]||active===index?'bg-violet-600':''}`}/>
       </button>)}
-      {quiz.targets.map((target, i) => <button key={i} type="button" disabled={checked || active === null}
-        onClick={() => pair(i + 1)} style={{ gridRow: i + 1 }}
-        className={`col-start-3 flex items-center gap-2 border-violet-200 bg-white text-left ${tile}`}>
-        <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full border border-violet-600 ${pairs.includes(i + 1) ? 'bg-violet-600' : ''}`} />
-        <span className="min-w-0"><RichMathText text={target} /></span>
-      </button>)}
+      {quiz.targets.map((target,index)=>{
+        const connected=pairs.includes(index+1);
+        return <button key={index} ref={element=>{rightButtons.current[index]=element;}} type="button"
+          disabled={checked || (active===null && !connected)} onClick={event=>chooseTarget(index,event)} style={{gridRow:index+1}}
+          className={`col-start-3 flex items-center gap-2 text-left ${tile} ${snapped===index?'border-violet-600 bg-violet-100':'border-violet-200 bg-white'} ${!checked&&active===null&&!connected?'opacity-45 cursor-default':''}`}>
+          <span ref={element=>{rightDots.current[index]=element;}} aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full border border-violet-600 ${connected||snapped===index?'bg-violet-600':''}`}/>
+          <span className="min-w-0"><RichMathText text={target}/></span>
+        </button>;
+      })}
     </div>
-    {!checked && pairs.some(Boolean) && <button type="button" onClick={() => { onChange(''); setActive(null); }}
-      className="text-sm font-semibold text-violet-700">Xóa các cặp</button>}
   </div>;
 }
 
-function Ordering({ quiz, value, checked, onChange }: Props) {
-  const dragType = 'application/x-edumind-order-' + useId().toLowerCase();
-  const order = value ? value.split(',').map(Number) : [];
-  function place(item: number, position: number) {
-    const next = order.filter(entry => entry !== item);
-    next.splice(position, 0, item);
+type DragState = {
+  item:number; source:number|null; pointerId:number; element:HTMLButtonElement;
+  startX:number;startY:number;offsetX:number;offsetY:number;width:number;moved:boolean;
+};
+type DragPreview = {item:number;x:number;y:number;width:number;target:number|null};
+
+function Ordering({quiz,value,checked,onChange,cardRef}:Props) {
+  const order=slotsFromValue(value,quiz.items.length);
+  const slotRefs=useRef<(HTMLDivElement|null)[]>([]);
+  const drag=useRef<DragState|null>(null);
+  const [preview,setPreview]=useState<DragPreview|null>(null);
+
+  function remove(item:number) {
+    onChange(order.map(entry=>entry===item?0:entry).join(','));
+  }
+  function place(item:number,target:number) {
+    const next=order.map(entry=>entry===item?0:entry);
+    next[target]=item;
     onChange(next.join(','));
   }
-  function chip(item: number, placed: boolean) {
-    return <button key={item} type="button" disabled={checked} draggable={!checked}
-      title={checked ? undefined : placed ? 'Bấm để bỏ khỏi hàng' : 'Bấm để thêm vào hàng'}
-      onDragStart={event => { event.dataTransfer.setData(dragType, String(item)); }}
-      onClick={() => placed ? onChange(order.filter(entry => entry !== item).join(',')) : place(item, order.length)}
-      className={`${tile} flex items-center gap-1 border-violet-200 ${placed ? 'bg-violet-50' : 'bg-white'}`}>
-      {!checked && <GripVertical size={15} className="shrink-0 text-violet-600" aria-hidden="true" />}
-      <RichMathText text={quiz.items[item - 1]} />
+  function select(item:number,source:number|null) {
+    if (source!==null) remove(item);
+    else {
+      const empty=order.indexOf(0);
+      if (empty>=0) place(item,empty);
+    }
+  }
+  function targetAt(x:number,y:number) {
+    const index=slotRefs.current.findIndex(slot=>slot&&contains(slot.getBoundingClientRect(),x,y));
+    return index===-1?null:index;
+  }
+  function endDrag() {
+    const current=drag.current;
+    drag.current=null;setPreview(null);
+    if (current?.element.hasPointerCapture(current.pointerId)) current.element.releasePointerCapture(current.pointerId);
+  }
+  function begin(event:ReactPointerEvent<HTMLButtonElement>,item:number,source:number|null) {
+    if (checked || event.button!==0 || drag.current) return;
+    const bounds=event.currentTarget.getBoundingClientRect();
+    drag.current={item,source,pointerId:event.pointerId,element:event.currentTarget,startX:event.clientX,startY:event.clientY,
+      offsetX:event.clientX-bounds.left,offsetY:event.clientY-bounds.top,width:bounds.width,moved:false};
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function move(event:ReactPointerEvent<HTMLButtonElement>) {
+    const current=drag.current;
+    if (!current || current.pointerId!==event.pointerId) return;
+    if (!current.moved && Math.hypot(event.clientX-current.startX,event.clientY-current.startY)<4) return;
+    current.moved=true;
+    const bounds=cardRef.current?.getBoundingClientRect();
+    if (!bounds || !contains(bounds,event.clientX,event.clientY)) {
+      endDrag();
+      if (current.source!==null) remove(current.item);
+      return;
+    }
+    setPreview({item:current.item,x:event.clientX-current.offsetX,y:event.clientY-current.offsetY,width:current.width,target:targetAt(event.clientX,event.clientY)});
+  }
+  function finish(event:ReactPointerEvent<HTMLButtonElement>) {
+    const current=drag.current;
+    if (!current || current.pointerId!==event.pointerId) return;
+    endDrag();
+    if (!current.moved) {
+      select(current.item,current.source);
+      return;
+    }
+    const target=targetAt(event.clientX,event.clientY);
+    if (target!==null) place(current.item,target);
+    else if (current.source!==null) remove(current.item);
+  }
+
+  function chip(item:number,source:number|null) {
+    return <button key={item} type="button" disabled={checked}
+      title={checked?undefined:source!==null?'Bấm để bỏ khỏi hàng':'Bấm để thêm vào ô trống đầu tiên'}
+      onPointerDown={event=>begin(event,item,source)} onPointerMove={move} onPointerUp={finish}
+      onPointerCancel={endDrag} onLostPointerCapture={()=>{if (drag.current) endDrag();}}
+      onClick={event=>{if (event.detail===0) select(item,source);}}
+      className={`${tile} flex touch-none select-none items-center gap-1 border-violet-200 ${source!==null?'bg-violet-50':'bg-white'} ${preview?.item===item?'opacity-30':''} ${!checked?'cursor-grab active:cursor-grabbing':''}`}>
+      {!checked && <GripVertical size={15} className="shrink-0 text-violet-600" aria-hidden="true"/>}
+      <RichMathText text={quiz.items[item-1]}/>
     </button>;
   }
+  const unplaced=quiz.items.map((_,index)=>index+1).filter(item=>!order.includes(item));
   return <div className="space-y-3">
-    {!checked && <p className="text-sm text-slate-600">Chạm hoặc kéo thẻ vào hàng. Chạm lại để đưa thẻ xuống.</p>}
+    {!checked && <p className="text-sm text-slate-600">Bấm hoặc kéo thẻ vào ô bất kỳ. Thẻ trong ô có thể kéo sang ô khác hoặc đưa xuống dưới.</p>}
     <div aria-label="Thứ tự của bạn" className="flex min-h-12 flex-wrap gap-2">
-      {quiz.items.map((_, index) => <div key={index}
-        onDragOver={event => { if (!checked && event.dataTransfer.types.includes(dragType)) event.preventDefault(); }}
-        onDrop={event => {
-          event.preventDefault();
-          const item = Number(event.dataTransfer.getData(dragType));
-          if (!checked && Number.isInteger(item) && item >= 1 && item <= quiz.items.length) place(item, index);
-        }}>
-        {order[index] ? chip(order[index], true) :
-          <span className="block h-10 w-14 rounded-xl border border-dashed border-violet-400 bg-violet-50" aria-label={`Vị trí ${index + 1}`} />}
+      {order.map((item,index)=><div key={index} ref={element=>{slotRefs.current[index]=element;}}
+        className={`min-h-10 min-w-14 rounded-xl ${preview?.target===index?'ring-2 ring-violet-500 ring-offset-1':''}`}>
+        {item ? chip(item,index) : <span className="block h-10 w-14 rounded-xl border border-dashed border-violet-400 bg-violet-50" aria-label={`Vị trí ${index+1}`}/>}
       </div>)}
     </div>
-    {order.length < quiz.items.length && <div aria-label="Các thẻ còn lại" className="flex flex-wrap gap-2">
-      {quiz.items.map((_, index) => index + 1).filter(item => !order.includes(item)).map(item => chip(item, false))}
+    {unplaced.length>0 && <div aria-label="Các thẻ còn lại" className="flex flex-wrap gap-2">
+      {unplaced.map(item=>chip(item,null))}
     </div>}
+    {preview && !checked && createPortal(<div aria-hidden="true" className={`pointer-events-none fixed z-[100] flex items-center gap-1 border-violet-300 bg-white shadow-lg ${tile}`}
+      style={{left:preview.x,top:preview.y,width:preview.width}}>
+      <GripVertical size={15} className="shrink-0 text-violet-600"/><RichMathText text={quiz.items[preview.item-1]}/>
+    </div>,document.body)}
   </div>;
 }

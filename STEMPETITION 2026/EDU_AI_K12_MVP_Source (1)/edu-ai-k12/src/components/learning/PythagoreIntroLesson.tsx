@@ -193,11 +193,11 @@ export function PythagoreLesson({accountId, active, objective}: {
         <section className={panel + ' space-y-4'}>
           <h3 className="border-l-4 border-violet-600 pl-3 text-lg font-bold">Bài tập luyện tập</h3>
           {exercises.map((exercise,index) => <div key={index} className="rounded-xl border border-indigo-100 p-3">
-            {objective==='squares' ? <SquaresExerciseFigure index={index}/> : objective==='theorem' ? <TheoremExerciseFigure index={index}/> : objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
+            <QuizReply content={quizBlock(exercise)} number={index+1} storageKey={storageKey + '.exercise.' + index}
+              figure={objective==='squares' ? <SquaresExerciseFigure index={index}/> : objective==='theorem' ? <TheoremExerciseFigure index={index}/> : objective==='sides' ? <SidesExerciseFigure index={index}/> : <>
               {index===0 && <Triangle/>}
               {index===1 && <Triangle rotated letters={['E','D','F']}/>}
             </>}
-            <QuizReply content={quizBlock(exercise)} number={index+1} storageKey={storageKey + '.exercise.' + index}
               busy={busy} onAnswer={(_,answer)=>saveExercise(index,answer)}
               onAsk={(question,_,context)=>prepareQuestion(question,context)}
               onSimilar={(_,context)=>{void ask('Tạo một câu tương tự để tôi luyện tập.',context,true);}}/>
