@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse','geometry'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse','geometry','real-world'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -659,6 +659,22 @@ figure có tọa độ, nhãn và quan hệ đúng với đề; không hiện đ
 phụ khiến câu hỏi mất phần suy luận nếu chưa cần. Kiểm tra phép tính và đơn vị.
 Mục tiêu tiếp theo mới tập trung vào mô hình hóa tình huống thực tế.
 """
+    if objective == 'real-world':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 10: Giải bài toán thực tế.
+Người học đã học hệ thức Pythagore, định lí đảo và giải bài hình học nhiều bước.
+Hướng dẫn mô hình hóa tình huống như đường chéo màn hình, chiếc thang, sân hình
+chữ nhật, đường dốc và dây neo cột. Giúp học sinh phác họa tam giác vuông,
+xác định rõ nền ngang, chiều cao thẳng đứng, cạnh huyền, độ dài theo phương
+ngang hoặc đường chéo. Nếu có nhiều tam giác, tìm đại lượng trung gian trước.
+Các số liệu trong bài mẫu là giả định dùng luyện tập, ảnh chụp thật chỉ minh họa
+bối cảnh. Không suy ra số đo thực từ ảnh hay đưa ra hướng dẫn an toàn thực tế
+dựa trên các phép tính mô hình giả định.
+Khi tạo bài mới, ưu tiên đề tự giải có dữ kiện hợp lí, đủ đơn vị, nêu cách làm
+tròn nếu cần và kết hợp bước lập luận. Nếu chưa có ảnh chụp đã được xác minh,
+dùng hình minh họa cấu trúc figure khi hữu ích; không tự đặt URL ảnh hoặc nguồn.
+Trợ lý gợi ý cách chọn mô hình trước, giữ mức hỗ trợ và giải thích đúng bài đã nộp.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -792,6 +808,16 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                         'segments':[{'from':'A','to':'B','label':f'{a} cm'},{'from':'B','to':'C'},{'from':'C','to':'D'},{'from':'D','to':'A'},{'from':'A','to':'C','label':f'{c} cm'}],
                         'rightAngles':[{'vertex':'B','from':'A','to':'C'}],
                     },
+                }
+            elif objective == 'real-world':
+                dimensions = [(30,40,50),(48,64,80),(60,80,100),(72,96,120),(45,60,75)]
+                a,b,c = random.choice(dimensions)
+                card = {
+                    'type':'short_answer','topic':'Toán · Bài toán thực tế',
+                    'question':f'Một khu sân sinh hoạt hình chữ nhật rộng {a} m và dài {b} m. Một người đi từ một góc tới góc đối diện theo đường chéo thay cho đi dọc hai cạnh liền kề. Người đó tiết kiệm bao nhiêu mét? Chỉ nhập số.',
+                    'correct':str(a+b-c),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Đường chéo là cạnh huyền của tam giác vuông, dài √({a*a} + {b*b}) = {c} m. Đi dọc hai cạnh mất {a+b} m, nên đường chéo ngắn hơn {a+b} − {c} = {a+b-c} m.',
+                    'followUp':'Vì sao cần tính đường chéo trước khi tìm phần quãng đường tiết kiệm?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and
