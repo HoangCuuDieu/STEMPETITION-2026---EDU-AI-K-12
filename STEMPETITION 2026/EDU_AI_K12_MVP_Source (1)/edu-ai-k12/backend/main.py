@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -588,6 +588,22 @@ phát hiện lỗi tính, ghép nối và sắp xếp bước giải, có hình 
 Đề bài phải đủ dữ kiện, nêu rõ đơn vị và cách làm tròn nếu cần. Tuân thủ mức
 hướng dẫn, giải thích bài đã nộp khi được hỏi. Cách tìm cạnh góc vuông sẽ học ở mục tiêu 6.
 """
+    if objective == 'leg':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 6: Tính độ dài cạnh góc vuông.
+Học sinh đã biết hệ thức Pythagore, cách tìm cạnh huyền và lấy căn bậc hai.
+Từ c²=a²+b², với c là cạnh huyền, hướng dẫn cô lập bình phương cạnh góc vuông
+cần tìm: a²=c²-b² hoặc b²=c²-a², rồi lấy căn bậc hai không âm để tính độ dài.
+Ví dụ cạnh huyền 15 cm và một cạnh góc vuông 12 cm cho cạnh còn lại 9 cm.
+Nếu c=9 cm và cạnh đã biết dài 4 cm, cạnh còn lại bằng √65 cm ≈ 8,06 cm.
+Thống nhất đơn vị trước khi tính; giữ dạng căn chính xác, chỉ làm tròn ở bước cuối.
+Các độ dài phải dương và cạnh huyền phải lớn hơn cạnh góc vuông đã biết.
+Giúp học sinh phân biệt phép cộng khi tìm cạnh huyền với phép trừ khi tìm cạnh
+góc vuông, tránh lấy hiệu độ dài trực tiếp. Tạo câu luyện tập phù hợp theo các dạng
+quiz đã quy định, đủ dữ kiện, dùng hình minh họa khi thích hợp và ghi rõ đơn vị.
+Hướng dẫn đúng mức hỗ trợ và giải thích bài đã nộp khi được hỏi. Chưa yêu cầu
+nhận diện bộ ba Pythagore hay áp dụng định lí đảo trước các mục tiêu sau.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -654,6 +670,19 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'correct':str(c),'alternatives':[],'answerKind':'number',
                     'explanation':f'Theo định lí Pythagore, c² = {a}² + {b}² = {a*a} + {b*b} = {c*c}. Vì c là độ dài dương nên c = √{c*c} = {c} cm.',
                     'followUp':'Vì sao phải lấy căn bậc hai sau khi cộng hai bình phương?',
+                }
+            elif objective == 'leg':
+                triples = [(3,4,5),(6,8,10),(8,15,17),(10,24,26),(15,20,25),(20,21,29),(12,35,37)]
+                variants = triples + [(b,a,c) for a,b,c in triples]
+                candidates = [(a,b,c) for a,b,c in variants if
+                    f'{c} cm và một cạnh góc vuông dài {a} cm' not in data.practice_context]
+                a,b,c = random.choice(candidates or variants)
+                card = {
+                    'type':'short_answer','topic':'Toán · Tính độ dài cạnh góc vuông',
+                    'question':f'Tam giác vuông có cạnh huyền dài {c} cm và một cạnh góc vuông dài {a} cm. Tính cạnh góc vuông còn lại theo cm. Chỉ nhập số.',
+                    'correct':str(b),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Bình phương cạnh góc vuông cần tìm là {c}² − {a}² = {c*c} − {a*a} = {b*b}. Độ dài bằng √{b*b} = {b} cm.',
+                    'followUp':'Vì sao phải lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and
