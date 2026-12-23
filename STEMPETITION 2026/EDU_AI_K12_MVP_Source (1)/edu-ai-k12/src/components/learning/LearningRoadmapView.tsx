@@ -112,7 +112,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   }
   function openStep(index:number | null) {
     if (index !== null && (index < 0 || index >= total)) return;
-    if (index !== null && index <= 2) setVisitedLessons(previous => previous.includes(index) ? previous : [...previous,index]);
+    if (index !== null && index <= 3) setVisitedLessons(previous => previous.includes(index) ? previous : [...previous,index]);
     setSelectedStep(index);
     window.scrollTo({top: 0, behavior:'instant'});
   }
@@ -184,10 +184,10 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
     </header>
     {visitedLessons.map(index=><section key={index} hidden={!showDetail || selectedStep!==index} className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       {objectiveHeader(index)}
-      <PythagoreLesson accountId={accountId} objective={index===0?'intro':index===1?'sides':'theorem'} active={active && showDetail && selectedStep===index}/>
+      <PythagoreLesson accountId={accountId} objective={index===0?'intro':index===1?'sides':index===2?'theorem':'squares'} active={active && showDetail && selectedStep===index}/>
       {objectiveFooter(index)}
     </section>)}
-    {showDetail && selectedStep!==null && selectedStep>2 && <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
+    {showDetail && selectedStep!==null && selectedStep>3 && <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       {objectiveHeader(selectedStep)}
       <div className="rounded-xl border border-indigo-100 bg-slate-50 p-4 text-sm text-slate-600">Nội dung chi tiết của mục tiêu này đang được chuẩn bị.</div>
       {objectiveFooter(selectedStep)}
@@ -206,7 +206,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
             <button type="button" onClick={()=>openStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
               {done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
               <span className="flex-1"><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
-              {index > 2 && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
+              {index > 3 && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
             </button>
           </li>;
         })}

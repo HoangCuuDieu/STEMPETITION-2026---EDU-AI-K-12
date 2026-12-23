@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -559,6 +559,20 @@ AB+AC=BC. Đây là ví dụ minh họa định lí; chứng minh bằng hình v
 điều kiện, viết đúng hệ thức, so sánh hai vế và tính bình phương, không đòi hỏi
 học sinh đã học cách tìm độ dài cạnh bằng căn bậc hai. Giải thích bài đã nộp khi được hỏi.
 """
+    if objective == 'squares':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 4: Khám phá qua hình minh họa.
+Học sinh đã biết hệ thức a²+b²=c² trong tam giác vuông. Giải thích diện tích hình
+vuông dựng trên cạnh dài a là a². Ba hình vuông dựng ngoài ba cạnh có diện tích
+a², b², c². Mô hình minh họa cho phép đổi a,b và so sánh diện tích.
+Giải thích chứng minh ghép hình gồm hai hình vuông lớn cạnh a+b, mỗi hình có bốn
+tam giác vuông bằng nhau, cạnh góc vuông a,b, tổng diện tích 2ab. Cách ghép 1 để
+lại hình vuông cạnh c; bốn cạnh là cạnh huyền và các góc vuông do hai góc nhọn
+cộng 90°. Cách ghép 2 để lại hai hình vuông cạnh a và b. Hai phần còn lại có
+diện tích bằng nhau nên c²=a²+b². Các ví dụ số minh họa quan hệ, lập luận ghép hình
+giải thích vì sao quan hệ luôn đúng. Tập trung luyện đọc và so sánh diện tích,
+tránh yêu cầu tìm cạnh huyền bằng căn bậc hai trước mục tiêu 5.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -602,6 +616,17 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'correct':str(answer),'alternatives':[],'answerKind':'number',
                     'explanation':f'Theo định lí Pythagore, bình phương cạnh huyền bằng {a}² + {b}² = {a*a} + {b*b} = {answer} cm².',
                     'followUp':'Cần xác định cạnh nào trước khi viết hệ thức Pythagore?',
+                }
+            elif objective == 'squares':
+                a,b = random.choice([(2,5),(3,4),(4,7),(5,12),(6,8),(8,15),(9,12)])
+                area_a, area_b = a*a,b*b
+                answer = area_a+area_b
+                card = {
+                    'type':'short_answer','topic':'Toán · Diện tích và định lí Pythagore',
+                    'question':f'Hai hình vuông dựng trên hai cạnh góc vuông có diện tích {area_a} cm² và {area_b} cm². Hình vuông dựng trên cạnh huyền có diện tích bao nhiêu cm²? Chỉ nhập số.',
+                    'correct':str(answer),'alternatives':[],'answerKind':'number',
+                    'explanation':f'Theo định lí Pythagore, diện tích hình vuông cạnh huyền bằng tổng diện tích hai hình vuông cạnh góc vuông: {area_a} + {area_b} = {answer} cm².',
+                    'followUp':'Vì sao diện tích các hình vuông được cộng trong định lí Pythagore?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and

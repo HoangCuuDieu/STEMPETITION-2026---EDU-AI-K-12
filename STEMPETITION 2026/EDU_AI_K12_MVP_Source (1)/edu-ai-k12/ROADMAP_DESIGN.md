@@ -49,6 +49,17 @@ Lịch sử lộ trình được tổ chức theo quyền sở hữu và tách k
 - Nút **Mở chuyên đề** ở trang tổng quan lộ trình lấy danh sách chuyên đề đã được liên kết theo thứ tự ưu tiên. Di chuột mở menu các tên chuyên đề; bấm trực tiếp nút chính mở chuyên đề đầu tiên. Nếu không có chuyên đề hợp lệ, ẩn nút này.
 - Nút mở Phòng thí nghiệm hoặc Toán học 2D hoạt động theo tài nguyên tương ứng của lộ trình. Với mẫu Pythagore hiện tại, danh sách chuyên đề chỉ có “Định lí Pythagore trong tam giác vuông” và liên kết Toán học 2D được mở riêng.
 
+## Tạo lộ trình tùy chỉnh bằng Gemini
+
+1. Xác định nội dung trọng tâm từ yêu cầu và khối lớp học sinh. Tra cứu theo ý nghĩa, tiêu đề, từ khóa và nội dung chuyên đề để xác định các nguồn phù hợp.
+2. Kiểm tra độ đầy đủ của nguồn. Nếu nội dung trọng tâm có đủ căn cứ, tiếp tục tạo lộ trình. Nếu nguồn nằm rải rác, tổng hợp các chuyên đề liên quan. Nếu thiếu phần bổ trợ, nêu phạm vi hỗ trợ. Nếu thiếu nguồn cho nội dung trọng tâm, thông báo chưa hỗ trợ chủ đề.
+3. Tham khảo lộ trình Pythagore mẫu để sắp xếp mục tiêu theo kiến thức tiên quyết, giả định người học bắt đầu từ nền tảng, chia bài thành các bước nhỏ và tăng dần độ khó. Sau này bổ sung mẫu cho các môn khác.
+4. Tạo kế hoạch, kiến thức, ví dụ, bài tập có sẵn và mô tả hình minh họa cho từng mục tiêu. Công thức dùng LaTeX. Hình học, đồ thị và hình tương tác dùng dữ liệu có cấu trúc như tọa độ, kích thước, nhãn, quan hệ hình học và quy tắc tương tác để trình dựng hình của web vẽ chính xác.
+5. Kiểm tra kiến thức với nguồn đã chọn, thứ tự kiến thức tiên quyết, tính nhất quán của hình và ví dụ, cùng đáp án của cả năm dạng bài tập. Chỉ lưu phiên bản lộ trình đã được xác minh để người học sử dụng.
+6. Lưu bản kiến thức ổn định và hồ sơ thích ứng. Bài tập phát sinh hoặc phản hồi mới được ghi vào lịch sử và hồ sơ tiến độ; các lượt gọi sau tiếp tục dựa trên cùng phiên bản kiến thức.
+
+Mẫu Pythagore là chuẩn về cách thiết kế và trình bày. Kho kiến thức là nguồn căn cứ nội dung; khi có đủ nguồn, Gemini tổ chức nội dung theo mục tiêu của từng học sinh.
+
 ## Chuyển đổi từ bản mẫu
 
 Khi hoàn thiện 12 mục tiêu Pythagore, dùng chúng làm mẫu chuẩn của thiết kế. Sau đó xây dựng lưu trữ Supabase, di chuyển tiến độ và bài luyện tập cục bộ còn có thể truy xuất vào lộ trình của đúng tài khoản và triển khai cơ chế tạo lộ trình tùy chỉnh. Nội dung học phải có kiến thức đầy đủ, ví dụ chính xác và bài tập đa dạng theo thứ tự kiến thức tiên quyết.
