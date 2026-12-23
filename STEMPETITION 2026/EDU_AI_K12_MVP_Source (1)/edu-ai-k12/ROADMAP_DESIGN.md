@@ -28,6 +28,8 @@ Mỗi tài khoản học sinh bắt đầu với một lộ trình Pythagore và
 - Kiến thức đã thể hiện qua bài làm, điểm còn nhầm, nội dung cần luyện tiếp.
 - Cách giải thích hoặc cách luyện tập mà người học chủ động ưu tiên.
 - Cập nhật dựa trên kết quả đã nộp hoặc bằng chứng thực tế, tránh kết luận năng lực chỉ từ một lần trả lời sai hoặc câu hỏi đơn thuần.
+- Chia hồ sơ thích ứng của lộ trình thành hai nhóm: Kiến thức cần cải thiện và Kiến thức muốn nâng cao. Cả hai nhóm trống khi mới tạo lộ trình.
+- Ghi nhận từng câu trả lời sai cùng mã mục tiêu và kiến thức liên quan; cập nhật ghi nhận khi người học sửa được lỗi. Câu hỏi lặp lại về cùng một nội dung có thể là dấu hiệu còn vướng, cần xem xét cùng kết quả bài làm và ngữ cảnh. Yêu cầu luyện tập lại ở mức khó hơn hoặc nhiều lần hỏi sâu một chủ đề là căn cứ để ghi nhận mong muốn nâng cao. Không tự suy ra năng lực từ việc bỏ qua bài, câu hỏi đơn lẻ hoặc sở thích học sâu.
 
 Hai phần có thể được lưu trong một đối tượng có trường riêng để cập nhật độc lập. Trợ lý không tạo một bộ instruction thích ứng mới cho từng mục tiêu nhỏ.
 
@@ -49,6 +51,12 @@ Lịch sử lộ trình được tổ chức theo quyền sở hữu và tách k
 - Học sinh có thể yêu cầu trợ lý tạo thêm bài khi cần. Bài tập phát sinh không tính vào giới hạn bài có sẵn.
 - Sau này, bộ tạo lộ trình tùy chỉnh cần kiểm tra số câu có sẵn của từng mục tiêu trước khi lưu. Nếu vượt giới hạn, yêu cầu Gemini chọn lọc lại, bảo đảm không bỏ sót kĩ năng trọng tâm.
 - Với mẫu Pythagore, mục tiêu ôn tập thích ứng (11) mở khóa khi người học xác nhận hoàn thành toàn bộ mục tiêu 1–10. Mục tiêu kiểm tra tổng hợp (12) mở sau khi hoàn thành mục tiêu 11. Nếu người học đánh dấu lại một mục tiêu tiên quyết là chưa hoàn thành, các mục tiêu phụ thuộc được khóa lại và cần xác nhận hoàn thành lại sau khi đủ điều kiện.
+
+## Chuẩn bị mục tiêu ôn tập thích ứng
+
+- Khi đủ điều kiện mở khóa và hồ sơ của lộ trình chưa có ghi nhận cần cải thiện hay muốn nâng cao, mở ngay bộ ôn tập chung mặc định gồm 7 câu. Việc chưa ghi nhận lỗi không đồng nghĩa với đã thành thạo nếu học sinh chưa có đủ bài làm.
+- Nếu hồ sơ có nội dung thích ứng, tạo nội dung mục tiêu 11 thành hai phần tương ứng: kiến thức cần cải thiện, gồm giải thích lại, ví dụ và luyện tập lỗi đã ghi nhận; kiến thức muốn nâng cao, gồm ví dụ hoặc câu hỏi sâu hơn đúng chủ đề người học quan tâm. Tổng số bài tập có sẵn vẫn không vượt quá 7.
+- Khi người học vừa hoàn thành đủ các mục tiêu 1–10, nếu cần tạo bài cá nhân hóa, đặt trạng thái đang chuẩn bị. Khóa mục tiêu 11 ở danh sách và nút chuyển mục tiêu, hiển thị “Trợ lý đang chuẩn bị...” cùng viền gradient xanh dương – xanh lá chuyển động quanh khung. Sau khi nội dung đã xác minh được lưu thành công, tắt hiệu ứng và mở mục tiêu 11. Quá trình chuẩn bị gắn với tài khoản và lộ trình, có thể tiếp tục khi chuyển trang hoặc tải lại; nếu thất bại, cho phép thử lại theo trạng thái đã lưu.
 
 ## Nguồn kiến thức và liên kết giao diện
 
