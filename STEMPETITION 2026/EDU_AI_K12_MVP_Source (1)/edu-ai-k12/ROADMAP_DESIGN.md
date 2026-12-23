@@ -20,6 +20,7 @@ Mỗi tài khoản học sinh bắt đầu với một lộ trình Pythagore và
 - Danh sách mục tiêu nhỏ theo thứ tự từ nền tảng đến vận dụng.
 - Kiến thức cần nắm, kiến thức tiên quyết, ví dụ, hình minh họa và bài tập có sẵn của từng mục tiêu.
 - Mã ổn định của từng mục tiêu, dùng để xác định kiến thức cần tham chiếu khi người học gửi câu hỏi.
+- Danh sách mã chuyên đề Kho kiến thức liên quan ở cấp lộ trình, có thứ tự ưu tiên, có thể rỗng. Mỗi mục tiêu nhỏ cũng có thể có một hoặc nhiều mã chuyên đề nguồn, hoặc không có mã nếu kiến thức của mục tiêu không tương ứng với bất kỳ chuyên đề nào. Chỉ dùng mã thực sự tồn tại trong Kho kiến thức.
 
 ### Instruction học tập thích ứng (cập nhật thường xuyên)
 
@@ -40,6 +41,13 @@ Hai phần có thể được lưu trong một đối tượng có trường ri�
 6. Cập nhật hồ sơ thích ứng khi có bằng chứng mới. Tiến độ hoàn thành do học sinh xác nhận hoặc hoàn tác.
 
 Lịch sử lộ trình được tổ chức theo quyền sở hữu và tách khỏi hội thoại của Trợ lý AI chung. Câu hỏi luyện tập phát sinh hiển thị dưới mục tiêu đã tạo ra nó, trong khi trợ lý có thể sử dụng bối cảnh xuyên suốt các mục tiêu.
+
+## Nguồn kiến thức và liên kết giao diện
+
+- Khi tạo lộ trình tùy chỉnh, kiểm tra trước xem Kho kiến thức có đủ nội dung trọng tâm. Nếu thiếu nguồn cho kiến thức trọng tâm, báo chưa hỗ trợ chủ đề. Các mục tiêu nền tảng hoặc bổ trợ vẫn được phép không có mã chuyên đề trực tiếp.
+- Gemini tạo kế hoạch kiến thức, lý thuyết, ví dụ, hình minh họa và bài tập dựa trên nguồn phù hợp và cấu trúc lộ trình mẫu. Lưu phiên bản nội dung sau khi xác minh để các lần trợ giảng sử dụng cùng nguồn kiến thức.
+- Nút **Mở chuyên đề** ở trang tổng quan lộ trình lấy danh sách chuyên đề đã được liên kết theo thứ tự ưu tiên. Di chuột mở menu các tên chuyên đề; bấm trực tiếp nút chính mở chuyên đề đầu tiên. Nếu không có chuyên đề hợp lệ, ẩn nút này.
+- Nút mở Phòng thí nghiệm hoặc Toán học 2D hoạt động theo tài nguyên tương ứng của lộ trình. Với mẫu Pythagore hiện tại, danh sách chuyên đề chỉ có “Định lí Pythagore trong tam giác vuông” và liên kết Toán học 2D được mở riêng.
 
 ## Chuyển đổi từ bản mẫu
 

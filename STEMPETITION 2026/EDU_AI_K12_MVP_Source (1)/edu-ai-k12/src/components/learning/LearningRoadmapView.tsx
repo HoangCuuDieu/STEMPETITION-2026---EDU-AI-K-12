@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, Circle, Flag, Search } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, ChevronDown, Circle, Flag, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
 import { PythagoreLesson } from './PythagoreIntroLesson';
@@ -8,6 +8,7 @@ const roadmap = {
   title: 'Định lí Pythagore',
   subject: 'Toán',
   goal: 'Hiểu định lí Pythagore và vận dụng để giải các bài toán hình học, thực tế.',
+  relatedLessonIds: ['kb-math-02'],
   steps: [
     {title: 'Nhận biết tam giác vuông', detail: 'Xác định góc vuông và nhận biết tam giác vuông trong các hình vẽ khác nhau.'},
     {title: 'Xác định cạnh huyền, cạnh kề và cạnh đối', detail: 'Nhận biết cạnh huyền là cạnh dài nhất, rồi phân biệt cạnh kề và cạnh đối theo góc nhọn được chọn.'},
@@ -29,6 +30,49 @@ const filterStyle = 'rounded-xl border border-indigo-200 bg-white px-3 py-2.5 te
 
 function normalize(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+}
+
+function RelatedLessonsMenu({lessons,onOpenKnowledge}: {
+  lessons: KnowledgeEntry[];
+  onOpenKnowledge: (lesson: KnowledgeEntry) => void;
+}) {
+  const [open,setOpen] = useState(false);
+  const primaryRef = useRef<HTMLButtonElement>(null);
+  if (!lessons.length) return null;
+
+  function openLesson(lesson:KnowledgeEntry) {
+    setOpen(false);
+    onOpenKnowledge(lesson);
+  }
+
+  return <div className="relative"
+    onPointerEnter={event=>{if (event.pointerType==='mouse') setOpen(true);}}
+    onPointerLeave={event=>{if (event.pointerType==='mouse') setOpen(false);}}
+    onBlur={event=>{if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);}}
+    onKeyDown={event=>{
+      if (event.key==='Escape') {
+        setOpen(false);
+        primaryRef.current?.focus();
+      }
+    }}>
+    <div className="inline-flex overflow-hidden rounded-xl border border-teal-200 bg-teal-50 text-sm font-bold text-teal-800">
+      <button ref={primaryRef} type="button" onClick={()=>openLesson(lessons[0])}
+        onKeyDown={event=>{if (event.key==='ArrowDown') {event.preventDefault();setOpen(true);}}}
+        className="px-4 py-2 hover:bg-teal-100">Mở chuyên đề</button>
+      <button type="button" aria-label="Danh sách chuyên đề liên quan" aria-expanded={open} onClick={()=>setOpen(value=>!value)}
+        className="flex items-center border-l border-teal-200 px-2 hover:bg-teal-100">
+        <ChevronDown size={15} className={`transition-transform ${open?'rotate-180':''}`}/>
+      </button>
+    </div>
+    <div className={`absolute left-0 top-full z-30 w-max max-w-[calc(100vw-4rem)] origin-top pt-1 transition-all duration-150 ${open?'visible translate-y-0 scale-y-100 opacity-100':'invisible -translate-y-1 scale-y-95 opacity-0 pointer-events-none'}`}>
+      <div className="overflow-hidden rounded-xl border border-teal-100 bg-white p-1 shadow-lg">
+        {lessons.map(lesson=><button type="button" key={lesson.id} onClick={()=>openLesson(lesson)}
+          className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-800 hover:bg-teal-50 hover:text-teal-800 focus-visible:bg-teal-50">
+          {lesson.title}
+        </button>)}
+      </div>
+    </div>
+  </div>;
 }
 
 export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenModel}: {
@@ -56,7 +100,10 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   const visible = (subject === 'all' || subject === roadmap.subject) &&
     (status === 'all' || status === (progress === 0 ? 'new' : progress === total ? 'done' : 'active')) &&
     normalize(roadmap.title + ' ' + roadmap.goal).includes(normalize(query.trim()));
-  const lesson = KNOWLEDGE_BASE.find(item => item.id === 'kb-math-02');
+  const relatedLessons = roadmap.relatedLessonIds.flatMap(id => {
+    const lesson = KNOWLEDGE_BASE.find(item => item.id === id);
+    return lesson ? [lesson] : [];
+  });
 
   function setStepComplete(index:number, done:boolean) {
     const next = done ? [...new Set([...completed,index])] : completed.filter(item=>item!==index);
@@ -149,7 +196,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
       {backWithProgress(()=>setShowDetail(false))}
       <div><h2 className="text-2xl font-extrabold">{roadmap.title}</h2><p className="mt-2 max-w-xl text-slate-600">{roadmap.goal}</p></div>
       <div className="flex flex-wrap gap-2">
-        {lesson && <button type="button" onClick={() => onOpenKnowledge(lesson)} className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-bold text-teal-800">Mở chuyên đề</button>}
+        <RelatedLessonsMenu lessons={relatedLessons} onOpenKnowledge={onOpenKnowledge}/>
         <button type="button" onClick={() => onOpenModel({domain:'math',id:'math-plane',label:'Toán học 2D'})} className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-bold text-violet-800">Mở Toán học 2D</button>
       </div>
       <ol className="space-y-2">
