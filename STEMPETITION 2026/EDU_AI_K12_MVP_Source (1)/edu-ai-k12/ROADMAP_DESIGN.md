@@ -42,6 +42,13 @@ Hai phần có thể được lưu trong một đối tượng có trường ri�
 
 Lịch sử lộ trình được tổ chức theo quyền sở hữu và tách khỏi hội thoại của Trợ lý AI chung. Câu hỏi luyện tập phát sinh hiển thị dưới mục tiêu đã tạo ra nó, trong khi trợ lý có thể sử dụng bối cảnh xuyên suốt các mục tiêu.
 
+## Số lượng bài tập có sẵn
+
+- Mỗi mục tiêu nhỏ có khoảng 4–5 câu hỏi luyện tập mặc định. Mục tiêu có nhiều kĩ năng cần kiểm tra hoặc mục tiêu tổng hợp được phép có 6–7 câu.
+- Giới hạn tối đa là 7 câu có sẵn cho mỗi mục tiêu. Chọn các dạng bài phù hợp với nội dung, đi từ nhận biết đến vận dụng, ưu tiên mỗi câu kiểm tra một kĩ năng hữu ích.
+- Học sinh có thể yêu cầu trợ lý tạo thêm bài khi cần. Bài tập phát sinh không tính vào giới hạn bài có sẵn.
+- Sau này, bộ tạo lộ trình tùy chỉnh cần kiểm tra số câu có sẵn của từng mục tiêu trước khi lưu. Nếu vượt giới hạn, yêu cầu Gemini chọn lọc lại, bảo đảm không bỏ sót kĩ năng trọng tâm.
+
 ## Nguồn kiến thức và liên kết giao diện
 
 - Khi tạo lộ trình tùy chỉnh, kiểm tra trước xem Kho kiến thức có đủ nội dung trọng tâm. Nếu thiếu nguồn cho kiến thức trọng tâm, báo chưa hỗ trợ chủ đề. Các mục tiêu nền tảng hoặc bổ trợ vẫn được phép không có mã chuyên đề trực tiếp.
