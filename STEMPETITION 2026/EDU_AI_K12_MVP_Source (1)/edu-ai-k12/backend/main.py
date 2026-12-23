@@ -512,7 +512,7 @@ async def chat(data: ChatIn, request: Request):
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
 @app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg'], data: RoadmapTutorIn, request: Request):
+async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples'], data: RoadmapTutorIn, request: Request):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
@@ -604,6 +604,23 @@ quiz đã quy định, đủ dữ kiện, dùng hình minh họa khi thích hợ
 Hướng dẫn đúng mức hỗ trợ và giải thích bài đã nộp khi được hỏi. Chưa yêu cầu
 nhận diện bộ ba Pythagore hay áp dụng định lí đảo trước các mục tiêu sau.
 """
+    if objective == 'triples':
+        objective_instruction = """
+Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 7: Nhận biết bộ ba Pythagore.
+Người học đã biết tính cạnh huyền và cạnh góc vuông từ hệ thức Pythagore.
+Bộ ba Pythagore là ba số nguyên dương a,b,c thỏa mãn a²+b²=c², với c là số lớn
+nhất. Ví dụ (3,4,5), (5,12,13), (8,15,17), (7,24,25). Khi kiểm tra nhóm số
+chưa sắp xếp, xác định số lớn nhất trước, tính hai vế và so sánh. Ví dụ (2,3,4)
+không thỏa mãn vì 4+9=13 khác 16. Các độ dài không nguyên vẫn có thể thỏa
+mãn định lí trong tam giác vuông nhưng không phải bộ ba Pythagore.
+Giải thích nhân cả ba số với cùng số nguyên dương k giữ hệ thức, vì
+(ka)²+(kb)²=k²(a²+b²)=(kc)². Dùng bộ ba quen thuộc và bội của chúng để
+tính nhanh cạnh trong tam giác đã biết vuông. Ví dụ 10 và 24 cho cạnh huyền 26.
+Luyện nhận diện, kiểm tra, ghép bộ ba và tìm số còn thiếu, có hình khi phù hợp.
+Không coi việc nhận diện bộ số là phần chứng minh định lí đảo; mục tiêu 8
+sẽ hướng dẫn kiểm tra một tam giác bất kỳ có vuông hay không. Tuân thủ mức
+hướng dẫn; giải thích bài đã nộp với dữ kiện và kết quả chính xác.
+"""
     instruction = tutor_instruction(2) + objective_instruction
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
@@ -683,6 +700,22 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
                     'correct':str(b),'alternatives':[],'answerKind':'number',
                     'explanation':f'Bình phương cạnh góc vuông cần tìm là {c}² − {a}² = {c*c} − {a*a} = {b*b}. Độ dài bằng √{b*b} = {b} cm.',
                     'followUp':'Vì sao phải lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết?',
+                }
+            elif objective == 'triples':
+                triples = [(3,4,5),(5,12,13),(8,15,17),(7,24,25),(20,21,29),(12,35,37)]
+                a,b,c = random.choice(triples)
+                k = random.choice([2,3,4])
+                a,b,c = a*k,b*k,c*k
+                proposed = c + random.choice([0,0,1])
+                numbers = [a,b,proposed]
+                random.shuffle(numbers)
+                correct = a*a+b*b == proposed*proposed
+                card = {
+                    'type':'true_false','topic':'Toán · Bộ ba Pythagore',
+                    'question':f'Ba số {numbers[0]}, {numbers[1]}, {numbers[2]} tạo thành một bộ ba Pythagore.',
+                    'correct':'true' if correct else 'false',
+                    'explanation':f'Số lớn nhất là {proposed}. Ta có {a}² + {b}² = {a*a+b*b}, còn {proposed}² = {proposed*proposed}. Hai vế ' + ('bằng nhau nên đây là bộ ba Pythagore.' if correct else 'khác nhau nên đây không phải bộ ba Pythagore.'),
+                    'followUp':'Vì sao phải xác định số lớn nhất trước khi kiểm tra?',
                 }
             else:
                 candidates = [angle for angle in range(20,71) if angle != 45 and

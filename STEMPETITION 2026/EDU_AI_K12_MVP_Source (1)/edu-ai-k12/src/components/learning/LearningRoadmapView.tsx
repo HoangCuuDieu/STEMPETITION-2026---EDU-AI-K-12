@@ -26,7 +26,7 @@ const roadmap = {
 };
 
 const subjects = ['Toán', 'Vật lý', 'Hóa học', 'Sinh học', 'Tin học', 'Ngữ văn', 'Tiếng Anh', 'Lịch sử', 'Địa lý', 'GDCD'];
-const lessonObjectives = ['intro','sides','theorem','squares','hypotenuse','leg'] as const;
+const lessonObjectives = ['intro','sides','theorem','squares','hypotenuse','leg','triples'] as const;
 const filterStyle = 'rounded-xl border border-indigo-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-violet-500';
 
 function normalize(text: string) {
