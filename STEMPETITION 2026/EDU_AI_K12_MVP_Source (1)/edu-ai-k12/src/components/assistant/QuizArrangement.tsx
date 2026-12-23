@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { GripVertical } from 'lucide-react';
 import { RichMathText } from '../common/RichMathText';
@@ -34,27 +34,30 @@ function Matching({ quiz,value,checked,onChange,cardRef }: Props & { quiz: Extra
   const [active,setActive] = useState<number|null>(null);
   const [pointer,setPointer] = useState<Position|null>(null);
   const [snapped,setSnapped] = useState<number|null>(null);
-  const [anchors,setAnchors] = useState<{left:Position[];right:Position[]}>({left:[],right:[]});
+  const [anchors,setAnchors] = useState<{left:Position[];right:Position[];width:number;height:number}>({left:[],right:[],width:1,height:1});
+  const wireLayer = useRef<SVGSVGElement|null>(null);
   const leftDots = useRef<(HTMLSpanElement|null)[]>([]);
   const rightDots = useRef<(HTMLSpanElement|null)[]>([]);
   const rightButtons = useRef<(HTMLButtonElement|null)[]>([]);
   const detached = useRef<number|null>(null);
   const pairs = slotsFromValue(value,quiz.items.length);
 
-  useLayoutEffect(()=>{
+  useEffect(()=>{
     const card=cardRef.current;
-    if (!card) return;
+    const layer=wireLayer.current;
+    if (!card || !layer) return;
     const measure=()=>{
-      const cardBounds=card.getBoundingClientRect();
+      const layerBounds=layer.getBoundingClientRect();
       const center=(dot:HTMLSpanElement|null)=>{
         const bounds=dot?.getBoundingClientRect();
-        return bounds ? {x:bounds.left+bounds.width/2-cardBounds.left,y:bounds.top+bounds.height/2-cardBounds.top} : {x:0,y:0};
+        return bounds ? {x:bounds.left+bounds.width/2-layerBounds.left,y:bounds.top+bounds.height/2-layerBounds.top} : {x:0,y:0};
       };
-      setAnchors({left:leftDots.current.map(center),right:rightDots.current.map(center)});
+      setAnchors({left:leftDots.current.map(center),right:rightDots.current.map(center),width:layerBounds.width||1,height:layerBounds.height||1});
     };
     measure();
     const observer=new ResizeObserver(measure);
     observer.observe(card);
+    observer.observe(layer);
     leftDots.current.forEach(dot=>{if(dot) observer.observe(dot);});
     rightDots.current.forEach(dot=>{if(dot) observer.observe(dot);});
     window.addEventListener('resize',measure);
@@ -75,7 +78,8 @@ function Matching({ quiz,value,checked,onChange,cardRef }: Props & { quiz: Extra
         cancelWire();
         return;
       }
-      setPointer({x:event.clientX-bounds.left,y:event.clientY-bounds.top});
+      const layerBounds=wireLayer.current?.getBoundingClientRect() ?? bounds;
+      setPointer({x:event.clientX-layerBounds.left,y:event.clientY-layerBounds.top});
       const target=rightButtons.current.findIndex(button=>button && contains(button.getBoundingClientRect(),event.clientX,event.clientY));
       if (detached.current!==null && target!==detached.current) detached.current=null;
       setSnapped(target>=0 && target!==detached.current ? target : null);
@@ -96,7 +100,7 @@ function Matching({ quiz,value,checked,onChange,cardRef }: Props & { quiz: Extra
 
   function startWire(left:number,event:React.MouseEvent,detachedTarget:number|null=null) {
     if (pairs[left]) onChange(pairs.map((pair,index)=>index===left?0:pair).join(','));
-    const bounds=cardRef.current?.getBoundingClientRect();
+    const bounds=wireLayer.current?.getBoundingClientRect();
     setActive(left);
     detached.current=detachedTarget;
     setSnapped(null);
@@ -115,7 +119,7 @@ function Matching({ quiz,value,checked,onChange,cardRef }: Props & { quiz: Extra
   const wireEnd=snapped!==null?anchors.right[snapped]:pointer;
   return <div className="space-y-2">
     {!checked && <p className="text-sm text-slate-600">Bấm một mục bên trái để nối dây. Bấm mục bên phải để ghép hoặc tháo dây đã nối.</p>}
-    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full">
+    <svg ref={wireLayer} viewBox={`0 0 ${anchors.width} ${anchors.height}`} preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full">
       {pairs.map((target,index)=>{
         const start=anchors.left[index],end=anchors.right[target-1];
         return target && start && end ? <line key={index} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="#7c3aed" strokeWidth="2.3" strokeLinecap="round"/> : null;
