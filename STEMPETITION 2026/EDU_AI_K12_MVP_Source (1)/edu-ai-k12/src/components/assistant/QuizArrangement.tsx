@@ -224,24 +224,33 @@ function Ordering({quiz,value,checked,onChange,cardRef}:Props) {
       onClick={event=>{if (event.detail===0) select(item,source);}}
       className={`${tile} flex touch-none select-none items-center gap-1 border-violet-200 ${source!==null?'bg-violet-50':'bg-white'} ${preview?.item===item?'opacity-30':''} ${!checked?'cursor-grab active:cursor-grabbing':''}`}>
       {!checked && <GripVertical size={15} className="shrink-0 text-violet-600" aria-hidden="true"/>}
-      <RichMathText text={quiz.items[item-1]}/>
+      <span className="min-w-0 text-left"><RichMathText text={quiz.items[item-1]}/></span>
     </button>;
   }
   const unplaced=quiz.items.map((_,index)=>index+1).filter(item=>!order.includes(item));
+  const slots=order.map((item,index)=>({item,index}));
+  const firstEmpty=order.indexOf(0);
+  const hasGap=firstEmpty>=0 && order.slice(firstEmpty+1).some(Boolean);
+  const visibleSlots=[...slots.filter(slot=>slot.item),...slots.filter(slot=>!slot.item)];
   return <div className="space-y-3">
     {!checked && <p className="text-sm text-slate-600">Bấm hoặc kéo thẻ vào ô bất kỳ. Thẻ trong ô có thể kéo sang ô khác hoặc đưa xuống dưới.</p>}
-    <div aria-label="Thứ tự của bạn" className="flex min-h-12 flex-wrap gap-2">
-      {order.map((item,index)=><div key={index} ref={element=>{slotRefs.current[index]=element;}}
-        className={`min-h-10 min-w-14 rounded-xl ${preview?.target===index?'ring-2 ring-violet-500 ring-offset-1':''}`}>
-        {item ? chip(item,index) : <span className="block h-10 w-14 rounded-xl border border-dashed border-violet-400 bg-violet-50" aria-label={`Vị trí ${index+1}`}/>}
+    <div aria-label="Thứ tự của bạn" className="flex min-h-12 flex-wrap items-start gap-2">
+      {visibleSlots.map(({item,index})=><div key={index} className={item?'w-full min-w-0':''}>
+        <div ref={element=>{slotRefs.current[index]=element;}}
+          className={`flex min-h-10 min-w-14 w-fit max-w-full items-center gap-1.5 rounded-xl ${preview?.target===index?'ring-2 ring-violet-500 ring-offset-1':''}`}>
+          {item ? <>
+            {hasGap && <span className="shrink-0 text-xs font-semibold text-violet-600" aria-label={`Vị trí ${index+1}`}>{index+1}.</span>}
+            {chip(item,index)}
+          </> : <span className="grid h-10 w-14 place-items-center rounded-xl border border-dashed border-violet-400 bg-violet-50 text-xs font-semibold text-violet-600" aria-label={`Vị trí ${index+1}`}>{hasGap?index+1:null}</span>}
+        </div>
       </div>)}
     </div>
-    {unplaced.length>0 && <div aria-label="Các thẻ còn lại" className="flex flex-wrap gap-2">
+    {unplaced.length>0 && <div aria-label="Các thẻ còn lại" className="flex flex-col items-start gap-2">
       {unplaced.map(item=>chip(item,null))}
     </div>}
     {preview && !checked && createPortal(<div aria-hidden="true" className={`pointer-events-none fixed z-[100] flex items-center gap-1 border-violet-300 bg-white shadow-lg ${tile}`}
       style={{left:preview.x,top:preview.y,width:preview.width}}>
-      <GripVertical size={15} className="shrink-0 text-violet-600"/><RichMathText text={quiz.items[preview.item-1]}/>
+      <GripVertical size={15} className="shrink-0 text-violet-600"/><span className="min-w-0 text-left"><RichMathText text={quiz.items[preview.item-1]}/></span>
     </div>,document.body)}
   </div>;
 }
