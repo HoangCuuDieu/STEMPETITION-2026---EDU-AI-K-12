@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowLeft, Flag, Save } from 'lucide-react';
+import { ArrowLeft, Flag, Plus, Save } from 'lucide-react';
+import type { useRoadmapCreation } from './useRoadmapCreation';
 
 interface RoadmapDraft {
   goal: string;
@@ -27,10 +28,11 @@ function loadDraft(key: string): RoadmapDraft {
   }
 }
 
-export function RoadmapCreateForm({accountId, subjects, onBack}: {
+export function RoadmapCreateForm({accountId, subjects, onBack, creation}: {
   accountId: string;
   subjects: readonly string[];
   onBack: () => void;
+  creation: ReturnType<typeof useRoadmapCreation>;
 }) {
   const storageKey = `edumind.roadmap.${accountId}.creation-draft`;
   const [draft, setDraft] = useState(() => loadDraft(storageKey));
@@ -42,8 +44,7 @@ export function RoadmapCreateForm({accountId, subjects, onBack}: {
     setFeedback('');
   }
 
-  function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function save() {
     if (!draft.goal.trim()) return;
     try {
       localStorage.setItem(storageKey, JSON.stringify({...draft, goal:draft.goal.trim(), preferences:draft.preferences.trim()}));
@@ -55,6 +56,18 @@ export function RoadmapCreateForm({accountId, subjects, onBack}: {
     }
   }
 
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!draft.goal.trim() || creation.running) return;
+    save();
+    void creation.start({
+      goal:draft.goal.trim(),
+      subject:draft.subject || null,
+      objective_count:draft.objectiveCount ? Number(draft.objectiveCount) : null,
+      preferences:draft.preferences.trim(),
+    });
+  }
+
   return <section className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="roadmap-create-title">
     <button type="button" onClick={onBack} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline">
       <ArrowLeft size={17}/> Quay lại
@@ -64,7 +77,8 @@ export function RoadmapCreateForm({accountId, subjects, onBack}: {
       <div><h2 id="roadmap-create-title" className="text-xl font-extrabold">Tạo lộ trình học tập</h2>
         <p className="mt-1 text-sm text-slate-600">Cho Trợ lý AI biết bạn muốn học gì và học theo cách nào.</p></div>
     </div>
-    <form onSubmit={save} className="space-y-6">
+    <form onSubmit={submit} className="space-y-6">
+      <fieldset disabled={creation.running} className="min-w-0 space-y-6">
       <div>
         <label htmlFor="roadmap-goal" className="mb-2 block font-bold text-slate-900">Mục tiêu trọng tâm <span className="text-red-500">*</span></label>
         <textarea id="roadmap-goal" required maxLength={2000} rows={4} value={draft.goal} onChange={event=>update('goal',event.target.value)}
@@ -80,9 +94,9 @@ export function RoadmapCreateForm({accountId, subjects, onBack}: {
         </div>
         <div>
           <label htmlFor="roadmap-count" className="mb-2 block font-semibold">Số mục tiêu nhỏ mong muốn</label>
-          <input id="roadmap-count" type="number" min={1} step={1} value={draft.objectiveCount} onChange={event=>update('objectiveCount',event.target.value)}
+          <input id="roadmap-count" type="number" min={1} max={12} step={1} value={draft.objectiveCount} onChange={event=>update('objectiveCount',event.target.value)}
             placeholder="Tự động đề xuất" className={fieldClass}/>
-          <p className="mt-1.5 text-xs text-slate-500">Bạn có thể để trống để Trợ lý AI tự chia mục tiêu.</p>
+          <p className="mt-1.5 text-xs text-slate-500">Tối đa 12 mục tiêu. Có thể để trống để Trợ lý AI tự chia.</p>
         </div>
       </div>
       <div>
@@ -91,9 +105,16 @@ export function RoadmapCreateForm({accountId, subjects, onBack}: {
         <textarea id="roadmap-preferences" maxLength={2000} rows={5} value={draft.preferences} onChange={event=>update('preferences',event.target.value)}
           placeholder="Ví dụ: Tôi chưa biết kiến thức nền tảng. Muốn học từ cơ bản đến nâng cao, có ví dụ thực tế, hình minh họa và nhiều bài trả lời ngắn để luyện tập." className={fieldClass + ' min-h-36 resize-y'}/>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-indigo-100 pt-4">
-        <p role="status" className={`text-sm ${saveFailed?'text-red-600':feedback?'text-emerald-700':'text-slate-500'}`}>{feedback || 'Lưu yêu cầu trước khi tính năng tạo lộ trình bằng AI được kết nối.'}</p>
-        <button type="submit" disabled={!draft.goal.trim()} className="ml-auto inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"><Save size={17}/> Lưu bản nháp</button>
+      </fieldset>
+      <div className="border-t border-indigo-100 pt-4">
+        {creation.phase && <p className="mb-3 text-sm font-medium text-violet-700" role="status">{creation.phase}</p>}
+        {creation.error && <p className="mb-3 text-sm text-red-700" role="alert">{creation.error}</p>}
+        {!creation.phase && !creation.error && feedback && <p role="status" className={`mb-3 text-sm ${saveFailed?'text-red-600':'text-emerald-700'}`}>{feedback}</p>}
+        <div className="flex flex-wrap justify-end gap-2">
+          {creation.canResume && <button type="button" onClick={creation.resume} className="rounded-xl border border-violet-200 px-4 py-3 text-sm font-bold text-violet-800">Tiếp tục từ bước đã lưu</button>}
+          <button type="button" onClick={save} disabled={creation.running || !draft.goal.trim()} className="inline-flex items-center gap-2 rounded-xl border border-violet-200 px-4 py-3 text-sm font-bold text-violet-800 disabled:opacity-40"><Save size={17}/> Lưu bản nháp</button>
+          <button type="submit" disabled={creation.running || !draft.goal.trim()} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-40"><Plus size={17}/> Tạo lộ trình</button>
+        </div>
       </div>
     </form>
   </section>;

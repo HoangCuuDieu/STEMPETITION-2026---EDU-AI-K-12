@@ -42,7 +42,7 @@ def test_roadmap_draft_uses_catalog_content_and_model_controls(monkeypatch):
     ])
     calls = []
 
-    async def fake_generate(parts, instruction, *, json_mode):
+    async def fake_generate(parts, instruction, *, json_mode, max_output_tokens):
         assert json_mode
         assert 'Lược đồ JSON' in instruction
         calls.append(json.loads(parts[0]['text']))
@@ -75,7 +75,7 @@ def test_roadmap_draft_uses_catalog_content_and_model_controls(monkeypatch):
 def test_roadmap_stops_on_missing_or_invented_sources(monkeypatch, response, status):
     calls = 0
 
-    async def fake_generate(parts, instruction, *, json_mode):
+    async def fake_generate(parts, instruction, *, json_mode, max_output_tokens):
         nonlocal calls
         calls += 1
         return json.dumps(response)

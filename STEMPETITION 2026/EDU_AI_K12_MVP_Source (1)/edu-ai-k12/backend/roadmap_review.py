@@ -63,7 +63,7 @@ def require_approval(stage: str, review: ContentReview):
         raise RoadmapReviewFailure(stage, review.issues or ['Chưa có đủ căn cứ để duyệt nội dung.'])
 
 
-async def verify_roadmap_draft(draft: DraftRoadmap, request: RoadmapCreationRequest) -> VerifiedRoadmap:
+async def review_roadmap_outline(draft: DraftRoadmap, request: RoadmapCreationRequest):
     knowledge = draft.knowledge_instruction
     catalog_topics, catalog_models = load_catalog()
     if any(catalog_topics.get(snapshot['id']) != snapshot for snapshot in knowledge.source_snapshots):
@@ -87,34 +87,47 @@ async def verify_roadmap_draft(draft: DraftRoadmap, request: RoadmapCreationRequ
         'general': knowledge.general,
     }))
 
-    for objective in knowledge.objectives:
-        stage = f'kiểm tra mục tiêu {objective.order} ({objective.title})'
-        questions = [
-            exercise.model_dump(mode='json', include=SOLVER_FIELDS, exclude_none=True)
-            for exercise in objective.exercises
-        ]
-        solved = await ask_stage(ExerciseReview, SOLVE_PRACTICE, {'questions': questions})
-        by_id = {answer.id: answer for answer in solved.answers}
-        if len(by_id) != len(solved.answers) or set(by_id) != {exercise.id for exercise in objective.exercises}:
-            raise RoadmapReviewFailure(stage, ['Lượt giải độc lập chưa trả đủ kết quả khớp với từng câu.'])
-        discrepancies = [
-            f'Câu {exercise.id} có đáp án chưa được xác nhận ({by_id[exercise.id].explanation}).'
-            for exercise in objective.exercises if not answers_agree(exercise, by_id[exercise.id].correct)
-        ]
-        if discrepancies:
-            raise RoadmapReviewFailure(stage, discrepancies)
-        require_approval(stage, await ask_stage(ContentReview, VERIFY_LESSON, {
-            'request': request.model_dump(mode='json'),
-            'grade': draft.grade,
-            'general': knowledge.general,
-            'prior_knowledge': overview[:objective.order - 1],
-            'sources': [catalog_topics[source_id] for source_id in (objective.source_topic_ids or knowledge.source_topic_ids)],
-            'models': [catalog_models[model_id] for model_id in dict.fromkeys(
-                activity.model_id for activity in objective.lab_activities
-            )],
-            'lesson_and_practice': objective.model_dump(mode='json', exclude_none=True),
-            'independent_solutions': solved.model_dump(mode='json'),
-        }))
+async def review_roadmap_objective(draft: DraftRoadmap, request: RoadmapCreationRequest, index: int):
+    knowledge = draft.knowledge_instruction
+    catalog_topics, catalog_models = load_catalog()
+    objective = knowledge.objectives[index]
+    overview = [
+        item.model_dump(mode='json', exclude={'theory', 'exercises', 'greeting', 'instruction', 'lab_activities'})
+        for item in knowledge.objectives[:index]
+    ]
+    stage = f'kiểm tra mục tiêu {objective.order} ({objective.title})'
+    questions = [
+        exercise.model_dump(mode='json', include=SOLVER_FIELDS, exclude_none=True)
+        for exercise in objective.exercises
+    ]
+    solved = await ask_stage(ExerciseReview, SOLVE_PRACTICE, {'questions': questions})
+    by_id = {answer.id: answer for answer in solved.answers}
+    if len(by_id) != len(solved.answers) or set(by_id) != {exercise.id for exercise in objective.exercises}:
+        raise RoadmapReviewFailure(stage, ['Lượt giải độc lập chưa trả đủ kết quả khớp với từng câu.'])
+    discrepancies = [
+        f'Câu {exercise.id} có đáp án chưa được xác nhận ({by_id[exercise.id].explanation}).'
+        for exercise in objective.exercises if not answers_agree(exercise, by_id[exercise.id].correct)
+    ]
+    if discrepancies:
+        raise RoadmapReviewFailure(stage, discrepancies)
+    require_approval(stage, await ask_stage(ContentReview, VERIFY_LESSON, {
+        'request': request.model_dump(mode='json'),
+        'grade': draft.grade,
+        'general': knowledge.general,
+        'prior_knowledge': overview,
+        'sources': [catalog_topics[source_id] for source_id in (objective.source_topic_ids or knowledge.source_topic_ids)],
+        'models': [catalog_models[model_id] for model_id in dict.fromkeys(
+            activity.model_id for activity in objective.lab_activities
+        )],
+        'lesson_and_practice': objective.model_dump(mode='json', exclude_none=True),
+        'independent_solutions': solved.model_dump(mode='json'),
+    }))
+
+
+async def verify_roadmap_draft(draft: DraftRoadmap, request: RoadmapCreationRequest) -> VerifiedRoadmap:
+    await review_roadmap_outline(draft, request)
+    for index in range(len(draft.knowledge_instruction.objectives)):
+        await review_roadmap_objective(draft, request, index)
     return VerifiedRoadmap.model_validate(draft.model_dump(mode='json', exclude_none=True))
 
 

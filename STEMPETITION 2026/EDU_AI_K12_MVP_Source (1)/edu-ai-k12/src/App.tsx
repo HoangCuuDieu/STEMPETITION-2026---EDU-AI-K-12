@@ -388,7 +388,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
         )}
 
         {activeTab === 'grading' && <GradingView />}
-        <div hidden={activeTab !== 'roadmap' || showIntroduction}><LearningRoadmapView accountId={user.id} active={activeTab === 'roadmap' && !showIntroduction}
+        <div hidden={activeTab !== 'roadmap' || showIntroduction}><LearningRoadmapView key={user.id} accountId={user.id} active={activeTab === 'roadmap' && !showIntroduction}
           onOpenKnowledge={item => {setSelectedKnowledgeId(item.id); navigate('knowledge');}}
           onOpenModel={handleOpenModel}/></div>
 

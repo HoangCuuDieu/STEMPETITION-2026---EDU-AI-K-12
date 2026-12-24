@@ -123,3 +123,9 @@ Instruction đầy đủ nằm trong `backend/roadmap_instructions.py`. Luồng 
 5. Chuyển bản đã qua các bước thành `VerifiedRoadmap` và ghi Supabase trong một giao dịch. Lỗi xác minh không tạo bản ghi xuất bản. Một yêu cầu đã lưu thành công có thể đọc lại bằng cùng ID mà không gọi Gemini lần nữa.
 
 Các instruction xác minh nằm trong `backend/roadmap_instructions.py`. Hàm `generate_student_roadmap` trong `backend/roadmap_review.py` là điểm tích hợp tạo, xác minh và lưu cho lượt nối giao diện. Bước xác minh không phải kết luận tuyệt đối về độ chính xác của nội dung. Giữ lỗi xác minh và bước đang chạy để có thể bổ sung luồng sửa, thử lại theo giai đoạn khi kết nối nền xử lý và giao diện.
+
+## Lượt 4 — Tạo và mở lộ trình từ giao diện
+
+Biểu mẫu gửi yêu cầu theo tài khoản. Mỗi bước tạo bài và xác minh ghi điểm tiếp tục vào `roadmap_generation_jobs`; chỉ một tiến trình hoạt động cho mỗi tài khoản. Trình duyệt gọi bước tiếp theo, trang tải lại đọc trạng thái từ Supabase. Nếu đóng trang, tiến trình tiếp tục từ điểm đã lưu khi vào lại. Lỗi tạm thời có thể thử lại; nếu không đủ nguồn trọng tâm, người học có thể sửa yêu cầu và tạo lại. Mỗi lộ trình hỗ trợ tối đa 12 mục tiêu.
+
+Lộ trình chỉ xuất hiện trong danh sách khi xác minh và lưu thành công. Giao diện mở cùng cấu trúc bài học và hiển thị thao tác mô hình ở đúng mục tiêu. Tiến độ và hội thoại của lộ trình mới lưu theo tài khoản, còn bài làm trên từng thẻ tiếp tục dùng cơ chế lưu cục bộ hiện có.

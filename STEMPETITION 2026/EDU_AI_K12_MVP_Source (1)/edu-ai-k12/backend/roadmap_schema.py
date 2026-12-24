@@ -17,7 +17,7 @@ class RoadmapData(BaseModel):
 class RoadmapCreationRequest(RoadmapData):
     goal: Annotated[Text, Field(max_length=2000)]
     subject: str | None = None
-    objective_count: int | None = Field(default=None, ge=1)
+    objective_count: int | None = Field(default=None, ge=1, le=12)
     preferences: str = Field(default='', max_length=2000)
 
 

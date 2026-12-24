@@ -93,7 +93,7 @@ async def ask_stage(schema: type[Result], instruction: str, inputs: dict) -> Res
         COMMON + '\n' + CHEMISTRY_TERMINOLOGY + '\n' + instruction
         + '\nLược đồ JSON bắt buộc:\n' + dump(schema.model_json_schema())
     )
-    text = await generate([{'text': dump(inputs)}], full_instruction, json_mode=True)
+    text = await generate([{'text': dump(inputs)}], full_instruction, json_mode=True, max_output_tokens=8192)
     try:
         return schema.model_validate(parse_json_response(text))
     except ValidationError as exc:
@@ -174,6 +174,8 @@ async def plan_roadmap(request: RoadmapCreationRequest, grade: int | None, selec
             for objective in template['objectives']
         ],
     })
+    if len(outline.objectives) > 12:
+        raise invalid_stage('Mỗi lộ trình hỗ trợ tối đa 12 mục tiêu.')
     if request.objective_count is not None and len(outline.objectives) != request.objective_count:
         raise invalid_stage('Số mục tiêu trong bản nháp không khớp yêu cầu.')
     if outline.subject not in {topic['subject'] for topic in topics.values()}:

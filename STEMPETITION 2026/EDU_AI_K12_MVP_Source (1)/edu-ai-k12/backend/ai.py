@@ -112,7 +112,7 @@ async def propose_learning_profile(previous, grade, evidence):
         return value.strip()
     return None
 
-async def generate(parts, system_instruction, history=None, json_mode=False, *, draft=None):
+async def generate(parts, system_instruction, history=None, json_mode=False, *, draft=None, max_output_tokens=3500):
     if not GEMINI_API_KEY:
         raise HTTPException(503, 'Chưa cấu hình Gemini API. Quản trị viên cần đặt GEMINI_API_KEY trong file .env ở máy chủ.')
     contents = []
@@ -127,7 +127,7 @@ async def generate(parts, system_instruction, history=None, json_mode=False, *, 
     body = {
         'systemInstruction': {'parts':[{'text':system_instruction}]},
         'contents': contents,
-        'generationConfig': {'temperature': 0.35, 'maxOutputTokens': 3500},
+        'generationConfig': {'temperature': 0.35, 'maxOutputTokens': max_output_tokens},
     }
     if json_mode:
         body['generationConfig']['responseMimeType'] = 'application/json'

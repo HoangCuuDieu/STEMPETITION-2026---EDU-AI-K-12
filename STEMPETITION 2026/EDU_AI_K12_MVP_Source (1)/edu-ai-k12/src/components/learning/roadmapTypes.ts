@@ -61,3 +61,23 @@ export interface RoadmapTemplate {
     knowledge_to_advance: unknown[];
   };
 }
+
+export interface PersonalRoadmapSummary {
+  id: string;
+  title: string;
+  subject: string;
+  goal: string;
+  objective_count: number;
+  completed_objective_ids: string[];
+}
+
+export interface PersonalRoadmap extends Omit<RoadmapTemplate, 'version' | 'default_adaptive_instruction'> {
+  completed_objective_ids: string[];
+}
+
+export interface RoadmapGenerationInput {
+  goal: string;
+  subject: string | null;
+  objective_count: number | null;
+  preferences: string;
+}

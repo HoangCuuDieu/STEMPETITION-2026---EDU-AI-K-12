@@ -45,6 +45,21 @@ def initialize_student_roadmaps(db, postgres: bool):
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         UNIQUE(roadmap_id, id)
     )""")
+    db.execute(f"""CREATE TABLE IF NOT EXISTS roadmap_generation_jobs (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        grade INTEGER,
+        request_json {payload_type} NOT NULL,
+        checkpoint {payload_type} NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('active','failed','complete')),
+        error TEXT,
+        retryable INTEGER NOT NULL DEFAULT 1,
+        lease_until BIGINT NOT NULL DEFAULT 0,
+        lease_token TEXT,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS idx_roadmap_one_active_job
+        ON roadmap_generation_jobs(owner_id) WHERE status='active'""")
     db.execute('CREATE INDEX IF NOT EXISTS idx_student_roadmaps_owner ON student_roadmaps(owner_id, created_at, id)')
     db.execute('CREATE INDEX IF NOT EXISTS idx_roadmap_messages_order ON roadmap_messages(roadmap_id, message_order)')
     if postgres:
@@ -52,7 +67,7 @@ def initialize_student_roadmaps(db, postgres: bool):
             role for role in ('anon', 'authenticated')
             if db.execute('SELECT 1 FROM pg_roles WHERE rolname=?', (role,)).fetchone()
         ]
-        for table in ('student_roadmaps', 'roadmap_messages'):
+        for table in ('student_roadmaps', 'roadmap_messages', 'roadmap_generation_jobs'):
             db.execute(f'ALTER TABLE {table} ENABLE ROW LEVEL SECURITY')
             db.execute(f'REVOKE ALL ON {table} FROM PUBLIC')
             for role in roles:
@@ -81,11 +96,15 @@ def get_student_roadmap(db, owner_id: str, roadmap_id: str):
     return roadmap
 
 
-def list_student_roadmaps(db, owner_id: str):
+def list_student_roadmaps(db, owner_id: str, postgres: bool = False):
+    content = 'COALESCE(sr.knowledge_instruction, rt.knowledge_instruction)'
+    count = f"jsonb_array_length({content}->'objectives')" if postgres else f"json_array_length({content}, '$.objectives')"
     rows = db.execute(
-        """SELECT id, template_id, template_version, title, subject, grade, goal,
-            completed_objective_ids, created_at, updated_at
-            FROM student_roadmaps WHERE owner_id=? ORDER BY created_at DESC, id""",
+        f"""SELECT sr.id, sr.template_id, sr.template_version, sr.title, sr.subject, sr.grade, sr.goal,
+            sr.completed_objective_ids, sr.created_at, sr.updated_at, {count} AS objective_count
+            FROM student_roadmaps AS sr LEFT JOIN roadmap_templates AS rt
+            ON rt.id=sr.template_id AND rt.version=sr.template_version
+            WHERE sr.owner_id=? ORDER BY sr.created_at DESC, sr.id""",
         (owner_id,),
     ).fetchall()
     return [decode_row(row, 'completed_objective_ids') for row in rows]

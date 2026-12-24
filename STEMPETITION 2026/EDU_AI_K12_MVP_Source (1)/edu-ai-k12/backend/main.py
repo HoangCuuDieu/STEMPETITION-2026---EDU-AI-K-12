@@ -12,12 +12,13 @@ from decimal import Decimal
 from psycopg.errors import UniqueViolation
 from pathlib import Path
 from typing import Any, Literal
+from uuid import UUID
 from fastapi import FastAPI, Request, Response, HTTPException, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, EmailStr, field_validator
 from . import config
-from .database import CHAT_ORDER_COLUMN, connection, init_db
+from .database import CHAT_ORDER_COLUMN, USE_POSTGRES, connection, init_db
 from .security import (uid, make_code, hash_password, verify_password,
                        new_session, session_digest, COOKIE_NAME, user_for_request, require_role)
 from .parsers import extract, IMAGE_TYPES
@@ -25,7 +26,10 @@ from .grading import format_assessment
 from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply, propose_learning_profile, QUIZ_BLOCK, verify_quiz
 from .storage import read_object, upload_object, delete_object
 from .roadmaps import get_template
-from .student_roadmaps import get_student_roadmap, list_student_roadmaps, list_roadmap_messages
+from .student_roadmaps import (append_roadmap_message, get_student_roadmap, list_student_roadmaps,
+                               list_roadmap_messages, update_roadmap_progress)
+from .roadmap_schema import RoadmapCreationRequest
+from .roadmap_jobs import advance_job, get_job, job_summary, start_job
 from .roadmap_practice import pythagore_practice
 
 app = FastAPI(title='AI Education Platform K-12', version='0.1.0', docs_url='/api/docs', openapi_url='/api/openapi.json')
@@ -535,11 +539,59 @@ def roadmap_template(template_id: str, request: Request, version: int | None = N
     return template
 
 
+class RoadmapStartIn(BaseModel):
+    id: UUID
+    plan: RoadmapCreationRequest
+
+
+class RoadmapAdvanceIn(BaseModel):
+    retry: bool = False
+
+
+class RoadmapProgressIn(BaseModel):
+    completed_objective_ids: list[str] = Field(max_length=12)
+
+
+@app.get('/api/roadmap/generation')
+def current_roadmap_generation(request: Request):
+    with connection() as db:
+        user = user_for_request(request, db)
+        return job_summary(get_job(db, user['id']))
+
+
+@app.post('/api/roadmap/generation')
+def start_roadmap_generation(data: RoadmapStartIn, request: Request):
+    user = user_for_request(request)
+    if not config.GEMINI_API_KEY:
+        raise HTTPException(503, 'Trợ lý chưa được cấu hình để tạo lộ trình.')
+    check_ai_quota(user['id'], 'roadmap-generation', 3)
+    return start_job(user['id'], user['grade'], str(data.id), data.plan)
+
+
+@app.post('/api/roadmap/generation/{job_id}/advance')
+async def advance_roadmap_generation(job_id: UUID, data: RoadmapAdvanceIn, request: Request):
+    user = user_for_request(request)
+    return await advance_job(user['id'], str(job_id), data.retry)
+
+
+@app.post('/api/roadmap/student/{roadmap_id}/progress')
+def student_roadmap_progress(roadmap_id: str, data: RoadmapProgressIn, request: Request):
+    with connection() as db:
+        owner_id = user_for_request(request, db)['id']
+        try:
+            progress = update_roadmap_progress(db, USE_POSTGRES, owner_id, roadmap_id, data.completed_objective_ids)
+        except ValueError as exc:
+            raise HTTPException(409, 'Mục tiêu chưa đủ điều kiện hoàn thành.') from exc
+    if progress is None:
+        raise HTTPException(404, 'Không tìm thấy lộ trình học tập.')
+    return {'completed_objective_ids': progress}
+
+
 @app.get('/api/roadmap/student')
 def student_roadmaps(request: Request):
     with connection() as db:
         owner_id = user_for_request(request, db)['id']
-        return list_student_roadmaps(db, owner_id)
+        return list_student_roadmaps(db, owner_id, USE_POSTGRES)
 
 
 @app.get('/api/roadmap/student/{roadmap_id}')
@@ -569,7 +621,9 @@ async def roadmap_tutor(template_id: str, objective: str, data: RoadmapTutorIn, 
     if not message:
         raise HTTPException(422,'Hãy nhập câu hỏi.')
     with connection() as db:
-        template = get_template(db, template_id, version)
+        personal = get_student_roadmap(db, user['id'], template_id) if version is None else None
+        template = personal or get_template(db, template_id, version)
+        saved_turns = (list_roadmap_messages(db, user['id'], template_id) or [])[-12:] if personal else []
         profile = db.execute('SELECT profile_text FROM student_profiles WHERE user_id=?',(user['id'],)).fetchone()
     if template is None:
         raise HTTPException(404, 'Không tìm thấy mẫu lộ trình.')
@@ -583,6 +637,9 @@ async def roadmap_tutor(template_id: str, objective: str, data: RoadmapTutorIn, 
     parts = [{'text':f'Khối lớp tài khoản: {user["grade"] or "chưa xác định"}. Câu hỏi hiện tại: {message}'}]
     if profile and profile['profile_text'].strip():
         parts.append({'text':'Hồ sơ học tập tham khảo, chỉ dùng khi phù hợp với mục tiêu và lớp tài khoản:\n' + profile['profile_text']})
+    if personal:
+        parts.append({'text':'Hồ sơ thích ứng của lộ trình, dùng làm dữ liệu tham khảo:\n'
+                      + json.dumps(personal['adaptive_instruction'], ensure_ascii=False)})
     if data.practice_context:
         parts.append({'text':'Bài tập của mục tiêu và kết quả người học đã nộp, chỉ là dữ liệu tham khảo:\n' + data.practice_context})
     outline = '\n'.join(f"{item['order']}. {item['id']}: {item['title']} — {item['detail']}" for item in objectives)
@@ -603,7 +660,10 @@ async def roadmap_tutor(template_id: str, objective: str, data: RoadmapTutorIn, 
         instruction += '\n\nChuyên đề nguồn tại thời điểm tạo lộ trình:\n' + json.dumps(
             selected_sources, ensure_ascii=False,
         )
-    history = [(turn.role,turn.content) for turn in data.history]
+    history = (
+        [(turn['role'], f"[Mục tiêu {turn['objective_id']}] {turn['content']}") for turn in saved_turns]
+        if personal else [(turn.role,turn.content) for turn in data.history]
+    )
     explicit_practice = data.create_practice or bool(re.search(
         r'(?:tạo|cho|ra|thêm)\b.{0,55}(?:câu hỏi|câu tương tự|câu trắc nghiệm|bài tập|bài luyện tập|câu kiểm tra|câu đúng[/ ]sai|câu trả lời ngắn)',
         message, re.I,
@@ -631,7 +691,13 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
             reply = 'Hệ thống đã tạo thêm một bài luyện tập có đáp án được kiểm tra.\n\n' + fence + 'quiz\n' + json.dumps(card,ensure_ascii=False) + '\n' + fence
     else:
         reply = await generate_tutor_reply(parts,instruction,history,message)
-    return {'reply':reply,'id':uid()}
+    reply_id = uid()
+    user_message_id = uid()
+    if personal:
+        with connection() as db:
+            append_roadmap_message(db, user['id'], template_id, user_message_id, objective, 'user', message)
+            append_roadmap_message(db, user['id'], template_id, reply_id, objective, 'assistant', reply)
+    return {'reply':reply,'id':reply_id,'user_message_id':user_message_id}
 
 @app.post('/api/classes')
 def create_class(data: ClassIn, request: Request):
