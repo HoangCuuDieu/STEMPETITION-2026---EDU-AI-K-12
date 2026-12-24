@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, ChevronDown, Circle, Flag, Lock, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, ChevronDown, Circle, Flag, Lock, Plus, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
 import { RoadmapLesson } from './RoadmapLesson';
+import { RoadmapCreateForm } from './RoadmapCreateForm';
 import type { RoadmapObjective, RoadmapTemplate } from './roadmapTypes';
 import { request } from '../../services/account';
 
@@ -123,6 +124,7 @@ export function RoadmapTemplateView({accountId, active, onOpenKnowledge, onOpenM
   const [subject, setSubject] = useState('all');
   const [status, setStatus] = useState('all');
   const [showDetail, setShowDetail] = useState(false);
+  const [showCreate, setShowCreate] = useState(false);
   const [selectedStep, setSelectedStep] = useState<number | null>(null);
   const [visitedLessons, setVisitedLessons] = useState<number[]>([]);
   const total = roadmap.steps.length;
@@ -203,7 +205,7 @@ export function RoadmapTemplateView({accountId, active, onOpenKnowledge, onOpenM
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 text-white shadow-sm"><Flag size={24}/></span>
         <div><h1 className="text-lg font-extrabold">Lộ trình học tập</h1><p className="text-xs font-medium text-amber-800">{visible ? 1 : 0} lộ trình</p></div>
       </div>
-      {!showDetail && <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto">
+      {!showDetail && !showCreate && <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto">
         <label className="relative min-w-[12rem] flex-1 lg:w-56 lg:flex-none">
           <Search size={16} className="pointer-events-none absolute left-3 top-3 text-amber-600"/>
           <input aria-label="Tìm lộ trình" placeholder="Tìm lộ trình..." value={query} onChange={event => setQuery(event.target.value)} className={filterStyle + ' w-full pl-9'}/>
@@ -216,6 +218,11 @@ export function RoadmapTemplateView({accountId, active, onOpenKnowledge, onOpenM
         </select>
       </div>}
     </header>
+    {!showDetail && !showCreate && <button type="button" onClick={()=>{setShowCreate(true);window.scrollTo({top:0,behavior:'instant'});}}
+      className="flex min-h-[5.25rem] w-full items-center justify-center gap-2.5 rounded-2xl border border-amber-300 bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-400 px-5 py-5 text-lg font-extrabold text-amber-950 shadow-sm transition hover:brightness-105 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
+      <Plus size={24} strokeWidth={2.5}/> Tạo lộ trình học tập
+    </button>}
+    {showCreate && <RoadmapCreateForm key={accountId} accountId={accountId} subjects={subjects} onBack={()=>setShowCreate(false)}/>}
     {visitedLessons.map(index=><section key={index} hidden={!showDetail || selectedStep!==index} className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       {objectiveHeader(index)}
       <RoadmapLesson accountId={accountId} template={template} objective={roadmap.steps[index]} active={active && showDetail && selectedStep===index}/>
@@ -241,7 +248,7 @@ export function RoadmapTemplateView({accountId, active, onOpenKnowledge, onOpenM
           </li>;
         })}
       </ol>
-    </section> : !showDetail ? <section className="min-h-[18rem] rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+    </section> : !showDetail && !showCreate ? <section className="min-h-[18rem] rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
       {visible ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <button type="button" onClick={() => setShowDetail(true)} className="flex min-h-[15rem] flex-col gap-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50/70 p-4 text-left transition hover:border-violet-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-600">
           <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-violet-100 px-3 py-1.5 text-sm font-bold text-violet-800"><Calculator size={17}/> {roadmap.subject}</span>
