@@ -116,3 +116,76 @@ def test_frontend_served_without_secret(clients):
     js=s.get('/assets/app.js')
     assert js.status_code==200
     assert 'AQ.Ab8R' not in js.text
+
+def test_private_roadmap_storage(clients):
+    from backend.database import USE_POSTGRES, connection
+    from backend.roadmap_schema import RoadmapCreationRequest, VerifiedRoadmap
+    from backend.student_roadmaps import (
+        append_roadmap_message, create_student_roadmap, update_roadmap_progress,
+    )
+
+    _, owner, other = clients
+    owner_id = owner.get('/api/auth/me').json()['id']
+    other_id = other.get('/api/auth/me').json()['id']
+    template_url = '/api/roadmap/templates/pythagore'
+    assert len(owner.get(template_url).json()['knowledge_instruction']['objectives']) == 12
+    with connection() as db:
+        reference = create_student_roadmap(db, USE_POSTGRES, owner_id, 'owner-template', template_id='pythagore')
+        other_reference = create_student_roadmap(db, USE_POSTGRES, other_id, 'other-template', template_id='pythagore')
+        assert reference['template_version'] == other_reference['template_version'] == 1
+        assert create_student_roadmap(
+            db, USE_POSTGRES, owner_id, 'duplicate-template', template_id='pythagore',
+        )['id'] == reference['id']
+        assert db.execute('SELECT knowledge_instruction FROM student_roadmaps WHERE id=?',
+                          (reference['id'],)).fetchone()['knowledge_instruction'] is None
+        assert update_roadmap_progress(db, USE_POSTGRES, owner_id, reference['id'], ['right-triangle']) == ['right-triangle']
+        assert update_roadmap_progress(db, USE_POSTGRES, other_id, reference['id'], []) is None
+        with pytest.raises(ValueError):
+            update_roadmap_progress(db, USE_POSTGRES, owner_id, reference['id'], ['review'])
+        assert not append_roadmap_message(db, other_id, reference['id'], 'foreign', 'right-triangle', 'user', 'Foreign')
+        with pytest.raises(ValueError):
+            append_roadmap_message(db, owner_id, reference['id'], 'invalid', 'missing', 'user', 'Invalid')
+        assert append_roadmap_message(db, owner_id, reference['id'], 'turn-1', 'right-triangle', 'user', 'Góc vuông là gì?')
+        assert append_roadmap_message(db, owner_id, reference['id'], 'turn-2', 'triangle-sides', 'user', 'Cạnh huyền ở đâu?')
+        assert append_roadmap_message(db, owner_id, reference['id'], 'turn-1', 'right-triangle', 'user', 'Retry')
+        exercise = reference['knowledge_instruction']['objectives'][0]['exercises'][0].copy()
+        exercise.pop('illustration', None)
+        exercise['type'] = 'multiple_choice'
+        objective = dict(
+            id='intro', order=1, title='Nhận biết định lí', detail='Nhận biết tam giác vuông',
+            kind='lesson', instruction='Giải thích từ góc vuông.', greeting='Bạn muốn hỏi gì?',
+            theory=[{'kind':'rich_text', 'text':'Tam giác vuông có góc vuông.'}],
+            knowledge_text='Tam giác vuông có góc vuông.', exercises=[exercise],
+        )
+        knowledge = dict(general='Hướng dẫn bằng ví dụ.', source_topic_ids=['kb-math-02'],
+                         source_snapshots=reference['knowledge_instruction']['source_snapshots'],
+                         objectives=[objective])
+        request = RoadmapCreationRequest(goal='Ôn tập tam giác vuông', preferences='Ưu tiên ví dụ ngắn.')
+        content = dict(title='Ôn tập tam giác vuông', subject='Toán', grade=8, goal=request.goal,
+                       knowledge_instruction=knowledge)
+        with pytest.raises(ValueError):
+            VerifiedRoadmap.model_validate({**content, 'knowledge_instruction':{
+                **knowledge, 'objectives':[{**objective, 'prerequisite_ids':['future']}],
+            }})
+        generated = VerifiedRoadmap.model_validate(content)
+        personal = create_student_roadmap(
+            db, USE_POSTGRES, owner_id, 'personal', generated=generated, creation_request=request,
+        )
+        assert personal['adaptive_instruction']['learning_preferences'] == [request.preferences]
+        assert personal['adaptive_instruction']['knowledge_to_improve'] == []
+
+    owner_list = owner.get('/api/roadmap/student').json()
+    other_list = other.get('/api/roadmap/student').json()
+    assert {record['id'] for record in owner_list} == {'owner-template', 'personal'}
+    assert {record['id'] for record in other_list} == {'other-template'}
+    assert owner.get('/api/roadmap/student/personal').json()['knowledge_instruction']['objectives'][0]['id'] == 'intro'
+    assert other.get('/api/roadmap/student/personal').status_code == 404
+    url = '/api/roadmap/student/owner-template/messages'
+    messages = owner.get(url).json()
+    assert [(item['id'], item['objective_id']) for item in messages] == [
+        ('turn-1', 'right-triangle'), ('turn-2', 'triangle-sides'),
+    ]
+    assert messages[0]['content'] == 'Góc vuông là gì?'
+    assert other.get(url).status_code == 404
+    with TestClient(app) as guest:
+        assert guest.get('/api/roadmap/student').status_code == 401

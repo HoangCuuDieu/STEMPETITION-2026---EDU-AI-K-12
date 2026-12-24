@@ -25,6 +25,7 @@ from .grading import format_assessment
 from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply, propose_learning_profile, QUIZ_BLOCK, verify_quiz
 from .storage import read_object, upload_object, delete_object
 from .roadmaps import get_template
+from .student_roadmaps import get_student_roadmap, list_student_roadmaps, list_roadmap_messages
 from .roadmap_practice import pythagore_practice
 
 app = FastAPI(title='AI Education Platform K-12', version='0.1.0', docs_url='/api/docs', openapi_url='/api/openapi.json')
@@ -532,6 +533,33 @@ def roadmap_template(template_id: str, request: Request, version: int | None = N
     if template is None:
         raise HTTPException(404, 'Không tìm thấy mẫu lộ trình.')
     return template
+
+
+@app.get('/api/roadmap/student')
+def student_roadmaps(request: Request):
+    with connection() as db:
+        owner_id = user_for_request(request, db)['id']
+        return list_student_roadmaps(db, owner_id)
+
+
+@app.get('/api/roadmap/student/{roadmap_id}')
+def student_roadmap(roadmap_id: str, request: Request):
+    with connection() as db:
+        owner_id = user_for_request(request, db)['id']
+        roadmap = get_student_roadmap(db, owner_id, roadmap_id)
+    if roadmap is None:
+        raise HTTPException(404, 'Không tìm thấy lộ trình học tập.')
+    return roadmap
+
+
+@app.get('/api/roadmap/student/{roadmap_id}/messages')
+def student_roadmap_messages(roadmap_id: str, request: Request):
+    with connection() as db:
+        owner_id = user_for_request(request, db)['id']
+        messages = list_roadmap_messages(db, owner_id, roadmap_id)
+    if messages is None:
+        raise HTTPException(404, 'Không tìm thấy lộ trình học tập.')
+    return messages
 
 
 @app.post('/api/roadmap/{template_id}/{objective}/tutor')

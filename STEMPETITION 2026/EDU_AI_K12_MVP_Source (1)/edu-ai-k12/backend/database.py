@@ -4,6 +4,7 @@ import sqlite3
 from contextlib import contextmanager
 from . import config
 from .roadmaps import initialize_templates
+from .student_roadmaps import initialize_student_roadmaps
 
 USE_POSTGRES = os.getenv('DB_BACKEND') == 'postgres'
 CHAT_ORDER_COLUMN = 'message_order' if USE_POSTGRES else 'rowid'
@@ -146,6 +147,7 @@ def init_db():
                 PRIMARY KEY(user_id,message_id,card_index)
             )""")
             initialize_templates(db, postgres=True)
+            initialize_student_roadmaps(db, postgres=True)
         return
     with connection() as db:
         db.executescript(SCHEMA)
@@ -159,4 +161,5 @@ def init_db():
         if 'ui_language' not in user_columns:
             db.execute("ALTER TABLE users ADD COLUMN ui_language TEXT NOT NULL DEFAULT 'vi'")
         initialize_templates(db, postgres=False)
+        initialize_student_roadmaps(db, postgres=False)
 

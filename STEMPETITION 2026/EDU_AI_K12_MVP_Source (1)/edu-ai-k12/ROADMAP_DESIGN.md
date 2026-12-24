@@ -87,3 +87,14 @@ Bảng `roadmap_templates` lưu một bản dùng chung theo khóa `(id, version
 Kiến thức cố định gồm instruction chung, mã và bản chụp chuyên đề nguồn, liên kết mô hình, danh sách mục tiêu có ID ổn định, thứ tự, kiến thức tiên quyết, điều kiện mở khóa, instruction, lời chào, nội dung kiến thức, hình và bài tập. Mỗi bài có ID và mã kĩ năng. Nội dung trình bày là cây nút đã giới hạn thẻ và thuộc tính, hoặc khối văn bản LaTeX, hình vẽ có cấu trúc, widget tương tác đã đăng ký. Mỗi mục tiêu có dữ liệu văn bản riêng phục vụ trợ lý. Frontend và trợ lý đọc cùng bản mẫu qua API và truy vấn cơ sở dữ liệu.
 
 Hồ sơ thích ứng mẫu có các nhóm sở thích học, kiến thức cần cải thiện và kiến thức muốn nâng cao. Việc tạo hồ sơ riêng, tiến độ và hội thoại xuyên mục tiêu trong Supabase vẫn thuộc giai đoạn tiếp theo. Phiên bản này tiếp tục sử dụng dữ liệu tiến độ và hội thoại cục bộ theo tài khoản để người học giữ được bài đã làm.
+
+## Lượt 1 — lược đồ lưu trữ và hợp đồng tạo lộ trình
+
+- **`roadmap_templates`** giữ nội dung mẫu dùng chung theo `(id, version)`. Mỗi tài khoản có thể có một bản học riêng cho mỗi mẫu, gắn với đúng phiên bản khi khởi tạo.
+- **`student_roadmaps`** chứa chủ sở hữu, yêu cầu tạo, phiên bản định dạng, thông tin lộ trình, hồ sơ thích ứng và các ID mục tiêu đã hoàn thành. Lộ trình từ mẫu chỉ tham chiếu phiên bản mẫu. Lộ trình tùy chỉnh lưu kiến thức đã xác minh trong `knowledge_instruction`. Hai loại dùng cùng cấu trúc kiến thức khi đọc. `adaptive_instruction` nằm ở trường riêng để cập nhật mà không cần ghi lại bài học.
+- **`roadmap_messages`** lưu một hội thoại chung của lộ trình. Mỗi tin nhắn có ID mục tiêu lúc gửi và thứ tự do cơ sở dữ liệu cấp. Gửi lại cùng ID không tạo bản sao. Xóa bản ghi lộ trình sẽ xóa hội thoại gắn với nó qua khóa ngoại.
+- Backend kiểm tra chủ sở hữu theo phiên đăng nhập. Các bảng riêng tư bật RLS và thu hồi quyền trực tiếp của vai trò công khai trên Supabase. API đọc danh sách, chi tiết và hội thoại bắt đầu bằng `/api/roadmap/student`. Chỉ phần tạo lộ trình phía máy chủ sẽ gọi hàm lưu nội dung đã xác minh.
+- `RoadmapCreationRequest` nhận `goal`, `subject`, `objective_count` và `preferences`. `VerifiedRoadmap` là cấu trúc đầu ra phiên bản 1. Nó kiểm tra ID và thứ tự mục tiêu, điều kiện tiên quyết, bản chụp nguồn, hình có cấu trúc và năm dạng bài luyện tập. Nguồn của từng mục tiêu có thể rỗng. Bản chụp nguồn ở cấp lộ trình lấy từ Kho kiến thức khi thực hiện lượt 2.
+- Định dạng đầu ra dùng các khối `rich_text` và `diagram` cho lý thuyết. `prerequisite_ids` mô tả thứ tự kiến thức, còn `unlock_after` là điều kiện mở khóa. Kiểm tra cấu trúc là bước trước khi đối chiếu nội dung và giải thử bài tập ở lượt xác minh.
+
+Lượt 1 cung cấp lược đồ, hợp đồng dữ liệu và API đọc. Giao diện Pythagore tiếp tục dùng tiến độ và hội thoại cũ trong trình duyệt cho đến khi nối luồng chuyển dữ liệu. Hai bảng riêng tư chỉ có dữ liệu khi được ghi qua luồng khởi tạo hoặc tạo lộ trình.
