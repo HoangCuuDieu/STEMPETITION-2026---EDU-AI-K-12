@@ -5,6 +5,8 @@ Drafts stay outside the published student roadmap table until reviewed.
 """
 
 import json
+import logging
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal, TypeVar
@@ -88,16 +90,118 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
 
 
+STAGE_NAMES = {
+    'SourceSelection': 'chọn chuyên đề', 'Outline': 'chia mục tiêu',
+    'Lesson': 'soạn bài học', 'Practice': 'soạn bài tập',
+    'ContentReview': 'kiểm tra kiến thức', 'ExerciseReview': 'giải độc lập',
+}
+LOGGER = logging.getLogger(__name__)
+
+
+def diagram_schema():
+    """Describe the same point and segment references accepted by valid_quiz_figure."""
+    def records(required, optional=()):
+        return {'type': 'array', 'items': {
+            'type': 'object', 'required': list(required),
+            'properties': {key: {'type': 'number' if key in ('x', 'y', 'radius') else 'string'}
+                           for key in (*required, *optional)},
+        }}
+
+    return {
+        'type': 'object', 'required': ['kind', 'caption', 'points'],
+        'properties': {
+            'kind': {'type': 'string', 'enum': ['diagram']}, 'caption': {'type': 'string'},
+            'points': records(('id', 'x', 'y'), ('label',)),
+            'segments': records(('from', 'to'), ('label',)),
+            'rightAngles': records(('vertex', 'from', 'to')),
+            'circles': records(('center', 'radius'), ('label',)),
+            'labels': records(('x', 'y', 'text')),
+        },
+    }
+
+
+def gemini_schema(schema):
+    """Inline local Pydantic refs and send only Gemini's structured output vocabulary."""
+    root = schema.model_json_schema()
+    definitions = root.get('$defs', {})
+
+    def convert(node):
+        if '$ref' in node:
+            return convert(definitions[node['$ref'].split('/')[-1]])
+        if 'oneOf' in node:
+            return {'anyOf': [convert(option) for option in node['oneOf']]}
+        if 'anyOf' in node:
+            return {'anyOf': [convert(option) for option in node['anyOf']]}
+        result = {key: node[key] for key in ('type', 'enum', 'required', 'minItems', 'maxItems') if key in node}
+        if 'const' in node:
+            result['enum'] = [node['const']]
+        if 'properties' in node:
+            result['properties'] = {key: convert(value) for key, value in node['properties'].items()}
+        elif node.get('type') == 'object':
+            return diagram_schema()
+        if 'items' in node:
+            result['items'] = convert(node['items'])
+        return result
+
+    return convert(root)
+
+
 async def ask_stage(schema: type[Result], instruction: str, inputs: dict) -> Result:
+    stage = STAGE_NAMES.get(schema.__name__, 'tạo lộ trình')
     full_instruction = (
         COMMON + '\n' + CHEMISTRY_TERMINOLOGY + '\n' + instruction
-        + '\nLược đồ JSON bắt buộc:\n' + dump(schema.model_json_schema())
+        + '\nLược đồ JSON được truyền trực tiếp trong cấu hình đầu ra. '
+          'Chỉ dùng các trường được định nghĩa. Các mã id dùng chữ ASCII, số, _ hoặc -, tối đa 80 kí tự. '
+          'Bỏ qua trường tùy chọn không dùng. Viết chuỗi đúng kiểu, kể cả trường correct.'
     )
-    text = await generate([{'text': dump(inputs)}], full_instruction, json_mode=True, max_output_tokens=8192)
-    try:
-        return schema.model_validate(parse_json_response(text))
-    except ValidationError as exc:
-        raise HTTPException(502, 'Gemini trả về bản nháp lộ trình sai cấu trúc.') from exc
+    contract = gemini_schema(schema)
+    feedback = ''
+    for attempt in range(2):
+        try:
+            text = await generate(
+                [{'text': dump(inputs)}], full_instruction + feedback, json_mode=True,
+                max_output_tokens=12288 if schema in (Practice, Lesson, Outline) else 8192,
+                response_schema=contract,
+            )
+        except HTTPException as exc:
+            if exc.status_code != 400 or attempt:
+                raise
+            # Some model versions reject complex schema variants. Keep server-side validation.
+            contract = None
+            feedback = '\nLược đồ JSON bắt buộc:\n' + dump(schema.model_json_schema())
+            continue
+        try:
+            data = parse_json_response(text)
+        except HTTPException as exc:
+            if attempt:
+                raise HTTPException(502, f'Bước {stage}: Gemini chưa trả về JSON hoàn chỉnh. Hãy thử lại bước này.') from exc
+            feedback = '\nViết lại kết quả JSON đầy đủ và ngắn gọn, đóng đủ các mảng và đối tượng.'
+            continue
+        try:
+            return schema.model_validate(data)
+        except ValidationError as exc:
+            # Log field paths and error codes only. Never record student data or the raw response.
+            errors = exc.errors(include_input=False, include_context=False, include_url=False)[:4]
+            issues = [
+                ('.'.join(str(part) if re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', str(part)) else '?'
+                          for part in error['loc']) or schema.__name__, error['type'])
+                for error in errors
+            ]
+            LOGGER.warning('Roadmap validation %s attempt %d: %s', schema.__name__, attempt+1, issues)
+            if attempt:
+                field, code = issues[0]
+                detail = {
+                    'missing': 'thiếu trường', 'extra_forbidden': 'thừa trường',
+                    'string_type': 'cần văn bản ở trường', 'list_type': 'cần danh sách ở trường',
+                    'string_pattern_mismatch': 'mã chưa đúng định dạng ở trường',
+                    'union_tag_not_found': 'thiếu loại nội dung ở trường',
+                }.get(code, 'dữ liệu chưa hợp lệ ở trường')
+                raise HTTPException(502, f'Bước {stage}: {detail} {field}. '
+                                    'Hãy tiếp tục từ bước đã lưu.') from exc
+            feedback = (
+                '\nHãy tạo lại đúng phần này. Đầu ra trước có lỗi (đường dẫn, mã lỗi): ' + dump(issues)
+                + '. Kiểm tra đầy đủ trường bắt buộc, kiểu đáp án, điều kiện từng dạng bài và dữ kiện hình.'
+            )
 
 
 def invalid_stage(message):

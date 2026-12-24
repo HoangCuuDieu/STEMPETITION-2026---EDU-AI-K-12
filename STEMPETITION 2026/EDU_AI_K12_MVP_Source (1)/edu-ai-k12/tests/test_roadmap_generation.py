@@ -42,7 +42,7 @@ def test_roadmap_draft_uses_catalog_content_and_model_controls(monkeypatch):
     ])
     calls = []
 
-    async def fake_generate(parts, instruction, *, json_mode, max_output_tokens):
+    async def fake_generate(parts, instruction, *, json_mode, max_output_tokens, response_schema):
         assert json_mode
         assert 'Lược đồ JSON' in instruction
         calls.append(json.loads(parts[0]['text']))
@@ -75,7 +75,7 @@ def test_roadmap_draft_uses_catalog_content_and_model_controls(monkeypatch):
 def test_roadmap_stops_on_missing_or_invented_sources(monkeypatch, response, status):
     calls = 0
 
-    async def fake_generate(parts, instruction, *, json_mode, max_output_tokens):
+    async def fake_generate(parts, instruction, *, json_mode, max_output_tokens, response_schema):
         nonlocal calls
         calls += 1
         return json.dumps(response)
@@ -85,3 +85,64 @@ def test_roadmap_stops_on_missing_or_invented_sources(monkeypatch, response, sta
         asyncio.run(generation.build_roadmap_draft(RoadmapCreationRequest(goal='Tìm hiểu chủ đề'), 10))
     assert exc.value.status_code == status
     assert calls == 1
+
+
+def test_stage_retries_only_invalid_payload_with_schema_and_feedback(monkeypatch):
+    output = iter([{'theory': ['Đoạn văn chưa có trường kind.']},
+                   {'theory': [{'kind':'rich_text','text':'Ví dụ đúng.'}]}])
+    calls = []
+
+    async def fake_generate(parts, instruction, **kwargs):
+        calls.append((parts, instruction, kwargs))
+        return json.dumps(dict(instruction='Giải thích', greeting='Xin chào', knowledge_text='Ôn tập', **next(output)))
+
+    monkeypatch.setattr(generation, 'generate', fake_generate)
+    result = asyncio.run(generation.ask_stage(generation.Lesson, 'Bài học', {'goal':'Ôn tập'}))
+    assert result.theory[0].text == 'Ví dụ đúng.'
+    assert len(calls) == 2 and calls[0][0] == calls[1][0]
+    assert 'theory.0' in calls[1][1]
+    assert 'Đoạn văn chưa có trường kind.' not in calls[1][1]
+    contract = calls[0][2]['response_schema']
+    assert 'theory' in contract['required']
+    assert '$ref' not in json.dumps(contract)
+    assert contract['properties']['theory']['items']['anyOf'][1]['properties']['figure']['required'] == ['kind','caption','points']
+
+
+def test_stage_identifies_invalid_field_after_retry(monkeypatch):
+    calls = []
+
+    async def fake_generate(parts, instruction, **kwargs):
+        calls.append(instruction)
+        return '{"exercises":[{"id":"q1"}]}'
+
+    monkeypatch.setattr(generation, 'generate', fake_generate)
+    with pytest.raises(HTTPException) as failure:
+        asyncio.run(generation.ask_stage(generation.Practice, 'Bài tập', {}))
+    assert len(calls) == 2
+    assert 'soạn bài tập' in failure.value.detail and 'exercises.0.skill_ids' in failure.value.detail
+
+
+def test_generation_distinguishes_token_limit_from_validation(monkeypatch):
+    from backend import ai
+
+    class StubClient:
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def post(self, url, headers, json):
+            assert json['generationConfig']['responseJsonSchema']['properties']['sources']
+            return ai.httpx.Response(200, json={'candidates':[{
+                'finishReason':'MAX_TOKENS', 'content':{'parts':[{'text':'{"sources":'}]},
+            }]})
+
+    monkeypatch.setattr(ai,'GEMINI_API_KEY','fixture')
+    monkeypatch.setattr(ai.httpx,'AsyncClient',StubClient)
+    with pytest.raises(HTTPException) as failure:
+        asyncio.run(generation.ask_stage(generation.SourceSelection,'Chọn nguồn',{}))
+    assert 'giới hạn đầu ra' in failure.value.detail

@@ -21,7 +21,7 @@ def stub_generation(monkeypatch, fail_outline=False):
     objective = draft.knowledge_instruction.objectives[0]
     calls = []
 
-    async def generate(parts, instruction, *, json_mode, max_output_tokens):
+    async def generate(parts, instruction, *, json_mode, max_output_tokens, response_schema):
         assert json_mode
         if SOURCE_SELECTION in instruction:
             calls.append('sources')

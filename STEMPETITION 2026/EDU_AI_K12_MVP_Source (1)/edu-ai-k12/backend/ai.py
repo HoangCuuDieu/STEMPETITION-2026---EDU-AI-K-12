@@ -112,7 +112,7 @@ async def propose_learning_profile(previous, grade, evidence):
         return value.strip()
     return None
 
-async def generate(parts, system_instruction, history=None, json_mode=False, *, draft=None, max_output_tokens=3500):
+async def generate(parts, system_instruction, history=None, json_mode=False, *, draft=None, max_output_tokens=3500, response_schema=None):
     if not GEMINI_API_KEY:
         raise HTTPException(503, 'Chưa cấu hình Gemini API. Quản trị viên cần đặt GEMINI_API_KEY trong file .env ở máy chủ.')
     contents = []
@@ -131,6 +131,8 @@ async def generate(parts, system_instruction, history=None, json_mode=False, *, 
     }
     if json_mode:
         body['generationConfig']['responseMimeType'] = 'application/json'
+        if response_schema is not None:
+            body['generationConfig']['responseJsonSchema'] = response_schema
     try:
         async with httpx.AsyncClient(timeout=75) as client:
             response = await client.post(f'{BASE}/models/{GEMINI_MODEL}:generateContent',
@@ -139,6 +141,8 @@ async def generate(parts, system_instruction, history=None, json_mode=False, *, 
         raise HTTPException(504, 'Gemini phản hồi quá chậm. Vui lòng thử lại.')
     except httpx.HTTPError:
         raise HTTPException(502, 'Không thể kết nối đến Gemini. Kiểm tra mạng máy chủ.')
+    if response_schema is not None and response.status_code == 400 and 'schema' in response.text.lower():
+        raise HTTPException(400, 'Gemini chưa hỗ trợ lược đồ đầu ra này.')
     if response.status_code == 503:
         raise HTTPException(503, 'Gemini tạm thời chưa sẵn sàng. Vui lòng thử lại sau.', headers={'X-Gemini-Retry': '1'})
     if response.status_code != 200:
@@ -147,6 +151,10 @@ async def generate(parts, system_instruction, history=None, json_mode=False, *, 
                     429:'Đã đạt giới hạn sử dụng Gemini (429).', 500:'Gemini đang gặp lỗi máy chủ.'}
         raise HTTPException(502, messages.get(response.status_code, f'Gemini trả lỗi HTTP {response.status_code}.'))
     data = response.json()
+    if response_schema is not None and any(
+        candidate.get('finishReason') == 'MAX_TOKENS' for candidate in data.get('candidates', [])
+    ):
+        raise HTTPException(502, 'Gemini đã chạm giới hạn đầu ra khi viết lộ trình. Hãy tiếp tục từ bước đã lưu.')
     chunks = [part.get('text','') for candidate in data.get('candidates', [])
               for part in candidate.get('content',{}).get('parts',[]) if part.get('text')]
     text = '\n'.join(chunks).strip()

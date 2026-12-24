@@ -84,9 +84,12 @@ export function useRoadmapCreation(active: boolean, onComplete: (id:string)=>voi
     else { setError(''); setRetry(value=>value+1); }
   }
 
+  const savedError = job?.error === 'Gemini trả về bản nháp lộ trình sai cấu trúc.'
+    ? 'Bản nháp ở bước trước thiếu hoặc sai định dạng dữ liệu. Bấm “Tiếp tục từ bước đã lưu” để tạo lại phần đó.'
+    : job?.error;
   return {
     start, resume, hasJob: job?.status==='active'||job?.status==='failed',
-    running:busy||job?.status==='active', error:error||job?.error||'',
+    running:busy||job?.status==='active', error:error||savedError||'',
     canResume: Boolean((job?.status==='active'&&error) || (job?.status==='failed'&&job.retryable)),
     phase:job?.status==='active'?describe(job):'',
   };

@@ -65,6 +65,8 @@ danh sách mục tiêu trước để giới thiệu thuật ngữ đúng lúc, 
 và ít nhất một ví dụ có đủ dữ kiện, cách giải và cách kiểm tra kết quả. Cân nhắc
 mẫu đối chứng để học sinh biết khi nào một quy tắc không áp dụng. Với hình học,
 giải thích quan hệ trong hình, không suy ra độ dài từ kích thước hiển thị.
+Mỗi khối theory phải là {"kind":"rich_text","text":"Nội dung"} hoặc
+{"kind":"diagram","figure":{...}}. Không đặt tiêu đề thành trường riêng.
 Chia theory thành các khối rich_text ngắn có tiêu đề nếu cần. Dùng $...$ cho
 công thức LaTeX. Hình minh họa dùng khối diagram; không xuất HTML, SVG, ảnh,
 URL hoặc mã chạy được. Chỉ dùng các trường figure được mô tả trong quy tắc hình.
@@ -90,7 +92,10 @@ vận dụng. Đa dạng dạng bài khi hữu ích; ưu tiên cách học ngư�
 topic, question, correct, explanation và followUp đều là chuỗi. Giải thích bằng
 tiếng Việt, kiểm tra đơn vị, điều kiện và kết quả trước khi xuất. followUp là
 câu hỏi gợi tìm nguyên nhân hoặc kiểm tra một sai lầm, không tự tạo bài mới.
-Mỗi câu có id ổn định và ít nhất một skill_ids từ mục tiêu.
+Mỗi câu có id ổn định và ít nhất một skill_ids từ mục tiêu. Bỏ hẳn các trường
+không thuộc dạng đang dùng. Với bài ghép nối hoặc sắp xếp, correct phải là chuỗi
+chỉ số không có dấu cách như "3,1,2". Với bài trả lời ngắn, luôn có alternatives
+kể cả khi chỉ là []. Đáp án số, đúng sai đều phải đặt trong dấu nháy kép.
 - multiple_choice: bốn options khác nhau, đúng duy nhất một phương án.
   correct chỉ là A, B, C hoặc D và phải khớp với giải thích.
 - true_false: một mệnh đề rõ ràng, correct là chuỗi true hoặc false.
