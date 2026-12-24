@@ -95,6 +95,18 @@ class RoadmapExercise(RoadmapData):
         return self
 
 
+class RoadmapSkill(RoadmapData):
+    id: StableId
+    label: Text
+
+
+class RoadmapLabActivity(RoadmapData):
+    model_id: StableId
+    setup: Text
+    observe: Text
+    question: Text
+
+
 class RoadmapObjective(RoadmapData):
     id: StableId
     order: int = Field(ge=1)
@@ -108,6 +120,8 @@ class RoadmapObjective(RoadmapData):
     greeting: Text
     theory: list[Annotated[TheoryText | TheoryDiagram, Field(discriminator='kind')]] = Field(min_length=1)
     knowledge_text: Text
+    skills: list[RoadmapSkill] = Field(default_factory=list)
+    lab_activities: list[RoadmapLabActivity] = Field(default_factory=list)
     exercises: list[RoadmapExercise] = Field(min_length=1, max_length=10)
 
     @model_validator(mode='after')
@@ -116,6 +130,11 @@ class RoadmapObjective(RoadmapData):
             raise ValueError('Only assessments may have more than seven exercises')
         if len({exercise.id for exercise in self.exercises}) != len(self.exercises):
             raise ValueError('Exercise IDs must be unique within an objective')
+        skills = {skill.id for skill in self.skills}
+        if self.skills and (len(skills) != len(self.skills) or any(
+            not set(exercise.skill_ids) <= skills for exercise in self.exercises
+        )):
+            raise ValueError('Exercise skills must reference unique skills in the objective')
         return self
 
 
@@ -132,6 +151,7 @@ class RoadmapKnowledge(RoadmapData):
         snapshot_ids = [source.get('id') for source in self.source_snapshots]
         if snapshot_ids != self.source_topic_ids or len(sources) != len(snapshot_ids):
             raise ValueError('Source snapshots must match the ordered source IDs')
+        model_ids = {model.id for model in self.related_models}
         previous = set()
         for order, objective in enumerate(self.objectives, 1):
             if objective.id in previous or objective.order != order:
@@ -140,14 +160,21 @@ class RoadmapKnowledge(RoadmapData):
                 raise ValueError('Dependencies must reference earlier objectives')
             if not set(objective.source_topic_ids) <= sources:
                 raise ValueError('Objective references an unlisted source')
+            if any(activity.model_id not in model_ids for activity in objective.lab_activities):
+                raise ValueError('Objective references an unlisted lab model')
             previous.add(objective.id)
         return self
 
 
-class VerifiedRoadmap(RoadmapData):
+class DraftRoadmap(RoadmapData):
     schema_version: Literal[1] = 1
     title: Text
     subject: Text
     grade: int | None = Field(default=None, ge=1, le=12)
     goal: Text
     knowledge_instruction: RoadmapKnowledge
+
+
+
+class VerifiedRoadmap(DraftRoadmap):
+    """A draft promoted after separate content and answer verification."""

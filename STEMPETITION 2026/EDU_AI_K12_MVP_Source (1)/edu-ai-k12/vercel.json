@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "bun run build",
+  "buildCommand": "bun run roadmap:catalog && bun run build",
   "installCommand": "bun install --frozen-lockfile",
   "outputDirectory": "dist",
   "functions": {

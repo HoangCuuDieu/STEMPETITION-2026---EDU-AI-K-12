@@ -1,0 +1,3708 @@
+{
+  "topics": [
+    {
+      "id": "kb-math-01",
+      "subject": "Toán",
+      "grade": "Lớp 5",
+      "gradeNumber": 5,
+      "title": "Hình chữ nhật và hình hộp chữ nhật",
+      "keywords": [
+        "diện tích",
+        "thể tích",
+        "hình chữ nhật",
+        "hình hộp chữ nhật"
+      ],
+      "summary": "Đường bao quanh một đáy, phần mặt đáy và khoảng không bên trong hộp là ba thứ có thể đo. Lần lượt ta dùng đơn vị độ dài (cm), diện tích (cm²) và thể tích (cm³). Cùng một chiếc hộp nhưng câu hỏi khác nhau sẽ cần kích thước khác nhau.",
+      "formulasLatex": [
+        "P=2(a+b),\\quad S=ab,\\quad V=abh"
+      ],
+      "methodHint": "Gọi chiều dài và chiều rộng đáy là a và b, chiều cao vuông góc với đáy là h. Đưa cả ba số đo về cùng đơn vị.\nMuốn tìm độ dài đường bao đáy, cộng hai cạnh kề rồi nhân đôi vì mỗi cạnh có một cạnh đối bằng nó. Muốn tìm diện tích đáy, nhân chiều dài với chiều rộng.\nĐể tính thể tích, hình dung xếp các lớp khối lập phương đơn vị từ đáy lên. Mỗi lớp phủ cùng một diện tích, vì vậy nhân diện tích đáy với chiều cao.",
+      "stepScaffold": "Một hộp dài 5 cm, rộng 3 cm, cao 2 cm. Nếu dán dây quanh đúng một vòng đáy, cần 5 + 3 + 5 + 3 = 16 cm dây.\nNếu phủ đáy bằng các ô vuông cạnh 1 cm, mỗi hàng có 5 ô và có 3 hàng. Diện tích đáy là 5 × 3 = 15 cm².\nXếp khối lập phương cạnh 1 cm vào hộp thì lớp dưới có 15 khối. Hộp cao 2 cm chứa vừa hai lớp, nên thể tích là 15 × 2 = 30 cm³.",
+      "linkedModel": {
+        "domain": "math",
+        "id": "math-cuboid",
+        "label": "Hình hộp chữ nhật 3D"
+      }
+    },
+    {
+      "id": "kb-math-02",
+      "subject": "Toán",
+      "grade": "Lớp 8",
+      "gradeNumber": 8,
+      "title": "Định lí Pythagore trong tam giác vuông",
+      "keywords": [
+        "pythagore",
+        "tam giác vuông",
+        "cạnh huyền",
+        "cạnh góc vuông",
+        "pitago",
+        "py ta go"
+      ],
+      "summary": "Góc vuông là dấu hiệu để dùng định lí Pythagore. Hãy tưởng tượng dựng một hình vuông ra ngoài mỗi cạnh: diện tích hình vuông trên cạnh huyền bằng tổng diện tích hai hình vuông còn lại. Vì thế định lí liên hệ bình phương độ dài của các cạnh.",
+      "formulasLatex": [
+        "a^2+b^2=c^2"
+      ],
+      "methodHint": "Tìm góc có kí hiệu ô vuông trên hình. Hai cạnh gặp nhau tại đó là hai cạnh góc vuông. Cạnh còn lại, nằm đối diện góc vuông, là cạnh huyền dù ta xoay hình theo hướng nào.\nGọi độ dài hai cạnh góc vuông là a và b, độ dài cạnh huyền là c. Khi tìm cạnh huyền, bình phương từng độ dài rồi cộng. Khi tìm cạnh a đã biết b và c, lấy c² trừ b².\nKết quả vừa tính là bình phương độ dài. Lấy căn bậc hai không âm để trở về đơn vị độ dài, rồi kiểm tra cạnh huyền có dài hơn từng cạnh góc vuông hay không.",
+      "stepScaffold": "Trong hình minh họa, giả sử cạnh ngang a dài 4 cm, cạnh dọc b dài 3 cm. Cạnh nghiêng c đối diện dấu vuông là cạnh huyền cần tìm.\nTheo định lí Pythagore, c² = a² + b². Thay độ dài hai cạnh vào, ta có c² = (4 cm)² + (3 cm)² = 16 cm² + 9 cm² = 25 cm².\nVì c là độ dài, lấy căn bậc hai của 25 cm² được c = 5 cm. Vậy cạnh huyền dài 5 cm, lớn hơn cả 4 cm và 3 cm.",
+      "linkedModel": {
+        "domain": "math",
+        "id": "math-prism",
+        "label": "Hình lăng trụ tam giác 3D"
+      }
+    },
+    {
+      "id": "kb-math-03",
+      "subject": "Toán",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Góc giữa cạnh bên hình chóp và mặt đáy",
+      "keywords": [
+        "hình chóp",
+        "vuông góc"
+      ],
+      "summary": "Hình dung ánh sáng chiếu thẳng từ trên xuống đáy: cạnh bên SB có bóng là đoạn HB, trong đó H là chân đường vuông góc từ S xuống đáy. Độ nghiêng của cạnh bên được đo bằng góc giữa cạnh đó và hình chiếu của nó khi hình chiếu là một đoạn thẳng.",
+      "formulasLatex": [
+        "\\tan\\widehat{SBH}=\\frac{SH}{BH}"
+      ],
+      "methodHint": "Từ đỉnh S hạ SH vuông góc với mặt đáy tại H. Đầu B đã nằm trên đáy nên khi chiếu vuông góc cạnh SB xuống đáy, S thành H còn B vẫn là B.\nKhi H khác B, nối B với H. Góc giữa cạnh bên và đáy là góc SBH tại B. Trong tam giác vuông SHB, SH là cạnh đối và BH là cạnh kề của góc ấy.\nNếu biết chiều cao và độ dài hình chiếu, lấy SH chia BH để tính tang rồi tìm góc. Nếu H trùng B thì SB vuông góc với đáy, góc bằng 90°.",
+      "stepScaffold": "Một hình chóp có chiều cao SH = 4 cm. Chân đường cao H cách đỉnh đáy B một đoạn BH = 4 cm. Hỏi cạnh SB nghiêng bao nhiêu độ so với đáy?\nHình chiếu của SB là HB nên cần tìm góc tại B giữa BS và BH. Từ tam giác vuông SHB, tan(góc SBH) = SH/BH = 4/4 = 1.\nGóc nhọn có tang bằng 1 là 45°. Có thể kiểm tra bằng hình học: tam giác vuông có hai cạnh góc vuông bằng nhau, nên hai góc nhọn đều bằng 45°.",
+      "linkedModel": {
+        "domain": "math",
+        "id": "math-pyramid",
+        "label": "Hình chóp S.ABCD 3D"
+      }
+    },
+    {
+      "id": "kb-math-04",
+      "subject": "Toán",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Chiều cao và thể tích tứ diện đều",
+      "keywords": [
+        "tứ diện đều"
+      ],
+      "summary": "Tứ diện đều có bốn mặt là những tam giác đều bằng nhau. Khi đặt một mặt làm đáy, đỉnh đối diện nằm thẳng trên tâm của mặt đó vì đỉnh cách đều ba đỉnh đáy. Có thể tìm chiều cao của khối qua một tam giác vuông ẩn bên trong.",
+      "formulasLatex": [
+        "h=a\\sqrt{2/3},\\quad V=\\frac{a^3\\sqrt2}{12}"
+      ],
+      "methodHint": "Chọn mặt ABC làm đáy của tứ diện đều S.ABC cạnh a. Gọi H là tâm đáy, M là trung điểm BC. Trong tam giác đều ABC, AM là đường cao và AH bằng hai phần ba AM.\nĐể tìm chiều cao của khối, xét tam giác SAH vuông tại H: cạnh huyền SA là cạnh của tứ diện, còn AH nằm trong đáy. Tính SH bằng căn bậc hai của SA² − AH².\nDiện tích đáy bằng BC × AM / 2. Nhân diện tích này với chiều cao SH rồi chia 3 để được thể tích hình chóp. Phân biệt AM trong mặt đáy với SH vuông góc mặt đáy.",
+      "stepScaffold": "Giả sử mỗi cạnh dài 6 cm. Vì BM = 3 cm, tam giác ABM vuông tại M cho AM = √(6² − 3²) = 3√3 cm. Do H là trọng tâm đáy, AH = (2/3) × 3√3 = 2√3 cm.\nTrong tam giác SAH, đường cao SH có bình phương bằng 6² − (2√3)² = 36 − 12 = 24 cm². Vậy chiều cao khối là 2√6 cm.\nDiện tích tam giác đáy là 6 × 3√3 / 2 = 9√3 cm². Thể tích tứ diện là (1/3) × 9√3 × 2√6 = 18√2 cm³.",
+      "linkedModel": {
+        "domain": "math",
+        "id": "math-tetrahedron",
+        "label": "Hình tứ diện đều 3D"
+      }
+    },
+    {
+      "id": "kb-phys-01",
+      "subject": "Vật lý",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Chuyển động thẳng với gia tốc không đổi",
+      "keywords": [
+        "gia tốc",
+        "vận tốc"
+      ],
+      "summary": "Gia tốc cho biết vận tốc thay đổi bao nhiêu trong mỗi giây. Với gia tốc không đổi, đồ thị vận tốc theo thời gian là một đường thẳng. Độ dốc cho biết gia tốc, còn diện tích có dấu giữa đồ thị và trục thời gian cho biết độ dịch chuyển.",
+      "formulasLatex": [
+        "v=v_0+at,\\quad \\Delta x=v_0t+\\tfrac12at^2"
+      ],
+      "methodHint": "Chọn một chiều dương dọc theo đường đi và chọn lúc bắt đầu làm mốc t = 0. Ghi vận tốc ban đầu v₀ và gia tốc a kèm dấu theo chiều đã chọn.\nKhi gia tốc không đổi, mỗi giây vận tốc tăng thêm a theo giá trị đại số. Sau thời gian t, độ biến thiên vận tốc là at nên vận tốc cuối bằng v₀ + at.\nĐể tìm độ dịch chuyển, nhân vận tốc trung bình (v₀ + v)/2 với thời gian hoặc tính v₀t + at²/2. Nếu có đổi chiều, muốn tìm quãng đường phải chia tại lúc đổi chiều rồi cộng độ dài từng chặng.",
+      "stepScaffold": "Một xe đồ chơi bắt đầu đứng yên, tăng tốc đều sang phải với gia tốc 2 m/s² trong 3 s. Chọn sang phải là chiều dương nên v₀ = 0 và a = +2 m/s².\nMỗi giây vận tốc tăng 2 m/s. Sau 3 s, vận tốc là 0 + 2 × 3 = 6 m/s về bên phải. Đây là vận tốc cuối, còn vận tốc trung bình trong 3 s là (0 + 6)/2 = 3 m/s.\nĐộ dịch chuyển là 3 m/s × 3 s = 9 m sang phải. Trên đồ thị vận tốc–thời gian, tam giác có đáy 3 s và chiều cao 6 m/s cũng cho diện tích 3 × 6 / 2 = 9 m.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-02",
+        "label": "Mô phỏng #2: Chuyển động thẳng biến đổi đều"
+      }
+    },
+    {
+      "id": "kb-phys-02",
+      "subject": "Vật lý",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Chuyển động ném xiên",
+      "keywords": [
+        "ném xiên",
+        "tầm xa"
+      ],
+      "summary": "Một vật ném xiên vừa đi ngang vừa thay đổi độ cao. Khi bỏ qua lực cản, trọng lực hướng thẳng xuống nên chỉ làm thay đổi thành phần vận tốc đứng. Hai chuyển động thành phần diễn ra đồng thời và tạo thành quỹ đạo parabol trong trường trọng lực đều.",
+      "formulasLatex": [
+        "x=v_0t\\cos\\alpha,\\quad y=y_0+v_0t\\sin\\alpha-\\tfrac12gt^2"
+      ],
+      "methodHint": "Chọn gốc ngang ở điểm ném, trục y hướng lên. Tách vận tốc ban đầu v₀ thành thành phần ngang v₀ cos α và thành phần đứng v₀ sin α, với α là góc so với phương ngang.\nBỏ qua sức cản và coi g không đổi. Phương ngang có gia tốc bằng 0, phương đứng có gia tốc −g. Dùng phương trình độ cao để tìm thời điểm đạt độ cao yêu cầu, chọn nghiệm phù hợp chặng đang xét.\nDùng chính thời điểm đó nhân với vận tốc ngang để tìm khoảng ngang. Ở đỉnh, vận tốc đứng bằng 0 nhưng thành phần ngang vẫn còn.",
+      "stepScaffold": "Một quả bóng rời tay với thành phần vận tốc ngang 8 m/s, thành phần hướng lên 6 m/s. Lấy g = 10 m/s² và tìm vị trí khi bóng trở lại đúng độ cao ban đầu.\nChọn độ cao lúc ném bằng 0. Khi trở về mức ấy, 0 = 6t − 5t² = t(6 − 5t). Nghiệm t = 0 là lúc rời tay, còn t = 1,2 s mới là lúc trở lại.\nTrong 1,2 s ấy vận tốc ngang vẫn là 8 m/s, nên bóng đi ngang 8 × 1,2 = 9,6 m. Bóng qua đỉnh lúc 6 − 10t = 0, tức 0,6 s sau khi ném.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-05",
+        "label": "Mô phỏng #5: Chuyển động ném xiên"
+      }
+    },
+    {
+      "id": "kb-phys-03",
+      "subject": "Vật lý",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Định luật II Newton trên mặt phẳng nghiêng",
+      "keywords": [
+        "newton",
+        "lực",
+        "gia tốc",
+        "ma sát",
+        "mặt phẳng nghiêng"
+      ],
+      "summary": "Vật trên dốc chịu trọng lực hướng thẳng đứng. Chỉ thành phần song song mặt dốc trực tiếp làm thay đổi vận tốc dọc dốc. Thành phần vuông góc ép vật vào mặt đỡ, còn bề mặt đỡ tác dụng phản lực lên vật.",
+      "formulasLatex": [
+        "\\sum F_{\\parallel}=ma,\\quad F_{g,\\parallel}=mg\\sin\\alpha"
+      ],
+      "methodHint": "Vẽ các lực thực tác dụng lên vật. Trọng lực mg hướng thẳng xuống, phản lực N vuông góc mặt dốc. Nếu vật trượt trên mặt nhám, thêm lực ma sát ngược chiều trượt tương đối.\nChọn chiều dương xuống dốc có góc nghiêng α so với phương ngang. Thành phần trọng lực dọc dốc là mg sin α. Nếu chỉ có các lực trên và vật giữ tiếp xúc, N = mg cos α.\nCộng các thành phần lực dọc dốc theo dấu, rồi chia cho khối lượng để tìm gia tốc. Với vật đang trượt xuống, ma sát trượt μN mang dấu âm.",
+      "stepScaffold": "Thả một khối 2 kg trên dốc nhẵn nghiêng 30°. Lấy g = 10 m/s². Trọng lực có độ lớn 2 × 10 = 20 N, nhưng chỉ một phần lực này kéo vật dọc theo dốc.\nThành phần dọc dốc là 20 × sin 30° = 10 N. Phản lực vuông góc với dốc và mặt nhẵn nên không có lực ma sát. Hợp lực dọc dốc vì thế bằng 10 N.\nĐịnh luật II Newton cho a = 10 N / 2 kg = 5 m/s² hướng xuống dốc. Sau 1 s từ nghỉ, vận tốc dọc dốc đạt 5 m/s.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-07",
+        "label": "Mô phỏng #7: Vật trên mặt phẳng nghiêng"
+      }
+    },
+    {
+      "id": "kb-phys-04",
+      "subject": "Vật lý",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Va chạm đàn hồi một chiều",
+      "keywords": [
+        "động năng",
+        "động lượng",
+        "va chạm đàn hồi"
+      ],
+      "summary": "Trong va chạm, hai vật tác dụng lực lên nhau và trao đổi động lượng. Nếu xung lượng ngoại lực có thể bỏ qua, tổng động lượng của hệ được bảo toàn. Từ “đàn hồi” bổ sung thêm một điều kiện: tổng động năng trước và sau va chạm bằng nhau.",
+      "formulasLatex": [
+        "m_1u_1+m_2u_2=m_1v_1+m_2v_2"
+      ],
+      "methodHint": "Chọn cả hai vật làm hệ và một chiều dương chung. Ghi vận tốc trước và sau va chạm riêng cho mỗi vật. Vật đi ngược chiều dương có vận tốc âm.\nNếu xung lượng ngoại lực trong lúc va chạm không đáng kể, tổng động lượng trước bằng sau. Nếu đề còn cho va chạm đàn hồi thì tổng động năng cũng bằng trước.\nGiải đồng thời hai điều kiện. Trong va chạm đàn hồi trực diện với hai khối lượng bằng nhau, hai vật trao đổi vận tốc. Kiểm tra nghiệm thể hiện hai vật tách nhau sau va chạm.",
+      "stepScaffold": "Xe A và xe B đều nặng 0,5 kg. A chạy sang phải 2 m/s tới va chạm đàn hồi trực diện với B đang đứng yên. Trước va chạm, động lượng hệ là 0,5 × 2 = 1 kg·m/s hướng phải.\nDo hai xe có khối lượng bằng nhau, A nhận vận tốc ban đầu của B nên dừng lại. B nhận vận tốc ban đầu của A nên chạy sang phải với tốc độ 2 m/s.\nSau va chạm, B mang toàn bộ động lượng 1 kg·m/s. Động năng ban đầu của A là 0,5 × 2² / 2 = 1 J, cũng chính là động năng cuối của B. Cả hai điều kiện đều thỏa.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-13",
+        "label": "Mô phỏng #13: Va chạm đàn hồi một chiều"
+      }
+    },
+    {
+      "id": "kb-phys-05",
+      "subject": "Vật lý",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Dao động điều hòa của con lắc lò xo",
+      "keywords": [
+        "dao động điều hòa",
+        "con lắc lò xo"
+      ],
+      "summary": "Khi vật lệch khỏi cân bằng, lực kéo về có chiều ngược với li độ. Vật tăng tốc khi về gần cân bằng rồi nhờ quán tính vượt qua vị trí ấy. Trong mô hình lò xo lí tưởng, chuyển động qua lại lặp lại sau mỗi chu kì.",
+      "formulasLatex": [
+        "T=2\\pi\\sqrt{m/k},\\quad a=-kx/m"
+      ],
+      "methodHint": "Chọn gốc tọa độ tại vị trí cân bằng. Li độ x là khoảng cách có dấu từ gốc đến vật. Phân biệt li độ này với chiều dài toàn bộ lò xo.\nTrong giới hạn đàn hồi và khi bỏ qua lực cản, hợp lực kéo về là −kx. Dấu trừ chỉ rằng khi vật ở bên phải cân bằng thì lực hướng trái và ngược lại.\nChia lực cho m để tìm gia tốc tức thời. Nếu cần thời gian cho một dao động trọn vẹn, dùng T = 2π√(m/k), với m theo kg và k theo N/m.",
+      "stepScaffold": "Một vật 0,25 kg gắn với lò xo ngang có k = 100 N/m. Kéo vật sang phải 2 cm so với cân bằng rồi thả. Chọn phải là dương nên ngay lúc thả x = +0,02 m.\nLực kéo về bằng −100 × 0,02 = −2 N. Gia tốc là −2/0,25 = −8 m/s². Vật vừa thả có vận tốc bằng 0 nhưng đã có gia tốc sang trái.\nChu kì là 2π√(0,25/100) = 0,1π s, xấp xỉ 0,31 s. Đây là thời gian vật trở lại cùng vị trí và cùng trạng thái chuyển động sau một vòng dao động.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-21",
+        "label": "Mô phỏng #21: Con lắc lò xo"
+      }
+    },
+    {
+      "id": "kb-phys-06",
+      "subject": "Vật lý",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Giao thoa của hai nguồn sóng cùng pha",
+      "keywords": [
+        "bước sóng",
+        "cực đại"
+      ],
+      "summary": "Hai nguồn cùng pha đồng thời nhô lên và hạ xuống. Tại điểm M, một sóng có thể đến trễ hơn vì đi xa hơn. Chính độ trễ tương đối quyết định hai sóng tăng cường hay làm yếu nhau khi ta cộng li độ của chúng.",
+      "formulasLatex": [
+        "\\Delta d=\\lvert d_2-d_1\\rvert=k\\lambda,\\quad k\\in\\mathbb Z_{\\ge0}"
+      ],
+      "methodHint": "Kiểm tra hai nguồn kết hợp dao động cùng pha và sóng truyền trong cùng môi trường. Xác định d₁ và d₂ là khoảng cách từ từng nguồn đến cùng điểm M.\nLấy hiệu đường đi theo độ lớn |d₂ − d₁| rồi chia cho bước sóng λ, sau khi đưa tất cả độ dài về cùng đơn vị.\nTỉ số nguyên ứng với hai sóng đến cùng pha và giao thoa cực đại. Tỉ số bằng số nguyên cộng một nửa ứng với cực tiểu; khi biên độ hai sóng tại M bằng nhau, chúng triệt tiêu hoàn toàn ở đó.",
+      "stepScaffold": "Hai nguồn cùng pha phát sóng có bước sóng 3 cm. M cách nguồn S₁ một đoạn 9 cm, cách nguồn S₂ một đoạn 15 cm. Cần biết M thuộc vân nào.\nSóng từ S₂ đi xa hơn 15 − 9 = 6 cm, tức 6/3 = 2 bước sóng. Đi thêm hai bước sóng tương ứng trễ đúng hai chu kì nên hai dao động đến M cùng pha.\nVậy M ở cực đại giao thoa. Nếu mỗi sóng riêng có biên độ 1 mm tại M thì biên độ tổng hợp là 2 mm; li độ tức thời tại M vẫn biến đổi theo thời gian.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-30",
+        "label": "Mô phỏng #30: Giao thoa sóng hai nguồn"
+      }
+    },
+    {
+      "id": "kb-phys-07",
+      "subject": "Vật lý",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Định luật Boyle và quá trình đẳng nhiệt",
+      "keywords": [
+        "đẳng nhiệt",
+        "boyle"
+      ],
+      "summary": "Trong bình kín, các phân tử khí va vào thành bình và tạo áp suất. Với cùng lượng khí lí tưởng ở cùng nhiệt độ, giảm thể tích khiến áp suất tăng. Định luật Boyle mô tả sự đánh đổi này bằng tích pV không đổi.",
+      "formulasLatex": [
+        "p_1V_1=p_2V_2"
+      ],
+      "methodHint": "Kiểm tra lượng khí được giữ kín và hai trạng thái có cùng nhiệt độ. Ở điều kiện mô hình khí lí tưởng phù hợp, tích áp suất tuyệt đối với thể tích không đổi.\nGhi p₁, V₁ cho trạng thái đầu, p₂, V₂ cho trạng thái cuối. Dùng cùng đơn vị áp suất cho hai trạng thái và cùng đơn vị thể tích cho hai trạng thái.\nTừ p₁V₁ = p₂V₂, chia cho đại lượng đã biết để tìm đại lượng còn thiếu. Trước khi tính, dự đoán nén khí thì áp suất tăng để kiểm tra chiều thay đổi.",
+      "stepScaffold": "Một lượng khí ở áp suất tuyệt đối 100 kPa chiếm 6 L. Sau khi nén, khí chiếm 4 L và trở lại nhiệt độ ban đầu. Hỏi áp suất cuối bằng bao nhiêu?\nTích ban đầu là 100 × 6 = 600 kPa·L. Ở trạng thái cuối, 4 L × p₂ cũng phải bằng 600 kPa·L, nên p₂ = 600/4 = 150 kPa.\nThể tích mới bằng 4/6 = 2/3 thể tích ban đầu, trong khi áp suất mới bằng 150/100 = 3/2 lần áp suất ban đầu. Hai hệ số nhân nghịch đảo đúng như dự đoán.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-31",
+        "label": "Mô phỏng #31: Quá trình đẳng nhiệt"
+      }
+    },
+    {
+      "id": "kb-phys-08",
+      "subject": "Vật lý",
+      "grade": "Lớp 9",
+      "gradeNumber": 9,
+      "title": "Điện trở mắc nối tiếp",
+      "keywords": [
+        "điện thế",
+        "nối tiếp",
+        "điện trở"
+      ],
+      "summary": "Hai điện trở nối tiếp thuộc cùng một nhánh, nên trong trạng thái ổn định điện tích đi qua chúng với cùng tốc độ tính theo điện lượng mỗi giây. Hiệu điện thế trên nhánh được phân chia giữa các điện trở.",
+      "formulasLatex": [
+        "R=R_1+R_2,\\quad I=U/R"
+      ],
+      "methodHint": "Lần theo dây dẫn và xác nhận giữa các điện trở chỉ có một đường cho dòng điện đi qua. Khi đó mọi điện trở đều có cùng cường độ dòng điện I.\nCộng các điện trở để được R tương đương. Dùng hiệu điện thế U trên cả đoạn mạch chia cho R để tìm I.\nVới từng điện trở, nhân I với giá trị điện trở đó để tìm hiệu điện thế hai đầu. Cộng các hiệu điện thế riêng để kiểm tra lại U.",
+      "stepScaffold": "Mắc nối tiếp điện trở R₁ = 2 Ω và R₂ = 4 Ω vào hai đầu nguồn có hiệu điện thế 12 V. Điện trở tương đương là 2 + 4 = 6 Ω.\nCường độ qua cả hai điện trở bằng 12/6 = 2 A. Hiệu điện thế trên R₁ là 2 × 2 = 4 V, còn trên R₂ là 2 × 4 = 8 V.\nHai số 4 V và 8 V cộng lại đúng 12 V. R₂ gấp đôi R₁ nên với cùng dòng 2 A, độ giảm điện thế trên R₂ cũng gấp đôi.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-39",
+        "label": "Mô phỏng #39: Mạch điện nối tiếp"
+      }
+    },
+    {
+      "id": "kb-phys-09",
+      "subject": "Vật lý",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Cảm ứng điện từ và định luật Lenz",
+      "keywords": [
+        "từ trường",
+        "lenz",
+        "suất điện động cảm ứng"
+      ],
+      "summary": "Từ thông mô tả mức độ từ trường xuyên qua một mặt có hướng. Khi từ thông qua vòng dây biến thiên, vòng có suất điện động cảm ứng. Định luật Lenz cho biết chiều của tác dụng cảm ứng, còn độ biến thiên từ thông trong một đơn vị thời gian quyết định độ lớn suất điện động.",
+      "formulasLatex": [
+        "{\\cal E}_{tb}=-N\\frac{\\Delta\\Phi}{\\Delta t}"
+      ],
+      "methodHint": "Chọn một hướng nhìn vào vòng dây. Xác định từ trường ngoài xuyên qua vòng về phía người nhìn hay ra xa, rồi xét độ lớn từ thông theo hướng ấy đang tăng hay giảm.\nChọn chiều từ trường cảm ứng sao cho tác dụng của nó chống lại sự thay đổi từ thông. Nếu từ thông hướng vào trang tăng, từ trường cảm ứng hướng ra; nếu từ thông hướng vào trang giảm, từ trường cảm ứng hướng vào.\nVới vòng kín, dùng bàn tay phải: đặt ngón cái theo từ trường cảm ứng xuyên vòng, chiều các ngón còn lại khum quanh vòng là chiều dòng điện cảm ứng.",
+      "stepScaffold": "Nhìn thẳng vào một vòng dây kín nằm trên trang giấy. Một từ trường ngoài vuông góc trang, hướng vào trong và đang mạnh dần. Hỏi nhìn từ phía em, dòng điện chạy theo chiều nào?\nTừ thông vào trong tăng, nên từ trường do dòng cảm ứng tạo ra phải hướng ra phía người nhìn. Đặt ngón cái tay phải hướng về mình thì các ngón còn lại khum ngược chiều kim đồng hồ.\nVậy dòng cảm ứng chạy ngược chiều kim đồng hồ. Nếu giữ vòng đứng yên và từ trường ngoài thôi thay đổi, suất điện động do sự biến thiên từ thông này trở về 0.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-44",
+        "label": "Mô phỏng #44: Cảm ứng điện từ Faraday–Lenz"
+      }
+    },
+    {
+      "id": "kb-phys-10",
+      "subject": "Vật lý",
+      "grade": "Lớp 9",
+      "gradeNumber": 9,
+      "title": "Ảnh qua thấu kính hội tụ mỏng",
+      "keywords": [
+        "thấu kính hội tụ"
+      ],
+      "summary": "Thấu kính hội tụ có thể gom các tia sáng từ một điểm của vật về một điểm ảnh. Với vật thật ngoài tiêu cự, ta hứng được ảnh thật trên màn; khi vật ở trong tiêu cự, các tia ló phân kì và mắt thấy ảnh ảo ở phía vật.",
+      "formulasLatex": [],
+      "methodHint": "Vẽ trục chính, quang tâm O và hai tiêu điểm. Dùng cùng một tỉ lệ cho mọi khoảng cách trên hình. Từ đỉnh vật, vẽ tia song song trục chính rồi đi qua tiêu điểm ảnh, và tia qua O truyền thẳng.\\nGiao điểm hai tia ló cho ảnh thật. Nếu hai tia ló phân kì, kéo dài chúng ngược về phía vật để tìm ảnh ảo. Từ đỉnh ảnh hạ vuông góc xuống trục chính.\\nĐọc vị trí và chiều cao ảnh trên sơ đồ rồi đổi lại theo tỉ lệ đã chọn.",
+      "stepScaffold": "Thấu kính hội tụ có tiêu cự 10 cm. Đặt vật cao 2 cm cách kính 30 cm. Chọn 1 ô ứng với 2 cm. Trên hình, tiêu điểm cách O 5 ô, vật cách O 15 ô và cao 1 ô.\\nVẽ hai tia từ đỉnh vật. Chúng gặp nhau ở phía bên kia kính, cách O khoảng 7,5 ô và thấp hơn trục chính 0,5 ô.\\nSuy ra đặt màn cách kính khoảng 15 cm về phía đối diện vật. Ảnh thật, ngược chiều và cao khoảng 1 cm.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-49",
+        "label": "Mô phỏng #49: Thấu kính hội tụ mỏng"
+      }
+    },
+    {
+      "id": "kb-chem-01",
+      "subject": "Hóa học",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Mạng tinh thể ion của sodium chloride (NaCl)",
+      "keywords": [
+        "tinh thể",
+        "nacl",
+        "mạng tinh thể"
+      ],
+      "summary": "Muối ăn rắn gồm các ion Na⁺ và Cl⁻ sắp xếp lặp lại trong không gian. Công thức NaCl cho biết tỉ lệ số ion của cả mạng. Khi muối nóng chảy hoặc hòa tan, các ion có thể di chuyển và mang dòng điện.",
+      "formulasLatex": [],
+      "methodHint": "Đọc điện tích ghi trên mỗi ion. Na⁺ mang điện tích +1, Cl⁻ mang điện tích −1. Tinh thể trung hòa điện nên tổng điện tích dương và âm phải cân bằng.\nChọn một ion trong lòng tinh thể rồi đếm các ion trái dấu ở khoảng cách gần nhất. Quan sát cả phía trước và phía sau lớp đang nhìn vì mạng tinh thể có ba chiều.\nPhân biệt số láng giềng của một ion với tỉ lệ toàn mạng. Một ion có thể là láng giềng chung của nhiều ion khác, nên số láng giềng không trở thành chỉ số trong công thức hóa học.",
+      "stepScaffold": "Đặt một Na⁺ ở tâm mô hình. Theo ba phương vuông góc qua tâm, mỗi phương có một Cl⁻ gần nhất ở mỗi phía. Tổng cộng Na⁺ có 3 × 2 = 6 láng giềng Cl⁻.\nĐổi sang nhìn từ một Cl⁻ trong lòng tinh thể, cũng đếm được 6 láng giềng Na⁺. Trong một lớp phẳng đi qua bốn láng giềng, hai láng giềng còn lại nằm ở hai lớp kề.\nVới mỗi điện tích +1 chỉ cần một điện tích −1 để trung hòa. Tỉ lệ số ion toàn tinh thể là 1 : 1 nên công thức là NaCl, dù số ion trái dấu gần nhất quanh mỗi ion là sáu.",
+      "linkedModel": {
+        "domain": "chemistry",
+        "id": "chem-049",
+        "label": "Tinh thể NaCl 3D"
+      }
+    },
+    {
+      "id": "kb-chem-02",
+      "subject": "Hóa học",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Hình dạng phân tử theo mô hình VSEPR",
+      "keywords": [
+        "vsepr"
+      ],
+      "summary": "Công thức phân tử cho biết có những nguyên tử nào, còn cách chúng sắp xếp trong không gian phụ thuộc vào các miền electron quanh tâm. Mô hình VSEPR dùng sự đẩy nhau giữa các miền để dự đoán hình dạng gần đúng.",
+      "formulasLatex": [],
+      "methodHint": "Vẽ công thức Lewis để biết nguyên tử trung tâm nối với những nguyên tử nào và còn bao nhiêu cặp electron tự do. Tính cả electron hóa trị của tất cả nguyên tử.\nĐếm các miền electron quanh tâm. Một liên kết đơn, đôi hoặc ba tới cùng một nguyên tử đều tính là một miền; mỗi cặp electron tự do thêm một miền.\nSắp các miền sao cho chúng cách xa nhau. Khi gọi tên hình dạng phân tử, nhìn vào vị trí các nguyên tử. Cặp tự do ảnh hưởng góc liên kết dù không xuất hiện như một đỉnh nguyên tử.",
+      "stepScaffold": "Xét H₂O. Nguyên tử O có 6 electron hóa trị, hai H góp thêm 2, tổng cộng 8. Hai liên kết O–H sử dụng 4 electron; 4 electron còn lại tạo hai cặp tự do trên O.\nQuanh O có hai miền liên kết và hai miền của cặp tự do. Bốn miền phân bố gần theo bốn hướng của một tứ diện, nhưng chỉ hai hướng có nguyên tử H.\nVì thế đường nối H–O–H gấp khúc. Góc liên kết đo được khoảng 104,5°, nhỏ hơn góc tứ diện lí tưởng khoảng 109,5° do ảnh hưởng của các cặp tự do.",
+      "linkedModel": {
+        "domain": "chemistry",
+        "id": "chem-021",
+        "label": "Phân tử H₂O 3D"
+      }
+    },
+    {
+      "id": "kb-chem-03",
+      "subject": "Hóa học",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Cấu trúc phân tử benzene",
+      "keywords": [
+        "benzen",
+        "benzene"
+      ],
+      "summary": "Benzene có sáu carbon tạo thành một vòng phẳng. Electron π được chia sẻ trên cả vòng, khiến các liên kết giữa hai carbon kề nhau tương đương. Vòng tròn trong lục giác là một cách thể hiện đặc điểm đó.",
+      "formulasLatex": [
+        "C_6H_6"
+      ],
+      "methodHint": "Quan sát công thức khung: mỗi đỉnh lục giác đại diện cho một nguyên tử carbon. Mỗi carbon của vòng benzene còn liên kết với một hydrogen.\nXét hình học ngay quanh một carbon. Nó liên kết với hai carbon kề và một hydrogen theo ba hướng gần 120° trong cùng mặt phẳng.\nKhi gặp hai cách vẽ ba liên kết đôi xen kẽ, đối chiếu vị trí các nguyên tử. Khung nguyên tử giữ nguyên, hai cách vẽ góp phần biểu diễn electron π phân bố trên cả vòng.",
+      "stepScaffold": "Một bạn nhìn hình lục giác có vòng tròn ở giữa và hỏi có nguyên tử thứ bảy ở tâm không. Hãy đếm các đỉnh: sáu đỉnh cho sáu carbon, mỗi carbon có một H nên công thức là C₆H₆.\nVòng tròn diễn tả sáu electron π phân bố trên khắp vòng. Nó không đặt thêm một nguyên tử ở tâm. Vì các vị trí trong vòng tương đương, sáu liên kết C–C có cùng độ dài.\nNếu vẽ lại bằng ba nét đôi xen kẽ, số nguyên tử vẫn là sáu C và sáu H. Nét vẽ thay đổi cách biểu diễn electron, thành phần và hình dạng khung carbon vẫn như ban đầu.",
+      "linkedModel": {
+        "domain": "chemistry",
+        "id": "chem-072",
+        "label": "Phân tử Benzene C₆H₆ 3D"
+      }
+    },
+    {
+      "id": "kb-chem-04",
+      "subject": "Hóa học",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Glucose và sự thủy phân saccharose",
+      "keywords": [
+        "glucose",
+        "fructose"
+      ],
+      "summary": "Saccharose là đường đôi. Khi thủy phân, nước tham gia tách nó thành glucose và fructose. Hai đường đơn có cùng công thức phân tử nhưng khác cách sắp xếp các nguyên tử.",
+      "formulasLatex": [
+        "C_{12}H_{22}O_{11}+H_2O\\longrightarrow C_6H_{12}O_6+C_6H_{12}O_6"
+      ],
+      "methodHint": "Phân biệt đường đôi saccharose với hai đường đơn glucose và fructose. Thủy phân dùng nước để tách liên kết nối hai đơn vị đường.\nViết tên bên dưới hai sản phẩm dù chúng có cùng công thức C₆H₁₂O₆. Từ phương trình, mỗi mol saccharose phản ứng với một mol nước tạo một mol mỗi loại đường đơn.\nĐổi khối lượng thành mol trước khi dùng tỉ lệ. Nếu đề cho hiệu suất hoặc lượng saccharose còn dư, tính số mol thực sự phản ứng rồi mới suy ra lượng sản phẩm.",
+      "stepScaffold": "Giả sử thủy phân hoàn toàn 34,2 g saccharose trong nước dư với xúc tác thích hợp. Lấy khối lượng mol saccharose là 342 g/mol, của mỗi đường đơn là 180 g/mol.\nCó 34,2/342 = 0,10 mol saccharose. Từ tỉ lệ 1 : 1 : 1 giữa saccharose, glucose và fructose, thu được 0,10 mol glucose và 0,10 mol fructose, tức 18 g mỗi chất.\nTổng khối lượng hai đường đơn là 36 g, nhiều hơn lượng đường đôi ban đầu 1,8 g. Phần chênh chính bằng khối lượng 0,10 mol nước đã tham gia phản ứng.",
+      "linkedModel": {
+        "domain": "chemistry",
+        "id": "chem-097",
+        "label": "Phân tử Glucose C₆H₁₂O₆ 3D"
+      }
+    },
+    {
+      "id": "kb-math-05",
+      "subject": "Toán",
+      "grade": "Lớp 5",
+      "gradeNumber": 5,
+      "title": "Chuyển động đều: gặp nhau và đuổi kịp",
+      "keywords": [
+        "chuyển động đều",
+        "thời gian",
+        "cùng chiều"
+      ],
+      "summary": "Hãy theo dõi khoảng trống giữa hai vật. Mỗi vật đi một quãng bằng tốc độ nhân với thời gian; tùy chiều đi mà hai quãng đường cùng thu ngắn khoảng trống hoặc chỉ bù trừ một phần cho nhau.",
+      "formulasLatex": [
+        "s=vt"
+      ],
+      "methodHint": "Vẽ vị trí ban đầu của mỗi vật và mũi tên chỉ chiều đi. Nếu xuất phát khác giờ, tính khoảng cách giữa hai vật vào lúc cả hai bắt đầu cùng chuyển động.\nKhi hai vật đi về phía nhau, mỗi giờ khoảng cách giảm bằng tổng hai tốc độ. Khi đi cùng chiều, vật sau chỉ đuổi kịp nếu nhanh hơn vật trước, khi đó lấy hiệu hai tốc độ.\nChia khoảng cách ban đầu cho tốc độ thu hẹp khoảng cách. Muốn biết gặp ở đâu, nhân tốc độ của từng vật với thời gian nó thực sự di chuyển.",
+      "stepScaffold": "Hai xe A và B cách nhau 60 km, cùng xuất phát về phía nhau. Xe A đi 20 km/h, xe B đi 40 km/h. Khoảng cách giảm 20 + 40 = 60 km sau mỗi giờ.\nThời gian gặp là 60 km / (60 km/h) = 1 giờ. A đi được 20 × 1 = 20 km, B đi được 40 × 1 = 40 km. Hai đoạn cộng lại đúng 60 km.\nNếu B ở sau A cũng cách 60 km nhưng hai xe đi cùng chiều, mỗi giờ B chỉ rút ngắn 40 − 20 = 20 km. Khi đó thời gian đuổi kịp là 60/20 = 3 giờ."
+    },
+    {
+      "id": "kb-math-06",
+      "subject": "Toán",
+      "grade": "Lớp 8",
+      "gradeNumber": 8,
+      "title": "Phân tích đa thức bằng hằng đẳng thức",
+      "keywords": [
+        "hằng đẳng thức",
+        "bình phương của một tổng",
+        "hiệu hai bình phương",
+        "phân tích đa thức",
+        "nhân tử"
+      ],
+      "summary": "Phân tích đa thức thành nhân tử là viết lại cùng một biểu thức dưới dạng tích. Cấu trúc các hạng tử gợi ý phép biến đổi: chẳng hạn x² và 9 đều là bình phương. Việc nhận ra cấu trúc này cũng giúp tìm nghiệm khi tích bằng 0.",
+      "formulasLatex": [
+        "A^2-B^2=(A-B)(A+B),\\quad (A+B)^2=A^2+2AB+B^2"
+      ],
+      "methodHint": "Tìm nhân tử xuất hiện trong mọi hạng tử và đặt nó ra ngoài trước. Sau đó nhìn vào số hạng, dấu và số mũ của phần còn lại.\nHai bình phương ngăn bởi dấu trừ có dạng A² − B². Viết thành (A − B)(A + B). Nếu có ba hạng tử, kiểm tra cả hạng giữa có bằng 2AB hoặc −2AB trước khi dùng bình phương của tổng hoặc hiệu.\nNhân các nhân tử vừa tìm rồi thu gọn. Phải nhận lại từng hạng tử và đúng dấu của biểu thức ban đầu.",
+      "stepScaffold": "Phân tích 2x² − 18 thành tích. Hai hạng tử cùng chia được cho 2 nên trước hết viết 2(x² − 9).\nVì 9 = 3² nên trong ngoặc là hiệu hai bình phương với A = x, B = 3. Ta được 2(x − 3)(x + 3).\nThử nhân lại: (x − 3)(x + 3) = x² + 3x − 3x − 9 = x² − 9. Nhân với 2 khôi phục đúng 2x² − 18."
+    },
+    {
+      "id": "kb-math-07",
+      "subject": "Toán",
+      "grade": "Lớp 9",
+      "gradeNumber": 9,
+      "title": "Hệ hai phương trình bậc nhất hai ẩn",
+      "keywords": [
+        "phương trình bậc nhất",
+        "thế",
+        "cộng đại số"
+      ],
+      "summary": "Một cặp số có thể đúng với phương trình đầu mà sai ở phương trình sau. Nghiệm của hệ phải thỏa cả hai. Khử bớt một ẩn giúp tìm cặp số ấy bằng những phép tính quen thuộc với một ẩn.",
+      "formulasLatex": [],
+      "methodHint": "Đặt tên cho hai ẩn và viết riêng hai điều kiện mà chúng phải đồng thời thỏa. Xếp hệ số của cùng một ẩn thẳng cột.\nNếu một ẩn có hai hệ số đối nhau, cộng hai phương trình để khử ẩn ấy. Nếu cần, nhân cả hai vế của một phương trình với cùng một số khác 0 để tạo hệ số đối.\nGiải phương trình còn một ẩn, thay kết quả vào một phương trình ban đầu để tìm ẩn kia. Thử cặp tìm được với cả hai điều kiện.",
+      "stepScaffold": "Hai số có tổng bằng 5 và số thứ nhất lớn hơn số thứ hai 1 đơn vị. Gọi chúng lần lượt là x và y. Khi đó x + y = 5 và x − y = 1.\nCộng hai đẳng thức, hai số hạng +y và −y triệt tiêu, còn 2x = 6 nên x = 3. Thay vào 3 + y = 5 được y = 2.\nCặp theo thứ tự (x, y) là (3, 2). Kiểm tra tổng 3 + 2 = 5 và hiệu 3 − 2 = 1, nên đáp ứng đủ hai dữ kiện."
+    },
+    {
+      "id": "kb-math-08",
+      "subject": "Toán",
+      "grade": "Lớp 9",
+      "gradeNumber": 9,
+      "title": "Phương trình bậc hai và hệ thức Viète",
+      "keywords": [
+        "phương trình bậc hai"
+      ],
+      "summary": "Một phương trình bậc hai có dạng ax² + bx + c = 0 với a khác 0. Biệt thức Δ cho biết số nghiệm thực. Khi có nghiệm, hệ thức Viète nối tổng và tích của chúng với các hệ số, nhờ đó có thể kiểm tra hoặc suy ra thông tin mà không cần tính lại từng nghiệm.",
+      "formulasLatex": [
+        "\\Delta=b^2-4ac,\\quad x_{1,2}=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}\\quad(\\Delta\\ge0)"
+      ],
+      "methodHint": "Chuyển các hạng tử về một vế để được ax² + bx + c = 0 với a khác 0. Ghi cả dấu của a, b, c rồi tính biệt thức Δ = b² − 4ac.\nTrong tập số thực, Δ âm thì không có nghiệm, Δ bằng 0 thì có nghiệm kép, Δ dương thì có hai nghiệm phân biệt. Nếu có nghiệm thực, dùng công thức nghiệm hoặc phân tích đa thức thành tích.\nTheo hệ thức Viète, tổng hai nghiệm bằng −b/a và tích bằng c/a, kể cả khi nghiệm kép được tính hai lần. Dùng cả hai hệ thức để kiểm tra cặp nghiệm.",
+      "stepScaffold": "Giải x² − 5x + 6 = 0. Đọc được a = 1, b = −5, c = 6. Khi tính Δ phải bình phương cả số âm: Δ = (−5)² − 4 × 1 × 6 = 1.\nHai nghiệm là (5 − √1)/2 = 2 và (5 + √1)/2 = 3. Hai dấu trong công thức cho hai giá trị khác nhau vì Δ dương.\nKiểm tra theo Viète: 2 + 3 = 5 = −b/a và 2 × 3 = 6 = c/a. Thay riêng x = 2 vào vế trái cũng được 4 − 10 + 6 = 0."
+    },
+    {
+      "id": "kb-math-09",
+      "subject": "Toán",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Định lí cosin trong tam giác",
+      "keywords": [],
+      "summary": "Hãy tưởng tượng hai thanh cứng nối với nhau ở một bản lề. Hai thanh giữ nguyên độ dài, nhưng khi mở góc ở bản lề thì khoảng cách giữa hai đầu tự do thay đổi. Định lí cosin diễn tả đúng quan hệ này; khi góc bằng 90° ta thu được định lí Pythagore.",
+      "formulasLatex": [
+        "a^2=b^2+c^2-2bc\\cos A"
+      ],
+      "methodHint": "Trên tam giác ABC, gọi a là độ dài BC đối diện góc A, b là CA và c là AB. Khi biết hai cạnh và góc xen giữa, xác định cạnh đối diện góc ấy.\nĐể tìm cạnh a, lấy b² + c² rồi trừ 2bc cos A. Đổi độ dài về cùng đơn vị và chọn chế độ độ trên máy tính nếu góc cho bằng độ.\nLấy căn dương để tìm độ dài. Nếu biết ba cạnh và cần tìm góc, biến đổi thành cos A = (b² + c² − a²)/(2bc) rồi tìm góc từ 0° đến 180°.",
+      "stepScaffold": "Trong hình, giả sử cạnh đáy b = 5 cm, cạnh c = 3 cm và góc A giữa hai cạnh bằng 60°. Cạnh a nằm phía đối diện góc này.\nVì cos 60° = 1/2 nên a² = 5² + 3² − 2 × 5 × 3 × (1/2) = 25 + 9 − 15 = 19 cm².\nLấy căn được a = √19 cm, xấp xỉ 4,36 cm. Độ dài này nằm giữa hiệu 2 cm và tổng 8 cm của hai cạnh kia, phù hợp với bất đẳng thức tam giác."
+    },
+    {
+      "id": "kb-math-10",
+      "subject": "Toán",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Đếm bằng tổ hợp và xác suất cổ điển",
+      "keywords": [
+        "tổ hợp",
+        "xác suất"
+      ],
+      "summary": "Một cặp bạn cùng trực nhật là một nhóm, còn một lớp trưởng và một lớp phó là hai vai trò phân biệt. Trước khi tính xác suất, cần quyết định cái gì được tính là một kết quả để mỗi khả năng xuất hiện đúng một lần.",
+      "formulasLatex": [
+        "\\binom nk=\\frac{n!}{k!(n-k)!},\\quad 0\\le k\\le n"
+      ],
+      "methodHint": "Xác định một kết quả là gì. Nếu chỉ chọn một nhóm thì đổi thứ tự thành viên vẫn được cùng nhóm, còn nếu phân vai trò thì thứ tự có thể làm thay đổi kết quả.\nKhi chọn k phần tử khác nhau từ n phần tử và bỏ qua thứ tự, dùng tổ hợp. Có thể đếm tạm theo thứ tự rồi chia cho số cách sắp lại k phần tử trong mỗi nhóm.\nVới các kết quả đồng khả năng, đếm tổng số kết quả và số kết quả thỏa yêu cầu theo cùng một quy ước. Lấy số thuận lợi chia cho tổng số.",
+      "stepScaffold": "Chọn ngẫu nhiên hai bạn từ An, Bình, Chi, Dũng để cùng trực nhật. Có 4 cách chọn người đầu và 3 cách chọn người sau, tức 12 lượt chọn có thứ tự.\nAn rồi Bình và Bình rồi An là cùng một nhóm trực. Mỗi nhóm bị đếm hai lần nên có 12/2 = 6 nhóm khác nhau.\nBa nhóm có An là An–Bình, An–Chi và An–Dũng. Khi sáu nhóm có cơ hội như nhau, xác suất An được chọn là 3/6 = 1/2."
+    },
+    {
+      "id": "kb-math-11",
+      "subject": "Toán",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Cấp số cộng và cấp số nhân",
+      "keywords": [
+        "cấp số cộng",
+        "cấp số nhân",
+        "công sai",
+        "công bội"
+      ],
+      "summary": "Ở cấp số cộng, mỗi bước thêm cùng một lượng gọi là công sai. Ở cấp số nhân, mỗi bước nhân với cùng một hệ số gọi là công bội. Quy luật khác nhau dẫn đến tốc độ tăng hoặc giảm khác nhau dù số hạng đầu giống nhau.",
+      "formulasLatex": [
+        "u_n=u_1+(n-1)d,\\qquad v_n=v_1q^{n-1}"
+      ],
+      "methodHint": "Ghi số hạng đầu và xác định quy tắc của dãy trong đề. Với cấp số cộng, hiệu của hai số hạng liền sau và liền trước luôn bằng cùng một số d.\nVới cấp số nhân, mỗi số hạng sau bằng số trước nhân cùng một số q. Có thể so các tỉ số khi số hạng ở mẫu khác 0. Vài số đầu chỉ gợi ý quy tắc nếu đề chưa cho loại dãy.\nTừ vị trí 1 tới vị trí n có n − 1 lần chuyển. Vì vậy cộng d tổng cộng n − 1 lần hoặc nhân q tổng cộng n − 1 lần.",
+      "stepScaffold": "Một rạp có hàng đầu 3 ghế, mỗi hàng sau thêm 4 ghế. Ba hàng đầu có 3, 7, 11 ghế. Từ hàng 1 đến hàng 5 có 4 lần thêm, nên hàng 5 có 3 + 4 × 4 = 19 ghế.\nSo sánh với một trò chơi bắt đầu ở 3 điểm và mỗi lượt nhân đôi. Nếu gọi 3 là số hạng thứ nhất thì các số hạng kế tiếp là 6, 12, 24, 48.\nỞ vị trí 5, dãy thứ hai có 3 × 2⁴ = 48 điểm. Cùng bắt đầu ở 3 nhưng thao tác “thêm 4” và “nhân 2” dẫn đến hai công thức khác nhau."
+    },
+    {
+      "id": "kb-math-12",
+      "subject": "Toán",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Đạo hàm và cực trị của hàm số",
+      "keywords": [
+        "đạo hàm",
+        "cực trị",
+        "đồng biến",
+        "nghịch biến"
+      ],
+      "summary": "Có thể theo dõi một đồ thị từ trái sang phải như đi trên một con dốc. Đạo hàm mô tả độ dốc tiếp tuyến: lên dốc ứng với đạo hàm dương, xuống dốc ứng với đạo hàm âm. Điểm cực trị liên quan đến sự đổi chiều biến thiên của hàm trong một lân cận.",
+      "formulasLatex": [],
+      "methodHint": "Xác định miền của hàm số rồi tính đạo hàm f′. Tìm các điểm bên trong miền mà f′ bằng 0 hoặc không tồn tại nhưng hàm vẫn xác định.\nChia trục số tại các điểm vừa tìm và xét dấu f′ trên mỗi khoảng. Đạo hàm dương báo hàm tăng, đạo hàm âm báo hàm giảm trên khoảng đó.\nỞ một điểm liên tục, dấu đổi từ âm sang dương cho cực tiểu, từ dương sang âm cho cực đại. Tính thêm f tại điểm đó để cho biết cả vị trí lẫn giá trị cực trị.",
+      "stepScaffold": "Xét f(x) = x² trên toàn trục số. Đạo hàm là f′(x) = 2x nên chỉ có x = 0 làm đạo hàm bằng 0.\nBên trái 0, 2x âm nên giá trị hàm giảm khi đi từ trái sang phải. Bên phải 0, 2x dương nên giá trị hàm tăng. Đồ thị đi xuống rồi đi lên tại x = 0.\nVậy f đạt cực tiểu tại x = 0 với giá trị f(0) = 0. Việc xét dấu là cần thiết: với x³, đạo hàm 3x² cũng bằng 0 ở gốc nhưng dương ở cả hai phía nên không có cực trị tại đó."
+    },
+    {
+      "id": "kb-math-13",
+      "subject": "Toán",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Phương trình mũ và logarithm",
+      "keywords": [
+        "mũ",
+        "logarit",
+        "log",
+        "phương trình mũ",
+        "cơ số"
+      ],
+      "summary": "Lũy thừa trả lời “biết cơ số và số mũ thì được số nào?”. Logarithm hỏi ngược lại “phải dùng số mũ nào?”. Ví dụ 2³ = 8 và log₂ 8 = 3 mô tả cùng một quan hệ.",
+      "formulasLatex": [
+        "a^x=b\\ \\Longleftrightarrow\\ x=\\log_a b\\quad(b>0)"
+      ],
+      "methodHint": "Đọc logₐ b là số mũ phải đặt cho cơ số a để được b. Trong số thực cần a > 0, a khác 1 và biểu thức b bên trong log phải dương.\nVới logₐ u = k, chuyển sang u = aᵏ. Ngược lại, với aˣ = b và b dương, có thể viết x = logₐ b nếu chưa đưa được b về cùng cơ số.\nGiải phương trình mới rồi thay nghiệm về phương trình gốc. Chỉ giữ nghiệm làm mọi biểu thức logarithm trong đề có nghĩa.",
+      "stepScaffold": "Giải log₂(x − 1) = 3. Biểu thức trong log là x − 1 nên phải có x > 1. Số 3 cho biết cần nâng cơ số 2 lên lũy thừa ba.\nViết lại x − 1 = 2³ = 8. Cộng 1 vào hai vế được x = 9.\nKiểm tra 9 > 1 và log₂(9 − 1) = log₂ 8 = 3. Vậy 9 là nghiệm vì 2 × 2 × 2 = 8."
+    },
+    {
+      "id": "kb-math-14",
+      "subject": "Toán",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Tích phân và diện tích giữa hai đồ thị",
+      "keywords": [
+        "tích phân"
+      ],
+      "summary": "Hình dung miền cần tính được ghép từ nhiều dải đứng rất hẹp. Chiều cao từng dải là khoảng cách giữa hai đồ thị ở cùng hoành độ. Tích phân cộng dồn phần diện tích này trên đoạn đang xét.",
+      "formulasLatex": [
+        "S=\\int_a^b\\lvert f(x)-g(x)\\rvert\\,dx"
+      ],
+      "methodHint": "Vẽ phác hai đường và tìm các hoành độ giới hạn. Nếu đề hỏi miền kín chỉ bởi hai đồ thị, giải f(x) = g(x) để tìm giao điểm.\nTrên từng khoảng, so sánh hai giá trị tại cùng một x. Chiều cao lát cắt thẳng đứng bằng giá trị đường trên trừ giá trị đường dưới. Chia khoảng nếu hai đường đổi thứ tự.\nTính tích phân chiều cao theo x và cộng diện tích các phần. Ghi đơn vị diện tích. Nếu tính ra số âm, hãy kiểm tra lại thứ tự phép trừ.",
+      "stepScaffold": "Tìm diện tích giữa đường thẳng y = x và parabol y = x². Giải x = x² hay x(x − 1) = 0 được hai biên x = 0 và x = 1.\nTrên khoảng giữa hai biên, x − x² = x(1 − x) dương nên đường thẳng ở trên. Chẳng hạn tại x = 1/2, lát cắt cao 1/2 − 1/4 = 1/4.\nMột nguyên hàm của x − x² là x²/2 − x³/3. Lấy giá trị ở 1 trừ giá trị ở 0 được (1/2 − 1/3) − 0 = 1/6 đơn vị diện tích."
+    },
+    {
+      "id": "kb-math-15",
+      "subject": "Toán",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Mặt phẳng và khoảng cách trong hệ Oxyz",
+      "keywords": [
+        "vectơ pháp tuyến"
+      ],
+      "summary": "Từ một điểm ngoài mặt phẳng có thể kẻ nhiều đoạn tới mặt phẳng, nhưng đoạn ngắn nhất vuông góc với mặt. Phương trình mặt phẳng cung cấp một vectơ theo phương vuông góc đó, gọi là vectơ pháp tuyến.",
+      "formulasLatex": [
+        "d(M,P)=\\frac{\\lvert Ax_M+By_M+Cz_M+D\\rvert}{\\sqrt{A^2+B^2+C^2}}"
+      ],
+      "methodHint": "Đưa phương trình mặt phẳng về dạng Ax + By + Cz + D = 0, với ít nhất một trong A, B, C khác 0. Ba hệ số ấy là tọa độ một vectơ vuông góc với mặt.\nThay tọa độ điểm M đúng vị trí x, y, z. Lấy giá trị tuyệt đối của kết quả vì khoảng cách là độ dài, dù điểm ở phía nào của mặt phẳng.\nChia cho độ dài vectơ pháp tuyến √(A² + B² + C²). Bước chia này bảo đảm nhân toàn bộ phương trình mặt phẳng với cùng một số khác 0 vẫn cho cùng khoảng cách.",
+      "stepScaffold": "Cho M(1, 2, 5) và mặt phẳng 2z − 4 = 0. Các hệ số là A = 0, B = 0, C = 2, D = −4. Thay z = 5 vào vế trái được 2 × 5 − 4 = 6.\nVectơ pháp tuyến (0, 0, 2) dài 2. Khoảng cách là |6|/2 = 3 đơn vị độ dài.\nCó thể nhìn trực tiếp: mặt phẳng này gồm các điểm có z = 2. Chân vuông góc từ M là H(1, 2, 2), nên MH đúng bằng độ chênh cao 5 − 2 = 3.",
+      "linkedModel": {
+        "domain": "math",
+        "id": "math-tetrahedron",
+        "label": "Hình tứ diện đều 3D"
+      }
+    },
+    {
+      "id": "kb-phys-11",
+      "subject": "Vật lý",
+      "grade": "Lớp 8",
+      "gradeNumber": 8,
+      "title": "Áp suất chất lỏng và lực đẩy Archimedes",
+      "keywords": [
+        "áp suất",
+        "archimedes",
+        "lực đẩy"
+      ],
+      "summary": "Càng xuống sâu trong chất lỏng đứng yên, áp suất càng tăng. Sự chênh lệch áp suất quanh một vật tạo ra lực đẩy hướng lên. Độ lớn của lực đẩy bằng trọng lượng phần chất lỏng mà vật chiếm chỗ.",
+      "formulasLatex": [
+        "\\Delta p=\\rho gh,\\quad F_A=\\rho g V"
+      ],
+      "methodHint": "Trong chất lỏng đứng yên có khối lượng riêng ρ gần như không đổi, đo độ sâu h theo phương thẳng đứng từ bề mặt. Công thức ρgh là phần mở rộng định lượng. Trong bài cơ bản, hãy so sánh áp suất ở các độ sâu và dùng trọng lượng phần chất lỏng bị chiếm chỗ để tính lực đẩy.\nĐể tính lực đẩy lên vật, xác định thể tích chất lỏng bị vật chiếm chỗ. Với vật chỉ chìm một phần, đó là thể tích phần chìm. Đổi sang m³ nếu ρ tính theo kg/m³.\nNhân thể tích ấy với ρ để ra khối lượng chất lỏng bị chiếm chỗ, rồi nhân g để ra trọng lượng. Lực đẩy có độ lớn bằng trọng lượng đó và hướng lên.",
+      "stepScaffold": "Một khối có 200 cm³ chìm trong nước có ρ = 1 000 kg/m³. Lấy g = 10 m/s². Ở điểm sâu 0,50 m dưới mặt nước, độ tăng áp suất là 1 000 × 10 × 0,50 = 5 000 Pa.\nPhần chìm chiếm chỗ 200/1 000 000 = 0,0002 m³ nước. Khối lượng nước ấy là 1 000 × 0,0002 = 0,2 kg. Lực đẩy lên khối bằng 0,2 × 10 = 2 N.\nKết quả 5 000 Pa mô tả áp suất tăng tại một điểm, còn 2 N mô tả lực đẩy lên cả khối. Hai kết quả trả lời hai câu hỏi khác nhau.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-10",
+        "label": "Mô phỏng #10: Lực đẩy Archimedes"
+      }
+    },
+    {
+      "id": "kb-phys-12",
+      "subject": "Vật lý",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Dòng điện xoay chiều và máy biến áp lí tưởng",
+      "keywords": [
+        "xoay chiều"
+      ],
+      "summary": "Hai cuộn dây của máy biến áp trao đổi năng lượng nhờ từ thông biến thiên chung. Số vòng khác nhau tạo ra các điện áp khác nhau. Trong mô hình lí tưởng, công suất truyền qua máy được bảo toàn. Ví dụ này mở rộng sang hệ thức số vòng dây và điện áp của máy lí tưởng.",
+      "formulasLatex": [
+        "\\frac{U_2}{U_1}=\\frac{N_2}{N_1}"
+      ],
+      "methodHint": "Gọi cuộn nối nguồn xoay chiều là sơ cấp, cuộn lấy điện ra là thứ cấp. Ghi số vòng tương ứng N₁, N₂ và dùng cùng loại giá trị hiệu điện thế, ở đây là giá trị hiệu dụng.\nDòng xoay chiều tạo từ thông biến thiên liên kết hai cuộn. Với máy lí tưởng, mỗi vòng có cùng độ lớn suất điện động cảm ứng, nên U₂/U₁ = N₂/N₁.\nSo số vòng trước khi tính: nhiều vòng thứ cấp hơn thì tăng áp, ít hơn thì hạ áp. Máy lí tưởng truyền công suất sang tải; tăng điện áp không có nghĩa là tạo thêm năng lượng.",
+      "stepScaffold": "Một máy lí tưởng có 1 000 vòng sơ cấp nối với nguồn xoay chiều 12 V hiệu dụng. Cuộn thứ cấp có 250 vòng. Nó chỉ có 250/1 000 = 1/4 số vòng sơ cấp.\nĐiện áp thứ cấp vì vậy là 12 × 1/4 = 3 V hiệu dụng. Đây là máy hạ áp do cuộn lấy điện ra có ít vòng hơn.\nNếu tải thuần trở nhận dòng 2 A thì công suất ra là 3 × 2 = 6 W. Bỏ qua tổn hao, công suất vào cũng là 6 W, tương ứng dòng sơ cấp 6/12 = 0,5 A.",
+      "linkedModel": {
+        "domain": "physics",
+        "id": "phys-45",
+        "label": "Mô phỏng #45: Máy biến áp lý tưởng"
+      }
+    },
+    {
+      "id": "kb-phys-13",
+      "subject": "Vật lý",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Phóng xạ và chu kì bán rã",
+      "keywords": [
+        "hạt nhân",
+        "phóng xạ"
+      ],
+      "summary": "Ta không biết trước lúc một hạt nhân cụ thể sẽ phân rã. Với số lượng rất lớn, có thể dự đoán phần hạt nhân mẹ còn lại. Chu kì bán rã là khoảng thời gian để số này giảm còn một nửa theo quy luật thống kê.",
+      "formulasLatex": [
+        "N=N_0\\,2^{-t/T}"
+      ],
+      "methodHint": "Xác định N₀ là số hạt nhân phóng xạ ban đầu của đồng vị đang xét, T là chu kì bán rã và t là thời gian đã qua. Đổi t và T về cùng đơn vị.\nTính t/T để biết đã qua bao nhiêu chu kì. Mỗi chu kì, số hạt nhân mẹ còn lại giảm một nửa so với ngay trước chu kì đó. Với mẫu lớn dùng N = N₀ × (1/2)^(t/T).\nNếu hỏi số hạt đã phân rã, lấy N₀ trừ N. Quy luật cho số lượng dự kiến của tập hợp lớn, không cho biết thời điểm phân rã của riêng một hạt.",
+      "stepScaffold": "Giả sử một mẫu ban đầu có 8 triệu hạt nhân mẹ và chu kì bán rã 4 giờ. Sau 12 giờ đã qua 12/4 = 3 chu kì.\nSau 4 giờ còn khoảng 4 triệu, sau 8 giờ còn 2 triệu, sau 12 giờ còn 1 triệu. Mỗi lần lấy một nửa của lượng vừa còn lại.\nPhần còn lại là 1/8 hay 12,5% ban đầu. Khoảng 8 − 1 = 7 triệu hạt nhân mẹ đã phân rã, tương ứng 87,5%."
+    },
+    {
+      "id": "kb-chem-05",
+      "subject": "Hóa học",
+      "grade": "Lớp 8",
+      "gradeNumber": 8,
+      "title": "Số mol và nồng độ mol",
+      "keywords": [
+        "mol",
+        "khối lượng mol",
+        "nồng độ mol"
+      ],
+      "summary": "Mol là đơn vị đo lượng chất. Hai mẫu có cùng số mol chất tan nhưng khác thể tích dung dịch sẽ khác nồng độ. Nồng độ mol nối hai thông tin này bằng số mol chất tan trên mỗi lít dung dịch.",
+      "formulasLatex": [
+        "n=m/M,\\quad C_M=n/V"
+      ],
+      "methodHint": "Xác định chất tan đang xét và khối lượng mol M bằng cách cộng khối lượng mol nguyên tử theo các chỉ số trong công thức. Chia khối lượng chất tan m (gam) cho M (g/mol) để tìm số mol n.\nĐổi thể tích dung dịch sau khi pha về lít. Nồng độ mol cho biết số mol chất tan trong một lít dung dịch, nên lấy n chia cho thể tích dung dịch đó.\nNếu đề cho thể tích khí để suy ra số mol, cần đọc cả nhiệt độ và áp suất. Còn khi tính nồng độ dung dịch, mẫu số luôn là thể tích dung dịch cuối.",
+      "stepScaffold": "Một dung dịch chứa 5,85 g NaCl và có thể tích cuối 500 mL. Lấy M(NaCl) = 23 + 35,5 = 58,5 g/mol. Số mol muối là 5,85/58,5 = 0,10 mol.\nĐổi 500 mL thành 0,500 L. Nồng độ mol bằng 0,10/0,500 = 0,20 mol/L. Điều này nghĩa là một lít dung dịch có cùng nồng độ sẽ chứa 0,20 mol muối.\nKiểm tra ngược: 0,20 mol/L × 0,500 L = 0,10 mol, đúng bằng lượng tính từ khối lượng ban đầu."
+    },
+    {
+      "id": "kb-chem-06",
+      "subject": "Hóa học",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Số oxi hóa và sự trao đổi electron",
+      "keywords": [
+        "ph"
+      ],
+      "summary": "Số oxi hóa là cách theo dõi sự phân bố electron theo quy ước. Trong phản ứng oxi hóa – khử, quá trình nhường và nhận electron diễn ra đồng thời. Số oxi hóa giúp xác định nguyên tố nào tham gia mỗi quá trình.",
+      "formulasLatex": [],
+      "methodHint": "Gán số oxi hóa trước và sau phản ứng. Nguyên tố ở dạng đơn chất có số oxi hóa 0, ion đơn nguyên tử có số oxi hóa bằng điện tích ion.\nTheo dõi cùng một nguyên tố qua hai vế. Số oxi hóa tăng nghĩa là nhường electron, chất chứa nguyên tố đó là chất khử. Số oxi hóa giảm nghĩa là nhận electron, chất tương ứng là chất oxi hóa.\nViết số electron nhường và nhận cho mỗi hạt. Chọn hệ số để tổng số electron nhường bằng tổng số nhận rồi kiểm tra số nguyên tử và điện tích.",
+      "stepScaffold": "Trong phản ứng Zn + Cu²⁺ → Zn²⁺ + Cu, nguyên tử Zn ban đầu ở dạng đơn chất nên có số oxi hóa 0. Nó chuyển thành ion Zn²⁺ với số oxi hóa +2.\nViết Zn → Zn²⁺ + 2e⁻. Zinc nhường hai electron nên bị oxi hóa và đóng vai trò chất khử. Ngược lại, Cu²⁺ + 2e⁻ → Cu, số oxi hóa của copper giảm từ +2 về 0.\nMỗi Zn cung cấp vừa đủ hai electron cho một Cu²⁺. Vì vậy hệ số hai chất phản ứng là 1 : 1. Điện tích tổng mỗi vế đều là +2.",
+      "linkedModel": {
+        "domain": "chemistry",
+        "id": "chem-038",
+        "label": "Phân tử H₂SO₄ 3D"
+      }
+    },
+    {
+      "id": "kb-chem-07",
+      "subject": "Hóa học",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Điện phân và định luật Faraday",
+      "keywords": [
+        "điện phân",
+        "faraday"
+      ],
+      "summary": "Trong điện phân, nguồn điện cung cấp năng lượng cho phản ứng ở điện cực. Điện lượng đi qua mạch cho biết có bao nhiêu mol electron được chuyển, còn bán phản ứng cho biết bao nhiêu electron ứng với một hạt sản phẩm.",
+      "formulasLatex": [
+        "m=\\frac{MIt}{zF}"
+      ],
+      "methodHint": "Đọc bán phản ứng ở điện cực đang xét. Số electron cần cho một ion tạo thành một nguyên tử kim loại là z. Chỉ dùng toàn bộ điện lượng cho bán phản ứng này khi hiệu suất dòng bằng 100%.\nVới dòng điện không đổi, tính điện lượng Q = It, trong đó I tính bằng ampe, t bằng giây. Chia Q cho hằng số Faraday F ≈ 96 485 C/mol để tìm số mol electron.\nChia số mol electron cho z để tìm số mol kim loại, rồi nhân với khối lượng mol kim loại. Kiểm tra xem bài hỏi khối lượng chất bám hay chỉ hỏi điện lượng đã đi qua.",
+      "stepScaffold": "Trong một bài toán điện phân, giả sử toàn bộ dòng 1,00 A trong 1 930 s dùng để khử Cu²⁺ thành Cu ở cathode. Bán phản ứng Cu²⁺ + 2e⁻ → Cu cho z = 2.\nĐiện lượng bằng 1,00 × 1 930 = 1 930 C. Số mol electron là 1 930/96 485 ≈ 0,0200 mol. Cứ hai mol electron tạo một mol Cu, nên thu được khoảng 0,0100 mol Cu.\nLấy khối lượng mol Cu bằng 63,5 g/mol thì khối lượng đồng bám là 0,0100 × 63,5 ≈ 0,635 g. Dùng thẳng số mol electron làm số mol đồng sẽ cho kết quả gấp đôi.",
+      "linkedModel": {
+        "domain": "chemistry",
+        "id": "chem-019",
+        "label": "Tinh thể Fe (BCC) 3D"
+      }
+    },
+    {
+      "id": "kb-bio-01",
+      "subject": "Sinh học",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Nguyên phân và giảm phân",
+      "keywords": [
+        "tế bào",
+        "nguyên phân",
+        "giảm phân"
+      ],
+      "summary": "Một tế bào lưỡng bội (2n) mang hai bộ nhiễm sắc thể, mỗi bộ gồm n chiếc. Trước khi phân chia, DNA được sao chép. Khi nguyên phân, hai bản sao của mỗi nhiễm sắc thể tách về hai tế bào con. Khi giảm phân, tế bào trải qua hai lần phân chia sau một lần nhân đôi DNA. Lần I tách các nhiễm sắc thể tương đồng, lần II tách các bản sao chị em.",
+      "formulasLatex": [
+        "N=a\\,2^k"
+      ],
+      "methodHint": "Đọc đề và ghi riêng hai thông tin: có bao nhiêu tế bào ban đầu và mỗi tế bào có bao nhiêu nhiễm sắc thể. Hai câu hỏi “có mấy tế bào?” và “mỗi tế bào có mấy nhiễm sắc thể?” cần hai phép đếm khác nhau.\nNếu tất cả tế bào đều nguyên phân k lần liên tiếp, sau mỗi lần số tế bào tăng gấp đôi. Từ a tế bào ban đầu thu được a × 2ᵏ tế bào; mỗi tế bào con vẫn mang bộ nhiễm sắc thể như tế bào mẹ.\nVới một tế bào 2n giảm phân bình thường, theo dõi hai lần phân chia. Cuối lần I có hai tế bào n với nhiễm sắc thể còn kép. Cuối lần II có bốn tế bào n với nhiễm sắc thể đơn.",
+      "stepScaffold": "Giả sử một loài có 2n = 6. Ba tế bào của loài cùng nguyên phân hai lần. Hỏi có bao nhiêu tế bào con và mỗi tế bào mang bao nhiêu nhiễm sắc thể?\nLần đầu, mỗi tế bào tạo hai tế bào con nên có 3 × 2 = 6 tế bào. Cả sáu tế bào lại phân chia nên cuối lần hai có 6 × 2 = 12 tế bào. Mỗi tế bào con vẫn có 6 nhiễm sắc thể.\nĐể so sánh, xét riêng một tế bào mẹ khác của cùng loài đi vào giảm phân. Sáu nhiễm sắc thể tạo thành ba cặp tương đồng. Sau hai lần phân chia, mỗi tế bào trong bốn tế bào con chỉ mang một chiếc từ mỗi cặp ban đầu, tức 3 nhiễm sắc thể."
+    },
+    {
+      "id": "kb-bio-02",
+      "subject": "Sinh học",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Nguyên tắc bổ sung của DNA",
+      "keywords": [
+        "dna",
+        "gen"
+      ],
+      "summary": "Có thể hình dung DNA mạch kép như một chiếc thang xoắn. Mỗi bậc gồm hai base ở hai mạch đối diện, A ghép với T và G ghép với C. Kí hiệu 5′ và 3′ đánh dấu hai đầu khác nhau của một mạch. Khi một mạch được đọc từ 5′ đến 3′, mạch đối diện chạy từ 3′ đến 5′.",
+      "formulasLatex": [
+        "A=T,\\quad G=C,\\quad H=2A+3G"
+      ],
+      "methodHint": "Muốn viết mạch bổ sung, đặt hai mạch thành hai hàng, ghi đầu 3′ dưới đầu 5′. Dưới mỗi chữ của hàng trên, điền chữ ghép cặp với nó. Nếu đề yêu cầu trình bày mạch mới từ 5′ đến 3′, đọc hàng dưới từ đầu 5′ của chính nó.\nMuốn đếm thành phần, xác định đề cho số cặp hay số nucleotide. Mỗi cặp có hai nucleotide. Trên cả phân tử, số A bằng số T và số G bằng số C; trên riêng một mạch các số đó có thể khác nhau.\nMỗi cặp A–T có hai liên kết hydrogen, mỗi cặp G–C có ba. Nhân số cặp từng loại với số liên kết tương ứng rồi cộng lại.",
+      "stepScaffold": "Một đoạn DNA mạch kép có 100 cặp A–T và 50 cặp G–C. Đề yêu cầu số nucleotide và số liên kết hydrogen giữa hai mạch.\nĐếm theo bậc thang: 100 + 50 = 150 cặp. Mỗi cặp góp hai nucleotide nên đoạn DNA có 150 × 2 = 300 nucleotide, gồm 100 A, 100 T, 50 G và 50 C.\nĐếm các mối nối giữa hai mạch: nhóm A–T góp 100 × 2 = 200 liên kết, nhóm G–C góp 50 × 3 = 150 liên kết. Cộng lại được 350 liên kết hydrogen."
+    },
+    {
+      "id": "kb-bio-03",
+      "subject": "Sinh học",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Quy luật phân li của Mendel",
+      "keywords": [
+        "mendel",
+        "phân li"
+      ],
+      "summary": "Ở cây đậu lưỡng bội, một gene có hai bản, một từ mỗi cây bố mẹ. Các dạng khác nhau của cùng gene được gọi là allele, có thể kí hiệu A và a. Khi hình thành giao tử, hai allele phân li nên mỗi giao tử chỉ mang một allele. Khi thụ tinh, hai giao tử kết hợp và khôi phục cặp allele ở cây con.",
+      "formulasLatex": [
+        "Aa\\times Aa\\ \\longrightarrow\\ 1AA:2Aa:1aa"
+      ],
+      "methodHint": "Đặt kí hiệu cho các allele và ghi kiểu gene của từng bên. Với kiểu gene Aa, giảm phân bình thường cho hai loại giao tử A và a với xác suất mỗi loại là ½. Với AA hoặc aa chỉ có một loại giao tử ở gene đang xét.\nKẻ bảng: đặt giao tử của một bên theo hàng, của bên kia theo cột. Điền mỗi ô bằng cách ghép một allele từ hàng với một allele từ cột. Khi hai giao tử kết hợp ngẫu nhiên, nhân hai xác suất để tính xác suất của ô.\nGộp các ô có cùng kiểu gene. Muốn suy ra đặc điểm quan sát được (kiểu hình), đọc điều kiện trội của đề rồi mới gộp các kiểu gene cùng biểu hiện.",
+      "stepScaffold": "Ở đậu, giả sử A quy định hạt trơn và trội hoàn toàn so với a quy định hạt nhăn. Lai hai cây Aa. Hỏi một hạt đời con có khả năng nhăn là bao nhiêu?\nMỗi cây cho giao tử A hoặc a, mỗi loại chiếm ½. Bốn cách ghép là A với A, A với a, a với A và a với a. Mỗi cách có xác suất ½ × ½ = ¼. Hai cách ở giữa đều tạo kiểu gene Aa.\nVì AA và Aa đều cho hạt trơn, chỉ ô aa cho hạt nhăn. Xác suất hạt nhăn là ¼, hạt trơn là ¾ khi các kiểu gene có sức sống như nhau. Một nhóm chỉ có bốn hạt thực tế vẫn có thể có số hạt nhăn khác một."
+    },
+    {
+      "id": "kb-cs-01",
+      "subject": "Tin học",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Biểu diễn số nguyên trong hệ nhị phân",
+      "keywords": [
+        "nhị phân",
+        "bit"
+      ],
+      "summary": "Trong hệ mười, chữ số 1 của số 10 có giá trị mười vì nó ở hàng chục. Trong hệ hai cũng có các hàng, nhưng giá trị của mỗi hàng gấp đôi hàng ngay bên phải. Hai chữ số có thể dùng là 0 và 1, mỗi chữ số nhị phân gọi là một bit. Bài này xét số nguyên không âm.",
+      "formulasLatex": [
+        "(1011)_2=1\\cdot2^3+0\\cdot2^2+1\\cdot2^1+1=11"
+      ],
+      "methodHint": "Viết các trọng số từ phải sang trái là 1, 2, 4, 8, 16… Để đọc một số nhị phân, nhân từng bit với trọng số cùng cột rồi cộng các kết quả. Chỉ số nhỏ ₂ và ₁₀ ghi ở cuối cho biết hệ đếm đang dùng.\nĐể đổi một số nguyên dương từ hệ mười sang hệ hai, bắt đầu ở trọng số lớn nhất còn nằm trong số đó. Nếu phần còn lại đủ cho trọng số đang xét, ghi 1 rồi trừ đi trọng số ấy. Nếu chưa đủ, ghi 0. Luôn xét tiếp đến hàng đơn vị.\nKiểm tra bằng phép đổi ngược. Với số 0, cách viết ngắn nhất là một chữ số 0.",
+      "stepScaffold": "Muốn viết số 13 trong hệ hai, lập bốn cột 8, 4, 2, 1. Hàng 16 đã lớn hơn 13 nên có thể bắt đầu từ 8.\nLấy 13 − 8 = 5, ghi 1 ở cột 8. Lấy 5 − 4 = 1, ghi 1 ở cột 4. Phần còn lại là 1, nhỏ hơn 2, nên cột 2 ghi 0. Lấy tiếp 1 − 1 = 0, ghi 1 ở cột cuối.\nĐọc lần lượt được 1101₂. Kiểm tra: 1 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 13. Chữ số 0 ở cột 2 giữ đúng vị trí của các bit còn lại."
+    },
+    {
+      "id": "kb-cs-02",
+      "subject": "Tin học",
+      "grade": "Lớp 7",
+      "gradeNumber": 7,
+      "title": "Tìm kiếm nhị phân",
+      "keywords": [
+        "tìm kiếm nhị phân"
+      ],
+      "summary": "Tìm kiếm nhị phân giống như đoán một số khi được cho biết “lớn hơn” hay “nhỏ hơn”. Trong danh sách đã sắp tăng dần, các giá trị bên trái phần tử giữa luôn nhỏ hơn hoặc bằng nó, còn các giá trị bên phải luôn lớn hơn hoặc bằng nó. Vì vậy chỉ một lần so sánh có thể loại bỏ khoảng một nửa phạm vi đang xét.",
+      "formulasLatex": [
+        "T(n)=O(\\log n)"
+      ],
+      "methodHint": "Đánh số vị trí từ 1 rồi ghi biên trái và biên phải của đoạn cần tìm. Chọn vị trí giữa bằng cách lấy trung bình hai biên và làm tròn xuống khi kết quả nằm giữa hai số nguyên.\nSo giá trị tại vị trí giữa với giá trị cần tìm. Nếu bằng nhau thì trả về vị trí đó. Nếu giá trị cần tìm lớn hơn, chuyển biên trái đến ngay sau vị trí giữa. Nếu nhỏ hơn, chuyển biên phải đến ngay trước vị trí giữa.\nLặp lại trên đoạn còn lại. Khi biên trái vượt biên phải thì đoạn đã rỗng và có thể kết luận giá trị cần tìm vắng mặt. Với danh sách chưa sắp xếp, việc bỏ đi một nửa như trên có thể làm mất đáp án.",
+      "stepScaffold": "Tìm số 9 trong danh sách 2, 4, 7, 9, 12. Năm phần tử đã sắp tăng và chiếm các vị trí từ 1 đến 5.\nLần đầu, vị trí giữa là (1 + 5) / 2 = 3, chứa số 7. Vì 9 > 7, cả ba vị trí từ 1 đến 3 đều quá nhỏ. Chỉ giữ đoạn từ vị trí 4 đến vị trí 5.\nTrung bình của 4 và 5 là 4,5. Làm tròn xuống được vị trí 4, chứa đúng số 9, nên dừng. Đáp án là vị trí thứ 4; số lần so sánh giá trị là 2."
+    },
+    {
+      "id": "kb-cs-03",
+      "subject": "Tin học",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Truy vấn dữ liệu bằng SQL",
+      "keywords": [
+        "sql",
+        "select"
+      ],
+      "summary": "Hình dung một bảng dữ liệu như bảng điểm: mỗi hàng ghi một kết quả, mỗi cột ghi một thuộc tính như tên hoặc điểm. Truy vấn SELECT đọc dữ liệu và trả về một bảng kết quả. Ba việc cần xác định là đọc bảng nào, giữ những hàng nào và hiển thị cột nào.",
+      "formulasLatex": [],
+      "methodHint": "Đọc câu hỏi rồi đặt tên cho thông tin cần lấy. Trong yêu cầu “lấy tên các bạn đạt ít nhất 8 điểm”, cột cần hiển thị là tên, còn cột dùng để xét điều kiện là điểm.\nViết `SELECT` kèm tên cột cần hiển thị, `FROM` kèm tên bảng, rồi `WHERE` kèm điều kiện. Chọn dấu so sánh theo đúng lời đề: “ít nhất 8” bao gồm cả giá trị 8 nên dùng `>= 8`.\nThử điều kiện với một hàng dưới ngưỡng và một hàng đúng ngưỡng. Nếu đề yêu cầu sắp xếp kết quả, thêm `ORDER BY` và tên cột dùng để sắp xếp.",
+      "stepScaffold": "Bảng `Diem` có hai cột `ten` và `diem`, với ba hàng: An được 7 điểm, Bình được 8 điểm và Chi được 9 điểm. Hãy lấy tên các bạn đạt ít nhất 8 điểm.\nCâu lệnh là `SELECT ten FROM Diem WHERE diem >= 8`. Điều kiện loại hàng của An vì 7 < 8, giữ hàng của Bình vì 8 bằng ngưỡng, và giữ hàng của Chi vì 9 lớn hơn ngưỡng.\nKết quả có một cột tên với hai giá trị Bình và Chi. Cột điểm được dùng để lọc nhưng không xuất hiện trong kết quả. Câu lệnh này chưa yêu cầu sắp xếp nên thứ tự hiển thị hai tên có thể thay đổi."
+    },
+    {
+      "id": "kb-lit-01",
+      "subject": "Ngữ văn",
+      "grade": "Lớp 6",
+      "gradeNumber": 6,
+      "title": "Nhận biết và phân tích phép tu từ",
+      "keywords": [
+        "tu từ",
+        "so sánh",
+        "ẩn dụ",
+        "nhân hóa",
+        "điệp ngữ"
+      ],
+      "summary": "Một từ có thể gợi thêm âm thanh, hình dáng hoặc thái độ ngoài việc gọi tên sự vật. Phân tích phép tu từ là giải thích tác dụng của cách dùng từ trong chính câu đang đọc. Cùng một hình ảnh có thể gợi cảm xúc khác khi ngữ cảnh thay đổi.",
+      "formulasLatex": [],
+      "methodHint": "Đọc trọn câu và ít nhất một câu xung quanh. Khoanh đúng từ hoặc cụm từ tạo ra cách diễn đạt đặc biệt, rồi ghi nghĩa thông thường của từ ấy.\nĐối chiếu với cách dùng trong câu. Gán hành động của người cho vật gợi phép nhân hóa; đối chiếu hai đối tượng trên một nét giống nhau gợi so sánh. Nếu có một từ được lặp lại, xét xem sự lặp ấy nhấn mạnh gì.\nThử thay cách nói giàu hình ảnh bằng một câu trung tính. Điều thay đổi về âm thanh, hình ảnh hoặc cảm xúc sẽ giúp em giải thích tác dụng ngay trong đoạn đang đọc.",
+      "stepScaffold": "Đọc hai câu tự đặt: “Cả sân trường đã ngủ. Hàng tre thì thầm bên cửa sổ.” Câu hỏi là tác giả khiến hàng tre hiện lên như thế nào.\n“Thì thầm” vốn chỉ người nói với âm lượng nhỏ. Ở đây từ ấy gắn với tre, nên ta nhận ra phép nhân hóa. Trong khung cảnh yên tĩnh, tiếng lá khẽ chạm nhau nghe như một cuộc trò chuyện.\nNếu viết “lá tre phát ra tiếng nhỏ”, thông tin về âm lượng vẫn còn nhưng cảm giác cây đang trò chuyện mất đi. So sánh hai cách viết giải thích cụ thể vì sao hình ảnh hàng tre trở nên gần gũi."
+    },
+    {
+      "id": "kb-lit-02",
+      "subject": "Ngữ văn",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Luận điểm và bằng chứng trong nghị luận văn học",
+      "keywords": [
+        "nghị luận văn học"
+      ],
+      "summary": "Luận điểm trả lời câu hỏi em nhận ra điều gì khi đọc tác phẩm. Bằng chứng là chi tiết người đọc khác cũng có thể tìm thấy trong văn bản. Phần phân tích giải thích vì sao chi tiết ấy làm cho nhận định của em thuyết phục.",
+      "formulasLatex": [],
+      "methodHint": "Viết điều muốn chứng minh thành một nhận định có thể tranh luận. Chẳng hạn, từ “nhân vật tốt bụng” có thể cụ thể hóa thành “nhân vật giúp bạn mà vẫn giữ lòng tự trọng cho bạn”.\nTìm một hành động, lời nói hoặc cách kể trong văn bản làm bằng chứng. Ghi đúng chi tiết và hoàn cảnh. Hãy chọn những từ mà em thực sự sẽ phân tích.\nNối chi tiết với luận điểm bằng câu giải thích: vì sao hành động ấy, đúng trong hoàn cảnh ấy, cho thấy phẩm chất đang xét? Đọc lại để tránh gán suy nghĩ mà văn bản không gợi ra.",
+      "stepScaffold": "Đoạn minh họa tự đặt: “Thấy dép Nam đứt quai, An đặt đôi dép dự phòng dưới ghế bạn. An quay lên bảng trước khi Nam cúi xuống.” Có thể nêu luận điểm rằng sự giúp đỡ của An vừa thiết thực vừa tế nhị.\nĐôi dép dự phòng giải quyết ngay khó khăn của Nam. Hai chi tiết “dưới ghế” và “quay lên bảng” cho thấy An tránh thu hút sự chú ý đúng lúc Nam nhận dép.\nTừ đó có thể viết: “An quan tâm cả đến cách bạn nhận sự giúp đỡ. Việc lặng lẽ để dép dưới ghế cho Nam cơ hội tự lấy, không phải giải thích trước lớp.” Phần sau là lập luận rút ra từ chi tiết đã dẫn."
+    },
+    {
+      "id": "kb-eng-01",
+      "subject": "Tiếng Anh",
+      "grade": "Lớp 9",
+      "gradeNumber": 9,
+      "title": "Hiện tại hoàn thành và quá khứ đơn",
+      "keywords": [
+        "hiện tại hoàn thành",
+        "quá khứ đơn"
+      ],
+      "summary": "Hai người có thể nói về cùng một sự việc nhưng chọn hai thì khác nhau. Một người kể nó xảy ra lúc nào trong quá khứ. Người kia muốn nói điều gì còn đúng đến hiện tại, đã trải qua đến nay hoặc có kết quả ở hiện tại.",
+      "formulasLatex": [],
+      "methodHint": "Xác định người nói muốn kể một sự việc ở mốc quá khứ đã khép lại hay muốn nói về khoảng thời gian kéo dài tới hiện tại, trải nghiệm đến nay hoặc kết quả hiện tại.\nNếu nêu thời điểm quá khứ đã kết thúc như yesterday, dùng quá khứ đơn cho hành động ở thời điểm đó. Với khoảng kéo dài đến nay, dùng have hoặc has theo chủ ngữ rồi thêm quá khứ phân từ.\nĐọc lại để xem cụm thời gian có khớp ý câu. Since chỉ mốc bắt đầu, for chỉ độ dài của khoảng thời gian. Cả ngữ cảnh quyết định khoảng đó đã chấm dứt hay còn tiếp tục.",
+      "stepScaffold": "Lan chuyển đến Huế năm 2020 và hiện vẫn sống ở đó. Nếu câu hỏi là “Lan chuyển nhà năm nào?”, trả lời “She moved to Huế in 2020.” Động từ moved chỉ việc chuyển nhà đã xảy ra ở mốc xác định.\nNếu câu hỏi là “Lan đã sống ở Huế từ khi nào?”, trả lời “She has lived in Huế since 2020.” Chủ ngữ she đi với has, lived là quá khứ phân từ của live. Khoảng sống ở Huế kéo dài tới hiện tại.\nThử đổi hoàn cảnh: Lan đã rời Huế năm 2023. Khi kể lại giai đoạn đã khép lại, viết “She lived in Huế from 2020 to 2023.” Cùng một động từ nhưng mốc kết thúc làm thay đổi cách chọn thì."
+    },
+    {
+      "id": "kb-eng-02",
+      "subject": "Tiếng Anh",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Câu điều kiện loại 2 và loại 3",
+      "keywords": [
+        "câu điều kiện",
+        "if"
+      ],
+      "summary": "Câu điều kiện giả định có hai phần: một hoàn cảnh tưởng tượng và kết quả đi kèm. Loại 2 và loại 3 khác nhau chủ yếu ở thời điểm người nói đang hình dung: một khả năng hiện tại hoặc tương lai, hay một quá khứ đã diễn ra khác đi trong tưởng tượng.",
+      "formulasLatex": [],
+      "methodHint": "Tìm hai ý: điều được giả định trong mệnh đề if và kết quả người nói hình dung. Ghi rõ thời điểm của cả hai trước khi chia động từ.\nVới tình huống tưởng tượng ở hiện tại hoặc tương lai, loại 2 thường có if + quá khứ đơn và would + động từ nguyên mẫu. Dạng quá khứ ở đây đánh dấu tính giả định.\nKhi hình dung lại một sự việc đã qua và kết quả cũng thuộc quá khứ, dùng loại 3: if + had + quá khứ phân từ, rồi would have + quá khứ phân từ. Kiểm tra dạng phân từ của động từ bất quy tắc.",
+      "stepScaffold": "Hiện tại Minh ở xa trường: “If I lived closer, I would walk to school.” Lived diễn tả giả định nhà gần hơn; would walk là lựa chọn Minh hình dung trong tình huống ấy.\nHôm qua Minh lỡ chuyến xe. Nhìn lại, Minh nói “If I had left earlier, I would have caught the bus.” Việc ra khỏi nhà và chuyến xe đều đã thuộc về hôm qua.\nLeft là phân từ của leave, đi sau had. Caught là phân từ của catch, đi sau would have. Câu thứ hai giúp người nghe hiểu Minh đang hình dung một kết quả khác với điều thực sự xảy ra."
+    },
+    {
+      "id": "kb-hist-01",
+      "subject": "Lịch sử",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Việt Nam: những mốc lịch sử 1945–1986",
+      "keywords": [
+        "lịch sử",
+        "việt nam",
+        "hồ",
+        "cách mạng tháng tám",
+        "1945",
+        "điện biên phủ",
+        "1954",
+        "1975",
+        "đổi mới",
+        "1986"
+      ],
+      "summary": "Một trục thời gian có ích khi mỗi mốc gắn với một thay đổi. Từ 1945 đến 1986, Việt Nam trải qua quá trình giành và bảo vệ độc lập, kết thúc chiến tranh, hoàn thành thống nhất về mặt nhà nước và đề ra đường lối Đổi mới.",
+      "formulasLatex": [],
+      "methodHint": "Lập trục từ 1945 đến 1986. Ở mỗi mốc ghi hai ý riêng: sự kiện nào xảy ra và sự kiện ấy đánh dấu thay đổi gì. Với các mốc cùng năm, dùng thêm tháng hoặc ngày để xếp đúng.\nPhân loại điều thay đổi: giành chính quyền và thành lập nước, kết thúc một giai đoạn chiến tranh, thống nhất về mặt nhà nước hay đổi mới đường lối phát triển. Cách này giúp phân biệt các năm gần nhau.\nKhi trả lời, chọn đúng mốc cho động từ trong câu hỏi, rồi giải thích bằng một sự kiện cụ thể. Tránh suy ra hai sự kiện có cùng ý nghĩa chỉ vì diễn ra kế tiếp.",
+      "stepScaffold": "Năm 1945, Cách mạng tháng Tám giành chính quyền. Ngày 2/9, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Năm 1954, chiến thắng Điện Biên Phủ là một mốc quân sự khác trên trục.\nVới câu hỏi “Vì sao cần ghi cả 1975 và 1976?”, viết cạnh 30/4/1975 sự kiện giải phóng miền Nam. Cạnh năm 1976 ghi cuộc Tổng tuyển cử bầu Quốc hội chung và quyết định của Quốc hội lấy tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam.\nHai dòng cho thấy thắng lợi năm 1975 tạo điều kiện để hoàn thành thống nhất về mặt nhà nước năm 1976. Tháng 12/1986, Đại hội VI đề ra đường lối Đổi mới, đánh dấu thay đổi về định hướng phát triển đất nước."
+    },
+    {
+      "id": "kb-hist-02",
+      "subject": "Lịch sử",
+      "grade": "Lớp 12",
+      "gradeNumber": 12,
+      "title": "Trật tự thế giới hai cực sau Chiến tranh thế giới thứ hai",
+      "keywords": [
+        "chiến tranh thế giới",
+        "ianta",
+        "chiến tranh lạnh"
+      ],
+      "summary": "Sau Chiến tranh thế giới thứ hai, Hoa Kỳ và Liên Xô trở thành hai trung tâm quyền lực lớn. Trật tự hai cực nói về sự phân bố quyền lực, còn Chiến tranh lạnh nói về tình trạng đối đầu. Phong trào Không liên kết cũng cho thấy những lựa chọn của các nước ngoài hai khối.",
+      "formulasLatex": [],
+      "methodHint": "Xác định “hai cực” là hai trung tâm quyền lực do Hoa Kỳ và Liên Xô đứng đầu. Khi đọc một sự kiện, ghi thời gian, các nước tham gia và quyết định hoặc thay đổi thực tế.\nTách ba giai đoạn: những thỏa thuận định hình khuôn khổ sau chiến tranh, sự cạnh tranh ảnh hưởng trong Chiến tranh lạnh, rồi sự suy yếu và tan rã của khuôn khổ hai cực.\nKhi giải thích, chỉ ra sự kiện làm thay đổi quan hệ quyền lực ở điểm nào. Xem cả vai trò của các nước khác; hai cực có ảnh hưởng lớn nhưng các quốc gia vẫn có mục tiêu và lựa chọn riêng.",
+      "stepScaffold": "Thử xếp ba thẻ “Hội nghị Ianta”, “thành lập NATO” và “Liên Xô tan rã”. Tháng 2/1945, khi chiến tranh còn diễn ra, lãnh đạo Liên Xô, Hoa Kỳ và Anh gặp tại Ianta để bàn cả những vấn đề sau chiến tranh.\nNăm 1949, NATO thành lập. Đây là một ví dụ về liên minh hình thành trong bối cảnh cạnh tranh giữa các bên. Không nên gán việc lập tổ chức này cho một quyết định của Hội nghị Ianta.\nNăm 1991, Liên Xô tan rã. Vì một trong hai trung tâm quyền lực đã chấm dứt tồn tại, mốc này đánh dấu sự kết thúc của trật tự hai cực. Ba thẻ lần lượt minh họa quá trình hình thành, vận hành và kết thúc."
+    },
+    {
+      "id": "kb-geo-01",
+      "subject": "Địa lý",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Đọc bảng số liệu: mật độ dân số và tỉ trọng",
+      "keywords": [
+        "mật độ dân số"
+      ],
+      "summary": "Một vùng đông dân có thể rộng đến mức mật độ dân số vẫn thấp. Khi đọc bảng số liệu, mật độ giúp so số dân với diện tích, còn tỉ trọng giúp so dân số một vùng với dân số toàn bộ khu vực chứa vùng ấy.",
+      "formulasLatex": [
+        "D=N/S,\\qquad p=\\frac{x}{X}\\times100\\%"
+      ],
+      "methodHint": "Đọc tên bảng, năm và đơn vị từng cột. Nếu câu hỏi hỏi “trung bình mỗi km² có bao nhiêu người”, dùng mật độ: dân số tính theo người chia diện tích tính theo km².\nNếu câu hỏi hỏi “chiếm bao nhiêu phần trăm”, xác định bộ phận và tổng thể chứa bộ phận ấy. Đưa hai số về cùng đơn vị, lấy phần chia tổng rồi nhân 100%.\nGhi câu trả lời bằng lời. Mật độ là số trung bình trên diện tích; tỉ trọng là phần đóng góp trong một tổng thể cụ thể. Hai kết quả dùng mẫu số và đơn vị khác nhau.",
+      "stepScaffold": "Một bảng cùng năm cho biết vùng A có 300 nghìn dân, diện tích 1 500 km². Cả tỉnh gồm cả vùng A có 1,2 triệu dân. Hãy tính mật độ của A và tỉ trọng dân số A trong tỉnh.\nĐổi 300 nghìn thành 300 000 người. Chia cho diện tích vùng A, ta có 300 000/1 500 = 200 người/km². Con số trung bình này vẫn cho phép có nơi ở đông và nơi ở thưa.\nĐổi dân số cả tỉnh thành 1 200 000 người. Tỉ trọng bằng (300 000/1 200 000) × 100% = 25%. Vậy cứ bốn người dân của tỉnh thì tính trung bình có một người sống ở vùng A."
+    },
+    {
+      "id": "kb-civ-01",
+      "subject": "GDCD",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Cung, cầu và xu hướng của giá thị trường",
+      "keywords": [
+        "GDKTPL",
+        "kinh tế pháp luật"
+      ],
+      "summary": "Tại mỗi mức giá, người bán dự định cung ứng một lượng hàng còn người mua muốn và có khả năng mua một lượng hàng. Hai lượng này có thể khác nhau. Sự chênh lệch tạo sức ép điều chỉnh giá khi các điều kiện khác giữ nguyên.",
+      "formulasLatex": [],
+      "methodHint": "Chọn cùng một mặt hàng, cùng thị trường, cùng khoảng thời gian và cùng mức giá. Ghi lượng người bán sẵn sàng bán và lượng người mua sẵn sàng, có khả năng mua ở mức giá ấy.\nLấy lượng cung trừ lượng cầu. Hiệu dương cho biết lượng chào bán vượt lượng muốn mua; hiệu âm cho thấy lượng muốn mua vượt lượng chào bán. Bằng 0 là cân bằng tại giá đang xét.\nGiải thích cơ chế điều chỉnh: khi hàng dư, người bán có động cơ hạ giá để thu hút khách; khi thiếu hàng, có áp lực tăng giá. Muốn xác định giá cân bằng cụ thể cần thêm dữ liệu ở mức giá khác.",
+      "stepScaffold": "Trong một buổi chợ, ở giá 20 000 đồng/kg, người bán muốn bán 100 kg cà chua còn khách muốn mua và có khả năng mua 70 kg. Lượng dư cung theo dự kiến là 100 − 70 = 30 kg.\nNếu các điều kiện khác giữ nguyên, việc có ít người mua hơn lượng hàng chào bán tạo động cơ giảm giá. Bảng khảo sát cho biết ở 18 000 đồng/kg người bán muốn bán 85 kg và khách muốn mua 85 kg.\nỞ mức giá thứ hai, chênh lệch 85 − 85 = 0 nên đó là một mức giá cân bằng trong ví dụ. Chính cặp số 85 và 85 cho phép kết luận; riêng dữ kiện dư 30 kg ở giá cũ chưa xác định được giá mới."
+    },
+    {
+      "id": "kb-civ-02",
+      "subject": "GDCD",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Lạm phát và sức mua",
+      "keywords": [
+        "GDKTPL"
+      ],
+      "summary": "Lạm phát phản ánh sự tăng của mức giá chung theo thời gian. Giá một loại rau có thể tăng theo mùa trong khi nhiều mặt hàng khác giảm. Chỉ số giá tiêu dùng (CPI) tổng hợp biến động giá của một rổ hàng hóa và dịch vụ tiêu dùng.",
+      "formulasLatex": [],
+      "methodHint": "Xem đề đang cho giá một mặt hàng hay chỉ số của cả rổ hàng hóa và dịch vụ. Để tính mức tăng giá chung theo CPI, chọn hai giá trị của cùng chỉ số, có cùng cơ sở so sánh.\nLấy chỉ số cuối kì trừ đầu kì để tìm mức tăng tính bằng điểm chỉ số. Chia phần tăng cho chỉ số đầu kì rồi nhân 100% để ra tỉ lệ tăng trong khoảng thời gian ấy.\nMuốn xét sức mua của thu nhập, so mức tăng thu nhập với mức tăng giá. Chia hệ số tăng thu nhập cho hệ số tăng giá để biết cùng khoản thu nhập mới mua được bao nhiêu so với trước.",
+      "stepScaffold": "Giả sử CPI năm trước là 120, năm nay là 126. Mức tăng là 6 điểm chỉ số. So với mức đầu 120, tỉ lệ lạm phát theo CPI là (126 − 120)/120 × 100% = 5%.\nNếu rổ hàng đại diện trước đây giá 200 000 đồng và tăng đúng 5%, nay cần 200 000 × 1,05 = 210 000 đồng để mua cùng rổ đó.\nNgười vẫn có 200 000 đồng chỉ mua được lượng tương đương 200 000/210 000 ≈ 95,24% rổ cũ nếu chia nhỏ theo tỉ lệ. Sức mua trong ví dụ giảm khoảng 4,76%."
+    },
+    {
+      "id": "kb-civ-03",
+      "subject": "GDCD",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Thất nghiệp và lực lượng lao động",
+      "keywords": [
+        "GDKTPL"
+      ],
+      "summary": "Mục đích của tỉ lệ thất nghiệp là tìm xem trong lực lượng lao động có bao nhiêu người chưa có việc và đang cần việc theo các tiêu chí thống kê. Vì vậy phải xác định đúng nhóm được đếm ở cả tử số lẫn mẫu số.",
+      "formulasLatex": [],
+      "methodHint": "Xác định nhóm dân số và khoảng thời gian điều tra. Theo cách phân loại cơ bản, người đang có việc được xếp vào nhóm có việc làm; người chưa có việc cần xét tiếp việc tìm kiếm và sự sẵn sàng làm việc.\nTách người đáp ứng điều kiện thất nghiệp khỏi người đang ở ngoài lực lượng lao động. Việc đang đi học tự nó chưa quyết định một người thuộc nhóm nào, còn phải biết họ có làm việc hay tìm việc hay không.\nCộng số người có việc với số người thất nghiệp để được lực lượng lao động. Chia số người thất nghiệp cho tổng đó rồi nhân 100%.",
+      "stepScaffold": "Một khảo sát giả định ghi nhận 950 người có việc, 50 người chưa có việc đang tìm và sẵn sàng làm việc, cùng 200 người chưa có việc, không tìm và không có kế hoạch bắt đầu công việc.\nLực lượng lao động gồm 950 + 50 = 1 000 người. Nhóm 200 người cuối ở ngoài lực lượng lao động trong tình huống này, dù họ cũng có tên trong khảo sát.\nTỉ lệ thất nghiệp là (50/1 000) × 100% = 5%. Chia cho cả 1 200 người sẽ trả lời câu hỏi khác: người thất nghiệp chiếm bao nhiêu phần trăm nhóm được khảo sát."
+    },
+    {
+      "id": "kb-civ-04",
+      "subject": "GDCD",
+      "grade": "Lớp 10",
+      "gradeNumber": 10,
+      "title": "Vai trò của ngân sách nhà nước",
+      "keywords": [
+        "GDKTPL"
+      ],
+      "summary": "Ngân sách nhà nước là các khoản thu và chi được dự toán, thực hiện trong một khoảng thời gian và do cơ quan có thẩm quyền quyết định để thực hiện chức năng, nhiệm vụ của Nhà nước. Có thể thấy vai trò của ngân sách qua các dịch vụ dùng chung như trường công và thư viện công.",
+      "formulasLatex": [],
+      "methodHint": "Khi đọc một tình huống về ngân sách, xác định khoản tiền được huy động từ đâu, ai phân bổ theo dự toán và dùng cho việc gì. Ví dụ, thuế là một nguồn thu ngân sách.\nNhìn theo phía ngân sách nhà nước để phân biệt thu và chi. Một khoản chi đầu tư có thể tạo ra công trình dùng nhiều năm, còn việc vận hành công trình cần kinh phí phù hợp trong các năm sau.\nĐánh giá tác dụng bằng cách nêu đối tượng hưởng lợi và điều kiện để khoản chi đạt mục tiêu. Khi tính toán, dùng đúng số tiền được phân bổ cho hạng mục đang xét.",
+      "stepScaffold": "Giả sử địa phương được duyệt dự toán 3 tỉ đồng cho hai hạng mục ở trường công, gồm 2,4 tỉ sửa phòng học và 0,6 tỉ trang bị thư viện. Câu hỏi là khoản nào chiếm tỉ trọng lớn hơn và học sinh được lợi gì.\nCả hai là khoản chi cho giáo dục. Phần sửa phòng chiếm 2,4/3 × 100% = 80%, còn phần thư viện chiếm 0,6/3 × 100% = 20%. Hai phần cộng lại bằng 100% dự toán trong ví dụ.\nPhòng học sửa xong giúp học sinh có nơi học an toàn; thư viện tạo điều kiện tiếp cận sách chung. Để biết hiệu quả thực tế, cần xem phòng có được sử dụng và sách có đến tay học sinh hay không."
+    },
+    {
+      "id": "kb-civ-05",
+      "subject": "GDCD",
+      "grade": "Lớp 11",
+      "gradeNumber": 11,
+      "title": "Quyền và nghĩa vụ của công dân",
+      "keywords": [
+        "GDKTPL"
+      ],
+      "summary": "Trong một cộng đồng, mỗi người vừa có quyền được tôn trọng vừa có nghĩa vụ tôn trọng quyền của người khác. Tình huống thảo luận ở trường giúp thấy hai yêu cầu ấy có thể được thực hiện cùng lúc qua cách phát biểu và lắng nghe.",
+      "formulasLatex": [],
+      "methodHint": "Nêu rõ những người trong tình huống và hành vi cụ thể của từng người. Tách điều một người muốn bày tỏ khỏi cách người đó lựa chọn để bày tỏ.\nĐối chiếu quyền liên quan với nghĩa vụ tôn trọng quyền và lợi ích hợp pháp của người khác. Khi thiếu dữ kiện, chỉ kết luận về cách ứng xử có thể giải thích từ tình huống.\nĐề xuất một hành động khả thi vừa giúp người nói thực hiện quyền của mình vừa cho người khác cơ hội thực hiện quyền của họ. Giải thích vì sao hành động ấy phù hợp.",
+      "stepScaffold": "Trong buổi góp ý cho thư viện trường, An muốn kéo dài giờ mở cửa, Bình lo thư viện thiếu người trực. Hai bạn có thể trình bày hai ý kiến khác nhau và cùng được lắng nghe.\nAn có thể nêu dữ kiện “nhiều bạn chỉ rảnh sau tiết cuối” rồi đề nghị thử mở muộn một ngày mỗi tuần. Bình có thể hỏi ai sẽ trực buổi đó và đề xuất khảo sát số học sinh cần dùng.\nHai bạn đang xem xét tính khả thi của đề xuất bằng lí lẽ. Nếu cuộc thảo luận chuyển sang chế giễu cá nhân, người điều hành nên nhắc mọi người trở lại nội dung và dành lượt phát biểu cho cả hai để tôn trọng danh dự của mỗi bạn."
+    }
+  ],
+  "models": [
+    {
+      "id": "math-plane",
+      "domain": "math",
+      "label": "Toán học 2D",
+      "description": "Dựng và kéo điểm, đoạn thẳng, tam giác, hình vuông, đường tròn. Dùng để quan sát quan hệ hình học phẳng."
+    },
+    {
+      "id": "math-pyramid",
+      "domain": "math",
+      "label": "Hình chóp S.ABCD 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-prism",
+      "domain": "math",
+      "label": "Hình lăng trụ tam giác ABC.A′B′C′ 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-cuboid",
+      "domain": "math",
+      "label": "Hình hộp chữ nhật ABCD.A′B′C′D′ 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-tetrahedron",
+      "domain": "math",
+      "label": "Hình tứ diện đều ABCD 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-cube",
+      "domain": "math",
+      "label": "Hình lập phương 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-upright",
+      "domain": "math",
+      "label": "Lăng trụ đứng ngũ giác 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-oblique",
+      "domain": "math",
+      "label": "Lăng trụ xiên 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-pyramid-oblique",
+      "domain": "math",
+      "label": "Hình chóp thường 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-pyramid-regular",
+      "domain": "math",
+      "label": "Hình chóp đều ngũ giác 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-frustum",
+      "domain": "math",
+      "label": "Hình chóp cụt đều 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-octa",
+      "domain": "math",
+      "label": "Bát diện đều 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-cylinder",
+      "domain": "math",
+      "label": "Hình trụ 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-cone",
+      "domain": "math",
+      "label": "Hình nón 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-cone-frustum",
+      "domain": "math",
+      "label": "Hình nón cụt 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-sphere",
+      "domain": "math",
+      "label": "Hình cầu 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-icosa",
+      "domain": "math",
+      "label": "Khối hai mươi mặt đều 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "math-dodeca",
+      "domain": "math",
+      "label": "Khối mười hai mặt đều 3D",
+      "description": "Xoay mô hình để quan sát hình khối và quan hệ không gian."
+    },
+    {
+      "id": "phys-01",
+      "domain": "physics",
+      "label": "Chuyển động thẳng đều",
+      "grades": [
+        10
+      ],
+      "description": "Chất điểm chuyển động trên một đường thẳng với vectơ vận tốc không đổi theo thời gian. Tọa độ x là hàm bậc nhất của thời gian t.",
+      "limits": [
+        "Coi vật là chất điểm, bỏ qua kích thước và hình dạng.",
+        "Chuyển động 1 chiều dọc theo trục tọa độ Ox."
+      ],
+      "parameters": [
+        {
+          "key": "x0",
+          "label": "Tọa độ ban đầu x₀",
+          "unit": "m",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "key": "v",
+          "label": "Vận tốc v",
+          "unit": "m/s",
+          "min": -12,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 5
+        }
+      ]
+    },
+    {
+      "id": "phys-02",
+      "domain": "physics",
+      "label": "Chuyển động thẳng biến đổi đều",
+      "grades": [
+        10
+      ],
+      "description": "Chuyển động thẳng có gia tốc không đổi theo thời gian. Khi a và v cùng dấu, vật chuyển động nhanh dần đều; khi a và v trái dấu, vật chuyển động chậm dần đều.",
+      "limits": [
+        "Gia tốc a giữ nguyên giá trị và hướng trong suốt quá trình khảo sát.",
+        "Bỏ qua lực cản môi trường thay đổi theo vận tốc."
+      ],
+      "parameters": [
+        {
+          "key": "v0",
+          "label": "Vận tốc đầu v₀",
+          "unit": "m/s",
+          "min": -10,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 2
+        },
+        {
+          "key": "a",
+          "label": "Gia tốc a",
+          "unit": "m/s²",
+          "min": -5,
+          "max": 8,
+          "step": 0.2,
+          "defaultValue": 2
+        }
+      ]
+    },
+    {
+      "id": "phys-03",
+      "domain": "physics",
+      "label": "Chuyển động rơi tự do",
+      "grades": [
+        10
+      ],
+      "description": "Rơi tự do là chuyển động thẳng nhanh dần đều theo phương thẳng đứng từ trạng thái nghỉ (v₀ = 0) chỉ dưới tác dụng của trọng lực.",
+      "limits": [
+        "Bỏ qua hoàn toàn lực cản của không khí.",
+        "Gia tốc trọng trường g không đổi theo độ cao."
+      ],
+      "parameters": [
+        {
+          "key": "h0",
+          "label": "Độ cao thả h₀",
+          "unit": "m",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 50
+        },
+        {
+          "key": "g",
+          "label": "Gia tốc trọng trường g",
+          "unit": "m/s²",
+          "min": 1.6,
+          "max": 15,
+          "step": 0.1,
+          "defaultValue": 9.8
+        }
+      ]
+    },
+    {
+      "id": "phys-04",
+      "domain": "physics",
+      "label": "Chuyển động ném ngang",
+      "grades": [
+        10
+      ],
+      "description": "Vật chuyển động đồng thời theo hai thành phần độc lập: thẳng đều theo phương ngang (Ox) và rơi tự do theo phương thẳng đứng (Oy), tạo quỹ đạo nửa parabol.",
+      "limits": [
+        "Bỏ qua lực cản không khí và sự thay đổi của g.",
+        "Mặt đất phẳng nằm ngang."
+      ],
+      "parameters": [
+        {
+          "key": "h0",
+          "label": "Độ cao ném h₀",
+          "unit": "m",
+          "min": 5,
+          "max": 80,
+          "step": 1,
+          "defaultValue": 30
+        },
+        {
+          "key": "v0",
+          "label": "Vận tốc đầu v₀",
+          "unit": "m/s",
+          "min": 2,
+          "max": 35,
+          "step": 1,
+          "defaultValue": 15
+        },
+        {
+          "key": "g",
+          "label": "Gia tốc g",
+          "unit": "m/s²",
+          "min": 1.6,
+          "max": 15,
+          "step": 0.1,
+          "defaultValue": 9.8
+        }
+      ]
+    },
+    {
+      "id": "phys-05",
+      "domain": "physics",
+      "label": "Chuyển động ném xiên",
+      "grades": [
+        10
+      ],
+      "description": "Khi ném vật lên xiên góc α so với phương ngang, vật chuyển động đều theo phương ngang và biến đổi đều theo phương thẳng đứng, tạo quỹ đạo parabol. Tầm xa đạt cực đại ở α = 45° khi điểm ném và điểm rơi cùng độ cao.",
+      "limits": [
+        "Bỏ qua lực cản không khí và lực đẩy Archimedes.",
+        "Vị trí ném ban đầu ở độ cao y₀ = 0, g không đổi."
+      ],
+      "parameters": [
+        {
+          "key": "v0",
+          "label": "Vận tốc đầu v₀",
+          "unit": "m/s",
+          "min": 5,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 22
+        },
+        {
+          "key": "angle",
+          "label": "Góc ném α",
+          "unit": "°",
+          "min": 5,
+          "max": 85,
+          "step": 1,
+          "defaultValue": 45
+        },
+        {
+          "key": "g",
+          "label": "Gia tốc trọng trường g",
+          "unit": "m/s²",
+          "min": 1.6,
+          "max": 15,
+          "step": 0.1,
+          "defaultValue": 9.8
+        }
+      ]
+    },
+    {
+      "id": "phys-06",
+      "domain": "physics",
+      "label": "Định luật II Newton – Lực, khối lượng và gia tốc",
+      "grades": [
+        10
+      ],
+      "description": "Gia tốc của một vật cùng hướng với hợp lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn hợp lực và tỉ lệ nghịch với khối lượng của vật.",
+      "limits": [
+        "Mặt phẳng ngang hoàn toàn nhẵn, bỏ qua lực ma sát.",
+        "Khối lượng vật không đổi trong quá trình chuyển động."
+      ],
+      "parameters": [
+        {
+          "key": "F",
+          "label": "Hợp lực kéo F",
+          "unit": "N",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "defaultValue": 24
+        },
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 4
+        }
+      ]
+    },
+    {
+      "id": "phys-07",
+      "domain": "physics",
+      "label": "Chuyển động của vật trên mặt phẳng nghiêng",
+      "grades": [
+        10
+      ],
+      "description": "Thành phần trọng lực dọc mặt phẳng nghiêng P·sinα kéo vật trượt xuống, bị cản trở bởi lực ma sát F_ms = μ·m·g·cosα. Vật chỉ tự trượt khi tanα > μ.",
+      "limits": [
+        "Vật thả không vận tốc đầu từ đỉnh dốc.",
+        "Chiều dài mặt phẳng nghiêng giới hạn trong khung quan sát."
+      ],
+      "parameters": [
+        {
+          "key": "alpha",
+          "label": "Góc nghiêng α",
+          "unit": "°",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "defaultValue": 30
+        },
+        {
+          "key": "mu",
+          "label": "Hệ số ma sát μ",
+          "unit": "",
+          "min": 0,
+          "max": 0.7,
+          "step": 0.02,
+          "defaultValue": 0.15
+        },
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 4
+        }
+      ]
+    },
+    {
+      "id": "phys-08",
+      "domain": "physics",
+      "label": "Lực ma sát nghỉ và lực ma sát trượt",
+      "grades": [
+        10
+      ],
+      "description": "Khi ngoại lực kéo nhỏ hơn hoặc bằng ma sát nghỉ cực đại, vật đứng yên và lực ma sát nghỉ cân bằng với lực kéo. Khi vượt ngưỡng, vật trượt và chịu ma sát trượt không đổi (μ_t ≤ μ_n).",
+      "limits": [
+        "Nếu người dùng đặt μ_t > μ_n, hệ thống tự giới hạn μ_t = min(μ_t, μ_n) theo tính chất vật lý.",
+        "Mặt tiếp xúc phẳng ngang, N = m·g."
+      ],
+      "parameters": [
+        {
+          "key": "F",
+          "label": "Lực kéo F",
+          "unit": "N",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "defaultValue": 22
+        },
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 5
+        },
+        {
+          "key": "mun",
+          "label": "Hệ số ma sát nghỉ μ_n",
+          "unit": "",
+          "min": 0.1,
+          "max": 0.8,
+          "step": 0.05,
+          "defaultValue": 0.4
+        },
+        {
+          "key": "mut",
+          "label": "Hệ số ma sát trượt μ_t",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.7,
+          "step": 0.05,
+          "defaultValue": 0.3
+        }
+      ]
+    },
+    {
+      "id": "phys-09",
+      "domain": "physics",
+      "label": "Hệ hai vật nối bằng dây qua ròng rọc lý tưởng",
+      "grades": [
+        10
+      ],
+      "description": "Máy Atwood gồm hai vật nối qua ròng rọc cố định. Vật có khối lượng lớn hơn đi xuống với cùng độ lớn gia tốc với vật nhẹ hơn đi lên; lực căng dây T giống nhau ở hai nhánh.",
+      "limits": [
+        "Dây mảnh không dãn, khối lượng không đáng kể.",
+        "Ròng rọc lý tưởng, bỏ qua ma sát trục quay và khối lượng ròng rọc."
+      ],
+      "parameters": [
+        {
+          "key": "m1",
+          "label": "Khối lượng m₁ (trái)",
+          "unit": "kg",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 3
+        },
+        {
+          "key": "m2",
+          "label": "Khối lượng m₂ (phải)",
+          "unit": "kg",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 5
+        }
+      ]
+    },
+    {
+      "id": "phys-10",
+      "domain": "physics",
+      "label": "Lực đẩy Archimedes và sự nổi – chìm của vật",
+      "grades": [
+        8,
+        10
+      ],
+      "description": "Vật chìm hoàn toàn khi ρ_vật > ρ_lỏng (P > F_A max), lơ lửng khi ρ_vật = ρ_lỏng, và nổi một phần trên mặt thoáng với tỉ lệ thể tích chìm V_chìm / V = ρ_vật / ρ_lỏng khi ρ_vật < ρ_lỏng.",
+      "limits": [
+        "Vật khối hộp đồng chất, không thấm chất lỏng.",
+        "Chuyển động tiếp cận vị trí cân bằng được mô phỏng êm có giảm chấn."
+      ],
+      "parameters": [
+        {
+          "key": "rhoObj",
+          "label": "KLR vật ρ_vật",
+          "unit": "kg/m³",
+          "min": 200,
+          "max": 2500,
+          "step": 50,
+          "defaultValue": 750
+        },
+        {
+          "key": "rhoLiq",
+          "label": "KLR chất lỏng ρ_lỏng",
+          "unit": "kg/m³",
+          "min": 600,
+          "max": 1600,
+          "step": 50,
+          "defaultValue": 1000
+        },
+        {
+          "key": "V",
+          "label": "Thể tích vật V",
+          "unit": "dm³",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 4
+        }
+      ]
+    },
+    {
+      "id": "phys-11",
+      "domain": "physics",
+      "label": "Chuyển hóa giữa động năng và thế năng",
+      "grades": [
+        10
+      ],
+      "description": "Trong trường trọng lực không có ma sát, khi vật đi xuống thế năng giảm dần và chuyển hóa hoàn toàn thành động năng, giữ cho tổng cơ năng bảo toàn.",
+      "limits": [
+        "Bỏ qua lực cản không khí; mô phỏng nảy đàn hồi lý tưởng tại mặt đất để quan sát chu trình hai chiều."
+      ],
+      "parameters": [
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 2
+        },
+        {
+          "key": "h0",
+          "label": "Độ cao ban đầu h₀",
+          "unit": "m",
+          "min": 5,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 25
+        }
+      ]
+    },
+    {
+      "id": "phys-12",
+      "domain": "physics",
+      "label": "Thế năng đàn hồi và năng lượng của lò xo",
+      "grades": [
+        10,
+        12
+      ],
+      "description": "Thế năng đàn hồi tỉ lệ với bình phương độ biến dạng x của lò xo, đạt cực đại ở hai biên và bằng 0 tại vị trí cân bằng, nơi động năng đạt cực đại.",
+      "limits": [
+        "Lò xo nhẹ, biến dạng trong giới hạn đàn hồi (định luật Hooke).",
+        "Bỏ qua ma sát với mặt đỡ."
+      ],
+      "parameters": [
+        {
+          "key": "k",
+          "label": "Độ cứng lò xo k",
+          "unit": "N/m",
+          "min": 10,
+          "max": 120,
+          "step": 5,
+          "defaultValue": 40
+        },
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.25,
+          "defaultValue": 1
+        },
+        {
+          "key": "A",
+          "label": "Biên độ kéo A",
+          "unit": "m",
+          "min": 0.1,
+          "max": 0.8,
+          "step": 0.05,
+          "defaultValue": 0.4
+        }
+      ]
+    },
+    {
+      "id": "phys-13",
+      "domain": "physics",
+      "label": "Va chạm đàn hồi một chiều",
+      "grades": [
+        10
+      ],
+      "description": "Trong va chạm đàn hồi xuyên tâm một chiều, cả tổng động lượng và tổng động năng của hệ hai vật đều được bảo toàn.",
+      "limits": [
+        "Hệ cô lập theo phương ngang, bỏ qua ma sát và biến dạng vĩnh viễn."
+      ],
+      "parameters": [
+        {
+          "key": "m1",
+          "label": "Khối lượng m₁",
+          "unit": "kg",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 4
+        },
+        {
+          "key": "v1",
+          "label": "Vận tốc đầu v₁",
+          "unit": "m/s",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 6
+        },
+        {
+          "key": "m2",
+          "label": "Khối lượng m₂",
+          "unit": "kg",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 2
+        },
+        {
+          "key": "v2",
+          "label": "Vận tốc đầu v₂",
+          "unit": "m/s",
+          "min": -8,
+          "max": 4,
+          "step": 0.5,
+          "defaultValue": -2
+        }
+      ]
+    },
+    {
+      "id": "phys-14",
+      "domain": "physics",
+      "label": "Va chạm mềm một chiều",
+      "grades": [
+        10
+      ],
+      "description": "Sau va chạm mềm, hai vật dính vào nhau và chuyển động với cùng vận tốc v'. Động lượng bảo toàn nhưng một phần động năng bị tiêu hao chuyển thành nhiệt và công biến dạng.",
+      "limits": [
+        "Vật m₂ đứng yên trước va chạm, bỏ qua ma sát mặt sàn."
+      ],
+      "parameters": [
+        {
+          "key": "m1",
+          "label": "Khối lượng m₁",
+          "unit": "kg",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 3
+        },
+        {
+          "key": "v1",
+          "label": "Vận tốc đầu v₁",
+          "unit": "m/s",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 6
+        },
+        {
+          "key": "m2",
+          "label": "Khối lượng m₂ (đứng yên)",
+          "unit": "kg",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 5
+        }
+      ]
+    },
+    {
+      "id": "phys-15",
+      "domain": "physics",
+      "label": "Chuyển động giật lùi do bảo toàn động lượng",
+      "grades": [
+        10
+      ],
+      "description": "Từ trạng thái nghỉ (tổng động lượng bằng 0), khi vật nhỏ phóng về phía trước với vận tốc v thì vật lớn phải giật lùi theo chiều ngược lại với vận tốc V sao cho M·V + m·v = 0.",
+      "limits": [
+        "Hệ kín theo phương ngang, không ma sát."
+      ],
+      "parameters": [
+        {
+          "key": "M",
+          "label": "Khối lượng xe/pháo M",
+          "unit": "kg",
+          "min": 5,
+          "max": 30,
+          "step": 1,
+          "defaultValue": 15
+        },
+        {
+          "key": "m",
+          "label": "Khối lượng vật phóng m",
+          "unit": "kg",
+          "min": 0.2,
+          "max": 4,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "v",
+          "label": "Vận tốc vật phóng v",
+          "unit": "m/s",
+          "min": 5,
+          "max": 30,
+          "step": 1,
+          "defaultValue": 18
+        }
+      ]
+    },
+    {
+      "id": "phys-16",
+      "domain": "physics",
+      "label": "Chuyển động tròn đều",
+      "grades": [
+        10
+      ],
+      "description": "Chất điểm chuyển động trên đường tròn bán kính R với tốc độ góc ω không đổi. Vectơ vận tốc dài luôn tiếp tuyến với quỹ đạo và có độ lớn không đổi v = ωR.",
+      "limits": [
+        "Chuyển động tròn phẳng lý tưởng.",
+        "Tốc độ góc không đổi theo thời gian."
+      ],
+      "parameters": [
+        {
+          "key": "R",
+          "label": "Bán kính quỹ đạo R",
+          "unit": "m",
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 3
+        },
+        {
+          "key": "omega",
+          "label": "Tốc độ góc ω",
+          "unit": "rad/s",
+          "min": 0.5,
+          "max": 6,
+          "step": 0.2,
+          "defaultValue": 2
+        }
+      ]
+    },
+    {
+      "id": "phys-17",
+      "domain": "physics",
+      "label": "Lực hướng tâm và gia tốc hướng tâm",
+      "grades": [
+        10
+      ],
+      "description": "Trong chuyển động tròn đều, lực hướng tâm luôn hướng vào tâm quỹ đạo, đóng vai trò làm đổi hướng vectơ vận tốc và gây ra gia tốc hướng tâm a_ht = v²/R.",
+      "limits": [
+        "Chuyển động tròn đều trên mặt phẳng ngang không ma sát.",
+        "Bán kính quay cố định."
+      ],
+      "parameters": [
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 2
+        },
+        {
+          "key": "v",
+          "label": "Tốc độ dài v",
+          "unit": "m/s",
+          "min": 1,
+          "max": 12,
+          "step": 0.5,
+          "defaultValue": 6
+        },
+        {
+          "key": "R",
+          "label": "Bán kính R",
+          "unit": "m",
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 3
+        }
+      ]
+    },
+    {
+      "id": "phys-18",
+      "domain": "physics",
+      "label": "Mômen lực và đòn bẩy",
+      "grades": [
+        8,
+        10
+      ],
+      "description": "Quy tắc mômen lực: Thanh đòn bẩy cân bằng nằm ngang khi tổng mômen làm quay ngược chiều kim đồng hồ (M₁ = F₁d₁) bằng tổng mômen làm quay cùng chiều kim đồng hồ (M₂ = F₂d₂).",
+      "limits": [
+        "Thanh đồng chất có trục quay tại trọng tâm nên bỏ qua mômen trọng lực thanh.",
+        "Hai lực tác dụng vuông góc với thanh đòn bẩy."
+      ],
+      "parameters": [
+        {
+          "key": "F1",
+          "label": "Lực bên trái F₁",
+          "unit": "N",
+          "min": 5,
+          "max": 50,
+          "step": 1,
+          "defaultValue": 20
+        },
+        {
+          "key": "d1",
+          "label": "Cánh tay đòn d₁",
+          "unit": "m",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.25,
+          "defaultValue": 2
+        },
+        {
+          "key": "F2",
+          "label": "Lực bên phải F₂",
+          "unit": "N",
+          "min": 5,
+          "max": 50,
+          "step": 1,
+          "defaultValue": 25
+        },
+        {
+          "key": "d2",
+          "label": "Cánh tay đòn d₂",
+          "unit": "m",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.25,
+          "defaultValue": 1.6
+        }
+      ]
+    },
+    {
+      "id": "phys-19",
+      "domain": "physics",
+      "label": "Chuyển động quay dưới tác dụng của mômen lực",
+      "grades": [
+        10,
+        12
+      ],
+      "description": "Phương trình động lực học vật rắn quay quanh trục cố định: M = I·γ. Với mômen lực không đổi, vật quay nhanh dần đều với gia tốc góc γ = M/I.",
+      "limits": [
+        "Trục quay cố định, bỏ qua ma sát ổ trục.",
+        "Vật rắn là đĩa tròn đồng chất."
+      ],
+      "parameters": [
+        {
+          "key": "M",
+          "label": "Mômen lực tác dụng M",
+          "unit": "N·m",
+          "min": 0.5,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 6
+        },
+        {
+          "key": "I",
+          "label": "Mômen quán tính I",
+          "unit": "kg·m²",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 2
+        }
+      ]
+    },
+    {
+      "id": "phys-20",
+      "domain": "physics",
+      "label": "Chuyển động quỹ đạo dưới tác dụng lực hấp dẫn Newton",
+      "grades": [
+        10,
+        11
+      ],
+      "description": "Dưới lực hấp dẫn tỉ lệ nghịch bình phương khoảng cách, vật chuyển động theo quỹ đạo tròn khi v = v_tròn và chuyển thành quỹ đạo elip khi v ≠ v_tròn (v < v_thoát).",
+      "limits": [
+        "Tích hợp số Velocity-Verlet 2D trong hệ tọa độ chuẩn hóa (m_vật ≪ M_trung tâm)."
+      ],
+      "parameters": [
+        {
+          "key": "vFactor",
+          "label": "Tỉ số tốc độ đầu v/v_tròn",
+          "unit": "",
+          "min": 0.7,
+          "max": 1.25,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "GM",
+          "label": "Tham số hấp dẫn μ = GM (quy chuẩn)",
+          "unit": "AU³/y²",
+          "min": 100,
+          "max": 500,
+          "step": 20,
+          "defaultValue": 250
+        }
+      ]
+    },
+    {
+      "id": "phys-21",
+      "domain": "physics",
+      "label": "Dao động điều hòa của con lắc lò xo",
+      "grades": [
+        11
+      ],
+      "description": "Con lắc lò xo dao động điều hòa quanh vị trí cân bằng dưới tác dụng của lực kéo về F_kv = -k·x tỉ lệ với li độ và luôn hướng về vị trí cân bằng.",
+      "limits": [
+        "Dao động không ma sát trên phương ngang, lò xo nhẹ tuân theo định luật Hooke."
+      ],
+      "parameters": [
+        {
+          "key": "A",
+          "label": "Biên độ A",
+          "unit": "cm",
+          "min": 2,
+          "max": 15,
+          "step": 1,
+          "defaultValue": 10
+        },
+        {
+          "key": "k",
+          "label": "Độ cứng k",
+          "unit": "N/m",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 40
+        },
+        {
+          "key": "m",
+          "label": "Khối lượng m",
+          "unit": "kg",
+          "min": 0.2,
+          "max": 4,
+          "step": 0.2,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-22",
+      "domain": "physics",
+      "label": "Dao động con lắc đơn",
+      "grades": [
+        11
+      ],
+      "description": "Chuyển động con lắc đơn được tích hợp trực tiếp từ phương trình phi tuyến θ'' = -(g/L)sinθ. Công thức chu kỳ T = 2π√(L/g) chỉ chính xác gần đúng trong giới hạn góc lệch nhỏ (θ₀ ≤ 10°).",
+      "limits": [
+        "Dây mảnh không dãn, bỏ qua sức cản không khí.",
+        "Công thức T_nhỏ = 2π√(L/g) chỉ đúng khi sinθ ≈ θ; khi θ₀ lớn hơn 10°, chu kỳ thực tế dài hơn."
+      ],
+      "parameters": [
+        {
+          "key": "L",
+          "label": "Chiều dài dây L",
+          "unit": "m",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.25,
+          "defaultValue": 1.5
+        },
+        {
+          "key": "theta0",
+          "label": "Góc lệch đầu θ₀",
+          "unit": "°",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "defaultValue": 10
+        },
+        {
+          "key": "g",
+          "label": "Gia tốc g",
+          "unit": "m/s²",
+          "min": 1.6,
+          "max": 15,
+          "step": 0.1,
+          "defaultValue": 9.8
+        }
+      ]
+    },
+    {
+      "id": "phys-23",
+      "domain": "physics",
+      "label": "Dao động tắt dần",
+      "grades": [
+        11
+      ],
+      "description": "Do lực cản môi trường tỉ lệ với vận tốc, cơ năng và biên độ dao động giảm dần theo quy luật hàm mũ e^(-βt) cho đến khi vật dừng lại.",
+      "limits": [
+        "Chế độ tắt dần chậm (β < ω₀) với lực cản nhớt tuyến tính F_c = -b·v."
+      ],
+      "parameters": [
+        {
+          "key": "A0",
+          "label": "Biên độ ban đầu A₀",
+          "unit": "cm",
+          "min": 4,
+          "max": 15,
+          "step": 1,
+          "defaultValue": 12
+        },
+        {
+          "key": "beta",
+          "label": "Hệ số tắt dần β",
+          "unit": "s⁻¹",
+          "min": 0.05,
+          "max": 0.8,
+          "step": 0.05,
+          "defaultValue": 0.25
+        },
+        {
+          "key": "omega0",
+          "label": "Tần số góc ω₀",
+          "unit": "rad/s",
+          "min": 2,
+          "max": 8,
+          "step": 0.5,
+          "defaultValue": 4.5
+        }
+      ]
+    },
+    {
+      "id": "phys-24",
+      "domain": "physics",
+      "label": "Dao động cưỡng bức và hiện tượng cộng hưởng",
+      "grades": [
+        11
+      ],
+      "description": "Vật dao động với tần số của ngoại lực cưỡng bức f. Khi f tiến gần tần số riêng f₀, biên độ dao động tăng vọt đạt cực đại gọi là hiện tượng cộng hưởng.",
+      "limits": [
+        "Biểu diễn trạng thái dao động ổn định (steady-state)."
+      ],
+      "parameters": [
+        {
+          "key": "fDrive",
+          "label": "Tần số ngoại lực f",
+          "unit": "Hz",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "f0",
+          "label": "Tần số riêng f₀",
+          "unit": "Hz",
+          "min": 0.5,
+          "max": 1.5,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "gamma",
+          "label": "Hệ số cản γ",
+          "unit": "s⁻¹",
+          "min": 0.1,
+          "max": 0.8,
+          "step": 0.05,
+          "defaultValue": 0.2
+        }
+      ]
+    },
+    {
+      "id": "phys-25",
+      "domain": "physics",
+      "label": "Tổng hợp hai dao động điều hòa cùng phương",
+      "grades": [
+        11
+      ],
+      "description": "Tổng hợp hai dao động điều hòa cùng phương, cùng tần số là một dao động điều hòa cùng phương, cùng tần số với biên độ phụ thuộc vào độ lệch pha Δφ (cực đại khi cùng pha, cực tiểu khi ngược pha).",
+      "limits": [
+        "Hai dao động thành phần cùng phương và cùng tần số góc ω."
+      ],
+      "parameters": [
+        {
+          "key": "A1",
+          "label": "Biên độ A₁",
+          "unit": "cm",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 6
+        },
+        {
+          "key": "A2",
+          "label": "Biên độ A₂",
+          "unit": "cm",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 4
+        },
+        {
+          "key": "dphi",
+          "label": "Độ lệch pha Δφ",
+          "unit": "°",
+          "min": 0,
+          "max": 180,
+          "step": 15,
+          "defaultValue": 60
+        },
+        {
+          "key": "omega",
+          "label": "Tần số góc ω",
+          "unit": "rad/s",
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 3
+        }
+      ]
+    },
+    {
+      "id": "phys-26",
+      "domain": "physics",
+      "label": "Sóng ngang truyền trên dây",
+      "grades": [
+        11
+      ],
+      "description": "Trong sóng ngang, các phần tử môi trường dao động theo phương vuông góc với phương truyền sóng. Bước sóng λ = v/f là khoảng cách giữa hai đỉnh sóng liên tiếp.",
+      "limits": [
+        "Sóng hình sin truyền trong môi trường đàn hồi đồng nhất, không suy giảm biên độ."
+      ],
+      "parameters": [
+        {
+          "key": "A",
+          "label": "Biên độ sóng A",
+          "unit": "cm",
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 3.5
+        },
+        {
+          "key": "f",
+          "label": "Tần số f",
+          "unit": "Hz",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.25,
+          "defaultValue": 1.5
+        },
+        {
+          "key": "v",
+          "label": "Tốc độ truyền sóng v",
+          "unit": "m/s",
+          "min": 1,
+          "max": 8,
+          "step": 0.5,
+          "defaultValue": 4
+        }
+      ]
+    },
+    {
+      "id": "phys-27",
+      "domain": "physics",
+      "label": "Sóng dọc và sự lan truyền âm",
+      "grades": [
+        11
+      ],
+      "description": "Trong sóng dọc (như sóng âm truyền trong không khí), các phần tử dao động dọc theo đúng phương truyền sóng, tạo ra các vùng nén và vùng dãn xen kẽ lan truyền đi.",
+      "limits": [
+        "Tốc độ hiển thị được làm chậm để mắt thường quan sát rõ vùng nén/dãn."
+      ],
+      "parameters": [
+        {
+          "key": "A",
+          "label": "Biên độ dịch chuyển",
+          "unit": "đv",
+          "min": 4,
+          "max": 18,
+          "step": 1,
+          "defaultValue": 12
+        },
+        {
+          "key": "f",
+          "label": "Tần số âm f",
+          "unit": "Hz",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.25,
+          "defaultValue": 1.2
+        },
+        {
+          "key": "v",
+          "label": "Tốc độ truyền âm (tỉ lệ)",
+          "unit": "m/s",
+          "min": 2,
+          "max": 8,
+          "step": 0.5,
+          "defaultValue": 4
+        }
+      ]
+    },
+    {
+      "id": "phys-28",
+      "domain": "physics",
+      "label": "Hiện tượng phản xạ sóng",
+      "grades": [
+        11
+      ],
+      "description": "Khi gặp vật cản cố định, sóng phản xạ luôn ngược pha với sóng tới tại điểm phản xạ (lật ngược đỉnh xung). Khi gặp đầu tự do, sóng phản xạ cùng pha với sóng tới.",
+      "limits": [
+        "Xung sóng Gauss đơn lẻ truyền trên dây lý tưởng không tiêu hao năng lượng."
+      ],
+      "parameters": [
+        {
+          "key": "fixedEnd",
+          "label": "Đầu phản xạ (1: Cố định, 0: Tự do)",
+          "unit": "",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "speed",
+          "label": "Tốc độ xung sóng",
+          "unit": "m/s",
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 3
+        }
+      ]
+    },
+    {
+      "id": "phys-29",
+      "domain": "physics",
+      "label": "Sóng dừng trên dây",
+      "grades": [
+        11
+      ],
+      "description": "Sóng dừng hình thành từ sự giao thoa của sóng tới và sóng phản xạ trên dây hai đầu cố định, tạo nên các nút sóng đứng yên và các bụng sóng dao động với biên độ cực đại.",
+      "limits": [
+        "Dây hai đầu cố định, thỏa điều kiện cộng hưởng L = n·(λ/2)."
+      ],
+      "parameters": [
+        {
+          "key": "n",
+          "label": "Số bó sóng n",
+          "unit": "bó",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "A",
+          "label": "Biên độ bụng sóng",
+          "unit": "cm",
+          "min": 1,
+          "max": 5,
+          "step": 0.5,
+          "defaultValue": 3
+        },
+        {
+          "key": "f",
+          "label": "Tần số dao động f",
+          "unit": "Hz",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.25,
+          "defaultValue": 1.5
+        }
+      ]
+    },
+    {
+      "id": "phys-30",
+      "domain": "physics",
+      "label": "Giao thoa sóng từ hai nguồn kết hợp",
+      "grades": [
+        11
+      ],
+      "description": "Hai nguồn kết hợp cùng pha tạo ra các vân cực đại (biên độ tăng cường) và cực tiểu (triệt tiêu) xen kẽ nhau thành các đường hypebol ổn định trên mặt thoáng.",
+      "limits": [
+        "Hai nguồn đồng bộ, cùng pha, cùng biên độ trên mặt chất lỏng đồng nhất."
+      ],
+      "parameters": [
+        {
+          "key": "d",
+          "label": "Khoảng cách 2 nguồn S₁S₂",
+          "unit": "m",
+          "min": 2,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 3.5
+        },
+        {
+          "key": "v",
+          "label": "Tốc độ truyền sóng",
+          "unit": "m/s",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.1,
+          "defaultValue": 1.2
+        },
+        {
+          "key": "f",
+          "label": "Tần số sóng f",
+          "unit": "Hz",
+          "min": 0.5,
+          "max": 2.5,
+          "step": 0.25,
+          "defaultValue": 1.2
+        }
+      ]
+    },
+    {
+      "id": "phys-31",
+      "domain": "physics",
+      "label": "Quá trình đẳng nhiệt của khí lý tưởng",
+      "grades": [
+        12
+      ],
+      "description": "Định luật Boyle: Ở nhiệt độ không đổi, áp suất của một lượng khí xác định tỉ lệ nghịch với thể tích của nó. Đường đẳng nhiệt trong hệ tọa độ (p, V) là đường hypebol.",
+      "limits": [
+        "Khí lý tưởng, quá trình biến đổi chuẩn tĩnh giữ nhiệt độ T không đổi."
+      ],
+      "parameters": [
+        {
+          "key": "V",
+          "label": "Thể tích V",
+          "unit": "L",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 4
+        },
+        {
+          "key": "T",
+          "label": "Nhiệt độ cố định T",
+          "unit": "K",
+          "min": 200,
+          "max": 600,
+          "step": 20,
+          "defaultValue": 300
+        },
+        {
+          "key": "n",
+          "label": "Số mol khí n",
+          "unit": "mol",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.25,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-32",
+      "domain": "physics",
+      "label": "Quá trình đẳng áp của khí lý tưởng",
+      "grades": [
+        12
+      ],
+      "description": "Định luật Charles: Khi giữ áp suất không đổi, thể tích của một lượng khí tỉ lệ thuận với nhiệt độ tuyệt đối T (tính theo thang Kelvin).",
+      "limits": [
+        "Khí lý tưởng, piston chuyển động tự do không ma sát giữ áp suất p không đổi."
+      ],
+      "parameters": [
+        {
+          "key": "T",
+          "label": "Nhiệt độ tuyệt đối T",
+          "unit": "K",
+          "min": 200,
+          "max": 600,
+          "step": 10,
+          "defaultValue": 300
+        },
+        {
+          "key": "p",
+          "label": "Áp suất không đổi p",
+          "unit": "atm",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.25,
+          "defaultValue": 1
+        },
+        {
+          "key": "n",
+          "label": "Số mol n",
+          "unit": "mol",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-33",
+      "domain": "physics",
+      "label": "Quá trình đẳng tích của khí lý tưởng",
+      "grades": [
+        12
+      ],
+      "description": "Trong bình kín có thể tích không đổi, áp suất chất khí tỉ lệ thuận với nhiệt độ tuyệt đối T do động năng trung bình của phân tử tăng lên theo T.",
+      "limits": [
+        "Bình kín tuyệt đối cứng, giãn nở nhiệt của vỏ bình không đáng kể."
+      ],
+      "parameters": [
+        {
+          "key": "T",
+          "label": "Nhiệt độ T",
+          "unit": "K",
+          "min": 200,
+          "max": 700,
+          "step": 10,
+          "defaultValue": 320
+        },
+        {
+          "key": "V",
+          "label": "Thể tích bình kín V",
+          "unit": "L",
+          "min": 5,
+          "max": 30,
+          "step": 1,
+          "defaultValue": 15
+        },
+        {
+          "key": "n",
+          "label": "Số mol n",
+          "unit": "mol",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.25,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-34",
+      "domain": "physics",
+      "label": "Trao đổi nhiệt giữa hai vật",
+      "grades": [
+        8,
+        12
+      ],
+      "description": "Khi hai vật có nhiệt độ khác nhau tiếp xúc trong hệ cô lập, nhiệt năng truyền từ vật nóng sang vật lạnh cho đến khi đạt cùng nhiệt độ cân bằng t_cb.",
+      "limits": [
+        "Lấy nhiệt dung riêng c₁ = c₂ = 4180 J/(kg·K) để khảo sát định lượng rõ ràng, bỏ qua tỏa nhiệt ra môi trường."
+      ],
+      "parameters": [
+        {
+          "key": "m1",
+          "label": "Khối lượng vật nóng m₁",
+          "unit": "kg",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "defaultValue": 1
+        },
+        {
+          "key": "T1",
+          "label": "Nhiệt độ đầu t₁",
+          "unit": "°C",
+          "min": 40,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 80
+        },
+        {
+          "key": "m2",
+          "label": "Khối lượng nước lạnh m₂",
+          "unit": "kg",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "defaultValue": 2
+        },
+        {
+          "key": "T2",
+          "label": "Nhiệt độ đầu t₂",
+          "unit": "°C",
+          "min": 10,
+          "max": 40,
+          "step": 2,
+          "defaultValue": 20
+        }
+      ]
+    },
+    {
+      "id": "phys-35",
+      "domain": "physics",
+      "label": "Truyền nhiệt bằng dẫn nhiệt trong vật rắn",
+      "grades": [
+        8,
+        12
+      ],
+      "description": "Nhiệt truyền dọc theo thanh kim loại từ đầu nóng sang đầu lạnh mà không có sự dịch chuyển vĩ mô của vật chất. Dòng nhiệt tỉ lệ với độ dẫn nhiệt k và hiệu nhiệt độ.",
+      "limits": [
+        "Thanh tiết diện đều A = 0.01 m², chiều dài L = 0.5 m, cách nhiệt mặt bên."
+      ],
+      "parameters": [
+        {
+          "key": "k",
+          "label": "Hệ số dẫn nhiệt k",
+          "unit": "W/(m·K)",
+          "min": 20,
+          "max": 400,
+          "step": 20,
+          "defaultValue": 200
+        },
+        {
+          "key": "Thot",
+          "label": "Nhiệt độ đầu nóng T_nóng",
+          "unit": "°C",
+          "min": 50,
+          "max": 200,
+          "step": 10,
+          "defaultValue": 120
+        },
+        {
+          "key": "Tcold",
+          "label": "Nhiệt độ đầu lạnh T_lạnh",
+          "unit": "°C",
+          "min": 0,
+          "max": 40,
+          "step": 5,
+          "defaultValue": 20
+        }
+      ]
+    },
+    {
+      "id": "phys-36",
+      "domain": "physics",
+      "label": "Lực tương tác Coulomb giữa hai điện tích điểm",
+      "grades": [
+        11
+      ],
+      "description": "Hai điện tích điểm đứng yên trong chân không hút nhau nếu trái dấu và đẩy nhau nếu cùng dấu. Độ lớn lực tỉ lệ thuận với tích |q₁q₂| và tỉ lệ nghịch với bình phương khoảng cách r.",
+      "limits": [
+        "Điện tích điểm đặt trong chân không (ε = 1)."
+      ],
+      "parameters": [
+        {
+          "key": "q1",
+          "label": "Điện tích q₁",
+          "unit": "μC",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "defaultValue": 4
+        },
+        {
+          "key": "q2",
+          "label": "Điện tích q₂",
+          "unit": "μC",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "defaultValue": -3
+        },
+        {
+          "key": "r",
+          "label": "Khoảng cách r",
+          "unit": "m",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-37",
+      "domain": "physics",
+      "label": "Đường sức điện trường của các điện tích điểm",
+      "grades": [
+        11
+      ],
+      "description": "Đường sức điện xuất phát từ điện tích dương và kết thúc ở điện tích âm (hoặc ra vô cực). Vectơ cường độ điện trường tại mỗi điểm tiếp tuyến với đường sức điện.",
+      "limits": [
+        "Biểu diễn lưới vectơ chuẩn hóa hướng trường tĩnh điện 2D trong mặt phẳng chứa hai điện tích."
+      ],
+      "parameters": [
+        {
+          "key": "q1",
+          "label": "Điện tích trái q₁",
+          "unit": "μC",
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "q2",
+          "label": "Điện tích phải q₂",
+          "unit": "μC",
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "defaultValue": -3
+        }
+      ]
+    },
+    {
+      "id": "phys-38",
+      "domain": "physics",
+      "label": "Điện thế và đường đẳng thế",
+      "grades": [
+        11
+      ],
+      "description": "Mặt đẳng thế là tập hợp các điểm có cùng điện thế V. Đường sức điện luôn vuông góc với các đường đẳng thế và hướng theo chiều giảm điện thế.",
+      "limits": [
+        "Chọn mốc điện thế bằng 0 ở vô cực."
+      ],
+      "parameters": [
+        {
+          "key": "q",
+          "label": "Điện tích điểm q",
+          "unit": "nC",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "defaultValue": 5
+        },
+        {
+          "key": "rTest",
+          "label": "Vị trí điểm đo M (cách q)",
+          "unit": "m",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-39",
+      "domain": "physics",
+      "label": "Mạch điện một chiều có các điện trở mắc nối tiếp",
+      "grades": [
+        9,
+        11
+      ],
+      "description": "Trong mạch nối tiếp, cường độ dòng điện qua các điện trở là như nhau; điện trở tương đương bằng tổng các điện trở thành phần và hiệu điện thế phân chia tỉ lệ thuận với điện trở.",
+      "limits": [
+        "Nguồn điện lý tưởng có điện trở trong không đáng kể, dây dẫn lý tưởng."
+      ],
+      "parameters": [
+        {
+          "key": "U",
+          "label": "Hiệu điện thế nguồn U",
+          "unit": "V",
+          "min": 3,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 12
+        },
+        {
+          "key": "R1",
+          "label": "Điện trở R₁",
+          "unit": "Ω",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 4
+        },
+        {
+          "key": "R2",
+          "label": "Điện trở R₂",
+          "unit": "Ω",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 8
+        }
+      ]
+    },
+    {
+      "id": "phys-40",
+      "domain": "physics",
+      "label": "Mạch điện một chiều có các điện trở mắc song song",
+      "grades": [
+        9,
+        11
+      ],
+      "description": "Trong mạch song song, hiệu điện thế trên hai nhánh bằng nhau và bằng hiệu điện thế nguồn; cường độ dòng điện mạch chính bằng tổng cường độ qua từng nhánh.",
+      "limits": [
+        "Nguồn điện và dây dẫn lý tưởng."
+      ],
+      "parameters": [
+        {
+          "key": "U",
+          "label": "Hiệu điện thế nguồn U",
+          "unit": "V",
+          "min": 3,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 12
+        },
+        {
+          "key": "R1",
+          "label": "Điện trở R₁",
+          "unit": "Ω",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 6
+        },
+        {
+          "key": "R2",
+          "label": "Điện trở R₂",
+          "unit": "Ω",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 12
+        }
+      ]
+    },
+    {
+      "id": "phys-41",
+      "domain": "physics",
+      "label": "Từ trường xung quanh dây dẫn thẳng có dòng điện",
+      "grades": [
+        9,
+        12
+      ],
+      "description": "Đường sức từ quanh dây dẫn thẳng dài mang dòng điện là những đường tròn đồng tâm nằm trong mặt phẳng vuông góc với dây, chiều xác định theo quy tắc nắm tay phải.",
+      "limits": [
+        "Dây dẫn thẳng dài vô hạn trong không khí; mặt cắt vuông góc với dòng điện."
+      ],
+      "parameters": [
+        {
+          "key": "I",
+          "label": "Cường độ dòng điện I",
+          "unit": "A",
+          "min": -15,
+          "max": 15,
+          "step": 1,
+          "defaultValue": 8
+        },
+        {
+          "key": "r",
+          "label": "Khoảng cách r",
+          "unit": "cm",
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 5
+        }
+      ]
+    },
+    {
+      "id": "phys-42",
+      "domain": "physics",
+      "label": "Từ trường của ống dây có dòng điện",
+      "grades": [
+        9,
+        12
+      ],
+      "description": "Trong lòng ống dây hình trụ dài có dòng điện chạy qua, từ trường gần như đều với các đường sức song song cách đều nhau, chiều tuân theo quy tắc nắm tay phải.",
+      "limits": [
+        "Ống dây dài, bỏ qua hiệu ứng rìa ở hai đầu khi tính B trong lòng ống dây."
+      ],
+      "parameters": [
+        {
+          "key": "I",
+          "label": "Dòng điện I",
+          "unit": "A",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 4
+        },
+        {
+          "key": "n",
+          "label": "Mật độ vòng dây n = N/L",
+          "unit": "vòng/m",
+          "min": 200,
+          "max": 2000,
+          "step": 100,
+          "defaultValue": 1000
+        }
+      ]
+    },
+    {
+      "id": "phys-43",
+      "domain": "physics",
+      "label": "Chuyển động của điện tích trong từ trường đều",
+      "grades": [
+        12
+      ],
+      "description": "Điện tích bay vuông góc với đường sức từ chịu tác dụng của lực Lorentz luôn vuông góc với vận tốc, đóng vai trò lực hướng tâm làm điện tích chuyển động tròn đều.",
+      "limits": [
+        "Hạt mang điện quy chuẩn (e/m tỷ lệ cố định trong khung quan sát 2D), từ trường đều hướng vào mặt phẳng (×)."
+      ],
+      "parameters": [
+        {
+          "key": "v",
+          "label": "Vận tốc vào vùng từ trường v",
+          "unit": "×10⁵ m/s",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 4
+        },
+        {
+          "key": "B",
+          "label": "Cảm ứng từ B",
+          "unit": "mT",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 3
+        },
+        {
+          "key": "qSign",
+          "label": "Dấu điện tích (1: +, -1: -)",
+          "unit": "",
+          "min": -1,
+          "max": 1,
+          "step": 2,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-44",
+      "domain": "physics",
+      "label": "Hiện tượng cảm ứng điện từ và định luật Faraday – Lenz",
+      "grades": [
+        12
+      ],
+      "description": "Khi từ thông qua mạch kín biến thiên theo thời gian, trong mạch xuất hiện suất điện động cảm ứng. Theo định luật Lenz, dòng điện cảm ứng có chiều chống lại sự biến thiên từ thông đã sinh ra nó.",
+      "limits": [
+        "Phần định lượng tính theo từ thông điều hòa qua khung dây diện tích S = 0.02 m²; hình nam châm minh họa trực quan sự lại gần/ra xa theo định tính."
+      ],
+      "parameters": [
+        {
+          "key": "B0",
+          "label": "Cảm ứng từ cực đại B₀",
+          "unit": "T",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.1,
+          "defaultValue": 0.6
+        },
+        {
+          "key": "N",
+          "label": "Số vòng khung dây N",
+          "unit": "vòng",
+          "min": 10,
+          "max": 200,
+          "step": 10,
+          "defaultValue": 50
+        },
+        {
+          "key": "freq",
+          "label": "Tần số tịnh tiến nam châm",
+          "unit": "Hz",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.1,
+          "defaultValue": 0.5
+        }
+      ]
+    },
+    {
+      "id": "phys-45",
+      "domain": "physics",
+      "label": "Nguyên lý hoạt động của máy biến áp lý tưởng",
+      "grades": [
+        12
+      ],
+      "description": "Máy biến áp hoạt động dựa trên hiện tượng cảm ứng điện từ với dòng điện xoay chiều, biến đổi điện áp theo tỉ lệ số vòng dây N₂/N₁ nhờ từ thông biến thiên dẫn qua lõi thép kỹ thuật.",
+      "limits": [
+        "Máy biến áp lý tưởng (hiệu suất 100%, bỏ qua hao phí đồng và dòng Foucault)."
+      ],
+      "parameters": [
+        {
+          "key": "U1",
+          "label": "Điện áp sơ cấp U₁",
+          "unit": "V",
+          "min": 10,
+          "max": 220,
+          "step": 10,
+          "defaultValue": 220
+        },
+        {
+          "key": "N1",
+          "label": "Số vòng sơ cấp N₁",
+          "unit": "vòng",
+          "min": 100,
+          "max": 1000,
+          "step": 50,
+          "defaultValue": 500
+        },
+        {
+          "key": "N2",
+          "label": "Số vòng thứ cấp N₂",
+          "unit": "vòng",
+          "min": 50,
+          "max": 1000,
+          "step": 50,
+          "defaultValue": 250
+        }
+      ]
+    },
+    {
+      "id": "phys-46",
+      "domain": "physics",
+      "label": "Phản xạ ánh sáng trên gương phẳng",
+      "grades": [
+        7,
+        9
+      ],
+      "description": "Định luật phản xạ ánh sáng: Tia phản xạ nằm trong mặt phẳng chứa tia tới và pháp tuyến tại điểm tới; góc phản xạ i' luôn bằng góc tới i. Khi gương quay một góc α, pháp tuyến quay góc α nên tia phản xạ quay một góc 2α.",
+      "limits": [
+        "Gương phẳng phản xạ gương lý tưởng 100%."
+      ],
+      "parameters": [
+        {
+          "key": "i",
+          "label": "Góc tới so với phương thẳng đứng",
+          "unit": "°",
+          "min": 5,
+          "max": 70,
+          "step": 1,
+          "defaultValue": 35
+        },
+        {
+          "key": "mirrorAngle",
+          "label": "Góc nghiêng gương α",
+          "unit": "°",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "id": "phys-47",
+      "domain": "physics",
+      "label": "Khúc xạ ánh sáng tại mặt phân cách hai môi trường",
+      "grades": [
+        9,
+        11
+      ],
+      "description": "Định luật khúc xạ ánh sáng (Snell–Descartes): Khi tia sáng truyền xiên góc qua mặt phân cách hai môi trường trong suốt khác chiết suất, tia khúc xạ bị gãy khúc tuân theo n₁·sin(i) = n₂·sin(r).",
+      "limits": [
+        "Tia sáng đơn sắc, mặt phân cách phẳng nằm ngang."
+      ],
+      "parameters": [
+        {
+          "key": "i",
+          "label": "Góc tới i",
+          "unit": "°",
+          "min": 0,
+          "max": 85,
+          "step": 1,
+          "defaultValue": 40
+        },
+        {
+          "key": "n1",
+          "label": "Chiết suất môi trường 1 (n₁)",
+          "unit": "",
+          "min": 1,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "n2",
+          "label": "Chiết suất môi trường 2 (n₂)",
+          "unit": "",
+          "min": 1,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1.5
+        }
+      ]
+    },
+    {
+      "id": "phys-48",
+      "domain": "physics",
+      "label": "Hiện tượng phản xạ toàn phần",
+      "grades": [
+        9,
+        11
+      ],
+      "description": "Phản xạ toàn phần xảy ra khi ánh sáng truyền từ môi trường chiết quang hơn sang môi trường kém chiết quang hơn (n₁ > n₂) với góc tới i ≥ i_gh.",
+      "limits": [
+        "Mặt phân cách phẳng sạch, n₁ > n₂ để có góc giới hạn i_gh."
+      ],
+      "parameters": [
+        {
+          "key": "i",
+          "label": "Góc tới i",
+          "unit": "°",
+          "min": 5,
+          "max": 85,
+          "step": 1,
+          "defaultValue": 48
+        },
+        {
+          "key": "n1",
+          "label": "Chiết suất môi trường tới n₁",
+          "unit": "",
+          "min": 1.2,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1.5
+        },
+        {
+          "key": "n2",
+          "label": "Chiết suất môi trường khúc xạ n₂",
+          "unit": "",
+          "min": 1,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "phys-49",
+      "domain": "physics",
+      "label": "Sự tạo ảnh qua thấu kính hội tụ mỏng",
+      "grades": [
+        9,
+        11
+      ],
+      "description": "Tia sáng song song trục chính qua thấu kính hội tụ cho tia ló đi qua tiêu điểm ảnh chính F'; tia qua quang tâm O truyền thẳng. Khi d > f cho ảnh thật ngược chiều; khi d < f cho ảnh ảo cùng chiều lớn hơn vật.",
+      "limits": [
+        "Thấu kính mỏng lý tưởng, vật đặt vuông góc trục chính và thỏa điều kiện gần trục."
+      ],
+      "parameters": [
+        {
+          "key": "f",
+          "label": "Tiêu cự f",
+          "unit": "cm",
+          "min": 10,
+          "max": 35,
+          "step": 1,
+          "defaultValue": 20
+        },
+        {
+          "key": "d",
+          "label": "Khoảng cách vật d",
+          "unit": "cm",
+          "min": 8,
+          "max": 70,
+          "step": 1,
+          "defaultValue": 35
+        },
+        {
+          "key": "hObj",
+          "label": "Chiều cao vật AB",
+          "unit": "cm",
+          "min": 2,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 6
+        }
+      ]
+    },
+    {
+      "id": "phys-50",
+      "domain": "physics",
+      "label": "Sự tạo ảnh qua gương cầu lõm",
+      "grades": [
+        8,
+        11
+      ],
+      "description": "Gương cầu lõm có tiêu cự f = R/2. Tia tới song song trục chính cho tia phản xạ đi qua tiêu điểm F; tia tới qua F cho tia phản xạ song song trục chính.",
+      "limits": [
+        "Gương cầu mở nhỏ, chùm tia cận trục (paraxial)."
+      ],
+      "parameters": [
+        {
+          "key": "R",
+          "label": "Bán kính cong R",
+          "unit": "cm",
+          "min": 20,
+          "max": 60,
+          "step": 2,
+          "defaultValue": 40
+        },
+        {
+          "key": "d",
+          "label": "Khoảng cách vật d",
+          "unit": "cm",
+          "min": 8,
+          "max": 80,
+          "step": 1,
+          "defaultValue": 30
+        },
+        {
+          "key": "hObj",
+          "label": "Chiều cao vật AB",
+          "unit": "cm",
+          "min": 2,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 6
+        }
+      ]
+    },
+    {
+      "id": "chem-001",
+      "domain": "chemistry",
+      "label": "H₂ (Hydrogen)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-002",
+      "domain": "chemistry",
+      "label": "O₂ (Oxygen)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-003",
+      "domain": "chemistry",
+      "label": "O₃ (Ozone)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-004",
+      "domain": "chemistry",
+      "label": "N₂ (Nitrogen)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-005",
+      "domain": "chemistry",
+      "label": "F₂ (Fluorine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-006",
+      "domain": "chemistry",
+      "label": "Cl₂ (Chlorine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-007",
+      "domain": "chemistry",
+      "label": "Br₂ (Bromine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-008",
+      "domain": "chemistry",
+      "label": "I₂ (Iodine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-009",
+      "domain": "chemistry",
+      "label": "P₄ (Phosphorus trắng)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-010",
+      "domain": "chemistry",
+      "label": "S₈ (Sulfur vòng 8 nguyên tử)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-011",
+      "domain": "chemistry",
+      "label": "He (Helium)",
+      "description": "Mô hình cấu trúc monatomic. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-012",
+      "domain": "chemistry",
+      "label": "Ne (Neon)",
+      "description": "Mô hình cấu trúc monatomic. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-013",
+      "domain": "chemistry",
+      "label": "Ar (Argon)",
+      "description": "Mô hình cấu trúc monatomic. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-014",
+      "domain": "chemistry",
+      "label": "C (Kim cương (Carbon))",
+      "description": "Mô hình cấu trúc covalent-network. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-015",
+      "domain": "chemistry",
+      "label": "C (Graphite (Than chì))",
+      "description": "Mô hình cấu trúc covalent-network. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-016",
+      "domain": "chemistry",
+      "label": "Na (Sodium kim loại)",
+      "description": "Mô hình cấu trúc metal-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-017",
+      "domain": "chemistry",
+      "label": "Mg (Magnesium kim loại)",
+      "description": "Mô hình cấu trúc metal-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-018",
+      "domain": "chemistry",
+      "label": "Al (Aluminium kim loại)",
+      "description": "Mô hình cấu trúc metal-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-019",
+      "domain": "chemistry",
+      "label": "Fe (Iron kim loại (α-Fe))",
+      "description": "Mô hình cấu trúc metal-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-020",
+      "domain": "chemistry",
+      "label": "Cu (Copper kim loại)",
+      "description": "Mô hình cấu trúc metal-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-021",
+      "domain": "chemistry",
+      "label": "H₂O (Nước)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-022",
+      "domain": "chemistry",
+      "label": "H₂O₂ (Hydrogen peroxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-023",
+      "domain": "chemistry",
+      "label": "CO (Carbon monoxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-024",
+      "domain": "chemistry",
+      "label": "CO₂ (Carbon dioxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-025",
+      "domain": "chemistry",
+      "label": "NH₃ (Ammonia)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-026",
+      "domain": "chemistry",
+      "label": "HCl (Hydrogen chloride)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-027",
+      "domain": "chemistry",
+      "label": "HF (Hydrogen fluoride)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-028",
+      "domain": "chemistry",
+      "label": "HBr (Hydrogen bromide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-029",
+      "domain": "chemistry",
+      "label": "HI (Hydrogen iodide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-030",
+      "domain": "chemistry",
+      "label": "H₂S (Hydrogen sulfide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-031",
+      "domain": "chemistry",
+      "label": "SO₂ (Sulfur dioxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-032",
+      "domain": "chemistry",
+      "label": "SO₃ (Sulfur trioxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-033",
+      "domain": "chemistry",
+      "label": "NO (Nitrogen monoxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-034",
+      "domain": "chemistry",
+      "label": "NO₂ (Nitrogen dioxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-035",
+      "domain": "chemistry",
+      "label": "N₂O (Dinitrogen monoxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-036",
+      "domain": "chemistry",
+      "label": "N₂O₄ (Dinitrogen tetroxide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-037",
+      "domain": "chemistry",
+      "label": "HNO₃ (Nitric acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-038",
+      "domain": "chemistry",
+      "label": "H₂SO₄ (Sulfuric acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-039",
+      "domain": "chemistry",
+      "label": "H₃PO₄ (Phosphoric acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-040",
+      "domain": "chemistry",
+      "label": "H₂CO₃ (Carbonic acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-041",
+      "domain": "chemistry",
+      "label": "BF₃ (Boron trifluoride)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-042",
+      "domain": "chemistry",
+      "label": "PCl₃ (Phosphorus trichloride)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-043",
+      "domain": "chemistry",
+      "label": "PCl₅ (Phosphorus pentachloride (pha khí))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-044",
+      "domain": "chemistry",
+      "label": "SF₆ (Sulfur hexafluoride)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-045",
+      "domain": "chemistry",
+      "label": "SiH₄ (Silane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-046",
+      "domain": "chemistry",
+      "label": "PH₃ (Phosphine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-047",
+      "domain": "chemistry",
+      "label": "CS₂ (Carbon disulfide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-048",
+      "domain": "chemistry",
+      "label": "OCS (Carbonyl sulfide)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-049",
+      "domain": "chemistry",
+      "label": "NaCl (Sodium chloride)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-050",
+      "domain": "chemistry",
+      "label": "KCl (Potassium chloride)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-051",
+      "domain": "chemistry",
+      "label": "CaCl₂ (Calcium chloride)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-052",
+      "domain": "chemistry",
+      "label": "MgCl₂ (Magnesium chloride)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-053",
+      "domain": "chemistry",
+      "label": "NaF (Sodium fluoride)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-054",
+      "domain": "chemistry",
+      "label": "CaF₂ (Calcium fluoride)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-055",
+      "domain": "chemistry",
+      "label": "NaOH (Sodium hydroxide)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-056",
+      "domain": "chemistry",
+      "label": "KOH (Potassium hydroxide)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-057",
+      "domain": "chemistry",
+      "label": "Ca(OH)₂ (Calcium hydroxide)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-058",
+      "domain": "chemistry",
+      "label": "Na₂CO₃ (Sodium carbonate)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-059",
+      "domain": "chemistry",
+      "label": "NaHCO₃ (Sodium hydrogen carbonate)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-060",
+      "domain": "chemistry",
+      "label": "CaCO₃ (Calcium carbonate)",
+      "description": "Mô hình cấu trúc ionic-crystal. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-061",
+      "domain": "chemistry",
+      "label": "CH₄ (Methane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-062",
+      "domain": "chemistry",
+      "label": "C₂H₆ (Ethane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-063",
+      "domain": "chemistry",
+      "label": "C₃H₈ (Propane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-064",
+      "domain": "chemistry",
+      "label": "C₄H₁₀ (n-Butane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-065",
+      "domain": "chemistry",
+      "label": "C₅H₁₂ (n-Pentane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-066",
+      "domain": "chemistry",
+      "label": "C₆H₁₄ (n-Hexane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-067",
+      "domain": "chemistry",
+      "label": "C₂H₄ (Ethene)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-068",
+      "domain": "chemistry",
+      "label": "C₃H₆ (Propene)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-069",
+      "domain": "chemistry",
+      "label": "C₄H₈ (But-1-ene)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-070",
+      "domain": "chemistry",
+      "label": "C₂H₂ (Ethyne)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-071",
+      "domain": "chemistry",
+      "label": "C₃H₄ (Propyne)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-072",
+      "domain": "chemistry",
+      "label": "C₆H₆ (Benzene)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-073",
+      "domain": "chemistry",
+      "label": "C₇H₈ (Toluene)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-074",
+      "domain": "chemistry",
+      "label": "C₈H₁₀ (Ethylbenzene)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-075",
+      "domain": "chemistry",
+      "label": "C₆H₁₂ (Cyclohexane (dạng ghế))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-076",
+      "domain": "chemistry",
+      "label": "C₃H₆ (Cyclopropane)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-077",
+      "domain": "chemistry",
+      "label": "CH₃OH (Methanol)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-078",
+      "domain": "chemistry",
+      "label": "C₂H₅OH (Ethanol)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-079",
+      "domain": "chemistry",
+      "label": "C₃H₈O (Propan-1-ol)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-080",
+      "domain": "chemistry",
+      "label": "C₃H₈O (Propan-2-ol)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-081",
+      "domain": "chemistry",
+      "label": "C₃H₈O₃ (Glycerol)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-082",
+      "domain": "chemistry",
+      "label": "CH₂O (Methanal (Formaldehyde))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-083",
+      "domain": "chemistry",
+      "label": "C₂H₄O (Ethanal (Acetaldehyde))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-084",
+      "domain": "chemistry",
+      "label": "C₃H₆O (Propanone (Acetone))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-085",
+      "domain": "chemistry",
+      "label": "HCOOH (Formic acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-086",
+      "domain": "chemistry",
+      "label": "CH₃COOH (Acetic acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-087",
+      "domain": "chemistry",
+      "label": "C₂H₅COOH (Propionic acid)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-088",
+      "domain": "chemistry",
+      "label": "CH₃COOCH₃ (Methyl acetate)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-089",
+      "domain": "chemistry",
+      "label": "CH₃COOC₂H₅ (Ethyl acetate)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-090",
+      "domain": "chemistry",
+      "label": "CH₃OCH₃ (Dimethyl ether)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-091",
+      "domain": "chemistry",
+      "label": "C₂H₅OC₂H₅ (Diethyl ether)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-092",
+      "domain": "chemistry",
+      "label": "CH₃NH₂ (Methylamine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-093",
+      "domain": "chemistry",
+      "label": "C₂H₅NH₂ (Ethylamine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-094",
+      "domain": "chemistry",
+      "label": "CO(NH₂)₂ (Urea)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-095",
+      "domain": "chemistry",
+      "label": "NH₂CH₂COOH (Glycine)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-096",
+      "domain": "chemistry",
+      "label": "C₃H₇NO₂ (Alanine (L-Alanine))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-097",
+      "domain": "chemistry",
+      "label": "C₆H₁₂O₆ (Glucose (α-D-glucopyranose))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-098",
+      "domain": "chemistry",
+      "label": "C₆H₁₂O₆ (Fructose (β-D-fructofuranose))",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-099",
+      "domain": "chemistry",
+      "label": "C₁₂H₂₂O₁₁ (Sucrose)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    },
+    {
+      "id": "chem-100",
+      "domain": "chemistry",
+      "label": "C₆H₅OH (Phenol)",
+      "description": "Mô hình cấu trúc molecule. Quan sát nguyên tử, liên kết và hình dạng."
+    }
+  ]
+}

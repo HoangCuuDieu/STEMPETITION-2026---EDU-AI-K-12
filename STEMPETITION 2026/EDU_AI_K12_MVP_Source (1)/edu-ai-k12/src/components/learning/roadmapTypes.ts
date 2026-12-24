@@ -35,6 +35,8 @@ export interface RoadmapObjective {
   greeting: string;
   theory: RoadmapNode[];
   knowledge_text: string;
+  skills?: {id:string; label:string}[];
+  lab_activities?: {model_id:string; setup:string; observe:string; question:string}[];
   exercises: RoadmapExercise[];
 }
 

@@ -109,7 +109,7 @@ def create_student_roadmap(
         knowledge = None
         adaptive = AdaptiveInstruction.model_validate(source['default_adaptive_instruction'])
     else:
-        if generated is None or creation_request is None or template_version is not None:
+        if not isinstance(generated, VerifiedRoadmap) or creation_request is None or template_version is not None:
             raise ValueError('Personal content requires the verified roadmap and creation request')
         source = generated.model_dump(mode='json', exclude_none=True)
         knowledge = json.dumps(source['knowledge_instruction'], ensure_ascii=False)

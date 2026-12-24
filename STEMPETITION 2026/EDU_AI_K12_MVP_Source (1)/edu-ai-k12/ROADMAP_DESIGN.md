@@ -98,3 +98,18 @@ Hồ sơ thích ứng mẫu có các nhóm sở thích học, kiến thức cầ
 - Định dạng đầu ra dùng các khối `rich_text` và `diagram` cho lý thuyết. `prerequisite_ids` mô tả thứ tự kiến thức, còn `unlock_after` là điều kiện mở khóa. Kiểm tra cấu trúc là bước trước khi đối chiếu nội dung và giải thử bài tập ở lượt xác minh.
 
 Lượt 1 cung cấp lược đồ, hợp đồng dữ liệu và API đọc. Giao diện Pythagore tiếp tục dùng tiến độ và hội thoại cũ trong trình duyệt cho đến khi nối luồng chuyển dữ liệu. Hai bảng riêng tư chỉ có dữ liệu khi được ghi qua luồng khởi tạo hoặc tạo lộ trình.
+
+## Lượt 2 — Gemini dựng bản nháp có nguồn
+
+Danh mục máy chủ được xuất từ cùng Kho kiến thức và Phòng thí nghiệm mà trang web đang dùng. Vercel xuất lại danh mục trước khi build. Chạy `bun run roadmap:catalog` để cập nhật bản xuất dùng khi phát triển cục bộ và `bun run roadmap:catalog --check` để đối chiếu bản đã lưu. Danh mục chứa 53 chuyên đề và 168 mô hình, gồm Toán 2D/3D, các mô phỏng Vật lý đã triển khai và mô hình cấu trúc Hóa học đã xác minh. Mô phỏng Vật lý đi kèm thông số thực, đơn vị, giới hạn và các giả thiết.
+
+| Giai đoạn | Dữ liệu Gemini đọc | Kết quả bàn giao |
+| --- | --- | --- |
+| Chọn nguồn | Mục tiêu, sở thích, lớp tài khoản và danh mục thật | Nguồn chính và nguồn bổ trợ, đoạn trích làm căn cứ, mô hình gắn với nguồn và lý do chọn. Nếu thiếu nguồn trọng tâm thì dừng. |
+| Lập dàn ý | Kết quả chọn nguồn, chuyên đề gốc, danh mục mô hình đã chọn và cách tổ chức mẫu Pythagore | Mục tiêu theo thứ tự, mã kĩ năng, kiến thức tiên quyết, điều kiện mở khóa và chuyên đề hoặc mô hình cho từng mục tiêu. |
+| Soạn từng bài học | Dàn ý, mục tiêu hiện tại, kĩ năng đã giới thiệu, nguồn và mô hình của mục tiêu | Lý thuyết, ví dụ có lời giải, hình có tọa độ, instruction trợ giảng và hoạt động quan sát. |
+| Tạo bài luyện tập | Bài học và kĩ năng đã chốt | Bài tập theo năm định dạng của web, đáp án, lời giải và câu hỏi đào sâu. Mỗi mục tiêu thường có 4–5 câu, tối đa 7; mục tiêu tổng hợp có thể đến 10. |
+
+Nguồn trọng tâm phải có chuyên đề hỗ trợ. Mục tiêu nền tảng hoặc bổ trợ có thể có danh sách nguồn rỗng. Máy chủ đối chiếu mã và đoạn trích với danh mục trước khi dùng, đồng thời chèn bản chụp chuyên đề và tên mô hình thật vào bản nháp. Với `phys-02`, hoạt động có thể giữ vận tốc đầu, đổi gia tốc trong phạm vi mô hình cho phép, rồi so sánh vận tốc ở cùng thời điểm. Với mô hình phân tử, hoạt động chỉ yêu cầu quan sát cấu trúc, chẳng hạn xoay và xác định hình dạng phân tử.
+
+Instruction đầy đủ nằm trong `backend/roadmap_instructions.py`. Luồng dựng nháp và lược đồ cho từng lần gọi nằm trong `backend/roadmap_generation.py`. Kết quả là `DraftRoadmap`, dành cho lượt xác minh nội dung và giải thử bài tập trước khi lưu. Giai đoạn này chưa mở nút gọi Gemini trên biểu mẫu.
