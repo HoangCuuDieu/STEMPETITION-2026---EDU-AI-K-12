@@ -3,6 +3,11 @@
   "buildCommand": "bun run build",
   "installCommand": "bun install --frozen-lockfile",
   "outputDirectory": "dist",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "backend/data/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/:path*",

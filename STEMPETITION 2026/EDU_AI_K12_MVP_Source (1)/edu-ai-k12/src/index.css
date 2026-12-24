@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../backend/data/pythagore_template.json";
 @import "katex/dist/katex.min.css";
 
 @layer base {

@@ -2,7 +2,7 @@
 
 Tài liệu này ghi lại kiến trúc đã thống nhất cho giai đoạn sau khi hoàn thành lộ trình Pythagore mẫu.
 
-## Cấu trúc dữ liệu dự kiến trên Supabase
+## Cấu trúc dữ liệu trên Supabase
 
 | Bảng | Nội dung |
 | --- | --- |
@@ -47,7 +47,7 @@ Lịch sử lộ trình được tổ chức theo quyền sở hữu và tách k
 ## Số lượng bài tập có sẵn
 
 - Mỗi mục tiêu nhỏ có khoảng 4–5 câu hỏi luyện tập mặc định. Mục tiêu có nhiều kĩ năng cần kiểm tra hoặc mục tiêu tổng hợp được phép có 6–7 câu.
-- Giới hạn tối đa là 7 câu có sẵn cho mỗi mục tiêu. Chọn các dạng bài phù hợp với nội dung, đi từ nhận biết đến vận dụng, ưu tiên mỗi câu kiểm tra một kĩ năng hữu ích.
+- Giới hạn tối đa là 7 câu có sẵn cho mỗi mục tiêu thông thường và 10 câu cho mục tiêu tổng hợp. Chọn các dạng bài phù hợp với nội dung, đi từ nhận biết đến vận dụng, ưu tiên mỗi câu kiểm tra một kĩ năng hữu ích.
 - Học sinh có thể yêu cầu trợ lý tạo thêm bài khi cần. Bài tập phát sinh không tính vào giới hạn bài có sẵn.
 - Sau này, bộ tạo lộ trình tùy chỉnh cần kiểm tra số câu có sẵn của từng mục tiêu trước khi lưu. Nếu vượt giới hạn, yêu cầu Gemini chọn lọc lại, bảo đảm không bỏ sót kĩ năng trọng tâm.
 - Với mẫu Pythagore, mục tiêu ôn tập thích ứng (11) mở khóa khi người học xác nhận hoàn thành toàn bộ mục tiêu 1–10. Mục tiêu kiểm tra tổng hợp (12) mở sau khi hoàn thành mục tiêu 11. Nếu người học đánh dấu lại một mục tiêu tiên quyết là chưa hoàn thành, các mục tiêu phụ thuộc được khóa lại và cần xác nhận hoàn thành lại sau khi đủ điều kiện.
@@ -79,3 +79,11 @@ Mẫu Pythagore là chuẩn về cách thiết kế và trình bày. Kho kiến 
 ## Chuyển đổi từ bản mẫu
 
 Khi hoàn thiện 12 mục tiêu Pythagore, dùng chúng làm mẫu chuẩn của thiết kế. Sau đó xây dựng lưu trữ Supabase, di chuyển tiến độ và bài luyện tập cục bộ còn có thể truy xuất vào lộ trình của đúng tài khoản và triển khai cơ chế tạo lộ trình tùy chỉnh. Nội dung học phải có kiến thức đầy đủ, ví dụ chính xác và bài tập đa dạng theo thứ tự kiến thức tiên quyết.
+
+## Mẫu Pythagore phiên bản 1
+
+Bảng `roadmap_templates` lưu một bản dùng chung theo khóa `(id, version)` và có `schema_version`. Hai trường JSONB là `knowledge_instruction` và `default_adaptive_instruction`. Mẫu gồm 12 mục tiêu và 67 bài tập, lấy từ toàn bộ lộ trình đã hoàn thiện. Dữ liệu khởi tạo của phiên bản 1 có trong `backend/data/pythagore_template.json`; khi khởi động, máy chủ chỉ thêm phiên bản còn thiếu và đọc lại từ cơ sở dữ liệu. Phiên bản đã xuất bản được giữ nguyên.
+
+Kiến thức cố định gồm instruction chung, mã và bản chụp chuyên đề nguồn, liên kết mô hình, danh sách mục tiêu có ID ổn định, thứ tự, kiến thức tiên quyết, điều kiện mở khóa, instruction, lời chào, nội dung kiến thức, hình và bài tập. Mỗi bài có ID và mã kĩ năng. Nội dung trình bày là cây nút đã giới hạn thẻ và thuộc tính, hoặc khối văn bản LaTeX, hình vẽ có cấu trúc, widget tương tác đã đăng ký. Mỗi mục tiêu có dữ liệu văn bản riêng phục vụ trợ lý. Frontend và trợ lý đọc cùng bản mẫu qua API và truy vấn cơ sở dữ liệu.
+
+Hồ sơ thích ứng mẫu có các nhóm sở thích học, kiến thức cần cải thiện và kiến thức muốn nâng cao. Việc tạo hồ sơ riêng, tiến độ và hội thoại xuyên mục tiêu trong Supabase vẫn thuộc giai đoạn tiếp theo. Phiên bản này tiếp tục sử dụng dữ liệu tiến độ và hội thoại cục bộ theo tài khoản để người học giữ được bài đã làm.

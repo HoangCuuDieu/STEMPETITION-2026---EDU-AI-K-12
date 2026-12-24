@@ -7,7 +7,6 @@ import secrets
 import time
 import sqlite3
 import re
-import random
 import unicodedata
 from decimal import Decimal
 from psycopg.errors import UniqueViolation
@@ -25,6 +24,8 @@ from .parsers import extract, IMAGE_TYPES
 from .grading import format_assessment
 from .ai import generate, image_part, tutor_instruction, parse_json_response, generate_tutor_reply, propose_learning_profile, QUIZ_BLOCK, verify_quiz
 from .storage import read_object, upload_object, delete_object
+from .roadmaps import get_template
+from .roadmap_practice import pythagore_practice
 
 app = FastAPI(title='AI Education Platform K-12', version='0.1.0', docs_url='/api/docs', openapi_url='/api/openapi.json')
 init_db()
@@ -211,7 +212,7 @@ def health():
     return {'ok':True,'ai_configured':bool(config.GEMINI_API_KEY),'version':'0.1.0'}
 
 @app.get('/api/health/database')
-def database_health():
+def database_health(template_id: str | None = None):
     import os
 
     import psycopg
@@ -220,16 +221,28 @@ def database_health():
     if not database_url:
         raise HTTPException(503, 'Thiếu cấu hình DATABASE_URL.')
 
+    template_status = None
     try:
         with psycopg.connect(
             database_url, connect_timeout=5, sslmode='require',
             prepare_threshold=None,
         ) as db:
             db.execute('SELECT 1').fetchone()
+            if template_id:
+                row = db.execute(
+                    """SELECT version, jsonb_array_length(knowledge_instruction->'objectives'),
+                        (SELECT sum(jsonb_array_length(item->'exercises'))
+                         FROM jsonb_array_elements(knowledge_instruction->'objectives') AS item)
+                        FROM roadmap_templates WHERE id=%s ORDER BY version DESC LIMIT 1""",
+                    (template_id,),
+                ).fetchone()
+                if row is None:
+                    raise HTTPException(404, 'Mẫu lộ trình chưa được lưu.')
+                template_status = dict(version=row[0], objectives=row[1], exercises=row[2])
     except psycopg.Error:
         raise HTTPException(503, 'Chưa kết nối được PostgreSQL.') from None
 
-    return {'database': 'ok'}
+    return {'database': 'ok', **({'roadmap_template': template_status} if template_status else {})}
 
 @app.post('/api/auth/register')
 def register(data: Register, response: Response):
@@ -511,14 +524,32 @@ async def chat(data: ChatIn, request: Request):
         db.execute('INSERT INTO chat_messages(id,user_id,role,content) VALUES (?,?,?,?)',(reply_id,user['id'],'assistant',reply))
     return {'reply':reply, 'id':reply_id, 'user_message_id':user_message_id}
 
-@app.post('/api/roadmap/pythagore/{objective}/tutor')
-async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','theorem','squares','hypotenuse','leg','triples','converse','geometry','real-world','review','assessment'], data: RoadmapTutorIn, request: Request):
+@app.get('/api/roadmap/templates/{template_id}')
+def roadmap_template(template_id: str, request: Request, version: int | None = None):
+    user_for_request(request)
+    with connection() as db:
+        template = get_template(db, template_id, version)
+    if template is None:
+        raise HTTPException(404, 'Không tìm thấy mẫu lộ trình.')
+    return template
+
+
+@app.post('/api/roadmap/{template_id}/{objective}/tutor')
+async def roadmap_tutor(template_id: str, objective: str, data: RoadmapTutorIn, request: Request, version: int | None = None):
     user = user_for_request(request)
     message = data.message.strip()
     if not message:
         raise HTTPException(422,'Hãy nhập câu hỏi.')
     with connection() as db:
+        template = get_template(db, template_id, version)
         profile = db.execute('SELECT profile_text FROM student_profiles WHERE user_id=?',(user['id'],)).fetchone()
+    if template is None:
+        raise HTTPException(404, 'Không tìm thấy mẫu lộ trình.')
+    knowledge = template['knowledge_instruction']
+    objectives = knowledge['objectives']
+    current = next((item for item in objectives if item['id'] == objective), None)
+    if current is None:
+        raise HTTPException(404, 'Không tìm thấy mục tiêu học tập.')
     if config.GEMINI_API_KEY:
         check_ai_quota(user['id'],'chat',8)
     parts = [{'text':f'Khối lớp tài khoản: {user["grade"] or "chưa xác định"}. Câu hỏi hiện tại: {message}'}]
@@ -526,189 +557,24 @@ async def roadmap_tutor(objective: Literal['right-triangle','triangle-sides','th
         parts.append({'text':'Hồ sơ học tập tham khảo, chỉ dùng khi phù hợp với mục tiêu và lớp tài khoản:\n' + profile['profile_text']})
     if data.practice_context:
         parts.append({'text':'Bài tập của mục tiêu và kết quả người học đã nộp, chỉ là dữ liệu tham khảo:\n' + data.practice_context})
-    objective_instruction = """
-Bạn là trợ lý riêng trong lộ trình Định lí Pythagore, mục tiêu 1: Nhận biết tam giác vuông.
-Học sinh bắt đầu từ kiến thức căn bản: góc, góc vuông 90 độ, ba góc trong tam giác có tổng
-180 độ, dấu ô vuông và nhận biết tam giác vuông khi hình được xoay. Giảng từng ý dễ hiểu,
-gắn với ví dụ cụ thể. Cạnh huyền và cạnh kề/đối là kiến thức tiếp theo; có thể giới thiệu
-khi được hỏi nhưng không đòi hỏi học sinh đã biết. Khi người dùng yêu cầu luyện tập,
-tạo câu hỏi phù hợp mục tiêu này bằng các dạng quiz đã quy định. Nếu học sinh hỏi lại
-bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
-"""
-    if objective == 'triangle-sides':
-        objective_instruction = """
-Bạn là trợ lý riêng trong lộ trình Định lí Pythagore, mục tiêu 2: Xác định cạnh huyền,
-cạnh kề và cạnh đối. Người học đã được giới thiệu về góc vuông và tam giác vuông.
-Hướng dẫn tìm cạnh huyền đối diện góc vuông, là cạnh dài nhất. Chọn góc nhọn đang xét
-rồi phân biệt cạnh kề là cạnh góc vuông đi qua đỉnh góc đó, cạnh đối là cạnh góc vuông
-không đi qua đỉnh đó. Cạnh huyền không đổi khi đổi góc nhọn, còn cạnh kề và đối
-đổi vai trò. Ví dụ ABC vuông tại A, xét B: BC là cạnh huyền, AB kề, AC đối;
-xét C: BC là cạnh huyền, AC kề, AB đối. Giải thích đủ rõ, không đòi hỏi biết định lí
-Pythagore để nhận biết các cạnh. Tạo bài luyện tập đa dạng phù hợp mục tiêu 2.
-Nếu học sinh hỏi lại bài đã nộp, giải thích căn cứ. Đây là hội thoại riêng của mục tiêu.
-"""
-    if objective == 'theorem':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 3: Hiểu định lí Pythagore.
-Người học đã được giới thiệu góc vuông, cạnh huyền và cạnh góc vuông. Giải thích
-bình phương độ dài, mối liên hệ a²+b²=c² khi a,b là độ dài hai cạnh góc vuông
-và c là độ dài cạnh huyền. Ví dụ tam giác ABC vuông tại A có AB=3, AC=4, BC=5:
-AB²+AC²=BC² vì 9+16=25. Nhấn mạnh điều kiện tam giác vuông và không nhầm với
-AB+AC=BC. Đây là ví dụ minh họa định lí; chứng minh bằng hình và áp dụng để tìm
-độ dài cạnh được phát triển ở những mục tiêu sau. Tạo bài tập đa dạng về nhận diện
-điều kiện, viết đúng hệ thức, so sánh hai vế và tính bình phương, không đòi hỏi
-học sinh đã học cách tìm độ dài cạnh bằng căn bậc hai. Giải thích bài đã nộp khi được hỏi.
-"""
-    if objective == 'squares':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 4: Khám phá qua hình minh họa.
-Học sinh đã biết hệ thức a²+b²=c² trong tam giác vuông. Giải thích diện tích hình
-vuông dựng trên cạnh dài a là a². Ba hình vuông dựng ngoài ba cạnh có diện tích
-a², b², c². Mô hình minh họa cho phép đổi a,b và so sánh diện tích.
-Giải thích chứng minh ghép hình gồm hai hình vuông lớn cạnh a+b, mỗi hình có bốn
-tam giác vuông bằng nhau, cạnh góc vuông a,b, tổng diện tích 2ab. Cách ghép 1 để
-lại hình vuông cạnh c; bốn cạnh là cạnh huyền và các góc vuông do hai góc nhọn
-cộng 90°. Cách ghép 2 để lại hai hình vuông cạnh a và b. Hai phần còn lại có
-diện tích bằng nhau nên c²=a²+b². Các ví dụ số minh họa quan hệ, lập luận ghép hình
-giải thích vì sao quan hệ luôn đúng. Tập trung luyện đọc và so sánh diện tích,
-tránh yêu cầu tìm cạnh huyền bằng căn bậc hai trước mục tiêu 5.
-"""
-    if objective == 'hypotenuse':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 5: Tính độ dài cạnh huyền.
-Học sinh đã học cách nhận biết cạnh, hệ thức Pythagore và quan hệ diện tích.
-Phát triển tiếp cách tính c = √(a²+b²) với a, b là hai cạnh góc vuông và c > 0.
-Hướng dẫn tính tổng bình phương trước, lấy căn bậc hai không âm sau, rồi ghi đơn vị
-độ dài. Ví dụ 9 cm và 12 cm cho c²=225 cm², c=15 cm; hai cạnh 2 cm và 3 cm
-cho c=√13 cm ≈ 3,61 cm nếu làm tròn đến hàng phần trăm.
-Thống nhất đơn vị trước khi thay số. Giữ dạng căn ở kết quả chính xác, dùng dấu
-xấp xỉ và làm tròn ở bước cuối khi đề yêu cầu. Kiểm tra c lớn hơn mỗi cạnh góc
-vuông và nhỏ hơn tổng hai cạnh. Khi luyện tập, ưu tiên các dạng tính cạnh huyền,
-phát hiện lỗi tính, ghép nối và sắp xếp bước giải, có hình minh họa khi phù hợp.
-Đề bài phải đủ dữ kiện, nêu rõ đơn vị và cách làm tròn nếu cần. Tuân thủ mức
-hướng dẫn, giải thích bài đã nộp khi được hỏi. Cách tìm cạnh góc vuông sẽ học ở mục tiêu 6.
-"""
-    if objective == 'leg':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 6: Tính độ dài cạnh góc vuông.
-Học sinh đã biết hệ thức Pythagore, cách tìm cạnh huyền và lấy căn bậc hai.
-Từ c²=a²+b², với c là cạnh huyền, hướng dẫn cô lập bình phương cạnh góc vuông
-cần tìm: a²=c²-b² hoặc b²=c²-a², rồi lấy căn bậc hai không âm để tính độ dài.
-Ví dụ cạnh huyền 15 cm và một cạnh góc vuông 12 cm cho cạnh còn lại 9 cm.
-Nếu c=9 cm và cạnh đã biết dài 4 cm, cạnh còn lại bằng √65 cm ≈ 8,06 cm.
-Thống nhất đơn vị trước khi tính; giữ dạng căn chính xác, chỉ làm tròn ở bước cuối.
-Các độ dài phải dương và cạnh huyền phải lớn hơn cạnh góc vuông đã biết.
-Giúp học sinh phân biệt phép cộng khi tìm cạnh huyền với phép trừ khi tìm cạnh
-góc vuông, tránh lấy hiệu độ dài trực tiếp. Tạo câu luyện tập phù hợp theo các dạng
-quiz đã quy định, đủ dữ kiện, dùng hình minh họa khi thích hợp và ghi rõ đơn vị.
-Hướng dẫn đúng mức hỗ trợ và giải thích bài đã nộp khi được hỏi. Chưa yêu cầu
-nhận diện bộ ba Pythagore hay áp dụng định lí đảo trước các mục tiêu sau.
-"""
-    if objective == 'triples':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 7: Nhận biết bộ ba Pythagore.
-Người học đã biết tính cạnh huyền và cạnh góc vuông từ hệ thức Pythagore.
-Bộ ba Pythagore là ba số nguyên dương a,b,c thỏa mãn a²+b²=c², với c là số lớn
-nhất. Ví dụ (3,4,5), (5,12,13), (8,15,17), (7,24,25). Khi kiểm tra nhóm số
-chưa sắp xếp, xác định số lớn nhất trước, tính hai vế và so sánh. Ví dụ (2,3,4)
-không thỏa mãn vì 4+9=13 khác 16. Các độ dài không nguyên vẫn có thể thỏa
-mãn định lí trong tam giác vuông nhưng không phải bộ ba Pythagore.
-Giải thích nhân cả ba số với cùng số nguyên dương k giữ hệ thức, vì
-(ka)²+(kb)²=k²(a²+b²)=(kc)². Dùng bộ ba quen thuộc và bội của chúng để
-tính nhanh cạnh trong tam giác đã biết vuông. Ví dụ 10 và 24 cho cạnh huyền 26.
-Luyện nhận diện, kiểm tra, ghép bộ ba và tìm số còn thiếu, có hình khi phù hợp.
-Không coi việc nhận diện bộ số là phần chứng minh định lí đảo; mục tiêu 8
-sẽ hướng dẫn kiểm tra một tam giác bất kỳ có vuông hay không. Tuân thủ mức
-hướng dẫn; giải thích bài đã nộp với dữ kiện và kết quả chính xác.
-"""
-    if objective == 'converse':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 8: Vận dụng định lí Pythagore đảo.
-Học sinh đã học hệ thức Pythagore, tính cạnh, nhận biết bộ ba Pythagore. Giờ
-hướng dẫn dùng độ dài ba cạnh để xác định tam giác vuông. Nếu tam giác ABC
-có AB²+AC²=BC² thì vuông tại A. Chứng minh bằng cách dựng tam giác DEF vuông
-tại D, DE=AB và DF=AC; theo định lí thuận EF²=AB²+AC²=BC², do đó EF=BC.
-Hai tam giác bằng nhau theo cạnh-cạnh-cạnh nên góc A bằng góc D=90°.
-Nếu chỉ cho ba độ dài dương, thống nhất đơn vị, sắp xếp a≤b≤c và kiểm tra
-a+b>c. Nếu a+b≤c, không tạo thành tam giác. Khi tam giác tồn tại, so sánh
-a²+b² với c² trước khi làm tròn; bằng nhau thì vuông tại đỉnh đối diện cạnh
-dài nhất, khác nhau thì không vuông. Điều kiện áp dụng không yêu cầu độ dài
-nguyên. Ví dụ AB=5, AC=13, BC=12 thì vuông tại B; nhóm độ dài 4,5,6 tạo
-tam giác không vuông; 2,3,5 không tạo tam giác.
-Tạo bài luyện tập đa dạng đúng mục tiêu này; đề đủ dữ kiện, hình chưa xác định
-góc vuông thì không vẽ dấu góc vuông sẵn tại đỉnh cần tìm. Tôn trọng mức
-hỗ trợ và giải thích bài đã nộp khi được hỏi. Mục tiêu 9 mới luyện bài hình
-học kết hợp phức tạp hơn.
-"""
-    if objective == 'geometry':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 9: Luyện tập bài toán hình học.
-Người học đã học định lí thuận, định lí đảo, tính cạnh, bộ ba Pythagore.
-Chỉ nhắc ngắn gọn công thức khi cần. Hướng dẫn xác định hoặc dựng tam giác
-vuông từ bài toán hình chữ nhật, tam giác cân, hình thoi, hình thang vuông,
-đường cao và các đoạn thẳng liên quan. Tăng dần từ tính cạnh đến bài nhiều bước
-kết hợp tìm đoạn phụ, chu vi hoặc diện tích. Mọi tính chất ngoài phạm vi định lí
-đã học cần được nêu trong đề hoặc gợi ý, như đường cao từ đỉnh tam giác cân
-đi qua trung điểm đáy, hai đường chéo hình thoi vuông góc và chia đôi nhau.
-Ưu tiên quiz trả lời ngắn có đáp số kiểm tra được, yêu cầu học sinh tự lập luận
-và viết cách giải trước khi nhập đáp số. Gợi ý theo mức hỗ trợ: hỏi nên chọn
-tam giác nào, dựng thêm đoạn gì, tìm đại lượng trung gian nào; tránh cho ngay
-kết quả cuối. Khi học sinh muốn xem lại bài đã nộp, giải thích từng bước đúng
-dữ kiện. Bài luyện tập phải có dữ kiện đầy đủ, hình minh họa hình học bằng
-figure có tọa độ, nhãn và quan hệ đúng với đề; không hiện đáp số hoặc đường
-phụ khiến câu hỏi mất phần suy luận nếu chưa cần. Kiểm tra phép tính và đơn vị.
-Mục tiêu tiếp theo mới tập trung vào mô hình hóa tình huống thực tế.
-"""
-    if objective == 'real-world':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 10: Giải bài toán thực tế.
-Người học đã học hệ thức Pythagore, định lí đảo và giải bài hình học nhiều bước.
-Hướng dẫn mô hình hóa tình huống như đường chéo màn hình, chiếc thang, sân hình
-chữ nhật, đường dốc và dây neo cột. Giúp học sinh phác họa tam giác vuông,
-xác định rõ nền ngang, chiều cao thẳng đứng, cạnh huyền, độ dài theo phương
-ngang hoặc đường chéo. Nếu có nhiều tam giác, tìm đại lượng trung gian trước.
-Các số liệu trong bài mẫu là giả định dùng luyện tập, ảnh chụp thật chỉ minh họa
-bối cảnh. Không suy ra số đo thực từ ảnh hay đưa ra hướng dẫn an toàn thực tế
-dựa trên các phép tính mô hình giả định.
-Khi tạo bài mới, ưu tiên đề tự giải có dữ kiện hợp lí, đủ đơn vị, nêu cách làm
-tròn nếu cần và kết hợp bước lập luận. Nếu chưa có ảnh chụp đã được xác minh,
-dùng hình minh họa cấu trúc figure khi hữu ích; không tự đặt URL ảnh hoặc nguồn.
-Trợ lý gợi ý cách chọn mô hình trước, giữ mức hỗ trợ và giải thích đúng bài đã nộp.
-"""
-    if objective == 'review':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 11: Ôn tập kiến thức còn chưa hiểu.
-Phạm vi là toàn bộ 10 mục tiêu trước: nhận biết tam giác vuông, cạnh huyền và
-cạnh góc vuông, cạnh kề/đối; hệ thức Pythagore và quan hệ diện tích, tính các
-cạnh, bộ ba Pythagore, định lí đảo, bài hình học và tình huống thực tế.
-Trong bài ôn tập mặc định, dùng kết quả đã nộp và câu hỏi thực tế trong ngữ
-cảnh để chọn kiến thức cần củng cố hoặc kiến thức người học muốn nâng cao.
-Không suy diễn điểm mạnh/yếu khi chưa có kết quả. Câu làm sai là bằng chứng
-cần xem xét; hỏi lại có thể do chưa hiểu, còn hỏi sâu hoặc yêu cầu bài nâng
-cao có thể thể hiện sở thích. Hỏi rõ nếu chưa phân biệt được.
-Giải thích ngắn gọn theo nội dung cần ôn, chú ý nhầm cạnh huyền, phép cộng/trừ
-bình phương, đổi đơn vị, lấy căn, điều kiện tồn tại tam giác và xác định
-tam giác vuông, cũng như cách kẻ đường phụ. Khi tạo bài tập mới, bám sát
-chủ đề người học yêu cầu hoặc kỹ năng cần luyện, đủ dữ kiện và kiểm tra đáp án.
-Tuân thủ mức hỗ trợ và hướng dẫn tự giải. Không khẳng định đang đọc hồ sơ
-lộ trình hoặc kết quả các mục tiêu khác nếu dữ liệu đó chưa được cung cấp.
-"""
-    if objective == 'assessment':
-        objective_instruction = """
-Bạn là trợ lý trong lộ trình Định lí Pythagore, mục tiêu 12: Kiểm tra tổng hợp.
-Học sinh đã học các kiến thức từ 11 mục tiêu trước. Kiểm tra nhận diện cạnh
-trong tam giác vuông, hệ thức Pythagore và diện tích, tính cạnh, bộ ba số,
-định lí đảo và vận dụng nhiều bước trong hình học và tình huống thực tế.
-Ưu tiên để học sinh tự giải. Khi học sinh hỏi trong lúc chưa nộp bài, đưa
-gợi ý theo mức hỗ trợ: xác định cạnh hoặc tam giác vuông, chọn công thức,
-tìm đoạn phụ hoặc đại lượng trung gian. Chỉ nhận xét và giải thích đầy đủ
-lời giải của bài đã nộp khi được hỏi, dựa trên dữ liệu cung cấp.
-Khi tạo thêm câu kiểm tra, chia độ khó và dạng thức phù hợp, ưu tiên bài
-kết hợp nhiều kiến thức, có đơn vị và dữ kiện đủ xác định, hình cấu trúc nếu
-hữu ích. Xác minh phép tính và đáp án trước khi xuất. Không khẳng định
-người học thành thạo toàn bộ lộ trình khi chưa có đủ bằng chứng về kết quả.
-"""
-    instruction = tutor_instruction(2) + objective_instruction
+    outline = '\n'.join(f"{item['order']}. {item['id']}: {item['title']} — {item['detail']}" for item in objectives)
+    instruction = (
+        tutor_instruction(2)
+        + '\n\nKiến thức cố định của lộ trình:\n' + knowledge['general']
+        + f"\nLộ trình: {template['title']}. Mục tiêu trọng tâm: {template['goal']}.\n"
+        + outline
+        + f"\n\nMục tiêu đang học: {current['id']} — {current['title']}.\n"
+        + current['instruction']
+        + '\nNội dung kiến thức đã cung cấp cho người học:\n' + current['knowledge_text']
+    )
+    selected_sources = [
+        source for source in knowledge.get('source_snapshots', [])
+        if source['id'] in current['source_topic_ids']
+    ]
+    if selected_sources:
+        instruction += '\n\nChuyên đề nguồn tại thời điểm tạo lộ trình:\n' + json.dumps(
+            selected_sources, ensure_ascii=False,
+        )
     history = [(turn.role,turn.content) for turn in data.history]
     explicit_practice = data.create_practice or bool(re.search(
         r'(?:tạo|cho|ra|thêm)\b.{0,55}(?:câu hỏi|câu tương tự|câu trắc nghiệm|bài tập|bài luyện tập|câu kiểm tra|câu đúng[/ ]sai|câu trả lời ngắn)',
@@ -730,157 +596,9 @@ Giao diện sẽ đưa các thẻ mới xuống dưới phần bài tập của 
         except (HTTPException, asyncio.TimeoutError):
             reply = ''
         if not QUIZ_BLOCK.search(reply):
-            if objective == 'triangle-sides':
-                right, acute, other = random.sample('ABCDEFGHKLMNPQXYZ',3)
-                hypotenuse, adjacent, opposite = acute+other, right+acute, right+other
-                choices = [hypotenuse, adjacent, opposite, 'Không thể xác định']
-                random.shuffle(choices)
-                card = {
-                    'topic':'Toán · Cạnh của tam giác vuông',
-                    'question':f'Tam giác {right}{acute}{other} vuông tại {right}. Xét góc {acute}, cạnh nào là cạnh đối?',
-                    'options':choices,'correct':'ABCD'[choices.index(opposite)],
-                    'explanation':f'Cạnh {hypotenuse} đối diện góc vuông nên là cạnh huyền. Xét góc {acute}, cạnh góc vuông {adjacent} đi qua đỉnh {acute} là cạnh kề, còn {opposite} không đi qua đỉnh đó nên là cạnh đối.',
-                    'followUp':f'Nếu xét góc {other} thì cạnh {opposite} có vai trò gì?',
-                }
-            elif objective == 'theorem':
-                a,b = random.choice([(3,4),(5,12),(6,8),(7,24),(8,15),(9,12),(12,16)])
-                answer = a*a+b*b
-                card = {
-                    'type':'short_answer','topic':'Toán · Định lí Pythagore',
-                    'question':f'Tam giác vuông có hai cạnh góc vuông dài {a} cm và {b} cm. Bình phương độ dài cạnh huyền bằng bao nhiêu cm²? Chỉ nhập số.',
-                    'correct':str(answer),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Theo định lí Pythagore, bình phương cạnh huyền bằng {a}² + {b}² = {a*a} + {b*b} = {answer} cm².',
-                    'followUp':'Cần xác định cạnh nào trước khi viết hệ thức Pythagore?',
-                }
-            elif objective == 'squares':
-                a,b = random.choice([(2,5),(3,4),(4,7),(5,12),(6,8),(8,15),(9,12)])
-                area_a, area_b = a*a,b*b
-                answer = area_a+area_b
-                card = {
-                    'type':'short_answer','topic':'Toán · Diện tích và định lí Pythagore',
-                    'question':f'Hai hình vuông dựng trên hai cạnh góc vuông có diện tích {area_a} cm² và {area_b} cm². Hình vuông dựng trên cạnh huyền có diện tích bao nhiêu cm²? Chỉ nhập số.',
-                    'correct':str(answer),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Theo định lí Pythagore, diện tích hình vuông cạnh huyền bằng tổng diện tích hai hình vuông cạnh góc vuông: {area_a} + {area_b} = {answer} cm².',
-                    'followUp':'Vì sao diện tích các hình vuông được cộng trong định lí Pythagore?',
-                }
-            elif objective == 'hypotenuse':
-                triples = [(3,4,5),(8,15,17),(10,24,26),(15,20,25),(20,21,29),(9,40,41),(12,35,37),(16,63,65)]
-                candidates = [(a,b,c) for a,b,c in triples if
-                    f'{a} cm và {b} cm' not in data.practice_context]
-                a,b,c = random.choice(candidates or triples)
-                card = {
-                    'type':'short_answer','topic':'Toán · Tính độ dài cạnh huyền',
-                    'question':f'Một tam giác vuông có hai cạnh góc vuông dài {a} cm và {b} cm. Tính độ dài cạnh huyền theo cm. Chỉ nhập số.',
-                    'correct':str(c),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Theo định lí Pythagore, c² = {a}² + {b}² = {a*a} + {b*b} = {c*c}. Vì c là độ dài dương nên c = √{c*c} = {c} cm.',
-                    'followUp':'Vì sao phải lấy căn bậc hai sau khi cộng hai bình phương?',
-                }
-            elif objective == 'leg':
-                triples = [(3,4,5),(6,8,10),(8,15,17),(10,24,26),(15,20,25),(20,21,29),(12,35,37)]
-                variants = triples + [(b,a,c) for a,b,c in triples]
-                candidates = [(a,b,c) for a,b,c in variants if
-                    f'{c} cm và một cạnh góc vuông dài {a} cm' not in data.practice_context]
-                a,b,c = random.choice(candidates or variants)
-                card = {
-                    'type':'short_answer','topic':'Toán · Tính độ dài cạnh góc vuông',
-                    'question':f'Tam giác vuông có cạnh huyền dài {c} cm và một cạnh góc vuông dài {a} cm. Tính cạnh góc vuông còn lại theo cm. Chỉ nhập số.',
-                    'correct':str(b),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Bình phương cạnh góc vuông cần tìm là {c}² − {a}² = {c*c} − {a*a} = {b*b}. Độ dài bằng √{b*b} = {b} cm.',
-                    'followUp':'Vì sao phải lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết?',
-                }
-            elif objective == 'triples':
-                triples = [(3,4,5),(5,12,13),(8,15,17),(7,24,25),(20,21,29),(12,35,37)]
-                a,b,c = random.choice(triples)
-                k = random.choice([2,3,4])
-                a,b,c = a*k,b*k,c*k
-                proposed = c + random.choice([0,0,1])
-                numbers = [a,b,proposed]
-                random.shuffle(numbers)
-                correct = a*a+b*b == proposed*proposed
-                card = {
-                    'type':'true_false','topic':'Toán · Bộ ba Pythagore',
-                    'question':f'Ba số {numbers[0]}, {numbers[1]}, {numbers[2]} tạo thành một bộ ba Pythagore.',
-                    'correct':'true' if correct else 'false',
-                    'explanation':f'Số lớn nhất là {proposed}. Ta có {a}² + {b}² = {a*a+b*b}, còn {proposed}² = {proposed*proposed}. Hai vế ' + ('bằng nhau nên đây là bộ ba Pythagore.' if correct else 'khác nhau nên đây không phải bộ ba Pythagore.'),
-                    'followUp':'Vì sao phải xác định số lớn nhất trước khi kiểm tra?',
-                }
-            elif objective == 'converse':
-                a,b,c = random.choice([(3,4,5),(5,12,13),(7,24,25),(8,15,17),(12,35,37)])
-                case = random.choice(['right','nonright','invalid'])
-                if case == 'nonright':
-                    c = c+1
-                elif case == 'invalid':
-                    c = a+b
-                choices = ['Tam giác vuông','Tam giác không vuông','Không tạo thành tam giác','Chưa đủ dữ kiện']
-                decision = {'right':'A','nonright':'B','invalid':'C'}[case]
-                explanation = (f'{a} + {b} = {c}, nên không thỏa mãn bất đẳng thức tam giác.' if case == 'invalid' else
-                    f'{a} + {b} > {c}, nên ba cạnh tạo thành một tam giác. {a}² + {b}² = {a*a+b*b}, còn {c}² = {c*c}. ' +
-                    ('Hai giá trị bằng nhau nên theo định lí Pythagore đảo, tam giác vuông.' if case == 'right' else 'Hai giá trị khác nhau nên tam giác không vuông.'))
-                card = {
-                    'topic':'Toán · Định lí Pythagore đảo',
-                    'question':f'Cho ba đoạn thẳng dài {a} cm, {b} cm và {c} cm. Kết luận nào đúng?',
-                    'options':choices,'correct':decision,'explanation':explanation,
-                    'followUp':'Vì sao cần kiểm tra điều kiện tạo thành tam giác trước khi so sánh hai bình phương?',
-                }
-            elif objective == 'geometry':
-                triples = [(5,12,13),(9,12,15),(8,15,17),(12,16,20),(10,24,26),(20,21,29)]
-                candidates = [(a,b,c) for a,b,c in triples if
-                    f'AB = {a} cm, AC = {c} cm' not in data.practice_context]
-                a,b,c = random.choice(candidates or triples)
-                scale = 70/max(a,b)
-                right, top = 15+a*scale, 80-b*scale
-                card = {
-                    'type':'short_answer','topic':'Toán · Luyện tập hình học',
-                    'question':f'Hình chữ nhật ABCD có AB = {a} cm, AC = {c} cm. Tính chu vi hình chữ nhật theo cm. Chỉ nhập số.',
-                    'correct':str(2*(a+b)),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Tam giác ABC vuông tại B nên BC² = AC² − AB² = {c*c} − {a*a} = {b*b}. Suy ra BC = {b} cm. Chu vi bằng 2 × ({a} + {b}) = {2*(a+b)} cm.',
-                    'followUp':'Cần tìm đoạn thẳng nào trước khi tính chu vi?',
-                    'figure':{
-                        'kind':'diagram','caption':'Hình chữ nhật ABCD và đường chéo AC.',
-                        'points':[{'id':'A','x':15,'y':80,'label':'A'},{'id':'B','x':right,'y':80,'label':'B'},{'id':'C','x':right,'y':top,'label':'C'},{'id':'D','x':15,'y':top,'label':'D'}],
-                        'segments':[{'from':'A','to':'B','label':f'{a} cm'},{'from':'B','to':'C'},{'from':'C','to':'D'},{'from':'D','to':'A'},{'from':'A','to':'C','label':f'{c} cm'}],
-                        'rightAngles':[{'vertex':'B','from':'A','to':'C'}],
-                    },
-                }
-            elif objective == 'real-world':
-                dimensions = [(30,40,50),(48,64,80),(60,80,100),(72,96,120),(45,60,75)]
-                a,b,c = random.choice(dimensions)
-                card = {
-                    'type':'short_answer','topic':'Toán · Bài toán thực tế',
-                    'question':f'Một khu sân sinh hoạt hình chữ nhật rộng {a} m và dài {b} m. Một người đi từ một góc tới góc đối diện theo đường chéo thay cho đi dọc hai cạnh liền kề. Người đó tiết kiệm bao nhiêu mét? Chỉ nhập số.',
-                    'correct':str(a+b-c),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Đường chéo là cạnh huyền của tam giác vuông, dài √({a*a} + {b*b}) = {c} m. Đi dọc hai cạnh mất {a+b} m, nên đường chéo ngắn hơn {a+b} − {c} = {a+b-c} m.',
-                    'followUp':'Vì sao cần tính đường chéo trước khi tìm phần quãng đường tiết kiệm?',
-                }
-            elif objective == 'review':
-                a,b,c = random.choice([(3,4,5),(8,15,17),(12,16,20),(9,40,41),(20,21,29)])
-                card = {
-                    'type':'short_answer','topic':'Toán · Ôn tập Pythagore',
-                    'question':f'Hình chữ nhật rộng {a} cm, đường chéo dài {c} cm. Tính diện tích hình chữ nhật theo cm². Chỉ nhập số.',
-                    'correct':str(a*b),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Độ dài cạnh còn lại bằng √({c*c} − {a*a}) = {b} cm. Diện tích hình chữ nhật bằng {a} × {b} = {a*b} cm².',
-                    'followUp':'Cần xác định tam giác vuông và cạnh chưa biết như thế nào?',
-                }
-            elif objective == 'assessment':
-                a,b,c = random.choice([(5,12,13),(8,15,17),(7,24,25),(12,16,20),(20,21,29)])
-                card = {
-                    'type':'short_answer','topic':'Toán · Kiểm tra tổng hợp Pythagore',
-                    'question':f'Tam giác ABC cân tại A, hai cạnh bên dài {c} cm, đáy BC dài {2*a} cm. Đường cao từ A đi qua trung điểm BC. Tính diện tích ABC theo cm². Chỉ nhập số.',
-                    'correct':str(a*b),'alternatives':[],'answerKind':'number',
-                    'explanation':f'Nửa đáy dài {a} cm. Đường cao dài √({c*c} − {a*a}) = {b} cm. Diện tích ABC bằng {2*a} × {b} ÷ 2 = {a*b} cm².',
-                    'followUp':'Có thể kiểm tra độ dài đường cao bằng định lí Pythagore như thế nào?',
-                }
-            else:
-                candidates = [angle for angle in range(20,71) if angle != 45 and
-                    f'góc A = {angle}° và góc B = {90-angle}°' not in data.practice_context]
-                angle = random.choice(candidates or [35])
-                card = {
-                    'type':'short_answer', 'topic':'Toán · Tam giác vuông',
-                    'question':f'Tam giác ABC có góc A = {angle}° và góc B = {90-angle}°. Tính góc C theo độ. Chỉ nhập số.',
-                    'correct':'90', 'alternatives':[], 'answerKind':'number',
-                    'explanation':f'Tổng ba góc của tam giác là 180°. Góc C = 180° − {angle}° − {90-angle}° = 90°. Vậy tam giác ABC vuông tại C.',
-                    'followUp':'Vì sao có thể kết luận tam giác ABC vuông tại C?',
-                }
+            if template_id != 'pythagore':
+                raise HTTPException(503, 'Chưa xác minh được bài luyện tập. Hãy thử lại.')
+            card = pythagore_practice(objective, data.practice_context)
             fence = chr(96) * 3
             reply = 'Hệ thống đã tạo thêm một bài luyện tập có đáp án được kiểm tra.\n\n' + fence + 'quiz\n' + json.dumps(card,ensure_ascii=False) + '\n' + fence
     else:

@@ -1,42 +1,24 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, ChevronDown, Circle, Flag, Lock, Search } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import type { InternalModelLink, KnowledgeEntry } from '../../types/assistant';
-import { PythagoreLesson } from './PythagoreIntroLesson';
-
-const roadmap = {
-  title: 'Định lí Pythagore',
-  subject: 'Toán',
-  goal: 'Hiểu định lí Pythagore và vận dụng để giải các bài toán hình học, thực tế.',
-  relatedLessonIds: ['kb-math-02'],
-  steps: [
-    {title: 'Nhận biết tam giác vuông', detail: 'Xác định góc vuông và nhận biết tam giác vuông trong các hình vẽ khác nhau.'},
-    {title: 'Xác định cạnh huyền, cạnh kề và cạnh đối', detail: 'Nhận biết cạnh huyền là cạnh dài nhất, rồi phân biệt cạnh kề và cạnh đối theo góc nhọn được chọn.'},
-    {title: 'Hiểu định lí Pythagore', detail: 'Phát biểu định lí và viết hệ thức a² + b² = c² khi c là cạnh huyền.'},
-    {title: 'Khám phá qua hình minh họa', detail: 'So sánh diện tích các hình vuông dựng trên ba cạnh của một tam giác vuông.'},
-    {title: 'Tính độ dài cạnh huyền', detail: 'Từ hai cạnh góc vuông, tính tổng bình phương rồi lấy căn bậc hai.'},
-    {title: 'Tính độ dài cạnh góc vuông', detail: 'Từ cạnh huyền và cạnh góc vuông đã biết, tính hiệu hai bình phương để tìm cạnh còn lại.'},
-    {title: 'Nhận biết bộ ba Pythagore', detail: 'Kiểm tra những bộ số như 3, 4, 5 và 5, 12, 13 thỏa mãn hệ thức.'},
-    {title: 'Vận dụng định lí Pythagore đảo', detail: 'Dùng độ dài ba cạnh của tam giác để kiểm tra xem tam giác có vuông hay không.'},
-    {title: 'Luyện tập bài toán hình học', detail: 'Tìm đường chéo hình chữ nhật, đường cao tam giác cân và các đoạn thẳng chưa biết.'},
-    {title: 'Giải bài toán thực tế', detail: 'Mô hình hóa bài toán chiếc thang, khoảng cách hoặc đường chéo thành tam giác vuông.'},
-    {title: 'Ôn tập kiến thức còn chưa hiểu', detail: 'Xem lại từng dạng đã học và làm thêm bài ở các bước còn vướng mắc.'},
-    {title: 'Kiểm tra tổng hợp', detail: 'Tự giải các bài kết hợp nhận biết, tính độ dài, định lí đảo và vận dụng thực tế.'},
-  ],
-};
+import { RoadmapLesson } from './RoadmapLesson';
+import type { RoadmapObjective, RoadmapTemplate } from './roadmapTypes';
+import { request } from '../../services/account';
 
 const subjects = ['Toán', 'Vật lý', 'Hóa học', 'Sinh học', 'Tin học', 'Ngữ văn', 'Tiếng Anh', 'Lịch sử', 'Địa lý', 'GDCD'];
-const lessonObjectives = ['intro','sides','theorem','squares','hypotenuse','leg','triples','converse','geometry','real-world','review','assessment'] as const;
-const reviewStepIndex = 10;
 const filterStyle = 'rounded-xl border border-indigo-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-violet-500';
 
-export function isPythagoreStepUnlocked(index:number, completed:readonly number[]) {
-  return index>=0 && index<roadmap.steps.length &&
-    (index<reviewStepIndex || roadmap.steps.slice(0,index).every((_,previous)=>completed.includes(previous)));
+export function isRoadmapStepUnlocked(steps:RoadmapObjective[], index:number, completed:readonly number[]) {
+  const step=steps[index];
+  if (!step) return false;
+  const completedIds=new Set(completed.map(item=>steps[item]?.id));
+  return step.unlock_after.every(id=>completedIds.has(id));
 }
 
-function lockMessage(index:number) {
-  return index===reviewStepIndex ? 'Hoàn thành 10 mục tiêu đầu để mở khóa' : 'Hoàn thành mục tiêu 11 để mở khóa';
+function validCompletions(steps:RoadmapObjective[], completed:number[]) {
+  return completed.slice().sort((a,b)=>a-b).reduce<number[]>((valid,item)=>
+    isRoadmapStepUnlocked(steps,item,valid)?[...valid,item]:valid,[]);
 }
 
 function normalize(text: string) {
@@ -86,19 +68,53 @@ function RelatedLessonsMenu({lessons,onOpenKnowledge}: {
   </div>;
 }
 
-export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenModel}: {
+type RoadmapViewProps = {
   accountId: string;
   active: boolean;
   onOpenKnowledge: (lesson: KnowledgeEntry) => void;
   onOpenModel: (model: InternalModelLink) => void;
-}) {
-  const storageKey = `edumind.roadmap.${accountId}.pythagore`;
+};
+
+export function LearningRoadmapView(props:RoadmapViewProps) {
+  const [template,setTemplate]=useState<RoadmapTemplate|null>(null);
+  const [error,setError]=useState('');
+  const [retry,setRetry]=useState(0);
+  useEffect(()=>{
+    if (!props.active || template) return;
+    let cancelled=false;
+    setError('');
+    void request('roadmap/templates/pythagore').then((data:RoadmapTemplate)=>{
+      if (data.schema_version!==1 || !Array.isArray(data.knowledge_instruction?.objectives) || !data.knowledge_instruction.objectives.length) {
+        throw new Error('Mẫu lộ trình chưa hợp lệ.');
+      }
+      if (!cancelled) setTemplate(data);
+    }).catch(cause=>{
+      if (!cancelled) setError(cause instanceof Error?cause.message:'Không tải được lộ trình.');
+    });
+    return ()=>{cancelled=true;};
+  },[props.active,template,retry,props.accountId]);
+  if (template) return <RoadmapTemplateView key={`${props.accountId}:${template.id}:${template.version}`} {...props} template={template}/>;
+  return <section className="rounded-2xl border border-indigo-100 bg-white p-6 text-center text-sm text-slate-600">
+    {error ? <><p role="alert">{error}</p><button type="button" onClick={()=>setRetry(value=>value+1)} className="mt-3 rounded-lg bg-violet-600 px-4 py-2 font-bold text-white">Thử lại</button></> : <p role="status">Đang tải lộ trình học tập...</p>}
+  </section>;
+}
+
+export function RoadmapTemplateView({accountId, active, onOpenKnowledge, onOpenModel, template}:RoadmapViewProps & {template:RoadmapTemplate}) {
+  const roadmap={...template,steps:template.knowledge_instruction.objectives};
+  const storageKey = `edumind.roadmap.${accountId}.${template.id}`;
+  const isUnlocked=(index:number,completed:readonly number[])=>isRoadmapStepUnlocked(roadmap.steps,index,completed);
+  function lockMessage(index:number) {
+    const step=roadmap.steps[index];
+    if (step?.kind==='review') return `Hoàn thành ${step.unlock_after.length} mục tiêu đầu để mở khóa`;
+    if (step?.kind==='assessment') return `Hoàn thành mục tiêu ${index} để mở khóa`;
+    return 'Hoàn thành các mục tiêu tiên quyết để mở khóa';
+  }
   const [completed, setCompleted] = useState<number[]>(() => {
     try {
       const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
       if (Array.isArray(value)) {
-        const steps = [...new Set(value.filter(item => Number.isInteger(item) && item >= 0 && item < lessonObjectives.length))];
-        return steps.filter(index=>isPythagoreStepUnlocked(index,steps));
+        const steps = [...new Set(value.filter(item => Number.isInteger(item) && item >= 0 && item < roadmap.steps.length))];
+        return validCompletions(roadmap.steps,steps);
       }
     } catch { /* Browser storage may be unavailable. */ }
     return [];
@@ -114,28 +130,28 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
   const visible = (subject === 'all' || subject === roadmap.subject) &&
     (status === 'all' || status === (progress === 0 ? 'new' : progress === total ? 'done' : 'active')) &&
     normalize(roadmap.title + ' ' + roadmap.goal).includes(normalize(query.trim()));
-  const relatedLessons = roadmap.relatedLessonIds.flatMap(id => {
+  const relatedLessons = template.knowledge_instruction.source_topic_ids.flatMap(id => {
     const lesson = KNOWLEDGE_BASE.find(item => item.id === id);
     return lesson ? [lesson] : [];
   });
 
   function setStepComplete(index:number, done:boolean) {
-    if (done && (index>=lessonObjectives.length || !isPythagoreStepUnlocked(index,completed))) return;
+    if (done && !isUnlocked(index,completed)) return;
     const changed = done ? [...new Set([...completed,index])] : completed.filter(item=>item!==index);
-    const next = changed.filter(item=>isPythagoreStepUnlocked(item,changed));
+    // Recheck in objective order so dependent completions cannot survive a rollback.
+    const next = validCompletions(roadmap.steps,changed);
     setCompleted(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Keep progress in this session. */ }
   }
   function openStep(index:number | null) {
-    if (index !== null && !isPythagoreStepUnlocked(index,completed)) return;
-    if (index !== null && index < lessonObjectives.length) setVisitedLessons(previous => previous.includes(index) ? previous : [...previous,index]);
+    if (index !== null && !isUnlocked(index,completed)) return;
+    if (index !== null) setVisitedLessons(previous => previous.includes(index) ? previous : [...previous,index]);
     setSelectedStep(index);
     window.scrollTo({top: 0, behavior:'instant'});
   }
   function objectiveFooter(index:number) {
     const done = completed.includes(index);
-    const nextUnlocked = isPythagoreStepUnlocked(index+1,completed);
-    const ready = index<lessonObjectives.length;
+    const nextUnlocked = isUnlocked(index+1,completed);
     const navStyle = 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-40';
     return <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-indigo-100 pt-4">
       <button type="button" disabled={!done} onClick={()=>setStepComplete(index,false)}
@@ -143,7 +159,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
       <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
         <button type="button" disabled={index===0} onClick={()=>openStep(index-1)} className={navStyle}><ArrowLeft size={16}/> Mục tiêu trước</button>
         <button type="button" disabled={!nextUnlocked} onClick={()=>openStep(index+1)} className={navStyle} title={!nextUnlocked&&index<total-1?lockMessage(index+1):undefined}>Mục tiêu sau <ArrowRight size={16}/></button>
-        <button type="button" disabled={!ready} onClick={()=>done ? openStep(null) : setStepComplete(index,true)}
+        <button type="button" onClick={()=>done ? openStep(null) : setStepComplete(index,true)}
           className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40">
           <CheckCircle2 size={18}/>{done?'Đã hoàn thành - Quay lại':'Xác nhận hoàn thành'}
         </button>
@@ -153,7 +169,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
 
   const progressBar = <div>
     <div className="mb-2 flex items-center justify-between text-sm"><span>Tiến độ</span><strong>{progress}/{total}</strong></div>
-    <div role="progressbar" aria-label="Tiến độ Định lí Pythagore" aria-valuemin={0} aria-valuemax={total} aria-valuenow={progress}
+    <div role="progressbar" aria-label={`Tiến độ ${roadmap.title}`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={progress}
       className="h-2.5 overflow-hidden rounded-full bg-violet-200">
       <div className="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-500 transition-all" style={{width:`${progress / total * 100}%`}}/>
     </div>
@@ -202,30 +218,25 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
     </header>
     {visitedLessons.map(index=><section key={index} hidden={!showDetail || selectedStep!==index} className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       {objectiveHeader(index)}
-      <PythagoreLesson accountId={accountId} objective={lessonObjectives[index]} active={active && showDetail && selectedStep===index}/>
+      <RoadmapLesson accountId={accountId} template={template} objective={roadmap.steps[index]} active={active && showDetail && selectedStep===index}/>
       {objectiveFooter(index)}
     </section>)}
-    {showDetail && selectedStep!==null && selectedStep>=lessonObjectives.length && <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
-      {objectiveHeader(selectedStep)}
-      <div className="rounded-xl border border-indigo-100 bg-slate-50 p-4 text-sm text-slate-600">Nội dung chi tiết của mục tiêu này đang được chuẩn bị.</div>
-      {objectiveFooter(selectedStep)}
-    </section>}
     {showDetail && selectedStep===null ? <section className="space-y-5 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm sm:p-6">
       {backWithProgress(()=>setShowDetail(false))}
       <div><h2 className="text-2xl font-extrabold">{roadmap.title}</h2><p className="mt-2 max-w-xl text-slate-600">{roadmap.goal}</p></div>
       <div className="flex flex-wrap gap-2">
         <RelatedLessonsMenu lessons={relatedLessons} onOpenKnowledge={onOpenKnowledge}/>
-        <button type="button" onClick={() => onOpenModel({domain:'math',id:'math-plane',label:'Toán học 2D'})} className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-bold text-violet-800">Mở Toán học 2D</button>
+        {template.knowledge_instruction.related_models.map(model=><button key={model.id} type="button" onClick={()=>onOpenModel(model)} className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-bold text-violet-800">Mở {model.label}</button>)}
       </div>
       <ol className="space-y-2">
         {roadmap.steps.map((step,index) => {
           const done = completed.includes(index);
-          const locked = !isPythagoreStepUnlocked(index,completed);
+          const locked = !isUnlocked(index,completed);
           return <li key={step.title}>
             <button type="button" disabled={locked} title={locked?lockMessage(index):undefined} onClick={()=>openStep(index)} className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${locked?'cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500':done ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-100 hover:bg-violet-50'}`}>
               {locked ? <Lock className="mt-0.5 shrink-0 text-slate-400" size={20}/> : done ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={20}/> : <Circle className="mt-0.5 shrink-0 text-slate-400" size={20}/>}
               <span className="flex-1"><strong className="block">{index+1}. {step.title}</strong><span className="mt-1 block text-sm font-normal text-slate-600">{step.detail}</span></span>
-              {locked ? <span className="mt-1 max-w-[10rem] text-right text-xs font-medium text-slate-500">{lockMessage(index)}</span> : index >= lessonObjectives.length && !done && <span className="mt-1 text-xs text-slate-400">Đang chuẩn bị</span>}
+              {locked && <span className="mt-1 max-w-[10rem] text-right text-xs font-medium text-slate-500">{lockMessage(index)}</span>}
             </button>
           </li>;
         })}
@@ -233,7 +244,7 @@ export function LearningRoadmapView({accountId, active, onOpenKnowledge, onOpenM
     </section> : !showDetail ? <section className="min-h-[18rem] rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
       {visible ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <button type="button" onClick={() => setShowDetail(true)} className="flex min-h-[15rem] flex-col gap-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50/70 p-4 text-left transition hover:border-violet-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-600">
-          <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-violet-100 px-3 py-1.5 text-sm font-bold text-violet-800"><Calculator size={17}/> Toán</span>
+          <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-violet-100 px-3 py-1.5 text-sm font-bold text-violet-800"><Calculator size={17}/> {roadmap.subject}</span>
           <h2 className="text-lg font-extrabold">{roadmap.title}</h2>
           <div className="flex-1"><p className="text-sm font-semibold text-slate-700">Mục tiêu trọng tâm</p><p className="mt-1 text-sm leading-relaxed text-slate-600">{roadmap.goal}</p></div>
           <div className="border-t border-violet-200 pt-3">{progressBar}</div>

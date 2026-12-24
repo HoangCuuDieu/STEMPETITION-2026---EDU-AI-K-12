@@ -3,6 +3,7 @@ import os
 import sqlite3
 from contextlib import contextmanager
 from . import config
+from .roadmaps import initialize_templates
 
 USE_POSTGRES = os.getenv('DB_BACKEND') == 'postgres'
 CHAT_ORDER_COLUMN = 'message_order' if USE_POSTGRES else 'rowid'
@@ -144,6 +145,7 @@ def init_db():
                 card_index INTEGER NOT NULL,
                 PRIMARY KEY(user_id,message_id,card_index)
             )""")
+            initialize_templates(db, postgres=True)
         return
     with connection() as db:
         db.executescript(SCHEMA)
@@ -156,4 +158,5 @@ def init_db():
         user_columns = {row['name'] for row in db.execute('PRAGMA table_info(users)')}
         if 'ui_language' not in user_columns:
             db.execute("ALTER TABLE users ADD COLUMN ui_language TEXT NOT NULL DEFAULT 'vi'")
+        initialize_templates(db, postgres=False)
 
