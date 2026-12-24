@@ -113,3 +113,13 @@ Danh mục máy chủ được xuất từ cùng Kho kiến thức và Phòng th
 Nguồn trọng tâm phải có chuyên đề hỗ trợ. Mục tiêu nền tảng hoặc bổ trợ có thể có danh sách nguồn rỗng. Máy chủ đối chiếu mã và đoạn trích với danh mục trước khi dùng, đồng thời chèn bản chụp chuyên đề và tên mô hình thật vào bản nháp. Với `phys-02`, hoạt động có thể giữ vận tốc đầu, đổi gia tốc trong phạm vi mô hình cho phép, rồi so sánh vận tốc ở cùng thời điểm. Với mô hình phân tử, hoạt động chỉ yêu cầu quan sát cấu trúc, chẳng hạn xoay và xác định hình dạng phân tử.
 
 Instruction đầy đủ nằm trong `backend/roadmap_instructions.py`. Luồng dựng nháp và lược đồ cho từng lần gọi nằm trong `backend/roadmap_generation.py`. Kết quả là `DraftRoadmap`, dành cho lượt xác minh nội dung và giải thử bài tập trước khi lưu. Giai đoạn này chưa mở nút gọi Gemini trên biểu mẫu.
+
+## Lượt 3 — xác minh trước khi lưu
+
+1. So bản chụp chuyên đề và tên, mã, loại mô hình với danh mục trên máy chủ.
+2. Kiểm định toàn lộ trình về độ phủ, trình tự, điều kiện mở khóa và mức phù hợp với yêu cầu người học.
+3. Giải độc lập toàn bộ bài tập từng mục tiêu. Lượt giải nhận đề và dữ kiện nhưng không nhận đáp án, lời giải hay các cách viết tương đương của bản nháp. Đối chiếu kết quả theo đúng cơ chế chấm hiện có. Nếu thiếu kết quả, câu mơ hồ hoặc đáp án bất đồng thì dừng.
+4. Đọc bài học, ví dụ, bài tập, đáp án gốc, lời giải độc lập và dữ liệu mô hình cùng nhau để tìm mâu thuẫn, sai đơn vị hoặc thao tác không có trong mô hình.
+5. Chuyển bản đã qua các bước thành `VerifiedRoadmap` và ghi Supabase trong một giao dịch. Lỗi xác minh không tạo bản ghi xuất bản. Một yêu cầu đã lưu thành công có thể đọc lại bằng cùng ID mà không gọi Gemini lần nữa.
+
+Các instruction xác minh nằm trong `backend/roadmap_instructions.py`. Hàm `generate_student_roadmap` trong `backend/roadmap_review.py` là điểm tích hợp tạo, xác minh và lưu cho lượt nối giao diện. Bước xác minh không phải kết luận tuyệt đối về độ chính xác của nội dung. Giữ lỗi xác minh và bước đang chạy để có thể bổ sung luồng sửa, thử lại theo giai đoạn khi kết nối nền xử lý và giao diện.

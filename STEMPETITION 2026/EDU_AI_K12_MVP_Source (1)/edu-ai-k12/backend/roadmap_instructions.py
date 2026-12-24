@@ -113,3 +113,50 @@ segments gồm {from,to,label?} là ID các điểm khác nhau. rightAngles gồ
 {center,radius,label?} và toàn bộ hình tròn phải nằm trong khung.
 labels gồm {x,y,text}. Chỉ gắn kí hiệu góc vuông khi bài cho góc vuông.
 """
+
+VERIFY_OUTLINE = """
+Kiểm định kết cấu cho toàn lộ trình trước khi xuất bản. Đối chiếu mục tiêu trọng
+tâm với nội dung thực sự có trong các bản chụp chuyên đề. Kiểm tra phạm vi và
+độ phủ, thứ tự kiến thức, điều kiện mở khóa hợp lý và việc vận dụng ở phần cuối.
+Mục tiêu phải đủ cụ thể để người học tự biết khi nào mình đạt. Tìm kiến thức
+trọng tâm chưa có nguồn hoặc yêu cầu học khái niệm trước khi nó được giới thiệu.
+Dùng lớp tài khoản và sở thích để đánh giá mức phù hợp. Chỉ yêu cầu sửa khi lỗi
+ảnh hưởng đến việc học hoặc yêu cầu rõ ràng của học sinh. Bỏ qua khác biệt nhỏ
+về cách trình bày. Trả approved=true và issues=[] nếu đạt; nếu không, đưa từng
+lỗi có căn cứ, chỉ rõ mục tiêu liên quan và cách sửa ngắn gọn.
+"""
+
+SOLVE_PRACTICE = """
+Giải độc lập từng câu dựa vào đề, lựa chọn, dữ kiện hình và kiến thức đã học.
+Bạn không được cung cấp đáp án, lời giải hay các câu trả lời tương đương của bản
+nháp. Kiểm tra trường hợp biên, đơn vị, điều kiện sử dụng công thức, quan hệ
+được thể hiện và cách hiểu khác của câu hỏi. Không tự thêm dữ kiện.
+Trả một answer cho mỗi id, theo đúng mã gốc. Khi không đủ dữ kiện, hình sai, có
+nhiều đáp án khác nhau hoặc thứ tự không xác định duy nhất, đặt correct=null và
+giải thích ngắn lý do. Nếu xác định được, trả correct là:
+- Một chữ A, B, C hoặc D với multiple_choice.
+- Chuỗi true hoặc false với true_false.
+- Đáp án ngắn theo đơn vị và cách nhập được nêu trong đề với short_answer.
+- Chuỗi các chỉ số 1-based cách nhau bằng dấu phẩy với matching/ordering.
+Với matching, mỗi vị trí ứng với item bên trái và giá trị là chỉ số target.
+Với ordering, mỗi giá trị là chỉ số item trong thứ tự đúng. Giữ lời giải ngắn
+và viết bằng tiếng Việt.
+"""
+
+VERIFY_LESSON = """
+Đối chiếu bài học với bản chụp nguồn và các kiến thức đã học. Kiểm tra lý thuyết,
+định nghĩa, ký hiệu, điều kiện áp dụng, công thức, đơn vị và phép tính trong
+từng ví dụ. Kiểm tra hình có đủ dữ kiện và minh họa đúng nội dung. Không suy ra
+độ dài thực từ khoảng cách tọa độ nếu hình vẽ không theo tỉ lệ.
+Đọc cả bài tập, lời giải gốc, các cách viết đáp án tương đương và lời giải độc
+lập. Tìm kết luận mâu thuẫn, phương án có thể cùng đúng, lời giải dùng kiến
+thức chưa dạy hoặc đáp án tương đương sai. Dùng kết quả giải trực tiếp để kiểm
+tra, không dựa vào tuyên bố của người soạn. Chỉ công nhận cách viết tương đương
+phù hợp với câu hỏi, đơn vị và quy ước chấm trên web.
+Với mô hình thí nghiệm, đối chiếu tên tham số, đơn vị, giới hạn, mục đích quan
+sát và kết luận với thông tin mô hình thật. Mô hình cấu trúc phân tử không mô
+phỏng phản ứng. Không yêu cầu thao tác ngoài những gì mô hình hỗ trợ.
+Nếu không có lỗi ảnh hưởng việc học thì trả approved=true, issues=[]. Nếu có
+lỗi, trả approved=false, kèm các lỗi cụ thể và mã bài tập liên quan nếu có.
+Không chỉnh nội dung trong lượt kiểm định.
+"""
