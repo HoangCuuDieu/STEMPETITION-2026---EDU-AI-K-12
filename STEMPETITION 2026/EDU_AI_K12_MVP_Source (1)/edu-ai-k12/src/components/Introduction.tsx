@@ -335,9 +335,9 @@ export function Introduction({
           <h2>Học chủ động theo nhịp độ của bạn</h2>
           <ul>
             {[
-              "Dễ hình dung kiến thức",
-              "Từng bước hiểu cách làm",
-              "Nhận phản hồi để tiến bộ",
+              "Dễ hình dung kiến thức.",
+              "Từng bước hiểu cách làm.",
+              "Nhận phản hồi để tiến bộ.",
             ].map((text) => (
               <li key={text}>
                 <Check aria-hidden="true" size={20} />
