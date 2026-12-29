@@ -40,3 +40,77 @@ test('every handbook image reference resolves to a non-empty embedded WebP',()=>
   assert.ok(p.caption);
  }
 });
+test('all 118 atoms preserve original 3D wires and use ordered, equally spaced planes and shells',()=>{
+ for(const element of elements){
+  const atom=buildAtom(element);
+  let previousRadius=0,previousPaperRadius=0;
+  assert.equal(atom.paperRings.length,element.shells.filter(Boolean).length);
+  assert.equal(atom.paperElectrons.length,element.z);
+  for(const [i,count] of element.shells.entries()){
+   if(!count)continue;
+   const rings=atom.rings.filter(r=>r.shell===i);
+   const expected=Math.min(count,count>18?4:count>8?3:2);
+   assert.equal(rings.length,expected,element.symbol+' shell '+i);
+   assert.ok(rings[0].radius>previousRadius);
+   previousRadius=rings[0].radius;
+   for(const [j,ring] of rings.entries()){
+    assert.equal(ring.radius,previousRadius);
+    assert.equal(ring.tilt,Math.PI/3);
+    if(j)assert.ok(Math.abs(ring.angle-rings[j-1].angle-Math.PI/expected)<1e-10);
+   }
+   const flat=atom.paperRings.find(r=>r.shell===i);
+   assert.ok(flat.radius>previousPaperRadius);
+   assert.equal(flat.count,count);
+   previousPaperRadius=flat.radius;
+   const electrons=atom.paperElectrons.filter(p=>p.shell===i);
+   assert.equal(electrons.length,count);
+   for(const [k,p] of electrons.entries()){
+    assert.equal(p.radius,flat.radius);
+    if(k)assert.ok(Math.abs(p.initial-electrons[k-1].initial-2*Math.PI/count)<1e-10);
+   }
+  }
+ }
+ assert.deepEqual(buildAtom(elements[29]).paperRings.map(r=>r.count),[2,8,18,2]);
+});
+test('viewer switches representations, retains every ring during focus and cleans up animation',async()=>{
+ const {mountAtom}=await import('../public/models/periodic/atom.js');
+ const original=new Map();
+ const define=(key,value)=>{original.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});};
+ class Target extends EventTarget{
+  constructor(){super();this.dataset={};this.attrs={};this.value='-1';this.classList={add(){},remove(){}};}
+  setAttribute(k,v){this.attrs[k]=v;}
+  getBoundingClientRect(){return{width:400,height:400};}
+ }
+ class Path{segments=0;moveTo(){}lineTo(){this.segments++;}}
+ let arcs=[],strokes=[],texts=[],draws=0,queued=new Map(),id=0;
+ const ctx={createRadialGradient(){return{addColorStop(){}}},beginPath(){},arc(x,y,r){arcs.push({x,y,r});},fill(){},stroke(path){strokes.push(path?.segments??1);},fillRect(){},clearRect(){arcs=[];strokes=[];texts=[];draws=0;},drawImage(){draws++;},fillText(text){texts.push(text);},setTransform(){}};
+ const canvas=new Target();canvas.getContext=()=>ctx;
+ const doc=new Target();doc.createElement=()=>({getContext:()=>ctx});doc.hidden=false;
+ const reduced=new Target();reduced.matches=true;
+ const controls={};
+ for(const key of ['play','rotate','reset','shell','speed','speedOut','zoom','zoomOut','mode3d','mode2d','stage','tip','legend'])controls[key]=new Target();
+ const observer=class{observe(){}disconnect(){}};
+ const e=elements[29],model=buildAtom(e);
+ try{
+  define('document',doc);define('matchMedia',()=>reduced);define('ResizeObserver',observer);define('IntersectionObserver',observer);define('Path2D',Path);define('devicePixelRatio',1);
+  define('requestAnimationFrame',fn=>{queued.set(++id,fn);return id;});define('cancelAnimationFrame',id=>queued.delete(id));
+  const dispose=mountAtom(canvas,e,controls);
+  assert.equal(controls.stage.dataset.mode,'3d');
+  assert.equal(strokes.reduce((a,b)=>a+b,0),model.rings.length*100);
+  assert.equal(draws, e.A+e.z);
+  controls.mode2d.dispatchEvent(new Event('click'));
+  assert.equal(controls.stage.dataset.mode,'2d');assert.equal(controls.rotate.hidden,true);
+  assert.equal(strokes.length,e.shells.length+1);assert.equal(arcs.length,e.shells.length+1+e.z);assert.deepEqual(texts,['Zn']);
+  controls.shell.value='2';controls.shell.dispatchEvent(new Event('change'));
+  assert.equal(strokes.length,e.shells.length+1);assert.equal(arcs.length,e.shells.length+1+e.z);
+  controls.play.dispatchEvent(new Event('click'));
+  assert.equal(queued.size,1);
+  const frame=stamp=>{const [key,fn]=queued.entries().next().value;queued.delete(key);fn(stamp);};
+  const before=arcs.at(-1);frame(100);frame(130);assert.notDeepEqual(arcs.at(-1),before);
+  controls.mode3d.dispatchEvent(new Event('click'));
+  assert.equal(strokes.reduce((a,b)=>a+b,0),model.rings.length*100);
+  assert.equal(draws,e.A+e.z);
+  controls.reset.dispatchEvent(new Event('click'));assert.equal(controls.shell.value,'-1');
+  dispose();assert.equal(queued.size,0);
+ }finally{for(const [key,descriptor] of original)descriptor?Object.defineProperty(globalThis,key,descriptor):delete globalThis[key];}
+});

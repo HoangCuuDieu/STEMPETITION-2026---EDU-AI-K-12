@@ -5,7 +5,7 @@ const get=async file=>{const r=await fetch(new URL(file,import.meta.url));if(!r.
 const grid=$('grid'),dialog=$('detail'),body=$('detail-body'),search=$('search'),status=$('status');
 const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
 const normalize=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/đ/g,'d').toLowerCase();
-let elements=[],colors={},imageIndex={},chosenCategory='',selected=null,disposeAtom=null,lastButton=null;
+let elements=[],colors={},imageIndex={},chosenCategory='',selected=null,disposeAtom=null,lastButton=null,modelMode=new URLSearchParams(location.search).get('mode')==='2d'?'2d':'3d';
 const buttons=new Map(),cache=new Map();
 function gridPlace(node,row,col,span=1){node.style.gridRow=String(row);node.style.gridColumn=col+' / span '+span;grid.append(node);}
 function buildGrid(){
@@ -39,25 +39,30 @@ function createFacts(e){
  panel.append(dl);return panel;
 }
 function createModel(e){
- const panel=make('section','panel');panel.append(make('h3','panel-title','Cấu tạo nguyên tử 3D'));
+ const panel=make('section','panel');
+ const heading=make('div','model-heading');heading.append(make('h3','','Cấu tạo nguyên tử'));
+ const modes=make('div','model-modes');modes.setAttribute('role','group');modes.setAttribute('aria-label','Chế độ mô hình');
+ const mode3d=make('button','','3D · Không gian'),mode2d=make('button','','2D · Trên giấy');
+ for(const [button,mode] of [[mode3d,'3d'],[mode2d,'2d']]){button.type='button';button.setAttribute('aria-pressed',String(modelMode===mode));modes.append(button);}
+ heading.append(modes);panel.append(heading);
  const stage=make('div','atom-stage'),canvas=make('canvas');canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',e.name+': '+e.z+' proton, '+(e.A-e.z)+' neutron, '+e.z+' electron. Dùng phím mũi tên để xoay.');
  const label=make('div','stage-label');label.append(make('strong','',sup(e.A)+e.symbol),make('span','','Đồng vị đại diện · nguyên tử trung hòa'));
- stage.append(canvas,label,make('p','stage-tip','Kéo để xoay · Cuộn hoặc chụm để thu phóng'));panel.append(stage);
+ const tip=make('p','stage-tip');stage.append(canvas,label,tip);panel.append(stage);
  const controls=make('div','model-controls'),row=make('div','control-row');
  const play=make('button','primary','Tạm dừng'),rotate=make('button','','↻ Xoay'),reset=make('button','','⟲ Đặt lại');
  for(const b of [play,rotate,reset])b.type='button';
- const ringLabel=make('label'),rings=make('input');rings.type='checkbox';rings.checked=true;ringLabel.append(rings,document.createTextNode('Hiện vòng lớp e'));
- const shell=make('select');shell.setAttribute('aria-label','Lớp electron hiển thị');shell.append(new Option('Tất cả lớp','-1'));e.shells.forEach((n,i)=>{if(n)shell.append(new Option('Lớp '+(i+1)+' ('+n+'e)',String(i)));});row.append(play,rotate,reset,ringLabel,shell);
+ const shell=make('select');shell.setAttribute('aria-label','Làm nổi bật lớp electron');shell.title='Làm nổi bật lớp electron; các vòng khác vẫn hiển thị';shell.append(new Option('Tất cả lớp','-1'));e.shells.forEach((n,i)=>{if(n)shell.append(new Option('Lớp '+(i+1)+' ('+n+'e)',String(i)));});row.append(play,rotate,reset,shell);
  const sliders=make('div','sliders');
  const range=(label,min,max,step,value)=>{const l=make('label','',label),input=make('input'),out=make('output','',value===1?'1×':'100%');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.setAttribute('aria-label',label);l.append(input,out);sliders.append(l);return[input,out];};
  const [speed,speedOut]=range('Tốc độ','.25','2.5','.25','1'),[zoom,zoomOut]=range('Zoom','55','175','5','100');
  speedOut.textContent='1×';zoomOut.textContent='100%';
  const particles=make('div','particle-legend');
  for(const [type,count,name] of [['p',e.z,'proton'],['n',e.A-e.z,'neutron'],['e',e.z,'electron']]){const span=make('span');span.append(make('i','dot '+type),document.createTextNode(count+' '+name));particles.append(span);}
+ const paperLegend=make('div','paper-legend');for(const [type,name] of [['core',e.symbol+' · Hạt nhân'],['e',e.z+' electron']]){const span=make('span');span.append(make('i','dot '+type),document.createTextNode(name));paperLegend.append(span);}particles.append(paperLegend);
  const shells=make('div','shells');e.shells.forEach((n,i)=>{if(n)shells.append(make('span','',String.fromCharCode(75+i)+': '+n+'e'));});
  controls.append(row,sliders,particles,shells,make('p','model-note','Mô hình lớp electron minh họa kiểu Bohr, không phải quỹ đạo electron thật hay tỷ lệ vật lý. Hạt nhân dùng đồng vị '+e.symbol+'-'+e.A+'; N = A − Z. '+(e.z>=104?'Cấu hình electron của nguyên tố siêu nặng có thể là dự đoán.':'')));
  panel.append(controls);
- return{panel,canvas,controls:{play,rotate,reset,rings,shell,speed,speedOut,zoom,zoomOut}};
+ return{panel,canvas,controls:{play,rotate,reset,shell,speed,speedOut,zoom,zoomOut,mode3d,mode2d,stage,tip,legend:particles,onModeChange:mode=>{modelMode=mode;}}};
 }
 function safeLink(url){try{const u=new URL(url);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}}
 function photoImage(key){
@@ -93,7 +98,7 @@ function openElement(z){
  content.append(source);
  const nav=make('div','detail-nav'),prev=make('button','','← '+(z>1?elements[z-2].symbol:'Trước')),next=make('button','',(z<118?elements[z].symbol:'Sau')+' →');
  prev.disabled=z===1;next.disabled=z===118;prev.type=next.type='button';prev.addEventListener('click',()=>openElement(z-1));next.addEventListener('click',()=>openElement(z+1));nav.append(prev,make('span','source',z+' / 118'),next);content.append(nav);
- body.append(content);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;disposeAtom=mountAtom(model.canvas,e,model.controls);
+ body.append(content);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;disposeAtom=mountAtom(model.canvas,e,model.controls,modelMode);
  $('close-detail').focus({preventScroll:true});
 }
 $('close-detail').addEventListener('click',()=>dialog.close());

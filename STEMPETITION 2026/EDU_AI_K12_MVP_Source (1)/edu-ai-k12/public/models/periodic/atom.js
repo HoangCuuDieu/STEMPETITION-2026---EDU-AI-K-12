@@ -2,7 +2,6 @@
 // A schematic shell model, not a quantum-mechanical trajectory or scale model.
 const TAU=Math.PI*2;
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-const PHI=Math.PI*(3-Math.sqrt(5));
 export function buildAtom(element){
  const {z,A,shells}=element;
  if(!Number.isInteger(z)||z<1||z>118||!Number.isInteger(A)||A<z||
@@ -25,22 +24,27 @@ export function buildAtom(element){
    p.forEach((v,i)=>core.push({x:(v.x-center[0])*coreR/extent,y:(v.y-center[1])*coreR/extent,z:(v.z-center[2])*coreR/extent,type:Math.floor((i+1)*z/A)>Math.floor(i*z/A)?'p':'n'}));
  }
  const particleRadius=A<=4?.34:(.54+.52*Math.cbrt(A/294))*.84/Math.cbrt(A);
- const rings=[], electrons=[];
+ const rings=[], electrons=[], paperRings=[], paperElectrons=[];
  const last=shells.length;
  shells.forEach((count,idx)=>{
    if(!count)return;
    const radius=last===1?2.62:1.35+idx*(2.55/(last-1));
+   // Keep every original wire, but arrange it into a symmetric fan of planes.
+   // Radii increase strictly from K to Q; rings within each shell share a radius.
+   const paperRadius=last===1?.78:.31+idx*.69/(last-1);
+   paperRings.push({shell:idx,radius:paperRadius,count});
+   for(let k=0;k<count;k++)paperElectrons.push({shell:idx,radius:paperRadius,initial:k*TAU/count-Math.PI/2,direction:1});
    // Several tilted ring planes per shell for legibility (not separate orbitals).
    const ringCount=Math.min(count, count>18?4:count>8?3:2);
    for(let j=0;j<ringCount;j++){
-     const plane={shell:idx,radius,angle:idx*PHI+j*1.48-.18,tilt:idx%2?.75+j*.18:1.02+j*.17};
+     const plane={shell:idx,radius,angle:-Math.PI/12+j*Math.PI/ringCount,tilt:Math.PI/3};
      rings.push(plane);
      const assigned=Math.floor((count+j)/ringCount);
      for(let k=0;k<assigned;k++)electrons.push({plane,shell:idx,initial:k*TAU/assigned+j*.91+idx*.4,direction:j%2?-1:1});
    }
  });
  if(core.length!==A||electrons.length!==z||core.filter(p=>p.type==='p').length!==z)throw new Error('Particle count mismatch');
- return {core,particleRadius,rings,electrons,maxRadius:Math.max(...rings.map(p=>p.radius))};
+ return {core,particleRadius,rings,electrons,paperRings,paperElectrons,maxRadius:Math.max(...rings.map(p=>p.radius))};
 }
 function orbit(plane,theta){
  const a=Math.cos(theta)*plane.radius,b=Math.sin(theta)*plane.radius;
@@ -56,13 +60,13 @@ function sprite(color){
  const shine=ctx.createRadialGradient(32,28,0,32,28,15);shine.addColorStop(0,'#ffffffdd');shine.addColorStop(1,'#ffffff00');ctx.fillStyle=shine;ctx.fillRect(15,11,35,35);
  return canvas;
 }
-export function mountAtom(canvas,element,controls){
+export function mountAtom(canvas,element,controls,initialMode='3d'){
  const ctx=canvas.getContext('2d'),model=buildAtom(element);
  if(!ctx){canvas.replaceWith(document.createTextNode('Trình duyệt không hỗ trợ Canvas 2D.'));return()=>{};}
  const sprites={p:sprite('#e42f4b'),n:sprite('#2fafd0'),e:sprite('#eacb2f')};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let yaw=.05,pitch=-.04,phase=0,zoom=1,speed=1,playing=!reduced.matches,visible=true,disposed=false,w=0,h=0,raf=0,last=null,dirty=true,cache=null;
- let selectedShell=-1,showRings=true;
+ let selectedShell=-1,mode=initialMode==='2d'?'2d':'3d';
  const cleanup=[],pointers=new Map();
  const on=(target,event,fn,opts)=>{target.addEventListener(event,fn,opts);cleanup.push(()=>target.removeEventListener(event,fn,opts));};
  function project(){
@@ -71,52 +75,92 @@ export function mountAtom(canvas,element,controls){
    return {scale,point(v){const x=v.x*cy+v.z*sy,z1=-v.x*sy+v.z*cy,y=v.y*cx-z1*sx,z=v.y*sx+z1*cx,p=13/(13-z);return{x:w/2+x*scale*p,y:h/2-y*scale*p,z,p};}};
  }
  function rebuild(){
-   const camera=project(),rear=new Path2D(),front=new Path2D();
+   const camera=project(),rear=new Path2D(),front=new Path2D(),dimRear=new Path2D(),dimFront=new Path2D();
    for(const ring of model.rings){
-     if(selectedShell!==-1&&ring.shell!==selectedShell)continue;
+     const dim=selectedShell!==-1&&ring.shell!==selectedShell;
      let a=camera.point(orbit(ring,0));
-     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?front:rear;path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);a=b;}
+     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?(dim?dimFront:front):(dim?dimRear:rear);path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);a=b;}
    }
    const core=model.core.map(n=>{const p=camera.point(n);return {...p,type:n.type,r:Math.max(1.6,camera.scale*model.particleRadius*p.p)};}).sort((a,b)=>a.z-b.z);
-   cache={camera,rear,front,core};dirty=false;
+   cache={camera,rear,front,dimRear,dimFront,core};dirty=false;
  }
  function ball(v){const r=v.r*96/90;ctx.drawImage(sprites[v.type],v.x-r,v.y-r,2*r,2*r);}
- function render(){
-   if(disposed||!w||!h)return;if(dirty||!cache)rebuild();
-   const {camera,rear,front,core}=cache;
-   const e=model.electrons.filter(v=>selectedShell===-1||v.shell===selectedShell).map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:'e',r:Math.max(2.8,Math.min(8.5,camera.scale*.145*p.p))};}).sort((a,b)=>a.z-b.z);
+ // The flat rendering uses a circle for each occupied principal electron shell.
+ // It shares the animation clock and selection with the 3D renderer.
+ function renderPaper(){
+   const cx=w/2,cy=h/2,scale=Math.min(w,h)*.385*zoom;
+   const coreR=scale*(model.paperRings.length===1?.27:.225);
+   function circle(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,TAU);}
    ctx.clearRect(0,0,w,h);
-   if(showRings){ctx.strokeStyle='#9bb0c2';ctx.lineWidth=1.15;ctx.stroke(rear);}
-   for(const v of e)if(v.z<0)ball(v);
+   for(const ring of model.paperRings){
+     const active=selectedShell===-1||selectedShell===ring.shell;
+     circle(cx,cy,ring.radius*scale);ctx.strokeStyle=active?'#7c8888':'#b8c3c3';ctx.lineWidth=active?1.4:1.05;ctx.stroke();
+   }
+   circle(cx,cy,coreR);ctx.fillStyle='#ffc9ce';ctx.fill();ctx.strokeStyle='#58484b';ctx.lineWidth=1.6;ctx.stroke();
+   ctx.font=`700 ${Math.max(13,Math.min(42,coreR*.82))}px Georgia, serif`;
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#302a2b';ctx.fillText(element.symbol,cx,cy);
+   for(const electron of model.paperElectrons){
+     const ring=model.paperRings[electron.shell],r=electron.radius*scale;
+     const theta=electron.initial+phase*electron.direction/(1+electron.shell*.24);
+     const active=selectedShell===-1||selectedShell===electron.shell;
+     const size=Math.max(1.2,Math.min(6,scale*.045,r*Math.sin(Math.PI/Math.max(2,ring.count))*.67));
+     circle(cx+Math.cos(theta)*r,cy+Math.sin(theta)*r,size);
+     ctx.fillStyle=active?'#768584':'#b1bdbd';ctx.fill();
+   }
+ }
+ function render(){
+   if(disposed||!w||!h)return;
+   if(mode==='2d'){renderPaper();return;}
+   if(dirty||!cache)rebuild();
+   const {camera,rear,front,dimRear,dimFront,core}=cache;
+   const e=model.electrons.map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:'e',dim:selectedShell!==-1&&v.shell!==selectedShell,r:Math.max(2.8,Math.min(8.5,camera.scale*.145*p.p))};}).sort((a,b)=>a.z-b.z);
+   ctx.clearRect(0,0,w,h);
+   const stroke=(path,color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(path);};
+   const drawElectron=v=>{ctx.globalAlpha=v.dim?.38:1;ball(v);ctx.globalAlpha=1;};
+   stroke(dimRear,'#b4c4d1',1);stroke(rear,'#9bb0c2',1.15);
+   for(const v of e)if(v.z<0)drawElectron(v);
    for(const v of core)ball(v);
-   if(showRings){ctx.strokeStyle='#456276';ctx.lineWidth=1.5;ctx.stroke(front);}
-   for(const v of e)if(v.z>=0)ball(v);
+   stroke(dimFront,'#aebec9',1);stroke(front,'#456276',1.5);
+   for(const v of e)if(v.z>=0)drawElectron(v);
  }
  const active=()=>playing&&visible&&!document.hidden&&!disposed;
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=null;}
  function tick(t){raf=0;if(!active()){last=null;return;}if(last!==null)phase=(phase+Math.min(.045,(t-last)/1000)*speed*.99)% (TAU*1000);last=t;render();raf=requestAnimationFrame(tick);}
  function schedule(){if(!raf&&active()){last=null;raf=requestAnimationFrame(tick);}}
  function change(){dirty=true;render();schedule();}
+ function setMode(next){
+   mode=next==='2d'?'2d':'3d';
+   controls.stage.dataset.mode=mode;
+   controls.mode3d.setAttribute('aria-pressed',String(mode==='3d'));
+   controls.mode2d.setAttribute('aria-pressed',String(mode==='2d'));
+   controls.rotate.hidden=mode==='2d';
+   controls.tip.textContent=mode==='3d'?'Kéo để xoay · Cuộn hoặc chụm để thu phóng':'Electron chuyển động trên mặt giấy · Cuộn hoặc chụm để thu phóng';
+   controls.legend.dataset.mode=mode;
+   const description=element.name+': '+element.z+' proton, '+(element.A-element.z)+' neutron, '+element.z+' electron.';
+   canvas.setAttribute('aria-label',description+(mode==='3d'?' Mô hình 3D, dùng phím mũi tên để xoay.':' Sơ đồ 2D, '+model.paperRings.length+' lớp electron.'));
+   controls.onModeChange?.(mode);change();
+ }
  function setZoom(v){zoom=clamp(v,.55,1.75);controls.zoom.value=String(Math.round(zoom*100));controls.zoomOut.textContent=Math.round(zoom*100)+'%';change();}
  function setSpeed(v){speed=clamp(v,.25,2.5);controls.speed.value=String(speed);controls.speedOut.textContent=speed+'×';}
  function setPlaying(v){playing=v;controls.play.textContent=v?'❚❚ Tạm dừng':'▶ Phát';controls.play.setAttribute('aria-pressed',String(v));v?schedule():stop();render();}
  function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;w=rect.width;h=rect.height;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);change();}
  on(controls.play,'click',()=>setPlaying(!playing));
- on(controls.rotate,'click',()=>{yaw+=Math.PI/6;pitch-=.12;change();});
- on(controls.reset,'click',()=>{yaw=.05;pitch=-.04;phase=0;selectedShell=-1;controls.shell.value='-1';showRings=true;controls.rings.checked=true;setSpeed(1);setZoom(1);});
- on(controls.rings,'change',()=>{showRings=controls.rings.checked;render();});
+ on(controls.rotate,'click',()=>{if(mode==='3d'){yaw+=Math.PI/6;pitch-=.12;change();}});
+ on(controls.mode3d,'click',()=>setMode('3d'));
+ on(controls.mode2d,'click',()=>setMode('2d'));
+ on(controls.reset,'click',()=>{yaw=.05;pitch=-.04;phase=0;selectedShell=-1;controls.shell.value='-1';setSpeed(1);setZoom(1);});
  on(controls.shell,'change',()=>{selectedShell=Number(controls.shell.value);change();});
  on(controls.zoom,'input',()=>setZoom(Number(controls.zoom.value)/100));
  on(controls.speed,'input',()=>setSpeed(Number(controls.speed.value)));
  on(canvas,'pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');});
- on(canvas,'pointermove',e=>{const old=pointers.get(e.pointerId);if(!old)return;const next={x:e.clientX,y:e.clientY};if(pointers.size===2){const other=[...pointers].find(([id])=>id!==e.pointerId)[1];const before=Math.hypot(old.x-other.x,old.y-other.y);if(before>4)setZoom(zoom*Math.hypot(next.x-other.x,next.y-other.y)/before);}else if(pointers.size===1){yaw+=(next.x-old.x)*.012;pitch+=(next.y-old.y)*.012;change();}pointers.set(e.pointerId,next);});
+ on(canvas,'pointermove',e=>{const old=pointers.get(e.pointerId);if(!old)return;const next={x:e.clientX,y:e.clientY};if(pointers.size===2){const other=[...pointers].find(([id])=>id!==e.pointerId)[1];const before=Math.hypot(old.x-other.x,old.y-other.y);if(before>4)setZoom(zoom*Math.hypot(next.x-other.x,next.y-other.y)/before);}else if(pointers.size===1&&mode==='3d'){yaw+=(next.x-old.x)*.012;pitch+=(next.y-old.y)*.012;change();}pointers.set(e.pointerId,next);});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])on(canvas,event,e=>{pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');});
  on(canvas,'wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0015));},{passive:false});
- on(canvas,'keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='+')setZoom(zoom+.1);else if(e.key==='-')setZoom(zoom-.1);else{yaw+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;pitch+=e.key==='ArrowDown'?.15:e.key==='ArrowUp'?-.15:0;change();}}});
+ on(canvas,'keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='+')setZoom(zoom+.1);else if(e.key==='-')setZoom(zoom-.1);else if(mode==='3d'){yaw+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;pitch+=e.key==='ArrowDown'?.15:e.key==='ArrowUp'?-.15:0;change();}}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);
  const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible){render();schedule();}else stop();},{threshold:.01});io.observe(canvas);
  on(document,'visibilitychange',()=>{if(document.hidden)stop();else schedule();});
  on(reduced,'change',e=>{if(e.matches)setPlaying(false);});
- setPlaying(playing);resize();
+ setMode(mode);setPlaying(playing);resize();
  return()=>{disposed=true;stop();ro.disconnect();io.disconnect();cleanup.forEach(fn=>fn());};
 }
