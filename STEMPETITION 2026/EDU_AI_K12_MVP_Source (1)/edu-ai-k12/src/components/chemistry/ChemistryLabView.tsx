@@ -52,8 +52,31 @@ export function ChemistryLabView({ initialModelId }: ChemistryLabViewProps) {
   const [activeModel, setActiveModel] = useState<ChemicalModel | null>(null);
   const [loadingModel, setLoadingModel] = useState(true);
   const [selectedAtom, setSelectedAtom] = useState<Atom3D | null>(null);
+  const [heliumTheme, setHeliumTheme] = useState<"dark" | "light">("dark");
+  const [heliumFrameHeight, setHeliumFrameHeight] = useState(580);
 
   const viewerTopRef = useRef<HTMLDivElement | null>(null);
+  const heliumFrameRef = useRef<HTMLIFrameElement | null>(null);
+  const heliumObserverRef = useRef<ResizeObserver | null>(null);
+
+  const isHeliumModel = activeModel?.id === "chem-011";
+
+  useEffect(() => {
+    return () => {
+      heliumObserverRef.current?.disconnect();
+      heliumObserverRef.current = null;
+    };
+  }, [isHeliumModel, heliumTheme]);
+
+  const syncHeliumFrameHeight = () => {
+    const doc = heliumFrameRef.current?.contentDocument;
+    if (!doc) return;
+    const viewer = doc.getElementById("helium-viewer");
+    const h = viewer
+      ? viewer.getBoundingClientRect().height
+      : Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0);
+    if (h > 200) setHeliumFrameHeight(Math.ceil(h));
+  };
 
   useEffect(() => {
     if (
@@ -215,11 +238,69 @@ export function ChemistryLabView({ initialModelId }: ChemistryLabViewProps) {
           {/* Left 3D Viewport (7 cols) */}
           <div className="lg:col-span-7 space-y-3">
             {activeModel ? (
-              <ChemistryViewer3D
-                model={activeModel}
-                selectedAtomId={selectedAtom?.id ?? null}
-                onSelectAtom={setSelectedAtom}
-              />
+              isHeliumModel ? (
+                <div className="space-y-3">
+                  <div
+                    className={`relative rounded-2xl border-2 border-emerald-950/20 overflow-hidden shadow-md ${
+                      heliumTheme === "dark" ? "bg-[#0c1420]" : "bg-[#f5f8fc]"
+                    }`}
+                  >
+                    <iframe
+                      ref={heliumFrameRef}
+                      key={heliumTheme}
+                      src={`/models/helium-3d.html?embed=1&theme=${heliumTheme}`}
+                      title="Mô hình Helium-4 3D tương tác"
+                      style={{ height: `${heliumFrameHeight}px` }}
+                      className="block w-full border-0"
+                      onLoad={() => {
+                        syncHeliumFrameHeight();
+                        heliumObserverRef.current?.disconnect();
+                        const body = heliumFrameRef.current?.contentDocument?.body;
+                        if (body && typeof ResizeObserver !== "undefined") {
+                          const ro = new ResizeObserver(syncHeliumFrameHeight);
+                          ro.observe(body);
+                          heliumObserverRef.current = ro;
+                        }
+                      }}
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/70 via-white to-teal-50/70 px-3.5 py-2.5">
+                    <span className="text-xs font-bold text-emerald-900">
+                      Mô hình nguyên tử Helium-4 (⁴He) tương tác · 2p · 2n · 2e
+                    </span>
+                    <div className="inline-flex items-center gap-1.5">
+                      <span className="text-[11px] font-semibold text-slate-600">
+                        Giao diện:
+                      </span>
+                      {(
+                        [
+                          { id: "dark", label: "Nền tối" },
+                          { id: "light", label: "Lab sáng" },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setHeliumTheme(opt.id)}
+                          className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
+                            heliumTheme === opt.id
+                              ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs"
+                              : "bg-white border border-emerald-200 text-slate-700 hover:text-emerald-900"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <ChemistryViewer3D
+                  model={activeModel}
+                  selectedAtomId={selectedAtom?.id ?? null}
+                  onSelectAtom={setSelectedAtom}
+                />
+              )
             ) : (
               <div className="h-[480px] rounded-2xl bg-[#0c1322] flex items-center justify-center text-sm text-slate-300">
                 {loadingModel
@@ -229,7 +310,13 @@ export function ChemistryLabView({ initialModelId }: ChemistryLabViewProps) {
             )}
 
             <div className="rounded-xl border border-amber-200/80 bg-gradient-to-r from-amber-50/80 via-white to-sky-50/70 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2">
-              {selectedAtom ? (
+              {isHeliumModel ? (
+                <span className="text-slate-700 font-medium">
+                  Kéo để xoay mô hình ⁴He, cuộn hoặc chụm để thu phóng, và dùng
+                  các nút bên dưới khung để phát/tạm dừng, bật/tắt quỹ đạo hoặc
+                  chỉnh tốc độ.
+                </span>
+              ) : selectedAtom ? (
                 <>
                   <div className="flex items-center gap-2 font-bold text-slate-900">
                     <Atom className="w-4 h-4 text-amber-600" />
