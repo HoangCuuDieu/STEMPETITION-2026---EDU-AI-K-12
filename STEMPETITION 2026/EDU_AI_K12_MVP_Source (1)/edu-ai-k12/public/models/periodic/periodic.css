@@ -46,3 +46,18 @@ dialog{width:min(1160px,calc(100% - 18px));max-height:calc(100% - 18px);border:1
 .particle-legend[data-mode="2d"] .paper-legend{display:flex;flex-wrap:wrap;gap:8px 14px}
 .paper-legend .dot.core{background:#ffc9ce;border:1px solid #58484b}.paper-legend .dot.e{background:#768584}
 @media(max-width:420px){.model-heading{padding:10px;gap:8px}.model-modes{width:100%}.model-modes button{flex:1;padding:8px 6px}}
+
+/* Uniform 3D orbit wires; optional subshell colors apply only to electrons. */
+.model-controls .subshell-toggle{width:fit-content;min-height:22px;font-weight:650}
+.model-controls .subshell-toggle[hidden],.subshell-legend[hidden]{display:none}
+.subshell-legend{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:12px;color:#415d6e}
+.subshell-legend span{display:inline-flex;align-items:center;gap:5px;font-weight:650}
+.model-controls .shell-card{display:flex;flex-direction:column;gap:3px;align-items:flex-start;justify-content:center;min-width:49px;min-height:42px;padding:5px 8px;border-radius:8px;background:#f3fafb;border:1px solid #c9e0e6;text-align:left;font-size:11px;line-height:1.2}
+.shell-card strong{font-size:11px;color:#205365}
+.shell-card small{font-size:10px;color:#526a7b;font-weight:500;line-height:1.25}
+.model-controls .shell-card[aria-pressed=true]{border-color:#087c75;background:#dff5f2;box-shadow:0 0 0 1px #087c75}
+.shells[data-mode="2d"] .shell-card{min-height:0}
+.shells[data-mode="2d"] .shell-card small{display:none}
+.model-note a{color:#176678;text-decoration:underline;text-underline-offset:2px}
+
+.particle-legend[data-mode="3d"][data-subshell-colors="true"]>span>.dot.e{background:conic-gradient(#e7bf43 0 25%,#52b79b 25% 50%,#578ce4 50% 75%,#a785db 75% 100%)}

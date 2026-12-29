@@ -4,8 +4,57 @@ const TAU=Math.PI*2;
 const ORBIT_ANGLE=-Math.PI/8, ORBIT_TILT=Math.PI*.28;
 const ringCountFor=count=>Math.min(count,count>18?4:count>8?3:2);
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+// Neutral ground-state electron configurations use noble-gas shorthand.
+// Expand the core, validate every subshell and derive principal-shell populations.
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const SUBSHELLS='spdf';
+const CORE_CONFIG=Object.freeze({
+ He:'1s²',Ne:'[He] 2s² 2p⁶',Ar:'[Ne] 3s² 3p⁶',
+ Kr:'[Ar] 3d¹⁰ 4s² 4p⁶',Xe:'[Kr] 4d¹⁰ 5s² 5p⁶',
+ Rn:'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶'
+});
+export const SUBSHELL_COLORS=Object.freeze({s:'#e7bf43',p:'#52b79b',d:'#578ce4',f:'#a785db'});
+export const ORBIT_STYLE=Object.freeze({color:'#6f8896',width:1.1});
+export function expandConfiguration(config){
+ let rest=String(config).replace(/\s*\([^)]*\)\s*$/u,'').trim();
+ let subs=[];
+ const core=rest.match(/^\[([A-Z][a-z]?)\]/);
+ if(core){
+  if(!Object.hasOwn(CORE_CONFIG,core[1]))throw new Error('Unknown noble-gas core: '+core[1]);
+  subs=expandConfiguration(CORE_CONFIG[core[1]]);
+  rest=rest.slice(core[0].length).trim();
+ }
+ while(rest){
+  const token=rest.match(/^([1-7])([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)(?=\s|[1-7][spdf]|$)/u);
+  if(!token)throw new Error('Invalid configuration: '+config);
+  const n=Number(token[1]),type=token[2],l=SUBSHELLS.indexOf(type),count=Number(token[3].replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/gu,x=>String(SUP.indexOf(x))));
+  if(n<=l||count<1||count>2*(2*l+1)||subs.some(x=>x.n===n&&x.type===type))throw new Error('Invalid subshell: '+token[0]);
+  subs.push({n,type,count});rest=rest.slice(token[0].length).trim();
+ }
+ return subs.sort((a,b)=>a.n-b.n||SUBSHELLS.indexOf(a.type)-SUBSHELLS.indexOf(b.type));
+}
+export function electronStructure(element){
+ const subshells=expandConfiguration(element.configuration);
+ const shells=Array.from({length:Math.max(...subshells.map(x=>x.n))},(_,i)=>subshells.filter(x=>x.n===i+1).reduce((a,x)=>a+x.count,0));
+ if(shells.reduce((a,b)=>a+b,0)!==element.z||shells.length!==element.shells.length||shells.some((n,i)=>n!==element.shells[i]||n>2*(i+1)**2))throw new Error('Configuration/shell mismatch: '+element.symbol);
+ return {subshells,shells};
+}
+// Preserve the original number of wires. Each occupied subshell gets a track;
+// the two existing wires for an s²-only shell each carry one s electron.
+function trackDistribution(subshells,count){
+ const tracks=subshells.map(x=>({...x}));
+ while(tracks.length<count){
+  const largest=tracks.reduce((best,x,i)=>x.count>tracks[best].count?i:best,0),part=tracks[largest];
+  if(part.count<2)throw new Error('Cannot distribute occupied subshells');
+  const amount=Math.floor(part.count/2);
+  tracks.splice(largest,1,{...part,count:amount},{...part,count:part.count-amount});
+ }
+ if(tracks.length!==count)throw new Error('Insufficient tracks for subshells');
+ return tracks;
+}
 export function buildAtom(element){
- const {z,A,shells}=element;
+ const {z,A}=element;
+ const {subshells,shells}=electronStructure(element);
  if(!Number.isInteger(z)||z<1||z>118||!Number.isInteger(A)||A<z||
     shells.reduce((a,b)=>a+b,0)!==z)throw new Error('Invalid atom data: '+element.symbol);
  const core=[];
@@ -51,18 +100,18 @@ export function buildAtom(element){
    const paperRadius=last===1?.78:.31+idx*.69/(last-1);
    paperRings.push({shell:idx,radius:paperRadius,count});
    for(let k=0;k<count;k++)paperElectrons.push({shell:idx,radius:paperRadius,initial:k*TAU/count-Math.PI/2,direction:1});
-   const ringCount=ringCountFor(count);
+   const ringCount=ringCountFor(count),distribution=trackDistribution(subshells.filter(x=>x.n===idx+1),ringCount);
    for(let j=0;j<ringCount;j++){
      const radius=firstRadius+(finalRadius-firstRadius)*slot/slots;
-     const plane={shell:idx,radius,angle:ORBIT_ANGLE,tilt:ORBIT_TILT,track:j,trackCount:ringCount};
+     const {type,count:assigned}=distribution[j];
+     const plane={shell:idx,radius,angle:ORBIT_ANGLE,tilt:ORBIT_TILT,track:j,trackCount:ringCount,subshell:type,electronCount:assigned};
      rings.push(plane);
-     const assigned=Math.floor((count+j)/ringCount);
-     for(let k=0;k<assigned;k++)electrons.push({plane,shell:idx,initial:k*TAU/assigned+idx*.4+j*TAU/(assigned*ringCount),direction:1});
+     for(let k=0;k<assigned;k++)electrons.push({plane,shell:idx,subshell:type,initial:k*TAU/assigned+idx*.4+j*TAU/(assigned*ringCount),direction:1});
      slot+=j===ringCount-1?groupGap:1;
    }
  });
  if(core.length!==A||electrons.length!==z||core.filter(p=>p.type==='p').length!==z)throw new Error('Particle count mismatch');
- return {core,particleRadius,rings,electrons,paperRings,paperElectrons,maxRadius:Math.max(...rings.map(p=>p.radius))};
+ return {core,particleRadius,rings,electrons,paperRings,paperElectrons,subshells,maxRadius:Math.max(...rings.map(p=>p.radius))};
 }
 function orbit(plane,theta){
  const a=Math.cos(theta)*plane.radius,b=Math.sin(theta)*plane.radius;
@@ -82,9 +131,10 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
  const ctx=canvas.getContext('2d'),model=buildAtom(element);
  if(!ctx){canvas.replaceWith(document.createTextNode('Trình duyệt không hỗ trợ Canvas 2D.'));return()=>{};}
  const sprites={p:sprite('#e42f4b'),n:sprite('#2fafd0'),e:sprite('#e7bf43')};
+ for(const [type,color] of Object.entries(SUBSHELL_COLORS))sprites['e'+type]=sprite(color);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let yaw=.05,pitch=-.04,phase=0,zoom=1,speed=1,playing=!reduced.matches,visible=true,disposed=false,w=0,h=0,raf=0,last=null,dirty=true,cache=null;
- let selectedShell=-1,mode=initialMode==='2d'?'2d':'3d';
+ let selectedShell=-1,colorSubshells=false,mode=initialMode==='2d'?'2d':'3d';
  const cleanup=[],pointers=new Map();
  const on=(target,event,fn,opts)=>{target.addEventListener(event,fn,opts);cleanup.push(()=>target.removeEventListener(event,fn,opts));};
  function project(){
@@ -96,8 +146,8 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
    const camera=project(),tracks=[];
    for(const ring of model.rings){
      const rear=new Path2D(),front=new Path2D();
-     let a=camera.point(orbit(ring,0));
-     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?front:rear;path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);a=b;}
+     let a=camera.point(orbit(ring,0)),previousPath=null;
+     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?front:rear;if(path!==previousPath)path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);previousPath=path;a=b;}
      tracks.push({ring,rear,front});
    }
    const core=model.core.map(n=>{const p=camera.point(n);return {...p,type:n.type,r:Math.max(1.3,camera.scale*model.particleRadius*p.p)};}).sort((a,b)=>a.z-b.z);
@@ -133,16 +183,14 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
    if(dirty||!cache)rebuild();
    const {camera,tracks,core}=cache;
    const dotScale=Math.max(.066,.132-element.z*.00055);
-   const e=model.electrons.map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:'e',dim:selectedShell!==-1&&v.shell!==selectedShell,r:Math.max(1.7,Math.min(6.3,camera.scale*dotScale*p.p))};}).sort((a,b)=>a.z-b.z);
+   const e=model.electrons.map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:colorSubshells?'e'+v.subshell:'e',dim:selectedShell!==-1&&v.shell!==selectedShell,r:Math.max(1.7,Math.min(6.3,camera.scale*dotScale*p.p))};}).sort((a,b)=>a.z-b.z);
    ctx.clearRect(0,0,w,h);
    const drawTracks=side=>{
-     for(const {ring,rear,front} of tracks){
-       const dim=selectedShell!==-1&&ring.shell!==selectedShell;
-       const main=ring.track===0,back=side==='rear';
-       ctx.strokeStyle=dim?'#b5cbd5':back?(main?'#a0b7c5':'#bdcdd6'):(main?'#527b90':'#88a6b6');
-       ctx.lineWidth=dim?.6:main?(back?.85:1.15):(back?.55:.7);
-       ctx.stroke(back?rear:front);
-     }
+     // Identical stroke and opacity on every wire, including the rear half.
+     // Keeping depth-specific drawing order preserves nucleus occlusion.
+     ctx.globalAlpha=1;ctx.strokeStyle=ORBIT_STYLE.color;ctx.lineWidth=ORBIT_STYLE.width;
+     ctx.lineCap='round';ctx.lineJoin='round';
+     for(const {rear,front} of tracks)ctx.stroke(side==='rear'?rear:front);
    };
    const drawElectron=v=>{ctx.globalAlpha=v.dim?.38:1;ball(v);ctx.globalAlpha=1;};
    drawTracks('rear');
@@ -164,6 +212,8 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
    controls.rotate.hidden=mode==='2d';
    controls.tip.textContent=mode==='3d'?'Kéo để xoay · Cuộn hoặc chụm để thu phóng':'Electron chuyển động trên mặt giấy · Cuộn hoặc chụm để thu phóng';
    controls.legend.dataset.mode=mode;
+   if(controls.colorLabel)controls.colorLabel.hidden=mode==='2d';
+   if(controls.subshellLegend)controls.subshellLegend.hidden=mode==='2d'||!colorSubshells;
    const description=element.name+': '+element.z+' proton, '+(element.A-element.z)+' neutron, '+element.z+' electron.';
    canvas.setAttribute('aria-label',description+(mode==='3d'?' Mô hình 3D, dùng phím mũi tên để xoay.':' Sơ đồ 2D, '+model.paperRings.length+' lớp electron.'));
    controls.onModeChange?.(mode);change();
@@ -176,8 +226,9 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
  on(controls.rotate,'click',()=>{if(mode==='3d'){yaw+=Math.PI/6;pitch-=.12;change();}});
  on(controls.mode3d,'click',()=>setMode('3d'));
  on(controls.mode2d,'click',()=>setMode('2d'));
- on(controls.reset,'click',()=>{yaw=.05;pitch=-.04;phase=0;selectedShell=-1;controls.shell.value='-1';setSpeed(1);setZoom(1);});
- on(controls.shell,'change',()=>{selectedShell=Number(controls.shell.value);change();});
+ on(controls.reset,'click',()=>{yaw=.05;pitch=-.04;phase=0;selectedShell=-1;controls.shell.value='-1';controls.onShellChange?.(-1);setSpeed(1);setZoom(1);});
+ on(controls.shell,'change',()=>{selectedShell=Number(controls.shell.value);controls.onShellChange?.(selectedShell);change();});
+ if(controls.colorToggle)on(controls.colorToggle,'change',()=>{colorSubshells=controls.colorToggle.checked;controls.legend.dataset.subshellColors=String(colorSubshells);if(controls.subshellLegend)controls.subshellLegend.hidden=mode==='2d'||!colorSubshells;render();});
  on(controls.zoom,'input',()=>setZoom(Number(controls.zoom.value)/100));
  on(controls.speed,'input',()=>setSpeed(Number(controls.speed.value)));
  on(canvas,'pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');});

@@ -1,4 +1,4 @@
-import {mountAtom} from './atom.js';
+import {mountAtom,electronStructure,SUBSHELL_COLORS} from './atom.js';
 const $=id=>document.getElementById(id);
 const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 const get=async file=>{const r=await fetch(new URL(file,import.meta.url));if(!r.ok)throw new Error('HTTP '+r.status);return r.json();};
@@ -34,7 +34,7 @@ function applyFilter(){
 function createFacts(e){
  const panel=make('section','panel');panel.append(make('h3','panel-title','Thông số nguyên tố'));
  const dl=make('dl','facts');
- const items=[['Vị trí',e.position],['Số hiệu nguyên tử Z',e.z],['Aᵣ chuẩn / [A]',e.atomicWeight],['Phát hiện (cẩm nang)',e.discovery],['Cấu hình electron',e.configuration],['Trạng thái',e.state],['Khối lượng riêng ρ',e.density],['Nóng chảy / sôi',e.temperature],['Độ âm điện χ (Pauling)',e.electronegativity],['Số oxi hóa',e.oxidation]];
+ const items=[['Vị trí',e.position],['Số hiệu nguyên tử Z',e.z],['Đồng vị mô phỏng',e.symbol+'-'+e.A],['Aᵣ chuẩn / [A]',e.atomicWeight],['Phát hiện (cẩm nang)',e.discovery],['Cấu hình electron',e.configuration],['Trạng thái',e.state],['Khối lượng riêng ρ',e.density],['Nóng chảy / sôi',e.temperature],['Độ âm điện χ (Pauling)',e.electronegativity],['Số oxi hóa',e.oxidation]];
  for(const [key,value] of items){const row=make('div');row.append(make('dt','',key),make('dd','',String(value)));dl.append(row);}
  panel.append(dl);return panel;
 }
@@ -56,13 +56,38 @@ function createModel(e){
  const range=(label,min,max,step,value)=>{const l=make('label','',label),input=make('input'),out=make('output','',value===1?'1×':'100%');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.setAttribute('aria-label',label);l.append(input,out);sliders.append(l);return[input,out];};
  const [speed,speedOut]=range('Tốc độ','.25','2.5','.25','1'),[zoom,zoomOut]=range('Zoom','55','175','5','100');
  speedOut.textContent='1×';zoomOut.textContent='100%';
+ const structure=electronStructure(e);
+ const colorLabel=make('label','subshell-toggle'),colorToggle=make('input');
+ colorToggle.type='checkbox';colorToggle.setAttribute('aria-label','Phân biệt electron theo phân lớp s, p, d, f');
+ colorLabel.append(colorToggle,document.createTextNode('Tô màu electron theo phân lớp'));
+ const subshellLegend=make('div','subshell-legend');subshellLegend.hidden=true;
+ for(const [type,color] of Object.entries(SUBSHELL_COLORS)){
+   if(!structure.subshells.some(x=>x.type===type))continue;
+   const item=make('span'),dot=make('i','dot');dot.style.background=color;item.append(dot,document.createTextNode(type));subshellLegend.append(item);
+ }
  const particles=make('div','particle-legend');
  for(const [type,count,name] of [['p',e.z,'proton'],['n',e.A-e.z,'neutron'],['e',e.z,'electron']]){const span=make('span');span.append(make('i','dot '+type),document.createTextNode(count+' '+name));particles.append(span);}
  const paperLegend=make('div','paper-legend');for(const [type,name] of [['core',e.symbol+' · Hạt nhân'],['e',e.z+' electron']]){const span=make('span');span.append(make('i','dot '+type),document.createTextNode(name));paperLegend.append(span);}particles.append(paperLegend);
- const shells=make('div','shells');e.shells.forEach((n,i)=>{if(n)shells.append(make('span','',String.fromCharCode(75+i)+': '+n+'e'));});
- controls.append(row,sliders,particles,shells,make('p','model-note','Mô hình lớp electron minh họa kiểu Bohr, không phải quỹ đạo electron thật hay tỷ lệ vật lý. Hạt nhân dùng đồng vị '+e.symbol+'-'+e.A+'; N = A − Z. '+(e.z>=104?'Cấu hình electron của nguyên tố siêu nặng có thể là dự đoán.':'')));
+ const shells=make('div','shells'),shellCards=[];
+ structure.shells.forEach((n,i)=>{
+   if(!n)return;
+   const card=make('button','shell-card');card.type='button';card.setAttribute('aria-pressed','false');
+   const notation=structure.subshells.filter(x=>x.n===i+1).map(x=>x.n+x.type+sup(x.count)).join(' ');
+   card.append(make('strong','',String.fromCharCode(75+i)+' · '+n+'e'),make('small','',notation));
+   card.title='Lớp '+(i+1)+': '+notation;
+   card.addEventListener('click',()=>{shell.value=shell.value===String(i)?'-1':String(i);shell.dispatchEvent(new Event('change'));});
+   shells.append(card);shellCards.push([i,card]);
+ });
+ const note=make('p','model-note','Các vòng chỉ minh họa phân bố electron theo lớp/phân lớp, không phải quỹ đạo thật hoặc tỷ lệ vật lý. Dây phụ của phân lớp s² được giữ để hiển thị. Hạt nhân: '+e.symbol+'-'+e.A+'; N = A − Z. '+(e.z>=104?'Cấu hình nguyên tố siêu nặng là dự đoán.':''));
+ const sources=make('p','model-note','Đối chiếu cấu hình: ');
+ const nist=make('a','','NIST SP 966 (2024)');nist.href='https://www.nist.gov/system/files/documents/2024/06/25/NIST_periodictable_June24_iupac.pdf';nist.target='_blank';nist.rel='noopener noreferrer';sources.append(nist);
+ if(e.z===110||e.z===111){
+   const pub=make('a','','PubChem / LANL');pub.href='https://pubchem.ncbi.nlm.nih.gov/element/'+e.z;pub.target='_blank';pub.rel='noopener noreferrer';
+   sources.append(document.createTextNode(' · Mô hình chọn dự đoán của '),pub,document.createTextNode(e.z===110?'; NIST 2024 dự đoán 6d⁹ 7s¹.':'; NIST 2024 dự đoán 6d¹⁰ 7s¹.'));
+ }
+ controls.append(row,sliders,particles,colorLabel,subshellLegend,shells,note,sources);
  panel.append(controls);
- return{panel,canvas,controls:{play,rotate,reset,shell,speed,speedOut,zoom,zoomOut,mode3d,mode2d,stage,tip,legend:particles,onModeChange:mode=>{modelMode=mode;}}};
+ return{panel,canvas,controls:{play,rotate,reset,shell,speed,speedOut,zoom,zoomOut,mode3d,mode2d,stage,tip,legend:particles,colorLabel,colorToggle,subshellLegend,onShellChange:i=>{for(const [n,b] of shellCards)b.setAttribute('aria-pressed',String(n===i));},onModeChange:mode=>{modelMode=mode;shells.dataset.mode=mode;}}};
 }
 function safeLink(url){try{const u=new URL(url);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}}
 function photoImage(key){
