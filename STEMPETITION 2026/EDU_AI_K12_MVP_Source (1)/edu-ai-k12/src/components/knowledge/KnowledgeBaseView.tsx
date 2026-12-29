@@ -84,6 +84,8 @@ const ALL_SUBJECTS: CurriculumSubject[] = [
   "GDCD",
 ];
 
+import { currentLabLink } from '../../data/chemistry/periodicLinks';
+
 export function KnowledgeBaseView({
   onOpenModel,
   onAsk,
@@ -319,11 +321,11 @@ export function KnowledgeBaseView({
                   {entry.linkedModel && (
                     <button
                       type="button"
-                      onClick={() => onOpenModel(entry.linkedModel!)}
+                      onClick={() => onOpenModel(currentLabLink(entry.linkedModel!))}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl text-white hover:brightness-110 transition-all whitespace-nowrap shadow-sm ${subjectTheme(entry.subject).btn}`}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      Mở thí nghiệm
+                      {entry.linkedModel.domain === 'chemistry' ? 'Mở bảng tuần hoàn' : 'Mở thí nghiệm'}
                     </button>
                   )}
                   <button

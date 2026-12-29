@@ -258,7 +258,7 @@ export function Introduction({
               { icon: Layers, text: "10 môn học" },
               { icon: GraduationCap, text: "Lớp 1–12" },
               { icon: NewtonCradle, text: "50 mô phỏng Vật lý" },
-              { icon: Atom, text: "100 mô hình Hóa học" },
+              { icon: Atom, text: "118 nguyên tố Hóa học" },
             ].map(({ icon: Icon, text }) => (
               <div key={text}>
                 <Icon aria-hidden="true" size={25} />

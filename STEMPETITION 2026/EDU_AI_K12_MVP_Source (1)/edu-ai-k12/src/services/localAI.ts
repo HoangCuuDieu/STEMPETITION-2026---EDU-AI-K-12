@@ -1,4 +1,5 @@
 import { KNOWLEDGE_BASE } from '../data/knowledgeBase';
+import { PERIODIC_CATALOG } from '../data/chemistry/periodicLinks';
 import { CHEMISTRY_CATALOG } from '../data/chemistry/catalog100';
 import { loadChemicalModelById } from '../data/chemistry/loader';
 import { PHYSICS_CATALOG } from '../physics/catalog';
@@ -215,6 +216,16 @@ export function findRelatedModels(
   }
 
   if (allowChemistry) {
+    const atomicQuery = /(?:nguyen tu|nguyen to|electron|cau hinh e|bang tuan hoan)/.test(norm);
+    if (atomicQuery) {
+      for (const e of PERIODIC_CATALOG) {
+        const names = e.name.split(/[()]/).map(part => normalizeVi(part.trim())).filter(Boolean);
+        const symbolMatch = query.split(/[^A-Za-z]+/).includes(e.symbol);
+        if (names.some(name => hasWholeWord(norm, name)) || symbolMatch || new RegExp('(?:z|so hieu)\\s*(?:=\\s*)?'+e.z+'(?:\\D|$)').test(norm)) {
+          scored.push({ link: { domain: 'chemistry', id: e.id, label: 'Nguyên tử '+e.symbol+' · '+e.name }, score: 30 });
+        }
+      }
+    }
     for (const c of CHEMISTRY_CATALOG) {
       const cleanF = cleanFormulaStr(c.formula);
       const aliases = CHEMISTRY_VI_ALIASES[c.id] ?? [];
@@ -690,7 +701,7 @@ class LocalAIService {
         ? formatComparisonFromModels(chemModels, level)
         : null;
 
-    // Build grounded RAG context from all 10 subjects + 154 loaded models
+    // Build grounded RAG context from curriculum, current atomic catalog and retained compound explanations
     const ragSnippets: string[] = [];
     const kbMatched = matchKnowledgeEntries(
       `${userQuery} ${extractedFileText ?? ''}`,
@@ -706,6 +717,10 @@ class LocalAIService {
       ragSnippets.push(
         `[Vật lý #${p.orderNumber}] ${p.name}: ${p.explanationVi} | Công thức: ${p.formulasLatex.join('; ')}`,
       );
+    }
+    for (const link of baseFallback.relatedModels) {
+      const atom = PERIODIC_CATALOG.find(e => e.id === link.id);
+      if (atom) ragSnippets.push(`[Nguyên tử ${atom.symbol}] Z=${atom.z}; Aᵣ=${atom.atomicWeight}; cấu hình ${atom.configuration}; các lớp electron ${atom.shells.join(', ')}`);
     }
     for (const c of chemModels) {
       ragSnippets.push(

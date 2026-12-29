@@ -159,7 +159,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
   const [plane, setPlane] = useState(false);
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
   const [selectedPhysicsId, setSelectedPhysicsId] = useState<string>('phys-05');
-  const [selectedChemistryId, setSelectedChemistryId] = useState<string>('chem-072');
+  const [selectedChemistryId, setSelectedChemistryId] = useState<string>('');
 
   const handleOpenModel = (link: InternalModelLink) => {
     setPlane(link.domain === 'math' && link.id === 'math-plane');
@@ -365,7 +365,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                 )}
                 {labDomain === 'chemistry' && (
                   <span className="text-emerald-700">
-                    100 cấu trúc phân tử & tinh thể 3D tương tác
+                    118 nguyên tố · Bảng tuần hoàn & mô hình nguyên tử 3D
                   </span>
                 )}
               </div>

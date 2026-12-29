@@ -1,0 +1,122 @@
+// Real 3D coordinates projected onto Canvas 2D; no external CDN or WebGL dependency.
+// A schematic shell model, not a quantum-mechanical trajectory or scale model.
+const TAU=Math.PI*2;
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+const PHI=Math.PI*(3-Math.sqrt(5));
+export function buildAtom(element){
+ const {z,A,shells}=element;
+ if(!Number.isInteger(z)||z<1||z>118||!Number.isInteger(A)||A<z||
+    shells.reduce((a,b)=>a+b,0)!==z)throw new Error('Invalid atom data: '+element.symbol);
+ const core=[];
+ if(A===1)core.push({x:0,y:0,z:0,type:'p'});
+ else if(A===4&&z===2)core.push(
+   {x:.25,y:.3,z:.31,type:'p'},{x:-.25,y:-.3,z:.31,type:'n'},
+   {x:-.25,y:.3,z:-.31,type:'n'},{x:.25,y:-.3,z:-.31,type:'p'});
+ else{
+   // Close-packed illustrative nucleus. Distribute proton and neutron types evenly.
+   const points=[];
+   for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++)for(let k=-6;k<=6;k++){
+     if((x+y+k)%2===0)points.push({x,y,z:k,r:x*x+y*y+k*k});
+   }
+   points.sort((a,b)=>a.r-b.r||a.z-b.z||a.y-b.y||a.x-b.x);
+   const p=points.slice(0,A), center=p.reduce((a,b)=>[a[0]+b.x,a[1]+b.y,a[2]+b.z],[0,0,0]).map(v=>v/A);
+   const extent=Math.max(1,...p.map(v=>Math.hypot(v.x-center[0],v.y-center[1],v.z-center[2])));
+   const coreR=.54+.52*Math.cbrt(A/294);
+   p.forEach((v,i)=>core.push({x:(v.x-center[0])*coreR/extent,y:(v.y-center[1])*coreR/extent,z:(v.z-center[2])*coreR/extent,type:Math.floor((i+1)*z/A)>Math.floor(i*z/A)?'p':'n'}));
+ }
+ const particleRadius=A<=4?.34:(.54+.52*Math.cbrt(A/294))*.84/Math.cbrt(A);
+ const rings=[], electrons=[];
+ const last=shells.length;
+ shells.forEach((count,idx)=>{
+   if(!count)return;
+   const radius=last===1?2.62:1.35+idx*(2.55/(last-1));
+   // Several tilted ring planes per shell for legibility (not separate orbitals).
+   const ringCount=Math.min(count, count>18?4:count>8?3:2);
+   for(let j=0;j<ringCount;j++){
+     const plane={shell:idx,radius,angle:idx*PHI+j*1.48-.18,tilt:idx%2?.75+j*.18:1.02+j*.17};
+     rings.push(plane);
+     const assigned=Math.floor((count+j)/ringCount);
+     for(let k=0;k<assigned;k++)electrons.push({plane,shell:idx,initial:k*TAU/assigned+j*.91+idx*.4,direction:j%2?-1:1});
+   }
+ });
+ if(core.length!==A||electrons.length!==z||core.filter(p=>p.type==='p').length!==z)throw new Error('Particle count mismatch');
+ return {core,particleRadius,rings,electrons,maxRadius:Math.max(...rings.map(p=>p.radius))};
+}
+function orbit(plane,theta){
+ const a=Math.cos(theta)*plane.radius,b=Math.sin(theta)*plane.radius;
+ const c=Math.cos(plane.angle),s=Math.sin(plane.angle),ct=Math.cos(plane.tilt),st=Math.sin(plane.tilt);
+ return{x:c*a-s*ct*b,y:s*a+c*ct*b,z:st*b};
+}
+function sprite(color){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
+ const ctx=canvas.getContext('2d'),r=45,x=48,y=48;
+ const grad=ctx.createRadialGradient(31,27,1,52,53,49);
+ grad.addColorStop(0,'#fff');grad.addColorStop(.38,color);grad.addColorStop(.76,color);grad.addColorStop(1,'#142236');
+ ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+ const shine=ctx.createRadialGradient(32,28,0,32,28,15);shine.addColorStop(0,'#ffffffdd');shine.addColorStop(1,'#ffffff00');ctx.fillStyle=shine;ctx.fillRect(15,11,35,35);
+ return canvas;
+}
+export function mountAtom(canvas,element,controls){
+ const ctx=canvas.getContext('2d'),model=buildAtom(element);
+ if(!ctx){canvas.replaceWith(document.createTextNode('Trình duyệt không hỗ trợ Canvas 2D.'));return()=>{};}
+ const sprites={p:sprite('#e42f4b'),n:sprite('#2fafd0'),e:sprite('#eacb2f')};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let yaw=.05,pitch=-.04,phase=0,zoom=1,speed=1,playing=!reduced.matches,visible=true,disposed=false,w=0,h=0,raf=0,last=null,dirty=true,cache=null;
+ let selectedShell=-1,showRings=true;
+ const cleanup=[],pointers=new Map();
+ const on=(target,event,fn,opts)=>{target.addEventListener(event,fn,opts);cleanup.push(()=>target.removeEventListener(event,fn,opts));};
+ function project(){
+   const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+   const scale=Math.min(w,h)*.39/model.maxRadius*zoom;
+   return {scale,point(v){const x=v.x*cy+v.z*sy,z1=-v.x*sy+v.z*cy,y=v.y*cx-z1*sx,z=v.y*sx+z1*cx,p=13/(13-z);return{x:w/2+x*scale*p,y:h/2-y*scale*p,z,p};}};
+ }
+ function rebuild(){
+   const camera=project(),rear=new Path2D(),front=new Path2D();
+   for(const ring of model.rings){
+     if(selectedShell!==-1&&ring.shell!==selectedShell)continue;
+     let a=camera.point(orbit(ring,0));
+     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?front:rear;path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);a=b;}
+   }
+   const core=model.core.map(n=>{const p=camera.point(n);return {...p,type:n.type,r:Math.max(1.6,camera.scale*model.particleRadius*p.p)};}).sort((a,b)=>a.z-b.z);
+   cache={camera,rear,front,core};dirty=false;
+ }
+ function ball(v){const r=v.r*96/90;ctx.drawImage(sprites[v.type],v.x-r,v.y-r,2*r,2*r);}
+ function render(){
+   if(disposed||!w||!h)return;if(dirty||!cache)rebuild();
+   const {camera,rear,front,core}=cache;
+   const e=model.electrons.filter(v=>selectedShell===-1||v.shell===selectedShell).map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:'e',r:Math.max(2.8,Math.min(8.5,camera.scale*.145*p.p))};}).sort((a,b)=>a.z-b.z);
+   ctx.clearRect(0,0,w,h);
+   if(showRings){ctx.strokeStyle='#9bb0c2';ctx.lineWidth=1.15;ctx.stroke(rear);}
+   for(const v of e)if(v.z<0)ball(v);
+   for(const v of core)ball(v);
+   if(showRings){ctx.strokeStyle='#456276';ctx.lineWidth=1.5;ctx.stroke(front);}
+   for(const v of e)if(v.z>=0)ball(v);
+ }
+ const active=()=>playing&&visible&&!document.hidden&&!disposed;
+ function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=null;}
+ function tick(t){raf=0;if(!active()){last=null;return;}if(last!==null)phase=(phase+Math.min(.045,(t-last)/1000)*speed*.99)% (TAU*1000);last=t;render();raf=requestAnimationFrame(tick);}
+ function schedule(){if(!raf&&active()){last=null;raf=requestAnimationFrame(tick);}}
+ function change(){dirty=true;render();schedule();}
+ function setZoom(v){zoom=clamp(v,.55,1.75);controls.zoom.value=String(Math.round(zoom*100));controls.zoomOut.textContent=Math.round(zoom*100)+'%';change();}
+ function setSpeed(v){speed=clamp(v,.25,2.5);controls.speed.value=String(speed);controls.speedOut.textContent=speed+'×';}
+ function setPlaying(v){playing=v;controls.play.textContent=v?'❚❚ Tạm dừng':'▶ Phát';controls.play.setAttribute('aria-pressed',String(v));v?schedule():stop();render();}
+ function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;w=rect.width;h=rect.height;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);change();}
+ on(controls.play,'click',()=>setPlaying(!playing));
+ on(controls.rotate,'click',()=>{yaw+=Math.PI/6;pitch-=.12;change();});
+ on(controls.reset,'click',()=>{yaw=.05;pitch=-.04;phase=0;selectedShell=-1;controls.shell.value='-1';showRings=true;controls.rings.checked=true;setSpeed(1);setZoom(1);});
+ on(controls.rings,'change',()=>{showRings=controls.rings.checked;render();});
+ on(controls.shell,'change',()=>{selectedShell=Number(controls.shell.value);change();});
+ on(controls.zoom,'input',()=>setZoom(Number(controls.zoom.value)/100));
+ on(controls.speed,'input',()=>setSpeed(Number(controls.speed.value)));
+ on(canvas,'pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');});
+ on(canvas,'pointermove',e=>{const old=pointers.get(e.pointerId);if(!old)return;const next={x:e.clientX,y:e.clientY};if(pointers.size===2){const other=[...pointers].find(([id])=>id!==e.pointerId)[1];const before=Math.hypot(old.x-other.x,old.y-other.y);if(before>4)setZoom(zoom*Math.hypot(next.x-other.x,next.y-other.y)/before);}else if(pointers.size===1){yaw+=(next.x-old.x)*.012;pitch+=(next.y-old.y)*.012;change();}pointers.set(e.pointerId,next);});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])on(canvas,event,e=>{pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');});
+ on(canvas,'wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0015));},{passive:false});
+ on(canvas,'keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='+')setZoom(zoom+.1);else if(e.key==='-')setZoom(zoom-.1);else{yaw+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;pitch+=e.key==='ArrowDown'?.15:e.key==='ArrowUp'?-.15:0;change();}}});
+ const ro=new ResizeObserver(resize);ro.observe(canvas);
+ const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible){render();schedule();}else stop();},{threshold:.01});io.observe(canvas);
+ on(document,'visibilitychange',()=>{if(document.hidden)stop();else schedule();});
+ on(reduced,'change',e=>{if(e.matches)setPlaying(false);});
+ setPlaying(playing);resize();
+ return()=>{disposed=true;stop();ro.disconnect();io.disconnect();cleanup.forEach(fn=>fn());};
+}

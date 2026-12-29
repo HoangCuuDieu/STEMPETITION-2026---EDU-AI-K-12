@@ -117,6 +117,8 @@ const QUICK_PROMPTS_BY_SUBJECT: Record<CurriculumSubject | 'ALL', string[]> = {
   ],
 };
 
+import { currentLabLinks } from '../../data/chemistry/periodicLinks';
+
 export function AssistantView({ onOpenModel, onOpenKnowledge, lesson, onRemoveLesson }: AssistantViewProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -402,7 +404,7 @@ export function AssistantView({ onOpenModel, onOpenKnowledge, lesson, onRemoveLe
                 Xin chào! Hỏi đáp toàn bộ 10 môn học Lớp 1 – 12
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Tích hợp đầy đủ Toán, Vật lý (50 mô phỏng), Hóa học (100 mô hình 3D + tính mol/M), Sinh học, Tin học, Ngữ văn, Tiếng Anh, Lịch sử, Địa lý, GDCD cùng đọc tệp PDF/DOCX/ảnh OCR.
+                Tích hợp đầy đủ Toán, Vật lý (50 mô phỏng), Hóa học (118 nguyên tố 3D + tính mol/M), Sinh học, Tin học, Ngữ văn, Tiếng Anh, Lịch sử, Địa lý, GDCD cùng đọc tệp PDF/DOCX/ảnh OCR.
               </p>
             </div>
           ) : (
@@ -466,7 +468,7 @@ export function AssistantView({ onOpenModel, onOpenKnowledge, lesson, onRemoveLe
                         Mở mô hình trực quan liên quan:
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {msg.relatedModels.map((link) => (
+                        {currentLabLinks(msg.relatedModels).map((link) => (
                           <button
                             key={link.id}
                             type="button"

@@ -1,6 +1,6 @@
 import { KNOWLEDGE_BASE } from '../data/knowledgeBase';
 import { PHYSICS_CATALOG } from '../physics/catalog';
-import { CHEMISTRY_CATALOG } from '../data/chemistry/catalog100';
+import { PERIODIC_CATALOG } from '../data/chemistry/periodicLinks';
 import { MATH_SOLIDS } from '../utils/mathGeometry';
 import type { InternalModelLink, KnowledgeEntry } from '../types/assistant';
 
@@ -8,7 +8,7 @@ const modelLinks: InternalModelLink[] = [
   { domain: 'math', id: 'math-plane', label: 'Toán học 2D – Dựng hình trên mặt phẳng (điểm, đoạn thẳng, tam giác, hình tròn, hình vuông)' },
   ...MATH_SOLIDS.map(model => ({ domain: 'math' as const, id: model.id, label: model.name + ' 3D' })),
   ...PHYSICS_CATALOG.map(model => ({ domain: 'physics' as const, id: model.id, label: model.name })),
-  ...CHEMISTRY_CATALOG.map(model => ({ domain: 'chemistry' as const, id: model.id, label: model.formula + ' (' + model.nameVi + ')' })),
+  ...PERIODIC_CATALOG.map(model => ({ domain: 'chemistry' as const, id: model.id, label: 'Nguyên tử ' + model.symbol + ' · ' + model.name })),
 ];
 const lessons = new Map(KNOWLEDGE_BASE.map(lesson => [lesson.id, lesson]));
 const models = new Map(modelLinks.map(model => [model.id, model]));
