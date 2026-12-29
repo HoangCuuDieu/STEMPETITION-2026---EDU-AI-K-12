@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinh học 3D · EduMind STUDY</title><link rel="stylesheet" href="./biology.css"></head>
+<body>
+<main id="app">
+ <header class="hero"><div><p class="eyebrow">PHÒNG THÍ NGHIỆM SINH HỌC</p><h1>Khám phá cơ thể người</h1><p>15 cơ quan · Mô hình mặt cắt 3D và mô phỏng chức năng tương tác</p></div><div class="hero-meta"><span>15</span><small>cơ quan</small></div></header>
+ <div class="layout">
+  <aside class="catalog"><div class="catalog-top"><h2>Thư viện cơ quan</h2><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Tìm cơ quan…" aria-label="Tìm cơ quan"></label></div><nav id="organs" aria-label="Chọn cơ quan"></nav><p id="empty" hidden>Không tìm thấy cơ quan.</p></aside>
+  <section class="detail" id="detail" aria-live="polite">
+   <div class="organ-heading"><div><p id="system" class="eyebrow"></p><h2 id="name">Đang tải…</h2><p id="english"></p></div><span class="tag">Mặt cắt 3D</span></div>
+   <div class="model-layout">
+    <section class="model-card"><div class="stage-head"><span class="mode-label"><span class="live-dot"></span> Mô hình tương tác</span><button type="button" id="fullscreen" class="icon-btn" title="Phóng to vùng mô hình" aria-label="Phóng to vùng mô hình">⛶</button></div>
+     <div id="stage" class="stage"><canvas id="canvas" tabindex="0" aria-label="Mô hình giải phẫu 3D: kéo để xoay, cuộn để thu phóng"></canvas><div id="pins" class="pins"></div><div id="fallback" hidden class="fallback"></div><span class="orientation">Mặt cắt · minh họa giải phẫu</span><span class="hint">Kéo để xoay 360° · Cuộn hoặc chụm để zoom</span></div>
+     <div class="controls"><div class="actions"><button id="play" class="primary" type="button">Tạm dừng</button><button id="spin" type="button">↻ Tự xoay</button><button id="reset" type="button">↺ Đặt lại</button><button id="labels" type="button" aria-pressed="true">Chú thích</button></div><div class="ranges"><label>Tốc độ <input id="speed" type="range" min=".25" max="2" step=".25" value="1"><output id="speed-out">1×</output></label><label>Zoom <input id="zoom" type="range" min=".65" max="1.75" step=".05" value="1"><output id="zoom-out">100%</output></label></div></div>
+     <div class="simulation"><strong id="sim-title"></strong><p id="sim-desc"></p></div>
+    </section>
+    <aside class="anatomy-card"><h3>Cấu trúc giải phẫu</h3><p class="subtle">Chọn số trên mô hình hoặc tên cấu trúc.</p><div id="landmarks" class="landmarks"></div><div id="pin-info" class="pin-info"><div id="pin-title"></div><p id="pin-desc"></p></div></aside>
+   </div>
+   <section class="knowledge"><header><h3>Kiến thức về cơ quan</h3><p>Trích từ cẩm nang dự án, có nguồn đối chiếu.</p></header><div id="tabs" class="tabs" role="tablist" aria-label="Nhóm kiến thức"></div><div id="knowledge-content" class="knowledge-content" role="tabpanel"></div><details class="sources"><summary>Tài liệu tham khảo</summary><ul id="sources"></ul></details></section>
+   <p class="disclaimer">Mô hình giáo dục được dựng thủ công bằng hình học 3D, không phải ảnh chụp giải phẫu thật. Kích thước, cấu trúc vi thể và chuyển động được giản lược hoặc phóng đại để hỗ trợ học tập. Nội dung sức khỏe chỉ để tham khảo, không dùng tự chẩn đoán.</p>
+  </section>
+ </div>
+ <noscript>Cần bật JavaScript để xem mô hình 3D.</noscript>
+</main>
+<script type="module" src="./biology.js"></script>
+</body></html>

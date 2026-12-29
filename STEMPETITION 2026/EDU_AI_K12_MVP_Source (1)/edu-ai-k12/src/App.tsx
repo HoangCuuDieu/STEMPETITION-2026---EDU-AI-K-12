@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { AssistantView } from './components/assistant/AssistantView';
 import { ChemistryLabView } from './components/chemistry/ChemistryLabView';
+import { BiologyLabView } from './components/biology/BiologyLabView';
 import { GradingView } from './components/grading/GradingView';
 import { KnowledgeBaseView } from './components/knowledge/KnowledgeBaseView';
 import { SpatialGeometryLab } from './components/math/SpatialGeometryLab';
@@ -154,7 +155,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
   const [showIntroduction, setShowIntroduction] = useState(false);
   function navigate(tab: AppTab) { setShowIntroduction(false); setActiveTab(tab); window.scrollTo({top: 0, behavior: 'instant'}); }
   useEffect(() => { if (activeTab === 'assistant' && !showIntroduction) setVisitedAssistant(true); }, [activeTab, showIntroduction]);
-  const [labDomain, setLabDomain] = useState<LabDomain>('physics');
+  const [labDomain, setLabDomain] = useState<LabDomain | 'biology'>('physics');
   const [mathMenu,setMathMenu]=useState(false);
   const [plane, setPlane] = useState(false);
   const [selectedMathId, setSelectedMathId] = useState<string>('math-pyramid');
@@ -288,7 +289,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
               <div
                 role="tablist"
                 aria-label="Lĩnh vực phòng thí nghiệm"
-                className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70"
+                className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70"
               >
                 <div
                   className="relative"
@@ -350,6 +351,21 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                   <Atom className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                   Hóa học 3D
                 </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={labDomain === 'biology'}
+                  onClick={() => setLabDomain('biology')}
+                  className={`inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 text-[10.5px] sm:text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 ${
+                    labDomain === 'biology'
+                      ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-500/25'
+                      : 'text-slate-600 hover:text-teal-700 hover:bg-teal-50/70'
+                  }`}
+                >
+                  <Heart className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+                  Sinh học
+                </button>
               </div>
 
               <div className="text-xs font-semibold">
@@ -368,6 +384,11 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
                     118 nguyên tố · Bảng tuần hoàn & mô hình nguyên tử 3D
                   </span>
                 )}
+                {labDomain === 'biology' && (
+                  <span className="text-teal-700">
+                    15 cơ quan · Mặt cắt giải phẫu 3D & mô phỏng chức năng
+                  </span>
+                )}
               </div>
             </div>
 
@@ -380,6 +401,7 @@ function Workspace({user, initialTab, onLogout, onAccountChange}: {user: Account
             {labDomain === 'chemistry' && (
               <ChemistryLabView initialModelId={selectedChemistryId} />
             )}
+            {labDomain === 'biology' && <BiologyLabView />}
           </div>
         )}
 

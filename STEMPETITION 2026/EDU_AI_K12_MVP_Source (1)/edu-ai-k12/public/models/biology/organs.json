@@ -1,0 +1,772 @@
+{
+  "organs": [
+    {
+      "id": "heart",
+      "order": 1,
+      "system": "Hệ Tuần Hoàn",
+      "english": "Heart",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm trong lồng ngực giữa hai phổi, hơi lệch trái. Có bốn buồng: tâm nhĩ phải, tâm thất phải, tâm nhĩ trái và tâm thất trái. Bốn van (ba lá, động mạch phổi, hai lá, động mạch chủ) điều hướng dòng máu. Cơ tim tạo lực co bóp; động mạch vành cấp máu cho cơ tim; màng ngoài tim bao bọc và giảm ma sát."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Máu ít oxy từ cơ thể về nhĩ phải, xuống thất phải rồi tới phổi. Máu giàu oxy trở về nhĩ trái, xuống thất trái và được bơm vào động mạch chủ. Nút xoang phát xung điện, nút nhĩ thất phối hợp thời điểm co bóp. Nhịp tim và thể tích máu tống ra mỗi nhịp thay đổi theo nhu cầu cơ thể. Tuần hoàn duy trì cung cấp oxy, dưỡng chất và vận chuyển chất thải tới cơ quan xử lý."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Bệnh động mạch vành làm giảm tưới máu cơ tim; nhồi máu cơ tim xảy ra khi dòng máu tới một vùng cơ tim bị gián đoạn. Viêm cơ tim có thể liên quan nhiễm virus hoặc nguyên nhân miễn dịch. Rối loạn nhịp là bất thường về tốc độ hoặc tính đều đặn của nhịp tim. Suy tim là tình trạng tim không đáp ứng đủ nhu cầu tuần hoàn hoặc làm tăng áp lực đổ đầy; bệnh van tim ảnh hưởng dòng máu qua van."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau hoặc tức ngực, khó thở khi hoạt động, hồi hộp, chóng mặt, giảm khả năng gắng sức, phù chân, mệt kéo dài. Một số rối loạn có thể không gây triệu chứng rõ. Hồi hộp đơn lẻ cũng có thể do lo âu, sốt hoặc thiếu ngủ; không đủ để kết luận bệnh tim."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Tăng huyết áp, rối loạn lipid, đái tháo đường, khói thuốc, tiền sử gia đình, bất thường bẩm sinh hoặc viêm nhiễm có thể làm tăng nguy cơ tùy bệnh. Khi chức năng bơm suy giảm, phổi có thể ứ dịch, thận giảm tưới máu và các mô thiếu oxy."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Ăn đa dạng, ngủ đủ, vận động phù hợp với tuổi và sức khỏe, tránh thuốc lá và khói thuốc; theo dõi huyết áp theo chỉ định. Không tự dùng thuốc tim mạch hoặc chất kích thích. Khám khi có đau ngực, ngất khi vận động hoặc triệu chứng lặp lại."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Bác sĩ có thể dùng điện tâm đồ, siêu âm tim, xét nghiệm máu hoặc Holter tùy trường hợp. Đau ngực dữ dội hoặc kéo dài, nhất là kèm khó thở, vã mồ hôi, ngất, cần cấp cứu ngay. Không dùng nhịp tim đồng hồ thông minh để loại trừ bệnh."
+        }
+      ],
+      "sources": [
+        1,
+        2,
+        3,
+        20,
+        30
+      ],
+      "name": "Tim"
+    },
+    {
+      "id": "brain",
+      "order": 2,
+      "system": "Hệ Thần Kinh",
+      "english": "Brain",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm trong hộp sọ, được bảo vệ bởi màng não và dịch não tủy. Đại não gồm hai bán cầu với các thùy trán, đỉnh, thái dương và chẩm; tiểu não phối hợp động tác; thân não nối với tủy sống. Đồi thị tham gia truyền thông tin cảm giác; vùng dưới đồi điều hòa nội môi. Neuron truyền tín hiệu, tế bào thần kinh đệm hỗ trợ và bảo vệ môi trường hoạt động."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Đại não xử lý cảm giác, ngôn ngữ, tư duy, học tập, trí nhớ và điều khiển vận động có chủ ý. Tiểu não giúp phối hợp, giữ thăng bằng và học kỹ năng vận động. Thân não tham gia kiểm soát thở, thức tỉnh và nhiều phản xạ. Mạng neuron giao tiếp qua xung điện và chất dẫn truyền thần kinh; vùng dưới đồi liên hệ với hệ nội tiết để điều chỉnh nhiệt độ, giấc ngủ và cân bằng nước."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Đột quỵ do tắc mạch hoặc xuất huyết làm gián đoạn chức năng não; chấn động não có thể xảy ra sau va đập; viêm màng não hoặc viêm não gây viêm mô liên quan thần kinh; động kinh gây các cơn do hoạt động điện bất thường; migraine là rối loạn thần kinh gây cơn đau đầu và triệu chứng đi kèm. Không phải mọi đau đầu là tổn thương não."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau đầu mới xuất hiện hoặc thay đổi tính chất, chóng mặt, rối loạn thăng bằng, nhìn mờ, yếu hoặc tê, khó nói, thay đổi trí nhớ, mất ý thức, co giật. Một số biểu hiện cũng gặp trong thiếu ngủ, bệnh tai trong hoặc bệnh toàn thân. Đột quỵ có thể xảy ra ở mọi tuổi dù ít gặp ở người trẻ."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Chấn thương, nhiễm trùng, yếu tố di truyền, bệnh mạch máu, thiếu oxy và một số rối loạn chuyển hóa có thể ảnh hưởng não. Hậu quả tùy vị trí, mức độ và nguyên nhân, gồm suy giảm vận động, ngôn ngữ, cảm giác, nhận thức hoặc khả năng sinh hoạt."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Đội mũ bảo hiểm đạt chuẩn, thắt dây an toàn, ngủ đủ, vận động đều, tiêm chủng theo lịch, tránh khói thuốc và chất gây hại; quản lý các bệnh nền với bác sĩ. Sau chấn thương đầu, báo người lớn và được đánh giá khi có triệu chứng; không trở lại thể thao đối kháng khi chưa được cho phép."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Khám thần kinh, CT/MRI, điện não đồ và xét nghiệm được chọn theo tình huống. Méo mặt, yếu tay chân hoặc khó nói đột ngột, đau đầu dữ dội bất thường, co giật lần đầu, mất ý thức hay sốt kèm cứng cổ cần cấp cứu. Không chờ triệu chứng đột quỵ tự hết."
+        }
+      ],
+      "sources": [
+        4,
+        5,
+        20
+      ],
+      "name": "Não"
+    },
+    {
+      "id": "lungs",
+      "order": 3,
+      "system": "Hệ Hô Hấp",
+      "english": "Lungs",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Hai phổi nằm trong lồng ngực; phổi phải ba thùy, phổi trái hai thùy để dành chỗ cho tim. Khí quản phân nhánh thành phế quản, tiểu phế quản và các túi phế nang. Phế nang có thành mỏng, tiếp xúc mạng mao mạch, chứa surfactant giúp duy trì độ ổn định. Màng phổi giảm ma sát; cơ hoành là cơ hô hấp chính."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Khi hít vào, cơ hoành co và lồng ngực nở, không khí đi vào. Oxy khuếch tán từ phế nang sang máu và gắn hemoglobin; CO₂ đi từ máu vào phế nang để thở ra. Trung tâm hô hấp điều chỉnh thông khí theo nhu cầu cơ thể. Chất nhầy, lông chuyển và tế bào miễn dịch góp phần loại bỏ bụi và mầm bệnh. Thải CO₂ cũng giúp duy trì cân bằng acid–base."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Hen gây viêm và hẹp đường thở có thể thay đổi theo thời gian; viêm phổi ảnh hưởng mô phổi, thường do nhiễm trùng; lao phổi do vi khuẩn lao; COPD gây hạn chế luồng khí kéo dài, chủ yếu ở người trưởng thành; tràn khí màng phổi làm phổi nở kém; ung thư phổi là bệnh tế bào tăng sinh bất thường."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Ho dai dẳng, ho đờm, khò khè, tức ngực, khó thở, sốt, giảm khả năng hoạt động, ho ra máu. Ho không đồng nghĩa viêm phổi và khò khè không luôn là hen. Bệnh phổi có thể diễn tiến âm thầm."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Nhiễm trùng, khói thuốc, ô nhiễm không khí, dị nguyên, bụi nghề nghiệp và yếu tố di truyền. Khi trao đổi khí suy giảm, cơ thể thiếu oxy hoặc giữ CO₂; tim và não có thể bị ảnh hưởng. Viêm kéo dài có thể gây biến đổi đường thở hoặc mô phổi."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Không hút thuốc hoặc thuốc lá điện tử; tránh khói thuốc thụ động. Giữ thông thoáng không gian, rửa tay, che miệng khi ho, tiêm chủng phù hợp và dùng khẩu trang thích hợp khi ô nhiễm hoặc có nguy cơ lây nhiễm. Nếu có hen, tuân thủ kế hoạch điều trị đã được bác sĩ hướng dẫn."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Khám hô hấp, đo SpO₂, hô hấp ký, X-quang hoặc xét nghiệm tác nhân nhiễm trùng tùy bệnh. Khó thở nặng, tím môi, lơ mơ, đau ngực đột ngột kèm khó thở hoặc ho ra máu đáng kể cần cấp cứu. SpO₂ bình thường không loại trừ mọi bệnh phổi."
+        }
+      ],
+      "sources": [
+        6,
+        7,
+        20,
+        29
+      ],
+      "name": "Phổi"
+    },
+    {
+      "id": "small-intestine",
+      "order": 4,
+      "system": "Hệ Tiêu Hóa",
+      "english": "Small intestine",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Ống tiêu hóa nối dạ dày với ruột già, gồm tá tràng, hỗng tràng và hồi tràng. Niêm mạc có nếp gấp, nhung mao và vi nhung mao tạo diện tích hấp thu lớn. Mỗi nhung mao có mao mạch và mạch bạch huyết; thành ruột có cơ trơn, tế bào tiết dịch và mô miễn dịch."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Tá tràng tiếp nhận thức ăn từ dạ dày, dịch tụy giàu bicarbonate giúp trung hòa acid và mật hỗ trợ phân tán chất béo. Enzyme từ tụy và bờ bàn chải phân giải chất dinh dưỡng thành dạng hấp thu được. Glucose, amino acid và nhiều chất tan đi vào máu; phần lớn lipid chuỗi dài đi qua hệ bạch huyết trước khi vào tuần hoàn. Hồi tràng hấp thu vitamin B12 gắn yếu tố nội tại và tái hấp thu muối mật. Nhu động phối trộn và đẩy dịch tiêu hóa."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Viêm ruột do nhiễm trùng có thể gây tiêu chảy cấp; bệnh celiac là phản ứng miễn dịch với gluten ở người có cơ địa phù hợp, làm hại nhung mao; Crohn có thể gây viêm sâu ở bất kỳ đoạn nào của đường tiêu hóa; tắc ruột cản trở vận chuyển thức ăn và dịch. Hội chứng kém hấp thu có nhiều nguyên nhân."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau quặn bụng, đầy hơi, tiêu chảy kéo dài, buồn nôn, thiếu máu, mệt mỏi, sụt cân ngoài ý muốn hoặc chậm tăng trưởng. Phân nhiều mỡ có thể gợi ý kém hấp thu nhưng cũng gặp ở bệnh tụy hoặc đường mật."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Nước hoặc thực phẩm nhiễm mầm bệnh, cơ địa miễn dịch, tiền sử phẫu thuật bụng và một số thuốc. Rối loạn hấp thu lâu ngày có thể làm thiếu sắt, vitamin, protein hoặc năng lượng; tiêu chảy cấp có nguy cơ mất nước và điện giải."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Rửa tay, sử dụng nước sạch, ăn chín uống an toàn, bảo quản thực phẩm đúng cách; ăn đa dạng và đủ chất. Không tự loại bỏ gluten hay nhóm thực phẩm dài hạn nếu chưa được đánh giá. Khi tiêu chảy kéo dài, cần thông báo người lớn và đi khám, không tự dùng kháng sinh."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Xét nghiệm phân, máu, kháng thể celiac, nội soi hoặc chẩn đoán hình ảnh tùy nguyên nhân. Đau bụng dữ dội, bụng chướng kèm nôn và không trung tiện, đi ngoài ra máu nhiều hoặc dấu mất nước nặng cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        9,
+        10
+      ],
+      "name": "Ruột non"
+    },
+    {
+      "id": "large-intestine",
+      "order": 5,
+      "system": "Hệ Tiêu Hóa",
+      "english": "Large intestine",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nối tiếp ruột non, gồm manh tràng, đại tràng lên, ngang, xuống, sigma và trực tràng; ống hậu môn là đoạn cuối đường tiêu hóa. Thành ruột có cơ trơn và niêm mạc tiết chất nhầy. Không có nhung mao điển hình như ruột non. Hệ vi sinh đường ruột cư trú với mật độ lớn."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Hấp thu phần nước và điện giải còn lại, cô đặc chất bã thành phân. Vi sinh vật lên men một phần chất xơ tạo acid béo chuỗi ngắn, cung cấp năng lượng cho tế bào đại tràng và hỗ trợ môi trường niêm mạc. Nhu động đưa phân tới trực tràng; phản xạ đại tiện phối hợp với cơ thắt hậu môn. Đại tràng không phải nơi hấp thu phần lớn chất dinh dưỡng từ thức ăn."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Táo bón là tình trạng khó đi tiêu hoặc phân cứng; tiêu chảy có thể do nhiễm trùng hoặc viêm; hội chứng ruột kích thích (IBS) là rối loạn tương tác ruột–não, không đồng nghĩa viêm loét; viêm loét đại tràng là bệnh viêm mạn tính; polyp và ung thư đại trực tràng liên quan tăng sinh tế bào, nguy cơ thay đổi theo tuổi và tiền sử gia đình."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Thay đổi thói quen đại tiện kéo dài, đau bụng, chướng hơi, phân nhầy hoặc có máu, sốt, mót rặn, thiếu máu, mệt. Máu trong phân không nên mặc định là trĩ; có nhiều nguyên nhân cần phân biệt. Một số polyp không gây triệu chứng."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Thiếu nước hoặc chất xơ có thể góp phần táo bón; nhiễm trùng, yếu tố miễn dịch, di truyền và một số thuốc ảnh hưởng chức năng đại tràng. Viêm nặng hoặc tắc nghẽn có thể gây mất nước, thiếu máu hoặc biến chứng toàn thân."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Ăn đa dạng rau, quả, ngũ cốc nguyên hạt phù hợp khả năng dung nạp; uống đủ nước, vận động đều, không nhịn đại tiện thường xuyên. Không tự lạm dụng thuốc nhuận tràng hoặc sản phẩm quảng cáo làm sạch ruột. Sàng lọc đại trực tràng theo tuổi và nguy cơ do bác sĩ tư vấn."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Khám bụng, xét nghiệm phân và máu, nội soi đại tràng hoặc chẩn đoán hình ảnh khi cần. Đau bụng dữ dội, chướng nhanh, xuất huyết nhiều, ngất hoặc mất nước nặng cần được cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        11,
+        20
+      ],
+      "name": "Ruột già"
+    },
+    {
+      "id": "liver",
+      "order": 6,
+      "system": "Hệ Tiêu Hóa Và Chuyển Hóa",
+      "english": "Liver",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm chủ yếu ở vùng bụng trên bên phải, dưới cơ hoành. Gan có các thùy, được tổ chức thành những đơn vị vi thể gồm tế bào gan, xoang mạch và đường mật nhỏ. Gan nhận máu từ động mạch gan và tĩnh mạch cửa; mật được dẫn vào hệ đường mật."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Gan chuyển hóa carbohydrate, lipid và protein; dự trữ glycogen, một số vitamin và khoáng chất; điều hòa glucose trong máu. Gan tổng hợp albumin và nhiều yếu tố đông máu, chuyển ammonia thành urea và xử lý bilirubin. Các hệ enzyme biến đổi nhiều chất ngoại lai để cơ thể có thể thải trừ. Gan tạo mật, giúp hấp thu chất béo và vitamin tan trong dầu. Gan có khả năng tái tạo nhất định nhưng tổn thương kéo dài vẫn có thể để lại xơ hóa."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Viêm gan virus A, B, C có đường lây và diễn tiến khác nhau; bệnh gan nhiễm mỡ liên quan rối loạn chuyển hóa có thể tiến triển viêm, xơ hóa; tổn thương gan do thuốc hoặc bệnh tự miễn; xơ gan làm biến đổi cấu trúc và chức năng; ung thư gan có thể phát triển trên nền bệnh gan mạn."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Mệt mỏi, chán ăn, buồn nôn, vàng da hoặc vàng mắt, nước tiểu sẫm, phân nhạt, ngứa, phù chân, bụng to do dịch, dễ bầm. Bệnh gan giai đoạn sớm thường không biểu hiện rõ. Vàng da còn có thể liên quan tắc mật hoặc rối loạn máu."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Virus, bệnh chuyển hóa, di truyền, phản ứng miễn dịch và thuốc không phù hợp có thể gây hại gan. Khi chức năng tổng hợp giảm, cơ thể dễ phù và rối loạn đông máu; khi khả năng xử lý chất thải suy giảm, não có thể bị ảnh hưởng."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Tiêm vaccine viêm gan A/B theo tư vấn; dùng nước và thực phẩm an toàn; không dùng chung đồ cá nhân có nguy cơ dính máu. Tránh rượu bia; dùng thuốc theo hướng dẫn, không tự phối hợp thực phẩm bổ sung hoặc sản phẩm “thải độc gan”. Duy trì ăn uống, vận động lành mạnh; khám nếu có nguy cơ virus hoặc bệnh chuyển hóa."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Bác sĩ có thể chỉ định ALT/AST, bilirubin, albumin, INR, xét nghiệm virus, siêu âm hoặc đo độ đàn hồi gan. Vàng da mới xuất hiện cần khám sớm; vàng da kèm lơ mơ, xuất huyết hoặc đau bụng dữ dội cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        12,
+        13,
+        14
+      ],
+      "name": "Gan"
+    },
+    {
+      "id": "kidneys",
+      "order": 7,
+      "system": "Hệ Tiết Niệu",
+      "english": "Kidneys",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Hai thận nằm phía sau ổ bụng, hai bên cột sống, gần các xương sườn thấp. Mỗi thận có vỏ, tủy, đài và bể thận. Nephron là đơn vị chức năng, gồm cầu thận và hệ ống thận. Động mạch thận đưa máu vào; tĩnh mạch thận đưa máu ra; niệu quản dẫn nước tiểu tới bàng quang."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Cầu thận lọc dịch từ máu; ống thận tái hấp thu nước, glucose và các chất cần thiết, đồng thời bài tiết thêm chất cần loại bỏ. Thận duy trì cân bằng nước, natri, kali, pH và thải urea, creatinine. Thận tham gia điều hòa huyết áp qua renin, tạo erythropoietin hỗ trợ sinh hồng cầu và hoạt hóa vitamin D để duy trì cân bằng khoáng chất, sức khỏe xương."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Bệnh thận mạn là suy giảm chức năng hoặc bất thường cấu trúc kéo dài; tổn thương thận cấp là giảm chức năng xảy ra nhanh; viêm cầu thận ảnh hưởng hàng rào lọc; sỏi đường tiết niệu có thể cản trở dòng nước tiểu; viêm thận–bể thận thường do nhiễm khuẩn lan lên."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Phù quanh mắt hoặc chân, thay đổi lượng nước tiểu, tiểu máu, nước tiểu bọt kéo dài, đau vùng hông lưng, sốt, mệt, buồn nôn. Bệnh thận mạn sớm có thể không có dấu hiệu. Nước tiểu bọt thoáng qua hoặc đau lưng không tự chứng minh bệnh thận."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Tăng huyết áp, đái tháo đường, bệnh miễn dịch, bất thường bẩm sinh, tắc nghẽn, nhiễm trùng và một số thuốc. Rối loạn thận có thể gây ứ dịch, mất cân bằng điện giải, thiếu máu và ảnh hưởng xương hoặc tim."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Uống nước phù hợp nhu cầu, không ép uống quá mức; tránh lạm dụng thuốc giảm đau chống viêm và sản phẩm không rõ thành phần. Điều trị nhiễm trùng kịp thời; kiểm soát bệnh nền cùng bác sĩ, ăn cân đối và không quá mặn. Người có bệnh thận có thể cần hướng dẫn riêng về nước và dinh dưỡng."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Creatinine máu, eGFR (cần công thức phù hợp tuổi), albumin hoặc protein niệu, tổng phân tích nước tiểu và siêu âm. Tiểu rất ít đột ngột, khó thở, phù tăng nhanh, sốt rét run kèm đau hông lưng hoặc đau dữ dội kèm sốt cần đánh giá khẩn/cấp cứu."
+        }
+      ],
+      "sources": [
+        15,
+        16,
+        17,
+        32
+      ],
+      "name": "Thận"
+    },
+    {
+      "id": "stomach",
+      "order": 8,
+      "system": "Hệ Tiêu Hóa",
+      "english": "Stomach",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm ở bụng trên, giữa thực quản và tá tràng, phần lớn lệch trái. Gồm tâm vị, đáy vị, thân vị, hang vị và môn vị. Thành cơ co bóp để trộn thức ăn. Tế bào viền tiết acid và yếu tố nội tại; tế bào chính tiết pepsinogen; lớp nhầy và bicarbonate bảo vệ niêm mạc."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Dạ dày chứa thức ăn tạm thời và trộn thành dịch nhuyễn. Acid hỗ trợ biến tính protein, hoạt hóa pepsin và hạn chế một số vi sinh vật. Pepsin bắt đầu phân giải protein; yếu tố nội tại cần thiết cho hấp thu vitamin B12 tại hồi tràng. Môn vị kiểm soát tốc độ đưa dịch xuống ruột non. Hormone và hệ thần kinh phối hợp tiết dịch và nhu động."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Viêm dạ dày là viêm niêm mạc; loét dạ dày là tổn thương sâu hơn, thường liên quan H. pylori hoặc thuốc chống viêm không steroid (NSAID). Khó tiêu chức năng gây khó chịu mà không nhất thiết có tổn thương cấu trúc. Chậm làm rỗng dạ dày gây ứ thức ăn; ung thư dạ dày có thể ít triệu chứng lúc đầu."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau vùng thượng vị, nhanh no, đầy bụng, buồn nôn, nôn, chán ăn. Thiếu máu, khó chịu kéo dài hoặc giảm cân không chủ ý cần được đánh giá. Đau thượng vị cũng có thể do bệnh gan mật, tụy hoặc tim."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "H. pylori, NSAID, bệnh tự miễn và các yếu tố khác. Loét có thể dẫn đến chảy máu hoặc thủng; viêm teo lâu dài có thể ảnh hưởng hấp thu B12. Thực phẩm cay có thể kích phát khó chịu ở một số người nhưng không phải nguyên nhân chính của phần lớn loét dạ dày."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Ăn đủ bữa, lựa chọn thức ăn phù hợp khả năng dung nạp, giữ vệ sinh thực phẩm. Không tự lạm dụng NSAID, kháng sinh hoặc thuốc giảm acid kéo dài. Tránh thuốc lá và rượu bia; khám khi triệu chứng tái diễn, tuân thủ điều trị H. pylori nếu được xác định."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Xét nghiệm H. pylori bằng hơi thở hoặc phân, xét nghiệm máu, nội soi và sinh thiết tùy chỉ định. Nôn ra máu, phân đen như hắc ín, đau bụng đột ngột dữ dội, ngất hoặc không thể giữ nước cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        18,
+        20
+      ],
+      "name": "Dạ dày"
+    },
+    {
+      "id": "bladder",
+      "order": 9,
+      "system": "Hệ Tiết Niệu",
+      "english": "Urinary bladder",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Cơ quan rỗng nằm trong vùng chậu, phía sau xương mu. Hai niệu quản đưa nước tiểu từ thận vào. Niêm mạc là biểu mô chuyển tiếp, có khả năng thích ứng khi căng giãn; cơ detrusor co bóp để tống nước tiểu. Cơ thắt và niệu đạo phối hợp giữ và giải phóng nước tiểu."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Trong giai đoạn chứa, cơ bàng quang giãn và hệ cơ thắt duy trì đóng. Khi bàng quang đầy, thụ thể căng gửi tín hiệu tới tủy sống và não. Khi đi tiểu, cơ detrusor co, cơ thắt giãn phù hợp và nước tiểu ra ngoài qua niệu đạo. Bàng quang chỉ lưu trữ và tống nước tiểu; thận mới là cơ quan tạo nước tiểu."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Viêm bàng quang thường do nhiễm khuẩn; bàng quang tăng hoạt gây tiểu gấp và có thể són tiểu; bí tiểu là không làm rỗng được bàng quang; hội chứng đau bàng quang gây khó chịu mạn tính, không luôn do nhiễm khuẩn; sỏi và khối u bàng quang là các nguyên nhân khác."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Tiểu buốt, tiểu rắt, tiểu gấp, tiểu nhiều lần, đau trên xương mu, tiểu máu, són tiểu hoặc cảm giác chưa tiểu hết. Nước tiểu có mùi thay đổi riêng lẻ không đủ xác định nhiễm khuẩn. Sốt, đau hông lưng và nôn có thể gợi ý nhiễm trùng đã ảnh hưởng đường tiết niệu trên."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Vi khuẩn đi ngược niệu đạo, bất thường cấu trúc, sỏi, rối loạn thần kinh, bí tiểu và một số thuốc. Viêm nhiễm có thể lan lên thận; bí tiểu kéo dài có thể làm tăng áp lực đường tiết niệu và ảnh hưởng chức năng thận."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Uống nước phù hợp, đi tiểu khi có nhu cầu, giữ vệ sinh vùng ngoài cơ thể nhẹ nhàng, không nhịn tiểu thường xuyên. Tránh tự dùng kháng sinh hoặc sản phẩm vệ sinh gây kích ứng. Nếu tiểu buốt hoặc tiểu máu, báo người lớn và đi khám."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Tổng phân tích nước tiểu, cấy nước tiểu, siêu âm và đo nước tiểu tồn dư khi cần. Không tiểu được kèm đau căng bụng dưới, sốt cao kèm đau hông lưng hoặc lơ mơ cần được đánh giá khẩn/cấp cứu."
+        }
+      ],
+      "sources": [
+        17,
+        19,
+        20
+      ],
+      "name": "Bàng quang"
+    },
+    {
+      "id": "pancreas",
+      "order": 10,
+      "system": "Hệ Tiêu Hóa Và Nội Tiết",
+      "english": "Pancreas",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm sâu trong bụng trên, phía sau dạ dày; có đầu, thân, đuôi. Phần ngoại tiết gồm các nang tuyến và ống dẫn; phần nội tiết là các đảo tụy, chứa tế bào beta tạo insulin và tế bào alpha tạo glucagon. Ống tụy dẫn dịch vào tá tràng."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Tụy ngoại tiết đưa amylase, lipase và tiền enzyme phân giải protein vào ruột non, cùng bicarbonate giúp trung hòa acid. Tụy nội tiết điều chỉnh glucose: insulin hỗ trợ tế bào sử dụng và dự trữ glucose, glucagon thúc đẩy giải phóng glucose từ gan khi cần. Hai vai trò liên hệ mật thiết với cung cấp năng lượng và hấp thu chất dinh dưỡng."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Viêm tụy cấp gây viêm đột ngột; viêm tụy mạn có thể làm suy giảm cấu trúc và chức năng. Suy tụy ngoại tiết làm thiếu enzyme tiêu hóa. Đái tháo đường type 1 thường liên quan tự miễn phá hủy tế bào beta, còn type 2 liên quan đề kháng insulin và suy giảm chức năng beta. Ung thư tụy là bệnh khác với đái tháo đường."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau vùng bụng trên lan ra lưng, buồn nôn, nôn, sốt; phân nhiều mỡ, mệt hoặc giảm cân ngoài ý muốn có thể gặp khi kém hấp thu. Khát nhiều, tiểu nhiều và mệt kéo dài có thể gợi ý rối loạn đường huyết. Các biểu hiện trên không đặc hiệu riêng cho tụy."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Sỏi mật, yếu tố di truyền, một số thuốc, bệnh chuyển hóa và nguyên nhân miễn dịch tùy bệnh. Khi thiếu enzyme, cơ thể kém hấp thu chất béo; khi thiếu insulin nghiêm trọng, glucose tăng và có thể xuất hiện nhiễm toan ceton."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Ăn đa dạng, vận động phù hợp, tránh thuốc lá và rượu bia, điều trị bệnh đường mật và rối loạn chuyển hóa theo bác sĩ. Không thể phòng ngừa hoàn toàn đái tháo đường type 1 bằng chế độ ăn; không tự điều chỉnh insulin hoặc men tụy."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Lipase máu, glucose, HbA1c, siêu âm/CT hoặc xét nghiệm chức năng tụy tùy vấn đề. Đau bụng trên dữ dội kèm nôn liên tục, hoặc khát tiểu nhiều kèm thở bất thường, lơ mơ cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        21,
+        22
+      ],
+      "name": "Tuyến tụy"
+    },
+    {
+      "id": "gallbladder",
+      "order": 11,
+      "system": "Hệ Tiêu Hóa",
+      "english": "Gallbladder",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Cơ quan nhỏ hình túi nằm dưới gan, ở bụng trên bên phải. Gồm đáy, thân, cổ và ống túi mật. Ống túi mật kết nối hệ đường mật; thành túi có lớp cơ và niêm mạc. Mật đi vào ruột non qua hệ thống ống dẫn mật."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Gan sản xuất mật, túi mật lưu trữ và cô đặc mật giữa các bữa ăn. Khi thức ăn, đặc biệt chất béo, đi vào tá tràng, hormone cholecystokinin kích thích túi mật co và hỗ trợ dòng mật vào ruột. Muối mật phân tán lipid và hình thành cấu trúc giúp hấp thu lipid, vitamin A, D, E, K. Mật không phải enzyme tiêu hóa."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Sỏi mật hình thành khi thành phần mật kết tinh; có thể không triệu chứng. Viêm túi mật thường liên quan tắc ống túi mật; sỏi ống mật chủ có thể gây tắc mật; viêm đường mật là nhiễm trùng có thể nghiêm trọng; polyp túi mật thường được phát hiện qua siêu âm."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau bụng trên bên phải hoặc thượng vị, có thể lan lên vai phải hoặc ra lưng, buồn nôn hoặc nôn. Sốt, vàng da, nước tiểu sẫm hay phân bạc màu có thể gợi ý biến chứng đường mật. Khó chịu sau ăn không tự chứng minh có sỏi."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Cơ địa, di truyền, một số bệnh chuyển hóa hoặc bệnh máu có thể làm tăng nguy cơ sỏi. Tắc đường mật có thể ảnh hưởng gan và kích hoạt viêm tụy. Nhiễm trùng đường mật có thể dẫn đến tình trạng toàn thân nghiêm trọng."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Ăn đủ chất, đều đặn, vận động phù hợp; tránh các phương pháp nhịn ăn hoặc giảm cân cấp tốc. Không tự sử dụng phương pháp quảng cáo “tống sỏi” hoặc làm sạch mật. Nếu có sỏi không triệu chứng, bác sĩ quyết định có cần theo dõi hay điều trị hay không."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Siêu âm bụng thường là phương tiện ban đầu; xét nghiệm gan mật, bilirubin và hình ảnh đường mật tùy tình trạng. Đau bụng trên kéo dài kèm sốt, vàng da hoặc nôn nhiều cần đánh giá khẩn; lơ mơ, ngất hoặc đau rất nặng cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        23,
+        20
+      ],
+      "name": "Túi mật"
+    },
+    {
+      "id": "spleen",
+      "order": 12,
+      "system": "Hệ Bạch Huyết Và Miễn Dịch",
+      "english": "Spleen",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm phía trên bên trái ổ bụng, dưới cơ hoành và phía sau dạ dày, được bảo vệ một phần bởi xương sườn. Có bao xơ và hai vùng chức năng: tủy trắng giàu tế bào miễn dịch, tủy đỏ liên quan lọc máu. Lách nhận máu từ động mạch lách."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Tủy đỏ loại bỏ hồng cầu già hoặc bất thường và góp phần tái chế thành phần của chúng. Tủy trắng nhận diện kháng nguyên trong máu, hỗ trợ hoạt hóa lymphocyte và đáp ứng miễn dịch. Lách cũng dự trữ một phần tiểu cầu. Khác hạch bạch huyết lọc dịch bạch huyết, lách chủ yếu giám sát máu."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Lách to là dấu hiệu có thể liên quan nhiễm trùng, bệnh gan, bệnh máu hoặc miễn dịch. Cường lách có thể làm giảm một hay nhiều loại tế bào máu. Nhồi máu lách liên quan suy giảm dòng máu nuôi một phần mô. Tổn thương lách sau chấn thương có thể gây biến chứng nguy hiểm."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Cảm giác đầy vùng bụng trên trái, nhanh no, đau hoặc khó chịu tại vùng này, mệt, dễ bầm hoặc nhiễm trùng tái diễn tùy bệnh nền. Lách to có thể không có triệu chứng. Không thể tự xác định kích thước lách bằng cảm giác hoặc ấn bụng."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Nhiễm trùng, rối loạn tế bào máu, tăng áp lực tĩnh mạch cửa và chấn thương. Khi lách bị mất chức năng hoặc đã cắt bỏ, nguy cơ một số nhiễm trùng nặng tăng; những cơ quan khác có thể đảm nhiệm một phần công việc nhưng không thay thế hoàn toàn vai trò miễn dịch."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Giảm nguy cơ chấn thương bằng trang bị bảo hộ và dây an toàn. Khi bác sĩ xác định lách to, tránh môn va chạm cho tới khi được cho phép. Người không có lách hoặc giảm chức năng lách cần kế hoạch vaccine, dự phòng và xử trí sốt riêng do bác sĩ hướng dẫn."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Công thức máu, siêu âm, CT và xét nghiệm nguyên nhân tùy trường hợp. Sau chấn thương bụng, đau tăng, chóng mặt hoặc ngất cần cấp cứu. Người không có lách khi sốt cần được đánh giá y khoa khẩn."
+        }
+      ],
+      "sources": [
+        24,
+        20
+      ],
+      "name": "Lá lách"
+    },
+    {
+      "id": "thyroid",
+      "order": 13,
+      "system": "Hệ Nội Tiết",
+      "english": "Thyroid gland",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Nằm ở mặt trước cổ, phía dưới thanh quản; hai thùy nối qua eo tuyến. Nang giáp chứa chất keo, tế bào nang tổng hợp hormone T4 và T3; tế bào C tiết calcitonin. Tuyến giáp nằm gần khí quản và các cấu trúc thần kinh, mạch máu ở cổ."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Hormone giáp điều chỉnh tốc độ chuyển hóa, sinh nhiệt, nhịp tim, hoạt động tiêu hóa, phát triển não và tăng trưởng. Vùng dưới đồi tiết TRH kích thích tuyến yên tiết TSH; TSH kích thích tuyến giáp, còn T3/T4 phản hồi điều hòa trục nội tiết. Iod là nguyên liệu cần thiết để tổng hợp hormone giáp."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Suy giáp là thiếu hormone giáp; cường giáp là dư hormone do tuyến sản xuất quá mức. Hashimoto và Graves liên quan cơ chế tự miễn. Bướu giáp là tuyến lớn lên, không đồng nghĩa cường giáp. Nhân giáp có thể lành tính hoặc ác tính và cần đánh giá theo đặc điểm."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Suy giáp có thể gây mệt, lạnh, táo bón, da khô, giảm tập trung hoặc tăng trưởng chậm ở trẻ. Cường giáp có thể gây hồi hộp, run tay, nóng, vã mồ hôi, tiêu nhiều và khó ngủ. Khối vùng cổ, khàn tiếng dai dẳng hoặc nuốt khó cũng cần đi khám."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Yếu tố gia đình, tự miễn, thiếu hoặc thừa iod, một số thuốc và bệnh lý tuyến yên. Rối loạn kéo dài có thể ảnh hưởng tim, xương, tăng trưởng, học tập và chức năng tiêu hóa. Triệu chứng thường trùng với nhiều bệnh khác."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Sử dụng muối iod hợp lý trong chế độ ăn cân đối; không tự bổ sung iod liều cao hoặc hormone tuyến giáp. Không phải mọi bệnh giáp đều phòng được. Khám nếu có dấu hiệu kéo dài hoặc tiền sử gia đình; tuân thủ lịch xét nghiệm nếu đang điều trị."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "TSH, FT4, có thể thêm T3, kháng thể, siêu âm hoặc chọc hút kim nhỏ khi chỉ định. Khó thở do khối cổ, hoặc sốt cao kèm tim đập nhanh bất thường và lơ mơ cần cấp cứu."
+        }
+      ],
+      "sources": [
+        25,
+        20
+      ],
+      "name": "Tuyến giáp"
+    },
+    {
+      "id": "esophagus",
+      "order": 14,
+      "system": "Hệ Tiêu Hóa",
+      "english": "Esophagus",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Là ống cơ nối hầu với dạ dày, đi qua lồng ngực và cơ hoành. Thành có lớp niêm mạc, cơ và mô liên kết. Cơ thắt thực quản trên phối hợp khi nuốt; cơ thắt dưới cùng cơ hoành góp phần ngăn dịch dạ dày trào ngược."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Khi nuốt, sóng nhu động đẩy thức ăn xuống dạ dày; cơ thắt dưới giãn đúng lúc rồi đóng lại. Thực quản chủ yếu vận chuyển thức ăn và nước, không phải nơi tiêu hóa hoặc hấp thu đáng kể. Niêm mạc giúp giảm ma sát, nhưng không thích nghi với acid dạ dày kéo dài như niêm mạc dạ dày."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Trào ngược dạ dày–thực quản (GERD) gây triệu chứng hoặc biến chứng lặp lại; viêm thực quản có thể do acid, thuốc, nhiễm trùng hoặc cơ chế miễn dịch. Co thắt tâm vị làm rối loạn giãn cơ thắt dưới và nhu động. Hẹp thực quản gây cản trở nuốt; ung thư thực quản là nguyên nhân ít gặp hơn, tùy tuổi và nguy cơ."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Ợ nóng, ợ trớ, khó nuốt, đau khi nuốt, cảm giác thức ăn mắc, ho hoặc khàn tiếng kéo dài. Đau ngực có thể do thực quản nhưng cũng có thể do tim hoặc phổi; không được mặc định là trào ngược. Nuốt khó tăng dần cần được khám."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Rối loạn cơ thắt, thoát vị khe hoành, một số thuốc và khói thuốc. Viêm kéo dài có thể gây hẹp, chảy máu hoặc thay đổi niêm mạc; rối loạn nuốt có thể gây sặc và giảm cung cấp dinh dưỡng."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Ăn chậm, nhai kỹ, tránh nằm ngay sau bữa ăn nếu có trào ngược; nhận diện món ăn làm triệu chứng tăng mà không loại bỏ nhóm dinh dưỡng tùy tiện. Dùng thuốc theo hướng dẫn, tránh thuốc lá; khám khi thường xuyên khó nuốt hoặc ợ nóng."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Nội soi, đo pH/điện trở kháng, đo áp lực thực quản hoặc chụp cản quang tùy triệu chứng. Không thể nuốt nước bọt, khó thở, đau ngực dữ dội hoặc nôn ra máu cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        26,
+        20,
+        33
+      ],
+      "name": "Thực quản"
+    },
+    {
+      "id": "appendix",
+      "order": 15,
+      "system": "Hệ Tiêu Hóa Và Miễn Dịch",
+      "english": "Appendix",
+      "sections": [
+        {
+          "title": "Vị trí và cấu tạo",
+          "text": "Là một túi ống nhỏ, đầu tận, nối với manh tràng gần chỗ ruột non đổ vào ruột già, thường ở vùng bụng dưới bên phải. Vị trí đầu ruột thừa có thể thay đổi giữa các cá thể. Thành ruột thừa có mô lympho và các lớp tương tự thành ruột."
+        },
+        {
+          "title": "Chức năng và cơ chế",
+          "text": "Mô lympho trong ruột thừa tham gia miễn dịch tại niêm mạc. Có giả thuyết ruột thừa hỗ trợ duy trì hoặc phục hồi một phần hệ vi sinh ruột, nhưng vai trò này chưa được xác định hoàn toàn. Ruột thừa không phải cơ quan thiết yếu cho tiêu hóa; người đã cắt ruột thừa vẫn có thể sinh hoạt bình thường."
+        },
+        {
+          "title": "Bệnh lý điển hình",
+          "text": "Viêm ruột thừa là bệnh quan trọng nhất, có thể liên quan tắc lòng ruột thừa và viêm; không phải mọi trường hợp đều có nguyên nhân tắc rõ ràng. Nếu không được xử trí kịp thời, viêm có thể tiến triển thành áp xe hoặc viêm phúc mạc. Một số khối u ruột thừa hiếm gặp."
+        },
+        {
+          "title": "Dấu hiệu cảnh báo",
+          "text": "Đau có thể bắt đầu quanh rốn rồi chuyển xuống bụng dưới bên phải, tăng theo thời gian; có thể kèm chán ăn, buồn nôn, nôn hoặc sốt. Vị trí đau và mức độ không giống nhau ở mọi người; trẻ em có thể biểu hiện không điển hình. Không có một dấu hiệu đơn lẻ nào xác nhận hoặc loại trừ bệnh."
+        },
+        {
+          "title": "Nguy cơ và hậu quả",
+          "text": "Viêm ruột thừa có thể xảy ra ở mọi lứa tuổi, thường gặp ở người trẻ. Không có cách dự đoán chính xác từ chế độ ăn hoặc thói quen. Biến chứng nhiễm trùng ổ bụng có thể nghiêm trọng nếu chậm chẩn đoán."
+        },
+        {
+          "title": "Phòng ngừa và chăm sóc",
+          "text": "Chưa có biện pháp được chứng minh ngăn hoàn toàn viêm ruột thừa. Duy trì vệ sinh thực phẩm và sinh hoạt lành mạnh có lợi chung nhưng không bảo đảm phòng bệnh này. Khi nghi ngờ viêm ruột thừa, không tự thử các nghiệm pháp ấn bụng, không trì hoãn khám hoặc tự dùng thuốc thay cho đánh giá."
+        },
+        {
+          "title": "Đánh giá y khoa và cấp cứu",
+          "text": "Bác sĩ khám bụng, xét nghiệm máu/nước tiểu, siêu âm hoặc CT/MRI tùy độ tuổi và tình huống. Đau bụng tăng dần, nhất là kèm sốt hoặc nôn, cần khám khẩn; đau dữ dội, lơ mơ hoặc ngất cần cấp cứu."
+        }
+      ],
+      "sources": [
+        8,
+        27,
+        20
+      ],
+      "name": "Ruột thừa"
+    }
+  ],
+  "sources": {
+    "1": {
+      "title": "NHLBI – How the Heart Works",
+      "url": "https://www.nhlbi.nih.gov/health/heart"
+    },
+    "2": {
+      "title": "NHLBI – How Blood Flows through the Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    },
+    "3": {
+      "title": "CDC – Heart Attack",
+      "url": "https://www.cdc.gov/heart-disease/about/heart-attack.html"
+    },
+    "4": {
+      "title": "NINDS – Brain Basics",
+      "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics"
+    },
+    "5": {
+      "title": "CDC – Signs and Symptoms of Stroke",
+      "url": "https://www.cdc.gov/stroke/signs-symptoms/"
+    },
+    "6": {
+      "title": "NHLBI – How the Lungs Work",
+      "url": "https://www.nhlbi.nih.gov/health/lungs"
+    },
+    "7": {
+      "title": "NHLBI – The Respiratory System",
+      "url": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system"
+    },
+    "8": {
+      "title": "NIDDK – Your Digestive System & How It Works",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+    },
+    "9": {
+      "title": "NIDDK – Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/"
+    },
+    "10": {
+      "title": "NIDDK – Crohn’s Disease: Symptoms & Causes",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease/symptoms-causes"
+    },
+    "11": {
+      "title": "NIDDK – Ulcerative Colitis: Symptoms & Causes",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/ulcerative-colitis/symptoms-causes"
+    },
+    "12": {
+      "title": "MedlinePlus – Liver Diseases",
+      "url": "https://medlineplus.gov/liverdiseases.html"
+    },
+    "13": {
+      "title": "CDC – Hepatitis A Prevention",
+      "url": "https://www.cdc.gov/hepatitis-a/prevention/index.html"
+    },
+    "14": {
+      "title": "CDC – Hepatitis B Prevention",
+      "url": "https://www.cdc.gov/hepatitis-b/prevention/"
+    },
+    "15": {
+      "title": "NIDDK – Your Kidneys & How They Work",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+    },
+    "16": {
+      "title": "NIDDK – Preventing Chronic Kidney Disease",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/prevention"
+    },
+    "17": {
+      "title": "NIDDK – The Urinary Tract & How It Works",
+      "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-how-it-works"
+    },
+    "18": {
+      "title": "NIDDK – Gastritis & Gastropathy: Symptoms & Causes",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gastritis-gastropathy/symptoms-causes"
+    },
+    "19": {
+      "title": "NIDDK – Bladder Infection",
+      "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults"
+    },
+    "20": {
+      "title": "MedlinePlus – Recognizing Medical Emergencies",
+      "url": "https://medlineplus.gov/ency/article/001927.htm"
+    },
+    "21": {
+      "title": "NIDDK – Pancreatitis",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis"
+    },
+    "22": {
+      "title": "NIDDK – What Is Diabetes?",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+    },
+    "23": {
+      "title": "NIDDK – Gallstones",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/"
+    },
+    "24": {
+      "title": "MedlinePlus – Spleen Diseases",
+      "url": "https://medlineplus.gov/spleendiseases.html"
+    },
+    "25": {
+      "title": "MedlinePlus – Thyroid Diseases",
+      "url": "https://medlineplus.gov/thyroiddiseases.html"
+    },
+    "26": {
+      "title": "NIDDK – GER & GERD: Symptoms & Causes",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/symptoms-causes"
+    },
+    "27": {
+      "title": "NIDDK – Appendicitis: Symptoms & Causes",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/symptoms-causes"
+    },
+    "28": {
+      "title": "WHO – Healthy Diet",
+      "url": "https://www.who.int/vietnam/news/fact-sheets/detail/healthy-diet"
+    },
+    "29": {
+      "title": "WHO – Noncommunicable Diseases",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases"
+    },
+    "30": {
+      "title": "CDC – Preventing Heart Disease",
+      "url": "https://www.cdc.gov/heart-disease/prevention/"
+    },
+    "31": {
+      "title": "GOV.UK – Vietnam: Getting help (115)",
+      "url": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    "32": {
+      "title": "NIDDK – Chronic Kidney Disease",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd"
+    },
+    "33": {
+      "title": "MedlinePlus – Esophagus Disorders",
+      "url": "https://medlineplus.gov/esophagusdisorders.html"
+    }
+  }
+}
