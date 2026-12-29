@@ -40,10 +40,10 @@ test('every handbook image reference resolves to a non-empty embedded WebP',()=>
   assert.ok(p.caption);
  }
 });
-test('all 118 atoms preserve original 3D wires and use ordered, equally spaced planes and shells',()=>{
+test('all 118 atoms preserve original 3D wires in ordered, non-intersecting shell bands',()=>{
  for(const element of elements){
   const atom=buildAtom(element);
-  let previousRadius=0,previousPaperRadius=0;
+  let previousRadius=0,previousPaperRadius=0,spacing=null;
   assert.equal(atom.paperRings.length,element.shells.filter(Boolean).length);
   assert.equal(atom.paperElectrons.length,element.z);
   for(const [i,count] of element.shells.entries()){
@@ -51,12 +51,22 @@ test('all 118 atoms preserve original 3D wires and use ordered, equally spaced p
    const rings=atom.rings.filter(r=>r.shell===i);
    const expected=Math.min(count,count>18?4:count>8?3:2);
    assert.equal(rings.length,expected,element.symbol+' shell '+i);
-   assert.ok(rings[0].radius>previousRadius);
-   previousRadius=rings[0].radius;
+   const shellGap=rings[0].radius-previousRadius;
+   assert.ok(shellGap>0,element.symbol+' shell '+i);
+   if(previousRadius&&spacing)assert.ok(shellGap>2*spacing,'shell gap must be wider than wire spacing');
    for(const [j,ring] of rings.entries()){
-    assert.equal(ring.radius,previousRadius);
-    assert.equal(ring.tilt,Math.PI/3);
-    if(j)assert.ok(Math.abs(ring.angle-rings[j-1].angle-Math.PI/expected)<1e-10);
+    assert.ok(ring.radius>previousRadius,'rings are physically nested, never superimposed');
+    assert.equal(ring.angle,atom.rings[0].angle,'common plane prevents intersections');
+    assert.equal(ring.tilt,atom.rings[0].tilt);
+    assert.equal(ring.track,j);
+    assert.equal(ring.trackCount,expected);
+    if(j){
+     const delta=ring.radius-previousRadius;
+     if(spacing!==null)assert.ok(Math.abs(delta-spacing)<1e-10);
+     else spacing=delta;
+    }
+    previousRadius=ring.radius;
+    assert.equal(atom.electrons.filter(e=>e.plane===ring).length,Math.floor((count+j)/expected));
    }
    const flat=atom.paperRings.find(r=>r.shell===i);
    assert.ok(flat.radius>previousPaperRadius);

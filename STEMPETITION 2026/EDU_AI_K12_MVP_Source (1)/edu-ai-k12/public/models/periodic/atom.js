@@ -1,6 +1,8 @@
 // Real 3D coordinates projected onto Canvas 2D; no external CDN or WebGL dependency.
 // A schematic shell model, not a quantum-mechanical trajectory or scale model.
 const TAU=Math.PI*2;
+const ORBIT_ANGLE=-Math.PI/8, ORBIT_TILT=Math.PI*.28;
+const ringCountFor=count=>Math.min(count,count>18?4:count>8?3:2);
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 export function buildAtom(element){
  const {z,A,shells}=element;
@@ -23,24 +25,40 @@ export function buildAtom(element){
    const coreR=.54+.52*Math.cbrt(A/294);
    p.forEach((v,i)=>core.push({x:(v.x-center[0])*coreR/extent,y:(v.y-center[1])*coreR/extent,z:(v.z-center[2])*coreR/extent,type:Math.floor((i+1)*z/A)>Math.floor(i*z/A)?'p':'n'}));
  }
+ // Rotate the packed nucleus away from the lattice axes for a rounder default view.
+ if(A>4){
+   const cy=Math.cos(.49),sy=Math.sin(.49),cx=Math.cos(.36),sx=Math.sin(.36),cz=Math.cos(.29),sz=Math.sin(.29);
+   for(const v of core){
+     const x=v.x*cy+v.z*sy,z=-v.x*sy+v.z*cy,y=v.y*cx-z*sx;
+     v.z=v.y*sx+z*cx;v.x=x*cz-y*sz;v.y=x*sz+y*cz;
+   }
+ }
  const particleRadius=A<=4?.34:(.54+.52*Math.cbrt(A/294))*.84/Math.cbrt(A);
  const rings=[], electrons=[], paperRings=[], paperElectrons=[];
  const last=shells.length;
+ // All original wires remain. Arrange them as nested, near face-on orbital bands
+ // with a wider physical gap between shells than between wires of a shell.
+ // A common 3D plane means the rings cannot cross each other when the atom is rotated.
+ const occupied=shells.filter(Boolean).length;
+ const totalTracks=shells.reduce((sum,count)=>sum+ringCountFor(count),0);
+ const groupGap=2.6;
+ const slots=Math.max(1,totalTracks-occupied+(occupied-1)*groupGap);
+ const firstRadius=last===1?2.4:1.72;
+ const finalRadius=last===1?(totalTracks===1?2.4:3.25):5.0;
+ let slot=0;
  shells.forEach((count,idx)=>{
    if(!count)return;
-   const radius=last===1?2.62:1.35+idx*(2.55/(last-1));
-   // Keep every original wire, but arrange it into a symmetric fan of planes.
-   // Radii increase strictly from K to Q; rings within each shell share a radius.
    const paperRadius=last===1?.78:.31+idx*.69/(last-1);
    paperRings.push({shell:idx,radius:paperRadius,count});
    for(let k=0;k<count;k++)paperElectrons.push({shell:idx,radius:paperRadius,initial:k*TAU/count-Math.PI/2,direction:1});
-   // Several tilted ring planes per shell for legibility (not separate orbitals).
-   const ringCount=Math.min(count, count>18?4:count>8?3:2);
+   const ringCount=ringCountFor(count);
    for(let j=0;j<ringCount;j++){
-     const plane={shell:idx,radius,angle:-Math.PI/12+j*Math.PI/ringCount,tilt:Math.PI/3};
+     const radius=firstRadius+(finalRadius-firstRadius)*slot/slots;
+     const plane={shell:idx,radius,angle:ORBIT_ANGLE,tilt:ORBIT_TILT,track:j,trackCount:ringCount};
      rings.push(plane);
      const assigned=Math.floor((count+j)/ringCount);
-     for(let k=0;k<assigned;k++)electrons.push({plane,shell:idx,initial:k*TAU/assigned+j*.91+idx*.4,direction:j%2?-1:1});
+     for(let k=0;k<assigned;k++)electrons.push({plane,shell:idx,initial:k*TAU/assigned+idx*.4+j*TAU/(assigned*ringCount),direction:1});
+     slot+=j===ringCount-1?groupGap:1;
    }
  });
  if(core.length!==A||electrons.length!==z||core.filter(p=>p.type==='p').length!==z)throw new Error('Particle count mismatch');
@@ -63,7 +81,7 @@ function sprite(color){
 export function mountAtom(canvas,element,controls,initialMode='3d'){
  const ctx=canvas.getContext('2d'),model=buildAtom(element);
  if(!ctx){canvas.replaceWith(document.createTextNode('Trình duyệt không hỗ trợ Canvas 2D.'));return()=>{};}
- const sprites={p:sprite('#e42f4b'),n:sprite('#2fafd0'),e:sprite('#eacb2f')};
+ const sprites={p:sprite('#e42f4b'),n:sprite('#2fafd0'),e:sprite('#e7bf43')};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let yaw=.05,pitch=-.04,phase=0,zoom=1,speed=1,playing=!reduced.matches,visible=true,disposed=false,w=0,h=0,raf=0,last=null,dirty=true,cache=null;
  let selectedShell=-1,mode=initialMode==='2d'?'2d':'3d';
@@ -71,18 +89,19 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
  const on=(target,event,fn,opts)=>{target.addEventListener(event,fn,opts);cleanup.push(()=>target.removeEventListener(event,fn,opts));};
  function project(){
    const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
-   const scale=Math.min(w,h)*.39/model.maxRadius*zoom;
-   return {scale,point(v){const x=v.x*cy+v.z*sy,z1=-v.x*sy+v.z*cy,y=v.y*cx-z1*sx,z=v.y*sx+z1*cx,p=13/(13-z);return{x:w/2+x*scale*p,y:h/2-y*scale*p,z,p};}};
+   const scale=Math.min(w,h)*.425/model.maxRadius*zoom;
+   return {scale,point(v){const x=v.x*cy+v.z*sy,z1=-v.x*sy+v.z*cy,y=v.y*cx-z1*sx,z=v.y*sx+z1*cx,p=26/(26-z);return{x:w/2+x*scale*p,y:h/2-y*scale*p,z,p};}};
  }
  function rebuild(){
-   const camera=project(),rear=new Path2D(),front=new Path2D(),dimRear=new Path2D(),dimFront=new Path2D();
+   const camera=project(),tracks=[];
    for(const ring of model.rings){
-     const dim=selectedShell!==-1&&ring.shell!==selectedShell;
+     const rear=new Path2D(),front=new Path2D();
      let a=camera.point(orbit(ring,0));
-     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?(dim?dimFront:front):(dim?dimRear:rear);path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);a=b;}
+     for(let i=1;i<=100;i++){const b=camera.point(orbit(ring,TAU*i/100)),path=a.z+b.z>=0?front:rear;path.moveTo(a.x,a.y);path.lineTo(b.x,b.y);a=b;}
+     tracks.push({ring,rear,front});
    }
-   const core=model.core.map(n=>{const p=camera.point(n);return {...p,type:n.type,r:Math.max(1.6,camera.scale*model.particleRadius*p.p)};}).sort((a,b)=>a.z-b.z);
-   cache={camera,rear,front,dimRear,dimFront,core};dirty=false;
+   const core=model.core.map(n=>{const p=camera.point(n);return {...p,type:n.type,r:Math.max(1.3,camera.scale*model.particleRadius*p.p)};}).sort((a,b)=>a.z-b.z);
+   cache={camera,tracks,core};dirty=false;
  }
  function ball(v){const r=v.r*96/90;ctx.drawImage(sprites[v.type],v.x-r,v.y-r,2*r,2*r);}
  // The flat rendering uses a circle for each occupied principal electron shell.
@@ -112,15 +131,24 @@ export function mountAtom(canvas,element,controls,initialMode='3d'){
    if(disposed||!w||!h)return;
    if(mode==='2d'){renderPaper();return;}
    if(dirty||!cache)rebuild();
-   const {camera,rear,front,dimRear,dimFront,core}=cache;
-   const e=model.electrons.map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:'e',dim:selectedShell!==-1&&v.shell!==selectedShell,r:Math.max(2.8,Math.min(8.5,camera.scale*.145*p.p))};}).sort((a,b)=>a.z-b.z);
+   const {camera,tracks,core}=cache;
+   const dotScale=Math.max(.066,.132-element.z*.00055);
+   const e=model.electrons.map(v=>{const p=camera.point(orbit(v.plane,v.initial+phase*v.direction/(1+v.shell*.24)));return{...p,type:'e',dim:selectedShell!==-1&&v.shell!==selectedShell,r:Math.max(1.7,Math.min(6.3,camera.scale*dotScale*p.p))};}).sort((a,b)=>a.z-b.z);
    ctx.clearRect(0,0,w,h);
-   const stroke=(path,color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(path);};
+   const drawTracks=side=>{
+     for(const {ring,rear,front} of tracks){
+       const dim=selectedShell!==-1&&ring.shell!==selectedShell;
+       const main=ring.track===0,back=side==='rear';
+       ctx.strokeStyle=dim?'#b5cbd5':back?(main?'#a0b7c5':'#bdcdd6'):(main?'#527b90':'#88a6b6');
+       ctx.lineWidth=dim?.6:main?(back?.85:1.15):(back?.55:.7);
+       ctx.stroke(back?rear:front);
+     }
+   };
    const drawElectron=v=>{ctx.globalAlpha=v.dim?.38:1;ball(v);ctx.globalAlpha=1;};
-   stroke(dimRear,'#b4c4d1',1);stroke(rear,'#9bb0c2',1.15);
+   drawTracks('rear');
    for(const v of e)if(v.z<0)drawElectron(v);
    for(const v of core)ball(v);
-   stroke(dimFront,'#aebec9',1);stroke(front,'#456276',1.5);
+   drawTracks('front');
    for(const v of e)if(v.z>=0)drawElectron(v);
  }
  const active=()=>playing&&visible&&!document.hidden&&!disposed;
