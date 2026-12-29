@@ -1,5 +1,6 @@
 import {createAnatomy,simulations} from './anatomy.js';
 import {mountViewer} from './viewer.js';
+import {HEART_PINS, HEART_GROUPS, HEART_CIRCUITS, HEART_CREDIT, loadHeartAsset, mountHeartViewer} from './heart-viewer.js';
 const $=id=>document.getElementById(id);
 const make=(tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
@@ -16,7 +17,7 @@ const extraSources={
  'small-intestine':{title:'OpenStax – Digestive System Chapter Review',url:'https://openstax.org/books/anatomy-and-physiology-2e/pages/23-chapter-review'},
  'large-intestine':{title:'OpenStax – Overview of the Digestive System',url:'https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system'}
 };
-let viewer=null,selected=null,currentModel=null,data,tabIndex=0;
+let viewer=null,selected=null,currentModel=null,data,tabIndex=0,selectionEpoch=0,heartAbort=null,activePin=0,heartFilter='all';
 const groups=[{name:'Cấu tạo & chức năng',ids:[0,1]},{name:'Bệnh lý & dấu hiệu',ids:[2,3]},{name:'Nguy cơ & bảo vệ',ids:[4,5]},{name:'Đánh giá y khoa',ids:[6]}];
 function showKnowledge(i){
  tabIndex=i;const group=groups[i];$('knowledge-content').replaceChildren(...group.ids.flatMap(n=>{const obj=selected.sections[n];return [make('h4','',obj.title),make('p','',obj.text)];}));
@@ -27,33 +28,74 @@ function setState(s){
  $('play').textContent=s.playing?'Ⅱ Tạm dừng':'▶ Phát';$('play').setAttribute('aria-pressed',String(s.playing));$('spin').setAttribute('aria-pressed',String(s.spin));$('labels').setAttribute('aria-pressed',String(s.labels));$('speed').value=s.speed;$('speed-out').textContent=s.speed+'×';$('zoom').value=s.zoom;$('zoom-out').textContent=Math.round(s.zoom*100)+'%';
 }
 function selectPin(i){
- if(!currentModel?.pins[i])return;const p=currentModel.pins[i];$('pin-title').textContent=(i+1)+'. '+p.name;$('pin-desc').textContent=p.description;
+ if(!currentModel?.pins[i])return;activePin=i;const p=currentModel.pins[i];$('pin-title').textContent=(i+1)+'. '+p.name;$('pin-desc').textContent=p.description;
  [...$('landmarks').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));viewer?.select(i);
+ if(selected?.id==='heart'){for(const b of $('heart-circuits').querySelectorAll('button[data-pin]'))b.classList.toggle('selected',Number(b.dataset.pin)===i);}
 }
 function renderCatalog(){
  const q=norm($('search').value.trim()),matches=data.organs.filter(o=>norm(o.name+' '+o.english+' '+o.system).includes(q));$('empty').hidden=matches.length!==0;
  $('organs').replaceChildren(...matches.map(o=>{const b=make('button','organ-item'+(o.id===selected?.id?' active':''));b.type='button';b.setAttribute('aria-current',o.id===selected?.id?'true':'false');b.dataset.organ=o.id;const txt=make('span');txt.append(make('strong','',o.name),make('small','',o.english));b.append(make('span','number',String(o.order).padStart(2,'0')),txt);b.addEventListener('click',()=>selectOrgan(o));return b;}));
 }
+function heartControlsVisible(on){
+ $('detail').dataset.organ=on?'heart':'other';
+ for(const id of ['heart-filters','heart-timeline','heart-credit','heart-circuits'])$(id).hidden=!on;
+ $('disclaimer').textContent=on?'Mô hình mặt cắt giáo dục có chuyển động gốc, tốc độ và tỷ lệ minh họa; không phải mô phỏng huyết động hoặc công cụ chẩn đoán. Màu xanh biểu thị máu ít oxy, màu đỏ biểu thị máu giàu oxy; máu thật không có màu xanh.':'Mô hình giáo dục được dựng thủ công bằng hình học 3D, không phải ảnh chụp giải phẫu thật. Kích thước, cấu trúc vi thể và chuyển động được giản lược hoặc phóng đại để hỗ trợ học tập. Nội dung sức khỏe chỉ để tham khảo, không dùng tự chẩn đoán.';
+}
+function filterHeart(group){
+ heartFilter=group;
+ for(const b of $('heart-filters').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.group===group));
+ [...$('landmarks').children].forEach((b,i)=>b.hidden=group!=='all'&&HEART_PINS[i].group!==group);
+ viewer?.setFilter?.(group);
+}
+function buildHeartControls(){
+ const filter=$('heart-filters');filter.append(...HEART_GROUPS.map(([group,label])=>{const b=make('button','',label);b.type='button';b.dataset.group=group;b.setAttribute('aria-pressed',String(group==='all'));b.addEventListener('click',()=>filterHeart(group));return b;}));
+ const credit=$('heart-credit'),link=(text,url)=>{const a=make('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
+ credit.append(document.createTextNode('Mô hình: '),link(HEART_CREDIT.title,HEART_CREDIT.url),document.createTextNode(' · '),link(HEART_CREDIT.author,HEART_CREDIT.authorUrl),document.createTextNode(' · '),link('CC BY 4.0',HEART_CREDIT.licenseUrl),document.createTextNode(' · Tối ưu và chú thích bởi EduMind STUDY.'));
+ const circuits=$('heart-circuits');circuits.append(make('h3','','Đường đi của máu'));
+ for(const c of HEART_CIRCUITS){
+  const block=make('div','heart-circuit');block.dataset.blood=c.blood;block.append(make('h4','',c.name));const row=make('div','heart-route');
+  c.route.forEach(([name,id],i)=>{if(i)row.append(make('span','arrow','›'));if(id===null){row.append(make('span','route-external',name));return;}const b=make('button','',name);b.type='button';b.dataset.pin=id;b.dataset.blood=HEART_PINS[id].blood;b.addEventListener('click',()=>{filterHeart('all');selectPin(id);});row.append(b);});block.append(row);circuits.append(block);
+ }
+ $('heart-seek').addEventListener('input',e=>viewer?.seek?.(Number(e.target.value)));
+}
 function selectOrgan(o){
- viewer?.dispose();viewer=null;selected=o;currentModel=createAnatomy(o.id);
+ const epoch=++selectionEpoch;
+ heartAbort?.abort();heartAbort=null;
+ viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart';currentModel=isHeart?{pins:HEART_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
  $('name').textContent=o.name;$('english').textContent=o.english;$('system').textContent=o.system;
  $('canvas').setAttribute('aria-label',o.name+' – mô hình mặt cắt; dùng các phím mũi tên để xoay.');
- $('sim-title').textContent=simulations[o.id][0];$('sim-desc').textContent=simulations[o.id][1];
+ $('sim-title').textContent=isHeart?'Chu kỳ tim · chuyển động giải phẫu gốc':simulations[o.id][0];$('sim-desc').textContent=isHeart?'Quan sát cơ tim, tâm nhĩ và các van tim hoạt động theo rig gốc. Có thể dừng từng khung hình để học cấu tạo; nhấn sơ đồ hai vòng tuần hoàn để xem vị trí liên quan.':simulations[o.id][1];
  $('fallback').hidden=true;
- $('landmarks').replaceChildren(...currentModel.pins.map((p,i)=>{const b=make('button','landmark');b.type='button';b.append(make('span','',String(i+1)),document.createTextNode(p.name));b.addEventListener('click',()=>selectPin(i));return b;}));
+ $('landmarks').replaceChildren(...currentModel.pins.map((p,i)=>{const b=make('button','landmark');b.type='button';if(isHeart)b.dataset.blood=p.blood;b.append(make('span','',String(i+1)),document.createTextNode(p.name));b.addEventListener('click',()=>selectPin(i));return b;}));
  $('sources').replaceChildren(...o.sources.map(i=>data.sources[i]).concat(extraSources[o.id]?[extraSources[o.id]]:[]).filter(Boolean).map(s=>{const li=make('li');const a=make('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li;}));
- showKnowledge(tabIndex);renderCatalog();selectPin(0);
- try{viewer=mountViewer($('canvas'),$('pins'),currentModel,{onSelect:selectPin,onState:setState,onError:showError});viewer.select(0);for(const id of ['play','spin','reset','labels','speed','zoom'])$(id).disabled=false;}
- catch(e){showError(e.message);console.error(e);}
+ showKnowledge(tabIndex);renderCatalog();selectPin(isHeart?5:0);
+ if(isHeart){
+  filterHeart('all');$('fallback').textContent='Đang tải mô hình tim 3D có texture và chuyển động…';$('fallback').hidden=false;
+  for(const id of ['play','spin','reset','labels','speed','zoom','heart-seek'])$(id).disabled=true;
+  const abort=new AbortController();heartAbort=abort;
+  (async()=>{
+   try{
+    const a=await loadHeartAsset(abort.signal);if(abort.signal.aborted||epoch!==selectionEpoch)return;
+    const mounted=await mountHeartViewer($('canvas'),$('pins'),a,{onSelect:selectPin,onState:setState,onError:showError,onTime:t=>{$('heart-seek').value=t;$('heart-time').textContent=Math.round(t*100)+'%';}},abort.signal);
+    if(abort.signal.aborted||epoch!==selectionEpoch){mounted.dispose();return;}
+    viewer=mounted;viewer.setFilter(heartFilter);viewer.select(activePin);$('fallback').hidden=true;
+    for(const id of ['play','spin','reset','labels','speed','zoom','heart-seek'])$(id).disabled=false;
+   }catch(e){if(!abort.signal.aborted&&epoch===selectionEpoch){showError(e.message);console.error(e);}}
+  })();
+ }else{
+  try{viewer=mountViewer($('canvas'),$('pins'),currentModel,{onSelect:selectPin,onState:setState,onError:showError});viewer.select(0);for(const id of ['play','spin','reset','labels','speed','zoom'])$(id).disabled=false;}
+  catch(e){showError(e.message);console.error(e);}
+ }
  if(typeof history.replaceState==='function'){const url=new URL(location.href);url.searchParams.set('organ',o.id);history.replaceState(null,'',url);}
 }
-function showError(message){$('fallback').textContent=message+' Bạn vẫn có thể xem toàn bộ cấu tạo và kiến thức bên cạnh.';$('fallback').hidden=false;for(const id of ['play','spin','reset','labels','speed','zoom'])$(id).disabled=true;}
+function showError(message){$('fallback').textContent=message+' Bạn vẫn có thể xem toàn bộ cấu tạo và kiến thức bên cạnh.';$('fallback').hidden=false;for(const id of ['play','spin','reset','labels','speed','zoom'])$(id).disabled=true;if(selected?.id==='heart')$('heart-seek').disabled=true;}
+buildHeartControls();
 $('search').addEventListener('input',renderCatalog);
 $('play').addEventListener('click',()=>viewer?.play());$('spin').addEventListener('click',()=>viewer?.rotate());$('reset').addEventListener('click',()=>viewer?.reset());$('labels').addEventListener('click',()=>viewer?.toggleLabels());$('speed').addEventListener('input',e=>viewer?.setSpeed(e.target.value));$('zoom').addEventListener('input',e=>viewer?.setZoom(e.target.value));
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.model-card').requestFullscreen();}catch{ $('fullscreen').title='Trình duyệt không cho phép toàn màn hình';}});
 const embedded=new URL(location.href).searchParams.get('embed')==='1';
 if(embedded){let lastHeight=0;const report=()=>{const h=Math.ceil($('app').getBoundingClientRect().height+8);if(Math.abs(h-lastHeight)>2){lastHeight=h;parent.postMessage({type:'edumind-biology-height',height:h},location.origin);}};const ro=new ResizeObserver(report);ro.observe($('app'));window.addEventListener('pagehide',()=>ro.disconnect(),{once:true});}
-window.addEventListener('pagehide',()=>viewer?.dispose(),{once:true});
+window.addEventListener('pagehide',()=>{heartAbort?.abort();viewer?.dispose();},{once:true});
 try{
  const r=await fetch(new URL('./organs.json',import.meta.url));if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();createTabs();selectOrgan(data.organs.find(o=>o.id===new URL(location.href).searchParams.get('organ'))||data.organs[0]);
 }catch(e){$('name').textContent='Không tải được thư viện';$('english').textContent='Vui lòng tải lại trang.';showError(e.message);}

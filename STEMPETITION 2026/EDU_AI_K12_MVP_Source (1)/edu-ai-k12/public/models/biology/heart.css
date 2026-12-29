@@ -1,0 +1,32 @@
+/* Heart-only refinements; other organ renderers and layouts remain unchanged. */
+[data-organ="heart"] .stage{background:radial-gradient(ellipse at 48% 44%,#fdfefe 0,#e3edf1 60%,#ccdce2 100%);height:490px}
+[data-organ="heart"] .anatomy-card .landmarks{max-height:375px;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+[data-organ="heart"] .heart-filters{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.heart-filters button{font-size:10.5px;border:1px solid #d3e4e2;padding:5px 7px;border-radius:6px;background:#fff;color:#456a71;font-weight:650}
+.heart-filters button[aria-pressed=true]{background:#177c71;color:white;border-color:#177c71}
+.model-pin.heart-pin{width:25px;height:25px;border:2px solid white;background:#274a59;color:#fff;box-shadow:0 1px 5px #152e45a5}
+.heart-pin[data-blood=low]{background:#286ab0}.heart-pin[data-blood=high]{background:#b7454e}
+.model-pin.heart-pin.active{background:#0c8276;box-shadow:0 0 0 3px #0d7b70a0,0 1px 6px #102d4890}
+.model-pin.heart-pin:hover{background:#0c8276}
+[data-organ="heart"] .landmark[data-blood=low] span{background:#e4eefb;color:#245da6}
+[data-organ="heart"] .landmark[data-blood=high] span{background:#fae6e7;color:#a83144}
+[data-organ="heart"] .landmark[aria-pressed=true] span{background:#177c71;color:#fff}
+.heart-timeline{display:flex;align-items:center;gap:10px;padding:0 14px 13px;color:#536e77;font-size:11px}
+.heart-timeline input{flex:1;min-width:0;accent-color:#187c70}.heart-timeline output{min-width:34px;text-align:right;font-weight:700}
+.heart-credit{font-size:10px!important;border-top:1px solid #ddebe6;padding-top:7px;margin-top:8px!important}
+.heart-credit a{color:#176f69;text-decoration:underline;text-underline-offset:2px}
+.heart-circuits{margin-top:14px;border:1px solid #dce8e6;background:#fff;border-radius:14px;padding:15px}
+.heart-circuits h3{margin:0 0 12px;font-size:15px;color:#163b4e}
+.heart-circuit+ .heart-circuit{margin-top:12px}.heart-circuit h4{font-size:12px;color:#33596c;margin:0 0 6px}
+.heart-route{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.heart-route button,.heart-route .route-external{background:#eff5fb;color:#255e91;border:1px solid #cbddeb;border-radius:7px;font-size:11px;font-weight:650;padding:6px 8px}
+.heart-circuit[data-blood=high] .heart-route button,.heart-circuit[data-blood=high] .route-external{background:#fff2f1;color:#9b4048;border-color:#efd4d3}
+.heart-route button.selected{box-shadow:0 0 0 2px #187c7080}
+.heart-route .arrow{color:#75939a;font-size:18px;line-height:1}
+@media(max-width:1000px){[data-organ="heart"] .anatomy-card .landmarks{max-height:300px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){[data-organ="heart"] .stage{height:375px}.model-pin.heart-pin{width:23px;height:23px;font-size:11px}}
+[data-organ="heart"] .model-card:fullscreen .stage{height:auto}
+
+.heart-circuit .heart-route button[data-blood=low]{background:#eff5fb;color:#255e91;border-color:#cbddeb}
+.heart-circuit .heart-route button[data-blood=high]{background:#fff2f1;color:#9b4048;border-color:#efd4d3}
+.heart-circuit .heart-route .route-external{background:#f4f6f7;color:#526972;border-color:#dde5e7}

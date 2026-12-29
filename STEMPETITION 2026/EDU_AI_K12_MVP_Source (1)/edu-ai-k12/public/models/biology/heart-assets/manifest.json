@@ -1,0 +1,182 @@
+{
+  "vertices": 20139,
+  "indices": 103203,
+  "triangles": 34401,
+  "joints": 22,
+  "frames": 61,
+  "duration": 1,
+  "arrays": {
+    "positions": {
+      "offset": 0,
+      "bytes": 120834,
+      "length": 60417
+    },
+    "normals": {
+      "offset": 120836,
+      "bytes": 60417,
+      "length": 60417
+    },
+    "tangents": {
+      "offset": 181256,
+      "bytes": 80556,
+      "length": 80556
+    },
+    "uv": {
+      "offset": 261812,
+      "bytes": 80556,
+      "length": 40278
+    },
+    "indices": {
+      "offset": 342368,
+      "bytes": 206406,
+      "length": 103203
+    },
+    "joint": {
+      "offset": 548776,
+      "bytes": 80556,
+      "length": 80556
+    },
+    "weights": {
+      "offset": 629332,
+      "bytes": 80556,
+      "length": 80556
+    },
+    "poses": {
+      "offset": 709888,
+      "bytes": 85888,
+      "length": 21472
+    }
+  },
+  "textures": {
+    "diffuse": {
+      "offset": 795776,
+      "bytes": 303700,
+      "width": 1536,
+      "height": 1536
+    },
+    "normal": {
+      "offset": 1099476,
+      "bytes": 223260,
+      "width": 1536,
+      "height": 1536
+    },
+    "emissive": {
+      "offset": 1322736,
+      "bytes": 64764,
+      "width": 1024,
+      "height": 1024
+    },
+    "surface": {
+      "offset": 1387500,
+      "bytes": 58584,
+      "width": 768,
+      "height": 768
+    }
+  },
+  "source": "Human_heart_3d_model",
+  "channels": 27,
+  "center": [
+    -0.05700386445290562,
+    9.08243689999997,
+    -1.575080191961712
+  ],
+  "size": 17.034890451709046,
+  "parts": [
+    {
+      "file": "part-00.bin",
+      "bytes": 60000,
+      "sha256": "d3047d74f1b6b10374ce8401b719b9a15036bda2ad19d50e0326000b3e6dbce9"
+    },
+    {
+      "file": "part-01.bin",
+      "bytes": 60000,
+      "sha256": "645c101901806f9c686c3b16ddfb93a5e21f66d5f2b3ab244c1c23e7f938fbaa"
+    },
+    {
+      "file": "part-02.bin",
+      "bytes": 60000,
+      "sha256": "ccc2d9792fd2f1e4437ac1b812ea74841fafed1d20f4c1219190baa4aa568da7"
+    },
+    {
+      "file": "part-03.bin",
+      "bytes": 60000,
+      "sha256": "861a2beb4fd48c7840dbab99f0769abbcf91907fa47efcfdf8bdcbf5e90a2639"
+    },
+    {
+      "file": "part-04.bin",
+      "bytes": 60000,
+      "sha256": "d40f4f160647862c71fcfeb8f1d91c8692e94b2dd7cef21936198b7d38a228f0"
+    },
+    {
+      "file": "part-05.bin",
+      "bytes": 60000,
+      "sha256": "ed009f4e22e69220346942b323e501d1d70d7ae7204fd40733e4af5cafa907ef"
+    },
+    {
+      "file": "part-06.bin",
+      "bytes": 60000,
+      "sha256": "9d40ed92c71464650ec52884c157056aef1f97423329c1aed49ae085af13db49"
+    },
+    {
+      "file": "part-07.bin",
+      "bytes": 60000,
+      "sha256": "71e92c03402f53b412b46e800d507ad81381489b44e8d29bc9dc568ff3deec6d"
+    },
+    {
+      "file": "part-08.bin",
+      "bytes": 60000,
+      "sha256": "acc2c4d5408a43fc0abaa67fe658b24790308cc83d7c3641d18efeed549213b0"
+    },
+    {
+      "file": "part-09.bin",
+      "bytes": 60000,
+      "sha256": "5c20c35611bb10b87b84dd64ff494ac70fcb114f334c9fa8f1d49c960b59673a"
+    },
+    {
+      "file": "part-10.bin",
+      "bytes": 60000,
+      "sha256": "93c50b00adfb87799bddcdd6f1b7ea59c7d58c08af9336aba59e3d9895c71fb6"
+    },
+    {
+      "file": "part-11.bin",
+      "bytes": 60000,
+      "sha256": "248b84d18ad84c83cd9c8c1e18b1db1878068b6d3c24930e0d6ee051055d0d6e"
+    },
+    {
+      "file": "part-12.bin",
+      "bytes": 60000,
+      "sha256": "1593edaa4e3ee4232c60e8fa9d63c6198169efd9d186a0eeb2488df0cf377f67"
+    },
+    {
+      "file": "part-13.bin",
+      "bytes": 60000,
+      "sha256": "f73fd0cd3a0cf440abd7a7631e4f4123a569d5f697207f40596d3fd1fdfa9263"
+    },
+    {
+      "file": "part-14.bin",
+      "bytes": 60000,
+      "sha256": "87bbfcd92c58ee8c4e8638dd428ba716305dfb64dcd298ebcd260e0ae4ff1773"
+    },
+    {
+      "file": "part-15.bin",
+      "bytes": 60000,
+      "sha256": "3074f12e15b7dc63818cdbc565508a51f30be31b5287e03652312e58b4654450"
+    },
+    {
+      "file": "part-16.bin",
+      "bytes": 60000,
+      "sha256": "3fb773ad5b37b104159220b3b347fbcf177f93f4e1fe0324893ba976a50a7fc1"
+    },
+    {
+      "file": "part-17.bin",
+      "bytes": 60000,
+      "sha256": "ff4850f7184666da3fccb8b1452e9628e6651dde1b2020162b6eb46fea7cab2a"
+    },
+    {
+      "file": "part-18.bin",
+      "bytes": 42151,
+      "sha256": "2f8f481ebbb1b54bfd4b7c0819065197fbb4c99b61641154d01aee3f970c3e1b"
+    }
+  ],
+  "uncompressedBytes": 1446084
+}
