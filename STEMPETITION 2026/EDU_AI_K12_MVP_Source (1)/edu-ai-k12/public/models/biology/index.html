@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinh học 3D · EduMind STUDY</title><link rel="stylesheet" href="./biology.css"><link rel="stylesheet" href="./heart.css"></head>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinh học 3D · EduMind STUDY</title><link rel="stylesheet" href="./biology.css"><link rel="stylesheet" href="./heart.css"><link rel="stylesheet" href="./lung.css"></head>
 <body>
 <main id="app">
  <header class="hero"><div><p class="eyebrow">PHÒNG THÍ NGHIỆM SINH HỌC</p><h1>Khám phá cơ thể người</h1><p>15 cơ quan · Mô hình mặt cắt 3D và mô phỏng chức năng tương tác</p></div><div class="hero-meta"><span>15</span><small>cơ quan</small></div></header>
@@ -8,9 +8,14 @@
   <section class="detail" id="detail" aria-live="polite">
    <div class="organ-heading"><div><p id="system" class="eyebrow"></p><h2 id="name">Đang tải…</h2><p id="english"></p></div><span class="tag">Mặt cắt 3D</span></div>
    <div class="model-layout">
-    <section class="model-card"><div class="stage-head"><span class="mode-label"><span class="live-dot"></span> Mô hình tương tác</span><button type="button" id="fullscreen" class="icon-btn" title="Phóng to vùng mô hình" aria-label="Phóng to vùng mô hình">⛶</button></div>
-     <div id="stage" class="stage"><canvas id="canvas" tabindex="0" aria-label="Mô hình giải phẫu 3D: kéo để xoay, cuộn để thu phóng"></canvas><div id="pins" class="pins"></div><div id="fallback" hidden class="fallback"></div><span class="orientation">Mặt cắt · minh họa giải phẫu</span><span class="hint">Kéo để xoay 360° · Cuộn hoặc chụm để zoom</span></div>
+    <section class="model-card"><div class="stage-head"><span class="mode-label"><span class="live-dot"></span> Mô hình tương tác</span><div id="lung-modes" role="group" aria-label="Chế độ quan sát phổi" hidden></div><button type="button" id="fullscreen" class="icon-btn" title="Phóng to vùng mô hình" aria-label="Phóng to vùng mô hình">⛶</button></div>
+     <div id="stage" class="stage"><canvas id="canvas" tabindex="0" aria-label="Mô hình giải phẫu 3D: kéo để xoay, cuộn để thu phóng"></canvas><canvas id="lung-canvas" tabindex="0" aria-label="Phổi 3D. Dùng phím mũi tên để xoay, phím cách để dừng hoặc phát." hidden></canvas><div id="pins" class="pins"></div><div id="fallback" hidden class="fallback"></div><span class="orientation">Mặt cắt · minh họa giải phẫu</span><span class="hint">Kéo để xoay 360° · Cuộn hoặc chụm để zoom</span></div>
      <div class="controls"><div class="actions"><button id="play" class="primary" type="button">Tạm dừng</button><button id="spin" type="button">↻ Tự xoay</button><button id="reset" type="button">↺ Đặt lại</button><button id="labels" type="button" aria-pressed="true">Chú thích</button></div><div class="ranges"><label>Tốc độ <input id="speed" type="range" min=".25" max="2" step=".25" value="1"><output id="speed-out">1×</output></label><label>Zoom <input id="zoom" type="range" min=".65" max="1.75" step=".05" value="1"><output id="zoom-out">100%</output></label></div></div>
+     <div id="lung-timeline" hidden aria-live="off">
+      <div class="lung-readout"><strong id="lung-phase">Hít vào</strong><span id="lung-rate">12 nhịp/phút</span></div>
+      <div class="lung-wave"><canvas id="lung-graph" aria-hidden="true"></canvas><input id="lung-seek" type="range" aria-label="Tua chu kỳ hô hấp" min="0" max="5" step=".01" value="0.5"></div>
+      <output id="lung-time" for="lung-seek">0,5 / 5 s</output>
+     </div>
      <div id="heart-timeline" class="heart-timeline" hidden><label for="heart-seek">Chu kỳ tim</label><input id="heart-seek" type="range" min="0" max="1" step=".01" value="0"><output id="heart-time">0%</output></div><div class="simulation"><strong id="sim-title"></strong><p id="sim-desc"></p><p id="heart-credit" class="heart-credit" hidden></p></div>
     </section>
     <aside class="anatomy-card"><h3>Cấu trúc giải phẫu</h3><p class="subtle">Chọn số trên mô hình hoặc tên cấu trúc.</p><div id="heart-filters" class="heart-filters" hidden></div><div id="landmarks" class="landmarks"></div><div id="pin-info" class="pin-info"><div id="pin-title"></div><p id="pin-desc"></p></div></aside>

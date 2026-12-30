@@ -1,0 +1,42 @@
+/* Scoped to the respiratory viewer. */
+#detail[data-organ=lungs] .stage{height:490px;background:radial-gradient(ellipse at 48% 44%,#fdfefe 0,#e3edf1 60%,#ccdce2 100%)}
+#detail[data-organ=lungs] .model-card:fullscreen .stage{height:auto}
+#lung-modes{display:flex;justify-content:center;gap:5px;padding:0}
+#lung-modes button{font-size:12px;border:1px solid #d3e4e2;padding:6px 13px;border-radius:7px;background:#fff;color:#456a71;font-weight:650}
+#lung-modes button[aria-pressed=true]{background:#177c71;color:#fff;border-color:#177c71}
+#lung-modes button:not([aria-pressed=true]):hover{background:#edf7f6}
+#detail[data-organ=lungs] .hint{left:50%;transform:translateX(-50%);bottom:7px;width:max-content;max-width:96%;text-align:center}
+.model-pin.lung-pin{top:0;left:0;width:25px;height:25px;border:2px solid white;background:#274a59;color:#fff;box-shadow:0 1px 5px #152e45a5}
+.model-pin.lung-pin.active,.model-pin.lung-pin:hover{background:#0c8276;box-shadow:0 0 0 3px #0d7b7060,0 1px 6px #102d4890}
+#lung-timeline{display:flex;align-items:center;gap:12px;padding:1px 14px 13px;color:#536e77;font-size:11px;font-variant-numeric:tabular-nums}
+.lung-readout{display:flex;flex-direction:column;gap:2px;min-width:76px}
+#lung-phase{color:#166d62;font-size:13px}
+.lung-wave{flex:1;position:relative;height:38px;min-width:55px}
+.lung-wave:focus-within{outline:2px solid #4db4aa;border-radius:6px}
+#lung-graph,#lung-seek{width:100%;height:100%;position:absolute;inset:0;display:block;margin:0}
+#lung-seek{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#lung-time{min-width:51px;text-align:right;font-weight:650}
+@media(max-width:660px){
+ #detail[data-organ=lungs] .stage{height:clamp(335px,105vw,430px)}
+ #lung-modes button{font-size:11px;padding:6px 8px}
+ .model-pin.lung-pin{width:23px;height:23px;font-size:11px}
+ #lung-timeline{gap:5px;padding-inline:10px}
+ #detail[data-organ=lungs] .hint{font-size:9px}
+}
+@media(max-height:550px){#detail[data-organ=lungs] .model-card:fullscreen :is(.simulation,.stage-head .mode-label,.hint,.ranges){display:none}
+ #detail[data-organ=lungs] .model-card:fullscreen .stage-head{padding:4px 8px}
+ #detail[data-organ=lungs] .model-card:fullscreen :is(.controls,#lung-modes,#lung-timeline){padding:4px 6px}
+ #detail[data-organ=lungs] .model-card:fullscreen .actions{justify-content:center}}
+
+#detail[data-organ=lungs] .ranges label{white-space:nowrap}
+#detail[data-organ=lungs] .model-card{container-type:inline-size}
+@container(max-width:500px){
+ #detail[data-organ=lungs] .stage-head{padding:9px 8px;gap:4px}
+ #detail[data-organ=lungs] .mode-label{display:none}
+ #lung-modes{flex:auto;justify-content:flex-start}
+ #lung-modes button{padding:6px 8px;font-size:11px}
+}
+@container(max-width:310px){
+ #lung-modes{gap:3px}
+ #lung-modes button{padding:6px 5px;font-size:10px}
+}

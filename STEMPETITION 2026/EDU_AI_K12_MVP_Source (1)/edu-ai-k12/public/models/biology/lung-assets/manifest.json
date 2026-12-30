@@ -1,0 +1,158 @@
+{
+  "source": "Phoi_3D.glb",
+  "sourceSHA256": "3795eb58124b69262a5bafdfa955d83f83caa3126a838d904cdc121ef5893ca4",
+  "meshes": [
+    {
+      "name": "Right_lung",
+      "material": 0,
+      "vertices": 10692,
+      "indices": 62880,
+      "morph": true,
+      "offset": 0
+    },
+    {
+      "name": "Left_lung",
+      "material": 0,
+      "vertices": 10692,
+      "indices": 62880,
+      "morph": true,
+      "offset": 435828
+    },
+    {
+      "name": "Diaphragm",
+      "material": 1,
+      "vertices": 6215,
+      "indices": 36288,
+      "morph": true,
+      "offset": 871656
+    },
+    {
+      "name": "Central_tendon",
+      "material": 3,
+      "vertices": 1053,
+      "indices": 5760,
+      "morph": true,
+      "offset": 1124467
+    },
+    {
+      "name": "Crura",
+      "material": 3,
+      "vertices": 1140,
+      "indices": 6264,
+      "morph": true,
+      "offset": 1166524
+    },
+    {
+      "name": "Trachea",
+      "material": 2,
+      "vertices": 4018,
+      "indices": 20484,
+      "morph": false,
+      "offset": 1212112
+    },
+    {
+      "name": "Larynx",
+      "material": 2,
+      "vertices": 2105,
+      "indices": 11592,
+      "morph": false,
+      "offset": 1333440
+    },
+    {
+      "name": "Bronchial_tree",
+      "material": 2,
+      "vertices": 35276,
+      "indices": 139608,
+      "morph": true,
+      "offset": 1398724
+    }
+  ],
+  "textures": [
+    {
+      "offset": 2700944,
+      "bytes": 203452,
+      "size": 1024
+    },
+    {
+      "offset": 2904396,
+      "bytes": 408982,
+      "size": 1024
+    },
+    {
+      "offset": 3313378,
+      "bytes": 26276,
+      "size": 512
+    },
+    {
+      "offset": 3339654,
+      "bytes": 38052,
+      "size": 512
+    },
+    {
+      "offset": 3377706,
+      "bytes": 11006,
+      "size": 256
+    },
+    {
+      "offset": 3388712,
+      "bytes": 27438,
+      "size": 256
+    }
+  ],
+  "parts": [
+    {
+      "file": "lung-00.bin",
+      "bytes": 165000,
+      "sha256": "2785e512db5ce9e8bb5bb4d173bca02b130028f138ce4fc8de4f8366a142c931"
+    },
+    {
+      "file": "lung-01.bin",
+      "bytes": 165000,
+      "sha256": "aa4feb922fe3bce5ce4f07f6aa070e303a010d130006d516978554f003d7294e"
+    },
+    {
+      "file": "lung-02.bin",
+      "bytes": 165000,
+      "sha256": "eaadabbcc32605455faa45ee050e4db5f3c33675605e882ca85410869b26475b"
+    },
+    {
+      "file": "lung-03.bin",
+      "bytes": 165000,
+      "sha256": "5928a65052931f0ec90ef1353188122763cdacc94f6687f899a03f46d628a3f6"
+    },
+    {
+      "file": "lung-04.bin",
+      "bytes": 165000,
+      "sha256": "7bf1c15039eea24c9979181eb4524eaa15474d3a7acc34e460be49e4b3b2f388"
+    },
+    {
+      "file": "lung-05.bin",
+      "bytes": 165000,
+      "sha256": "af91ff3fdf16bfd5ffcdb8d66b1be848c58e2af2eb3367cd124f465229f598ba"
+    },
+    {
+      "file": "lung-06.bin",
+      "bytes": 165000,
+      "sha256": "151f655358aedde6f337527d5b17d7e8853031ca48f23f48ad88ea72d001caa4"
+    },
+    {
+      "file": "lung-07.bin",
+      "bytes": 165000,
+      "sha256": "4a4f2b8170dbd106056e83f8768926a7b7c122bb3209c62f58ebe7f1cbe4355e"
+    },
+    {
+      "file": "lung-08.bin",
+      "bytes": 165000,
+      "sha256": "9fca0aed42b1297922b79132bb6416afb2e184a4bdf17d58ae708f2f8dcb0c02"
+    },
+    {
+      "file": "lung-09.bin",
+      "bytes": 41144,
+      "sha256": "85d1cbc3dfb30ff649cef85813c598baeab0fe64cf426de8a527454f5da7dfb8"
+    }
+  ],
+  "clip": "Breathing",
+  "duration": 5,
+  "clipOffset": 3416150,
+  "bytes": 3416634
+}
