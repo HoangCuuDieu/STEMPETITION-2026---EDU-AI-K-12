@@ -3,6 +3,7 @@ import * as T from './liver-assets/three-liver.js';
 import {GLTFLoader,OrbitControls} from './liver-assets/three-liver.js';
 import {regions as R} from './liver-regions.js';
 import {loadLiver,sets,viewFor,isVisible,breathAt,flowAt} from './liver-data.js';
+import {fitCava,shadeGroove} from './liver-cava.js';
 import {liverLayout} from './liver-ui.js';
 const on=(el,x)=>el.setAttribute('aria-pressed',String(x));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -29,6 +30,22 @@ for(let body of models){
   m.material.forceSinglePass=true
   m.geometry.computeBoundingBox();meshes.push(m);byId[m.k]=m
  })
+}
+// Clone positions before fitting so the cached source remains unchanged on remount.
+for(const k of [8,9]){
+ const g=byId[k].geometry;
+ g.setAttribute('position',g.attributes.position.clone());
+ g.setAttribute('normal',g.attributes.normal.clone());
+}
+fitCava(byId[8].geometry.attributes.position,byId[9].geometry.attributes.position,flows);
+for(const k of [8,9]){
+ const g=byId[k].geometry;
+ g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+}
+for(const k of [1,4]){
+ const g=byId[k].geometry;
+ g.setAttribute('color',g.attributes.color.clone());
+ shadeGroove(g.attributes.position,g.attributes.color);
 }
 const renderer=new T.WebGLRenderer({canvas:$('world'),alpha:true,antialias:true,powerPreference:'high-performance'})
 const cam=new T.PerspectiveCamera(32,1,.8,2500),orbit=new OrbitControls(cam,$('world'))
@@ -241,7 +258,7 @@ function zoomTo(z){
 }
 $('zoom').oninput=()=>zoomTo(Number($('zoom').value));
 const ray=new T.Raycaster(),screen=new T.Vector2(),projected=new T.Vector3()
-const coords=[null,[-70,11,58],[62,25,47],[-8,-22,31],[-2,-4,-32],[20,30,52],[17,-17,32],[10,2,-33],[-18,-23,-64],[-53,30,-23],[7,-64,-15],[22,-53,-4],[-42,-43,58],[-42,7,2],[37,15,10],[-6,-9,6],[-17,-17,10],[-8,-49,-2],[-38,-21,28],[-58,16,21],[97,20,-6],[43.5,21,87],[-89,19,-2],[-22,13,-42],[0,22,0],[26,16,-37],[41,17,0]]
+const coords=[null,[-70,11,58],[62,25,47],[-8,-22,31],[-2,-4,-32],[20,30,52],[17,-17,32],[10,2,-33],[-17,10,-69],[-53,30,-23],[7,-64,-15],[22,-53,-4],[-42,-43,58],[-42,7,2],[37,15,10],[-6,-9,6],[-17,-17,10],[-8,-49,-2],[-38,-21,28],[-58,16,21],[97,20,-6],[43.5,21,87],[-89,19,-2],[-22,13,-42],[0,22,0],[26,16,-37],[41,17,0]]
 const anchors=new Map();
 const lines=$('lines'),ns='http://www.w3.org/2000/svg'
 let cameraDirty=true
@@ -254,8 +271,8 @@ function makePins(){
   const m=byId[k];if(!m.visible)continue
   let p=new T.Vector3(),q=new T.Vector3(),best=Infinity,attr=m.geometry.attributes.position
   let anchor=coords[k]
-  if(mode===1)anchor=({1:[-87,-17,-32],2:[68,12,-5],3:[-6,-22,30],4:[-6,-6,-19],6:[17,-13,43],12:[-44,-43,45],8:[-17,8,-67],17:[-8,-55,-4]}[k]||anchor)
-  if(mode===2)anchor=({8:[-22,-57,-60],10:[-2,-36,-10],11:[18,-50,-3],12:[-40,-40,56],13:[-62,12,22]}[k]||anchor)
+  if(mode===1)anchor=({1:[-87,-17,-32],2:[68,12,-5],3:[-6,-22,30],4:[-6,-6,-19],6:[17,-13,43],12:[-44,-43,45],8:[-20,3,-60],17:[-8,-55,-4]}[k]||anchor)
+  if(mode===2)anchor=({8:[-23,-8,-42],10:[-2,-36,-10],11:[18,-50,-3],12:[-40,-40,56],13:[-62,12,22]}[k]||anchor)
   const key=mode*100+k;
   if(anchors.has(key))p=anchors.get(key);
   else{
