@@ -1,0 +1,39 @@
+#brain-layout{--accent:#187e70}
+#brain-model{container-type:inline-size}
+#brain-model .stage-head{gap:6px;flex-wrap:wrap}
+.brain-modes{display:flex;gap:5px;flex-wrap:wrap}
+.brain-modes button{font-size:12px;border:1px solid #d3e4e2;padding:6px 12px;border-radius:7px;background:#fff;color:#456a71;font-weight:650}
+.brain-modes button:hover{background:#edf7f6}
+.brain-modes button[aria-pressed=true]{background:#177c71;color:white;border-color:#177c71}
+#b-stage{height:clamp(365px,72cqw,510px);background:radial-gradient(ellipse at 48% 44%,#fdfefe 0,#e3edf1 60%,#ccdce2 100%)}
+#b-mri{position:absolute;inset:0;display:grid;place-items:center;background:#0c1720}
+#b-stage #b-scan{height:auto;width:min(100%,590px);max-height:100%;aspect-ratio:229/193;cursor:crosshair;touch-action:pan-y}
+#b-hint{background:#f3f8f9;color:#44636e;text-align:center;line-height:1.4;padding:7px;font-size:11px;border-block:1px solid #d7e3e7}
+#b-pins button{background:#274a59;color:#fff;border:2px solid #fff;width:26px;height:26px;box-shadow:0 1px 5px #152e45a5}
+#b-pins button:hover,#b-pins button.active{background:#0c8276;box-shadow:0 0 0 3px #0d7b7060}
+#brain-model .ranges label{white-space:nowrap}
+#brain-model .wide{grid-column:1/-1}
+#brain-model .ranges output{min-width:40px}
+#b-slices{display:grid;gap:12px;padding:13px}
+#b-mm{min-width:56px!important}
+#b-query{width:100%;border:1px solid #dce8e8;border-radius:8px;background:#f5f9fa;padding:8px 10px;font-size:12px;color:#25485c}
+#b-list{position:relative;max-height:510px;overflow:auto;padding-right:4px;scrollbar-width:thin;margin-top:8px;overscroll-behavior:contain}
+#b-list h4{font-size:12px;margin:12px 0 7px;color:#41616c}
+#b-list section:first-child h4{margin-top:3px}
+#b-list button{margin-bottom:4px}
+#b-list.colored button:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--region);margin-left:auto;flex:none}
+#b-card{position:relative;margin:0 0 12px;padding:11px}
+#b-card:not([hidden])~#b-list{max-height:320px}
+#b-name{display:block;padding-right:20px;font-size:14px;color:#126b61}
+#b-en{font-size:11px;color:#617c82;margin-top:3px}
+#b-clear{position:absolute;right:6px;top:4px;color:#406765;font-size:20px;border:0;background:transparent}
+#b-card .actions{margin-top:9px}
+#b-card .actions button{padding:5px 9px}
+#brain-model:fullscreen #b-stage{height:auto;flex:1;min-height:0}
+#brain-model:fullscreen .simulation{display:none}
+#brain-model:fullscreen #b-mri{height:100%}
+#brain-model:fullscreen #b-scan{width:auto;height:100%;max-width:100%}
+@media(max-width:1000px){#b-list,#b-card:not([hidden])~#b-list{max-height:280px}#b-list section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#b-list h4{grid-column:1/-1}#b-list button{margin:0}}
+@container(max-width:465px){#brain-model .stage-head{padding:8px;gap:3px}.brain-modes{gap:3px}.brain-modes button{padding:6px;font-size:11px}#b-stage{height:clamp(270px,91cqw,390px)}#b-controls .ranges{grid-template-columns:1fr;gap:9px}#b-full{padding:4px 6px}}
+@container(max-width:338px){.brain-modes{display:grid;grid-template-columns:1fr 1fr;flex:1}}
+@media(max-height:520px){#brain-model:fullscreen .stage-head,#brain-model:fullscreen .controls{padding:5px}#brain-model:fullscreen #b-hint,#brain-model:fullscreen #b-controls .ranges label:not(.wide){display:none}}

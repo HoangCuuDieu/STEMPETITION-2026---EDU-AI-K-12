@@ -1,0 +1,169 @@
+{
+  "brain": {
+    "sha256": "a6c26aed8156b62db604e9de4ddc857cf5e86edf45d4934aae317325468199f2",
+    "bytes": 4153480,
+    "parts": [
+      {
+        "file": "brain-00.bin",
+        "bytes": 225000,
+        "sha256": "2bafeda5d70f20bb2943944c777b387296b5866adeb7ed1f5261baa160fc9407"
+      },
+      {
+        "file": "brain-01.bin",
+        "bytes": 225000,
+        "sha256": "b58fdb8f65753c0ef6eb90e8536d19b8f6bb4d5644cd020a4e26a78b1cbea14c"
+      },
+      {
+        "file": "brain-02.bin",
+        "bytes": 225000,
+        "sha256": "329848af1f5e30d61f25e5fb1d83c049c1dbe4844e20f4f96552d8a659ef8c6f"
+      },
+      {
+        "file": "brain-03.bin",
+        "bytes": 225000,
+        "sha256": "1d1c9a1ba7c89140db6ac57be0b7ba5922d8a3139932797566d62f8cbba15996"
+      },
+      {
+        "file": "brain-04.bin",
+        "bytes": 225000,
+        "sha256": "b6c4b65901d9bc66db279c25c62a298f8568211419f924867dc0fbe0c47f484a"
+      },
+      {
+        "file": "brain-05.bin",
+        "bytes": 225000,
+        "sha256": "f4a8ff7f5026c4a16a11eba14973036778a40a13973fb268696d4505c75e46e6"
+      },
+      {
+        "file": "brain-06.bin",
+        "bytes": 225000,
+        "sha256": "4658ea9f596ed437b188756d249182837354c26069a953ebc01ba222ce538234"
+      },
+      {
+        "file": "brain-07.bin",
+        "bytes": 225000,
+        "sha256": "9d454c35413954c27a44a0485937546ca9c47789e474ef6604d584ab028dd36f"
+      },
+      {
+        "file": "brain-08.bin",
+        "bytes": 225000,
+        "sha256": "06e796c5db8e5ebaf17ffc5b4f8170c4e8d13a1e395dbe41e988adf948d6296c"
+      },
+      {
+        "file": "brain-09.bin",
+        "bytes": 225000,
+        "sha256": "982ba70f23a126eaa8e1ef48541bfe8396513c468bb3aa5244320bc738173b13"
+      },
+      {
+        "file": "brain-10.bin",
+        "bytes": 225000,
+        "sha256": "928ffbf67d6739401de9e2e4b31d780f8dba662839639c76bea90106617cc66a"
+      },
+      {
+        "file": "brain-11.bin",
+        "bytes": 225000,
+        "sha256": "c84f8c7a1cd5777c65f075541a4f4b3bc837303c7919113f1781cbc79b1d7297"
+      },
+      {
+        "file": "brain-12.bin",
+        "bytes": 225000,
+        "sha256": "6ce906eefbab76b6c60e3aba61121c4aa6a5871507ebc4e638bba10814aaaa37"
+      },
+      {
+        "file": "brain-13.bin",
+        "bytes": 225000,
+        "sha256": "8be696939fe4c598ad68fedf724be2b48281cf427a9771119eaec7ed91f369f4"
+      },
+      {
+        "file": "brain-14.bin",
+        "bytes": 225000,
+        "sha256": "79261c450102e39f350891ee75455bb6c1ae3dcb85986d72e398438e0b486171"
+      },
+      {
+        "file": "brain-15.bin",
+        "bytes": 61615,
+        "sha256": "5d1dc63e3ccaf4de306d6978d162f80cf91a37eeca72af0a13a424878510f693"
+      }
+    ]
+  },
+  "mri": {
+    "sha256": "d47c38563d3d91036af96b41d90be87bcde845a1dc363aa7f84f1c5f06c567ae",
+    "bytes": 14231434,
+    "parts": [
+      {
+        "file": "mri-00.bin",
+        "bytes": 225000,
+        "sha256": "3dcfa7de7d94af02c897ec40f6205aa238d445fe60becd4c8a5932115f1f996c"
+      },
+      {
+        "file": "mri-01.bin",
+        "bytes": 225000,
+        "sha256": "76ad9e99899a3435b7ae74b41e5bc54739507cc03ca50566999b964b57a4e9fa"
+      },
+      {
+        "file": "mri-02.bin",
+        "bytes": 225000,
+        "sha256": "d25ea2389651651173b95060835a1582cbd4335d16d8e779eed9cbfe2fa6be2c"
+      },
+      {
+        "file": "mri-03.bin",
+        "bytes": 225000,
+        "sha256": "c4c825fd79d263f3fcb5688def066c7bf4204061b2162d7386480a1b44b59764"
+      },
+      {
+        "file": "mri-04.bin",
+        "bytes": 225000,
+        "sha256": "5e9a580ebc84f47f41b524aed62362fa6cfc9a296258f22ad1d8de5e99947a2e"
+      },
+      {
+        "file": "mri-05.bin",
+        "bytes": 225000,
+        "sha256": "4f3761d69400614baea1e17fcc702b899d3274bb73aa00b791628abf2da1a122"
+      },
+      {
+        "file": "mri-06.bin",
+        "bytes": 225000,
+        "sha256": "a647dc498c16d868c94ac51eb010dd80697b20b939586576fda018d8354ffdab"
+      },
+      {
+        "file": "mri-07.bin",
+        "bytes": 225000,
+        "sha256": "de6f608c4da161321973e4c9e6e48b5f61aca08e935c638d386e6c934155da99"
+      },
+      {
+        "file": "mri-08.bin",
+        "bytes": 225000,
+        "sha256": "e235b995e3ce276a35b2c3d907ecde0fafd646f9340affee027d329404f0d6d9"
+      },
+      {
+        "file": "mri-09.bin",
+        "bytes": 225000,
+        "sha256": "726699bdfd0900584b542a085f73085f52e0072c398739e2ce11d66210248016"
+      },
+      {
+        "file": "mri-10.bin",
+        "bytes": 225000,
+        "sha256": "039e89073d8eda539a9afe65481dc4ea83ab5cb3ec097db04bc4abefbc93d23a"
+      },
+      {
+        "file": "mri-11.bin",
+        "bytes": 225000,
+        "sha256": "70fc8840a759f5f9d96fd9dd4dd74a22ce52a574324ff4fefbd5d5a31371e214"
+      },
+      {
+        "file": "mri-12.bin",
+        "bytes": 225000,
+        "sha256": "bd2736bde6b52ecfbc348d8f4ac3061c463c16ba1b4b55e63eb097531604a725"
+      },
+      {
+        "file": "mri-13.bin",
+        "bytes": 225000,
+        "sha256": "2f5598d6b59a78880cb777967f954c5b107b9b49a7cab73b8852e448050dd8f5"
+      },
+      {
+        "file": "mri-14.bin",
+        "bytes": 114862,
+        "sha256": "af31f1b11be7dc3b3abf6b586687d4a4fc3d9a062825a39e7d69ebf48deaa1dd"
+      }
+    ]
+  }
+}

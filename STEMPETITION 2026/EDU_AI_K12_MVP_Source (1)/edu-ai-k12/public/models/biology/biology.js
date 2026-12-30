@@ -116,16 +116,44 @@ function disableLungs(value){
 function selectOrgan(o){
  const epoch=++selectionEpoch;
  modelAbort?.abort();modelAbort=null;
- viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs';currentModel=isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
+ viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain';currentModel=isBrain?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
  $('name').textContent=o.name;$('english').textContent=o.english;$('system').textContent=o.system;
  $('canvas').setAttribute('aria-label',o.name+' – mô hình mặt cắt; dùng các phím mũi tên để xoay.');
  $('sim-title').textContent=isHeart?'Chu kỳ tim · chuyển động giải phẫu gốc':simulations[o.id][0];$('sim-desc').textContent=isHeart?'Quan sát cơ tim, tâm nhĩ và các van tim hoạt động theo rig gốc. Có thể dừng từng khung hình để học cấu tạo; nhấn sơ đồ hai vòng tuần hoàn để xem vị trí liên quan.':simulations[o.id][1];
  showLungs(isLung);
+ $('standard-layout').hidden=isBrain;$('brain-layout').hidden=!isBrain;
+ if(isBrain){
+  $('detail').dataset.organ='brain';$('detail').querySelector('.tag').hidden=true;
+  $('disclaimer').textContent='Mô hình từ mẫu não trung bình MNI152, đã giản lược ranh giới thân não và minh họa nếp tiểu não. Dữ liệu dùng để học giải phẫu, không dùng để chẩn đoán.';
+ }
  $('fallback').hidden=true;
  $('landmarks').replaceChildren(...currentModel.pins.map((p,i)=>{const b=make('button','landmark');b.type='button';if(isHeart)b.dataset.blood=p.blood;b.append(make('span','',String(i+1)),document.createTextNode(p.name));b.addEventListener('click',()=>selectPin(i));return b;}));
  $('sources').replaceChildren(...o.sources.map(i=>data.sources[i]).concat(extraSources[o.id]?[extraSources[o.id]]:[]).filter(Boolean).map(s=>{const li=make('li');const a=make('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li;}));
+ if(isBrain){
+  for(const [title,url] of [
+   ['Johns Hopkins Medicine – Brain Anatomy and How the Brain Works','https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain'],
+   ['NCBI Bookshelf – Neuroanatomy, Ventricular System','https://www.ncbi.nlm.nih.gov/books/NBK532932/'],
+   ['McGill – Mẫu MRI MNI152, 2009c','https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009'],
+   ['Nguồn mô hình, nhãn MRI và các điều chỉnh · CC BY-SA 4.0','./brain-assets/LICENSE.txt']
+  ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
+  const a=make('a','','Nguồn và giấy phép CC BY-SA 4.0');a.href='./brain-assets/LICENSE.txt';a.target='_blank';a.rel='noopener noreferrer';
+  $('disclaimer').append(' McGill, Lotter và Neudorfer cùng cộng sự · ',a);
+ }
  showKnowledge(tabIndex);renderCatalog();selectPin(isHeart?5:0);
- if(isLung){
+ if(isBrain){
+  const abort=new AbortController();modelAbort=abort;
+  const host=$('brain-layout');host.replaceChildren(make('p','subtle','Đang tải não 3D…'));
+  import('./brain-viewer.js').then(async module=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   const mounted=await module.mountBrain(host,abort.signal);
+   if(abort.signal.aborted||epoch!==selectionEpoch){mounted.dispose();return;}
+   viewer=mounted;
+  }).catch(e=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   console.error(e);const retry=make('button','landmark','Tải lại não 3D');retry.onclick=()=>selectOrgan(o);
+   host.replaceChildren(make('p','subtle','Không mở được mô hình. Hãy kiểm tra kết nối và WebGL 2.'),retry);
+  });
+ }else if(isLung){
   $('fallback').textContent='Đang tải phổi 3D…';$('fallback').hidden=false;disableLungs(true);
   const abort=new AbortController();modelAbort=abort;
   mountLungs($('lung-canvas'),$('pins'),{onSelect:selectPin,onState:setState,onTime:lungTime,onError:showError},abort.signal)
@@ -156,7 +184,7 @@ function showError(message){if(selected?.id==='lungs')disableLungs(true);$('fall
 buildHeartControls();
 $('search').addEventListener('input',renderCatalog);
 $('play').addEventListener('click',()=>viewer?.play());$('spin').addEventListener('click',()=>viewer?.rotate());$('reset').addEventListener('click',()=>viewer?.reset());$('labels').addEventListener('click',()=>viewer?.toggleLabels());$('speed').addEventListener('input',e=>viewer?.setSpeed(e.target.value));$('zoom').addEventListener('input',e=>viewer?.setZoom(e.target.value));
-$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.model-card').requestFullscreen();}catch{ $('fullscreen').title='Trình duyệt không cho phép toàn màn hình';}});
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('standard-layout').querySelector('.model-card').requestFullscreen();}catch{ $('fullscreen').title='Trình duyệt không cho phép toàn màn hình';}});
 const embedded=new URL(location.href).searchParams.get('embed')==='1';
 if(embedded){let lastHeight=0;const report=()=>{const h=Math.ceil($('app').getBoundingClientRect().height+8);if(Math.abs(h-lastHeight)>2){lastHeight=h;parent.postMessage({type:'edumind-biology-height',height:h},location.origin);}};const ro=new ResizeObserver(report);ro.observe($('app'));window.addEventListener('pagehide',()=>ro.disconnect(),{once:true});}
 window.addEventListener('pagehide',()=>{modelAbort?.abort();viewer?.dispose();},{once:true});
