@@ -1,0 +1,198 @@
+{
+  "gan": {
+    "name": "Gan_3D.glb",
+    "sha256": "dd914edef1975e5a7ca3ecbdf22f1906719cce9f1dc5705f00eb07da60485a57",
+    "bytes": 8402116,
+    "parts": [
+      {
+        "file": "gan-00.bin",
+        "bytes": 225000,
+        "sha256": "8cc523029f4d4e014b94805bd7cc3b879dc58784ced35bba4fecac4790b830a7"
+      },
+      {
+        "file": "gan-01.bin",
+        "bytes": 225000,
+        "sha256": "7435bee3a964e710ff3c541ee93556a3bfb242052cc7c27ecd0af06c7e366b24"
+      },
+      {
+        "file": "gan-02.bin",
+        "bytes": 225000,
+        "sha256": "6139d9916623fb1bce8ac13262b041a94246d771e7d8a05df1ae019a838974f8"
+      },
+      {
+        "file": "gan-03.bin",
+        "bytes": 225000,
+        "sha256": "81f8c8459c727d9162c355bca8c293df515cb7ec1099002394c8ae47e2e4e335"
+      },
+      {
+        "file": "gan-04.bin",
+        "bytes": 225000,
+        "sha256": "d9843dc83e23de0496327fd426e777be16b6075935dda7accc45f8c75233a5fe"
+      },
+      {
+        "file": "gan-05.bin",
+        "bytes": 225000,
+        "sha256": "1d2c3712643f899e4f16366b2073f2632752af362c4f4aaea6a72d3e08be44ea"
+      },
+      {
+        "file": "gan-06.bin",
+        "bytes": 225000,
+        "sha256": "6ba783b90ea96c5c59b8a971a0f1cfb51fc6340478444ceb5e9c94c61417ee91"
+      },
+      {
+        "file": "gan-07.bin",
+        "bytes": 225000,
+        "sha256": "19888663c1398f6e78b48d812ac9de931d8bc0171b91d44d8b627cbe8a340650"
+      },
+      {
+        "file": "gan-08.bin",
+        "bytes": 225000,
+        "sha256": "ae92e22250ea5298c4a122c3464b295b07fbd00cd9050ef52064b01b097e14a7"
+      },
+      {
+        "file": "gan-09.bin",
+        "bytes": 225000,
+        "sha256": "4e35b09f47f039272c255a49110470df4768276fbfd6c112999dbed1a76941ec"
+      },
+      {
+        "file": "gan-10.bin",
+        "bytes": 225000,
+        "sha256": "5421ed2586606615697e3e71b7e3adf05f0e8ac591657e0d38989d4a0f5542ff"
+      },
+      {
+        "file": "gan-11.bin",
+        "bytes": 225000,
+        "sha256": "e188124719d1f8a887a3adca86a8b2243d51430716e7af50c92584821c477ba5"
+      },
+      {
+        "file": "gan-12.bin",
+        "bytes": 225000,
+        "sha256": "883823c67d17073103507ce5c8eef530002a91f2716f54b7b0767c1230eb57e3"
+      },
+      {
+        "file": "gan-13.bin",
+        "bytes": 225000,
+        "sha256": "e351c69296679f0b5cf02cd8b0b2e94acfa0f8f85270c794e2cdd3cef9bbd133"
+      },
+      {
+        "file": "gan-14.bin",
+        "bytes": 225000,
+        "sha256": "b8026567686049b4549a2262998d1e924282cc52b3017aa4ccbad9fdc8319973"
+      },
+      {
+        "file": "gan-15.bin",
+        "bytes": 225000,
+        "sha256": "e1ba1299747495a8234c17f4e6049947ee57c183b8e1cc4ffad61094ee23622d"
+      },
+      {
+        "file": "gan-16.bin",
+        "bytes": 225000,
+        "sha256": "df5256557d0a24b079555c06504f4f25abd8d1f4b2d6f5904d047b19f7dfd36a"
+      },
+      {
+        "file": "gan-17.bin",
+        "bytes": 225000,
+        "sha256": "0205f99b6fa44c28cb10d71812e0ba62fe9f6074a715ea4b3a698b17b17d46e5"
+      },
+      {
+        "file": "gan-18.bin",
+        "bytes": 225000,
+        "sha256": "f6de7e2b4262571e0ea4b8ae299d241a4a1b8ef72e16b67063fffcada0abd5c0"
+      },
+      {
+        "file": "gan-19.bin",
+        "bytes": 225000,
+        "sha256": "1f783331696fffe711c4a06486e81afe5b938e6d75cee4e77bcd18b0fc62e852"
+      },
+      {
+        "file": "gan-20.bin",
+        "bytes": 225000,
+        "sha256": "9a1583267fe7745068cc460ada917322889d6d9a3ca426b36986802e1d60417a"
+      },
+      {
+        "file": "gan-21.bin",
+        "bytes": 225000,
+        "sha256": "16c3ec9aece1b951a7cccccd30289701b6f29a7e3817d2b67045fea560381e1b"
+      },
+      {
+        "file": "gan-22.bin",
+        "bytes": 225000,
+        "sha256": "12c5cd8646c4223210897ed56d9651d486fa49e6455a3fce79d4de3f1915bfa7"
+      },
+      {
+        "file": "gan-23.bin",
+        "bytes": 225000,
+        "sha256": "be2bf0c064b651aa5a63d396e40be8122c7fe2a0bc965b55d456861092d4e1c3"
+      },
+      {
+        "file": "gan-24.bin",
+        "bytes": 225000,
+        "sha256": "820b1e1adc5fc00ab6f84f92895de5acf776f490f3e8f1b568c6b0dd2d702ea9"
+      },
+      {
+        "file": "gan-25.bin",
+        "bytes": 225000,
+        "sha256": "b6ee275e41f57cf146cc3bd0d285440fb1dc20ee54756c48e013851eee7d2fd3"
+      },
+      {
+        "file": "gan-26.bin",
+        "bytes": 225000,
+        "sha256": "2bf6491868ce63f9d35b8307a82330f1e7632c67b043841cb36fbb91ea6224fd"
+      },
+      {
+        "file": "gan-27.bin",
+        "bytes": 225000,
+        "sha256": "1f81ca5650594cd8cc8dbf5dcb2b4a27f0262195628b3c8f9347b5b3f83b4719"
+      },
+      {
+        "file": "gan-28.bin",
+        "bytes": 204067,
+        "sha256": "adcb38145bbc6f836b35460bb8be559a3ed82a01c0d3f8611ac9f911097e12df"
+      }
+    ]
+  },
+  "lobule": {
+    "name": "Tieu_thuy_gan.glb",
+    "sha256": "364a4f53f45655229450dcf3556dd87113d143f4a2ab6a2fcca551c9b3a261f9",
+    "bytes": 3233648,
+    "parts": [
+      {
+        "file": "lobule-00.bin",
+        "bytes": 225000,
+        "sha256": "5395c6354f05ef00fdb7805a346c07cbfd6d1869fa9acb0cf1912cfe85e00572"
+      },
+      {
+        "file": "lobule-01.bin",
+        "bytes": 225000,
+        "sha256": "a5712cda7cb9336af9ce5fa63fb28a16dc855515c88bbe1596fdadbe37991fe5"
+      },
+      {
+        "file": "lobule-02.bin",
+        "bytes": 225000,
+        "sha256": "8fd628165b9a7f1dd386c2734c1f3f998ca06ee93ca13196d0418ebbf1ac8191"
+      },
+      {
+        "file": "lobule-03.bin",
+        "bytes": 225000,
+        "sha256": "8f36b2c3b3c44f8879750f2a50c3f299d606c8c5435632a954b38a275f6ef668"
+      },
+      {
+        "file": "lobule-04.bin",
+        "bytes": 193285,
+        "sha256": "e90e69dcef68b5938bde47036a9bcd554a029bbd0430bda1b683744b5037ced9"
+      }
+    ]
+  },
+  "flow": {
+    "name": "viewer/flow.json",
+    "sha256": "a28c4c57ddb6e2a87286a9ef0df5f57a3586fbf759241e43c222a87e3ff8619b",
+    "bytes": 131906,
+    "parts": [
+      {
+        "file": "flow-00.bin",
+        "bytes": 45631,
+        "sha256": "76afc6521fa78b5e177e8d51706d307007a82630e2285d8dcdb4d8f2ec1a76ae"
+      }
+    ]
+  }
+}

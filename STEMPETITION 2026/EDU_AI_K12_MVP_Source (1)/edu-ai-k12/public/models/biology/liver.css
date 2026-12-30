@@ -1,0 +1,52 @@
+#liver-layout{--accent:#187e70}
+#liver-model{container-type:inline-size}
+#liver-model .stage-head{gap:6px;flex-wrap:wrap}
+.liver-modes{display:flex;gap:5px;flex-wrap:wrap}
+.liver-modes button{font-size:12px;border:1px solid #d3e4e2;padding:6px 9px;border-radius:7px;background:#fff;color:#456a71;font-weight:650}
+.liver-modes button:hover{background:#edf7f6}
+.liver-modes button[aria-pressed=true]{background:#177c71;color:white;border-color:#177c71}
+#l-stage{height:clamp(365px,72cqw,510px);background:radial-gradient(ellipse at 48% 44%,#fdfefe 0,#e3edf1 60%,#ccdce2 100%)}
+#l-hint{background:#f3f8f9;color:#44636e;text-align:center;line-height:1.4;padding:7px;font-size:11px;border-block:1px solid #d7e3e7}
+#l-pins button{background:#274a59;color:#fff;border:2px solid #fff;width:26px;height:26px;box-shadow:0 1px 5px #152e45a5}
+#l-pins button:hover,#l-pins button.active{background:#0c8276;box-shadow:0 0 0 3px #0d7b7060}
+#liver-model .ranges label{white-space:nowrap}
+#liver-model .wide{grid-column:1/-1}
+#liver-model .ranges output{min-width:40px}
+#l-query{width:100%;border:1px solid #dce8e8;border-radius:8px;background:#f5f9fa;padding:8px 10px;font-size:12px;color:#25485c}
+#l-list{position:relative;max-height:510px;overflow:auto;padding-right:4px;scrollbar-width:thin;margin-top:8px;overscroll-behavior:contain}
+#l-list h4{font-size:12px;margin:12px 0 7px;color:#41616c}
+#l-list section:first-child h4{margin-top:3px}
+#l-list button{margin-bottom:4px}
+#l-list.colored button:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--region);margin-left:auto;flex:none}
+#l-card{position:relative;margin:0 0 12px;padding:11px}
+#l-card:not([hidden])~#l-list{max-height:320px}
+#l-name{display:block;padding-right:20px;font-size:14px;color:#126b61}
+#l-en{font-size:11px;color:#617c82;margin-top:3px}
+#l-clear{position:absolute;right:6px;top:4px;color:#406765;font-size:20px;border:0;background:transparent}
+#l-card .actions{margin-top:9px}
+#l-card .actions button{padding:5px 9px}
+#liver-model:fullscreen #l-stage{height:auto;flex:1;min-height:0}
+#liver-model:fullscreen .simulation{display:none}
+@media(max-width:1000px){#l-list,#l-card:not([hidden])~#l-list{max-height:280px}#l-list section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#l-list h4{grid-column:1/-1}#l-list button{margin:0}}
+@container(max-width:510px){#liver-model .stage-head{padding:8px;gap:3px}.liver-modes{gap:3px}.liver-modes button{padding:6px;font-size:11px}#l-stage{height:clamp(270px,91cqw,390px)}#l-controls .ranges{grid-template-columns:1fr;gap:9px}#l-full{padding:4px 6px}}
+@container(max-width:374px){.liver-modes{display:grid;grid-template-columns:1fr 1fr;flex:1}}
+@media(max-height:520px){#liver-model:fullscreen .stage-head,#liver-model:fullscreen .controls{padding:5px}#liver-model:fullscreen #l-hint,#liver-model:fullscreen #l-controls .ranges label:not(.wide){display:none}}
+#l-filters,#l-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:9px 8px;border-bottom:1px solid #deebe9}
+#l-filters button{padding:5px 10px}
+#l-legend{font-size:11px;color:#43616a;gap:6px 14px;padding:0 10px 12px}
+#l-legend span{display:inline-flex;gap:5px;align-items:center}
+#l-legend span:before{content:'';background:var(--dot);width:9px;height:9px;border-radius:50%}
+#l-pins #l-lines{position:absolute;inset:0;stroke:#365b68;stroke-width:1.3;fill:white;filter:drop-shadow(0 0 2px white)}
+#l-pins.named button{width:auto;height:auto;border-radius:7px;white-space:nowrap;padding:5px 8px;font-size:12px}
+#l-stage canvas:active{cursor:grabbing}
+#l-loading{font-variant-numeric:tabular-nums}
+#l-hint{min-height:31px}
+#l-controls .ranges output{font-variant-numeric:tabular-nums}
+#l-list .landmark{overflow-wrap:anywhere}
+#liver-model:fullscreen #l-stage{flex:1 1 0}
+@media(max-height:520px){#liver-model:fullscreen #l-legend,#liver-model:fullscreen #l-opacity{display:none}#liver-model:fullscreen #l-filters{padding:3px}}
+#l-resp{display:flex;align-items:center;gap:10px;color:#536e77;padding:0 14px 12px;font-variant-numeric:tabular-nums;font-size:11px}
+#l-phase{color:#166d62;min-width:48px;font-size:12px}
+#l-seek{min-width:0;flex:1;accent-color:#187d70}
+#l-time{min-width:53px;text-align:right}
+@media(max-height:520px){#liver-model:fullscreen #l-resp{display:none}}
