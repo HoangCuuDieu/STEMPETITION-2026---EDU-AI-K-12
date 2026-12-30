@@ -47,3 +47,45 @@ test('six anatomical markers follow morph targets in the three original modes',(
  assert.ok(points[2][1][0]<points[2][0][0]&&points[4][1][0]>points[4][0][0]);
  assert.deepEqual(MODES.map((_,i)=>LUNG_PINS.filter((_,j)=>pinVisible(j,i)).length),[4,6,4]);
 });
+
+// Rasterize both surfaces along the body's vertical axis to catch regressions
+// at the bases. The lung floor must stay above the diaphragm throughout a breath.
+function heightMap(mesh,weight,highest){
+ const width=401,depth=301;
+ const result=new Float32Array(width*depth).fill(highest?-Infinity:Infinity);
+ const points=Array.from({length:mesh.vertices},(_,i)=>{
+  const [x,y,z]=positionAt(mesh,i,weight);return [x*100+200,z*100+150,y];
+ });
+ const index=mesh.index;
+ for(let j=0;j<index.length;j+=3){
+  const a=points[index[j]],b=points[index[j+1]],c=points[index[j+2]];
+  const u=b[0]-a[0],v=b[1]-a[1],p=c[0]-a[0],q=c[1]-a[1],det=u*q-v*p;
+  if(Math.abs(det)<1e-9)continue;
+  const left=Math.ceil(Math.min(a[0],b[0],c[0])),right=Math.floor(Math.max(a[0],b[0],c[0]));
+  const near=Math.ceil(Math.min(a[1],b[1],c[1])),far=Math.floor(Math.max(a[1],b[1],c[1]));
+  for(let z=near;z<=far;z++)for(let x=left;x<=right;x++){
+   const dx=x-a[0],dz=z-a[1],s=(dx*q-dz*p)/det,t=(dz*u-dx*v)/det;
+   if(s<0||t<0||s+t>1)continue;
+   const y=a[2]+s*(b[2]-a[2])+t*(c[2]-a[2]),k=z*width+x;
+   result[k]=highest?Math.max(result[k],y):Math.min(result[k],y);
+  }
+ }
+ return result;
+}
+test('fitted diaphragm supports both lungs and clears airway branches at every sampled phase',()=>{
+ for(const w of [0,.125,.25,.375,.5,.625,.75,.875,1]){
+  const roof=heightMap(asset.meshes[2],w,true);
+  for(const i of [0,1,7]){
+   const floor=heightMap(asset.meshes[i],w,false);
+   let samples=0,gap=Infinity;
+   for(let k=0;k<floor.length;k++){
+    if(!Number.isFinite(floor[k]))continue;
+    samples++;
+    assert.ok(Number.isFinite(roof[k]),'uncovered at '+w);
+    gap=Math.min(gap,floor[k]-roof[k]);
+   }
+   assert.ok(samples>1000);
+   assert.ok(gap>.01,'mesh '+i+' at '+w+' clearance '+gap);
+  }
+ }
+});

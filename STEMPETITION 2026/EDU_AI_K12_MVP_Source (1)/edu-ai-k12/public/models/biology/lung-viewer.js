@@ -1,9 +1,9 @@
-// EduMind • Phoi_3D.glb. Preserve all eight meshes, the six paired morph
-// targets, vertex colours, tangent-space textures and original Breathing keys.
+// EduMind • Phoi_3D.glb. Keep the source data intact. Fit the diaphragm
+// to both lung bases at load time, preserving the original Breathing keys.
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const TAU=Math.PI*2;
 export const LUNG_PINS=[
- {name:'Cơ hoành',mesh:2,vertex:4499,description:'Khi hít vào, cơ hoành co và hạ xuống, làm tăng thể tích lồng ngực. Khi thở ra nhẹ nhàng, cơ hoành giãn và vồng lên.'},
+ {name:'Cơ hoành',mesh:2,vertex:3816,description:'Khi hít vào, cơ hoành co và hạ xuống, làm tăng thể tích lồng ngực. Khi thở ra nhẹ nhàng, cơ hoành giãn và vồng lên.'},
  {name:'Khí quản',mesh:5,vertex:3771,description:'Ống dẫn khí nối thanh quản với hai phế quản chính. Các vòng sụn hình chữ C giúp giữ đường dẫn khí mở.'},
  {name:'Phổi phải',mesh:0,vertex:6121,description:'Gồm ba thùy trên, giữa và dưới. Khi nhìn từ phía trước, phổi phải nằm bên trái màn hình.'},
  {name:'Tiểu phế quản',mesh:7,vertex:30576,description:'Các nhánh dẫn khí nhỏ trong phổi. Không khí đi qua những nhánh này để tới phế nang, nơi diễn ra trao đổi khí.'},
@@ -37,6 +37,22 @@ export function unpackLungs(m,raw){
  const images=m.textures.map(t=>new Blob([bytes.subarray(t.offset,t.offset+t.bytes)],{type:'image/webp'}));
  return {meshes,images,keys:new Float32Array(raw.slice(m.clipOffset)),duration:m.duration};
 }
+// The original diaphragm intersects both basal surfaces. The replacement
+// positions follow the lower envelope of the two lungs and bronchial tree
+// at both ends of the breath. Reuse the source triangles, UVs and colours.
+function fitDiaphragm(mesh,raw){
+ const n=mesh.vertices*3;
+ if(mesh.name!=='Diaphragm'||mesh.vertices!==6215||raw.byteLength!==n*7)throw Error('Dữ liệu cơ hoành không khớp.');
+ mesh.pos=new Int16Array(raw,0,n);
+ mesh.rise=new Int16Array(raw,2*n,n);
+ mesh.normal=new Int8Array(raw,4*n,n);
+ const end=new Int8Array(raw,5*n,n),tangent=new Int8Array(raw,6*n,n);
+ mesh.riseNormal=new Int16Array(n);
+ for(let i=0;i<n;i++){
+  mesh.riseNormal[i]=Math.round((end[i]-mesh.normal[i])*192/127);
+  mesh.tangent[i+Math.floor(i/3)]=tangent[i];
+ }
+}
 let cache;
 export async function loadLungs(signal){
  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
@@ -46,16 +62,19 @@ export async function loadLungs(signal){
   if(!response.ok)throw Error('Không tải được mô hình phổi ('+response.status+').');
   return response;
  };
- const m=await (await get('manifest.json')).json();
+ const [m,fit]=await Promise.all([get('manifest.json').then(r=>r.json()),get('diaphragm.bin').then(r=>r.arrayBuffer())]);
  const parts=await Promise.all(m.parts.map(async p=>{
   const chunk=await(await get(p.file)).arrayBuffer();
   if(chunk.byteLength!==p.bytes)throw Error('Thiếu một phần mô hình phổi.');
   return chunk;
  }));
  if(!globalThis.DecompressionStream)throw Error('Hãy cập nhật trình duyệt để mở mô hình 3D.');
- const raw=await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const inflate=chunks=>new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const [raw,corrected]=await Promise.all([inflate(parts),inflate([fit])]);
  if(signal.aborted)throw new DOMException('Aborted','AbortError');
- return cache=unpackLungs(m,raw);
+ const asset=unpackLungs(m,raw);
+ fitDiaphragm(asset.meshes[2],corrected);
+ return cache=asset;
 }
 // Monotone cubic interpolation preserves every original key and a zero
 // velocity at end-inspiration, end-expiration and the loop seam.
@@ -94,7 +113,7 @@ varying vec3 vN,vT,vP,vColor;
 varying vec2 vUV;
 varying float vW;
 uniform sampler2D uColor,uNormal;
-uniform float uOpacity,uStrength,uHighlight;
+uniform float uOpacity,uStrength,uHighlight,uDiaphragm;
 void main(){
  vec3 n=normalize(vN),t=normalize(vT-n*dot(n,vT));
  vec3 b=cross(n,t)*sign(vW);
@@ -105,6 +124,10 @@ void main(){
  vec3 key=normalize(vec3(-.75,1.,.88)),fill=normalize(vec3(1.,.32,.52)),rim=normalize(vec3(.4,.95,-1.));
  float edge=pow(1.-clamp(abs(dot(eye,n)),0.,1.),1.6);
  vec3 base=pow(texture2D(uColor,vUV).rgb,vec3(2.2))*vColor;
+ if(uDiaphragm>.5){
+  float central=1.-smoothstep(.085,.16,vUV.y);
+  base=mix(base,vec3(.57,.26,.19),central*.60);
+ }
  vec3 light=vec3(.49,.43,.43)+max(dot(n,key),0.)*vec3(.64,.59,.54)
   +max(dot(n,fill),0.)*vec3(.216,.23,.24)+max(dot(n,rim),0.)*vec3(.69,.61,.61);
  float spec=.074*pow(max(0.,dot(n,normalize(eye+key))),32.);
@@ -135,7 +158,7 @@ function makeRenderer(canvas,asset,images){
   attributes.forEach((name,i)=>gl.bindAttribLocation(prog,i,'a'+name));
   gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
-  const u=Object.fromEntries('Breath F Aspect View Pan Color Normal Opacity Strength Highlight'.split(' ').map(k=>[k,gl.getUniformLocation(prog,'u'+k)]));
+  const u=Object.fromEntries('Breath F Aspect View Pan Color Normal Opacity Strength Highlight Diaphragm'.split(' ').map(k=>[k,gl.getUniformLocation(prog,'u'+k)]));
   for(let i=0;i<gl.getParameter(gl.MAX_VERTEX_ATTRIBS);i++)gl.disableVertexAttribArray(i);
   function buffer(data,target=gl.ARRAY_BUFFER){
    const b=gl.createBuffer();buffers.push(b);gl.bindBuffer(target,b);gl.bufferData(target,data,gl.STATIC_DRAW);return b;
@@ -158,10 +181,10 @@ function makeRenderer(canvas,asset,images){
   function draw(i,opacity,focus){
    const {fields,index,count,mat}=list[i],tex=Math.min(mat,2)*2;
    for(let k=0;k<2;k++){gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,textures[tex+k]);}
-   gl.uniform1f(u.Strength,[.39,.28,.38,.32][mat]);gl.uniform1f(u.Opacity,opacity);gl.uniform1f(u.Highlight,focus===i?1:0);
+   gl.uniform1f(u.Diaphragm,i===2?1:0);gl.uniform1f(u.Strength,[.39,.28,.38,.32][mat]);gl.uniform1f(u.Opacity,opacity);gl.uniform1f(u.Highlight,focus===i?1:0);
    fields.forEach((b,j)=>{
     if(!b){gl.disableVertexAttribArray(j);gl.vertexAttrib3f(j,0,0,0);return;}
-    gl.enableVertexAttribArray(j);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(j,...format[j],0,0);
+    gl.enableVertexAttribArray(j);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(j,...(i===2&&j===6?[3,gl.SHORT,false]:format[j]),0,0);
    });
    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
   }
@@ -171,7 +194,11 @@ function makeRenderer(canvas,asset,images){
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.uniformMatrix3fv(u.View,false,rotation);gl.uniform1f(u.Breath,weight);
    gl.uniform1f(u.F,f);gl.uniform1f(u.Aspect,aspect);gl.uniform2fv(u.Pan,pan);
-   for(let i=2;i<8;i++)draw(i,1,focus);
+   // Standalone central-tendon and crura pieces from the source protrude
+   // through the muscle. Draw a continuous surface with a flush tendon
+   // region instead. The two source meshes stay available in the asset.
+   draw(2,1,focus);
+   for(let i=5;i<8;i++)draw(i,1,focus);
    if(mode===2)return;
    gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
    if(mode===1){
@@ -220,7 +247,7 @@ export async function mountLungs(canvas,layer,callbacks,signal){
   for(let j=-1;j<pins.length;j++){
    const i=j<0?selected:j;if(i<0||j===selected)continue;
    const b=pins[i],pin=LUNG_PINS[i];
-   if(!labels||!pinVisible(i,mode)){b.hidden=true;continue;}
+   if(!labels||!pinVisible(i,mode)||(pitch< -1.03&&i!==0)){b.hidden=true;continue;}
    let [x,y,z]=positionAt(asset.meshes[pin.mesh],pin.vertex,a);y-=.065;
    const vx=c*x+s*z,vz=-s*x+c*z,vy=d*y-e*vz,depth=12-(e*y+d*vz);
    const sx=(1+pan[0]+vx*f/aspect/depth)*width*.5,sy=(1-pan[1]-vy*f/depth)*height*.5;
