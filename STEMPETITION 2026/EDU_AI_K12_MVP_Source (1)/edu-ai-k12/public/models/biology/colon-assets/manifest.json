@@ -1,0 +1,386 @@
+{
+  "whole": {
+    "name": "Ruot_gia_3D.glb",
+    "sha256": "1bb05fd048c1ef30a6ef1ea4495566f65925259e5a324c1ee10cee5ed3f000c8",
+    "bytes": 6942340,
+    "parts": [
+      {
+        "file": "whole-00.bin",
+        "bytes": 300000,
+        "sha256": "3e9a9470a889c485f665bbd7e3c90067e73dac8097c9ea2b6d61815efdd7dcef"
+      },
+      {
+        "file": "whole-01.bin",
+        "bytes": 300000,
+        "sha256": "0841308a90c5581007c5362a0841d482c175b54aa0fc6b3984503c0cf445915f"
+      },
+      {
+        "file": "whole-02.bin",
+        "bytes": 300000,
+        "sha256": "2f966bc4f387a5b6e7d1b90b58c02d781e6fc35ea039a472b0fb1e4fa3167545"
+      },
+      {
+        "file": "whole-03.bin",
+        "bytes": 300000,
+        "sha256": "f7bd1987af8dc6a24493b7f0fe5417fdddad003e2cf1dc244a17f08c1f45c15f"
+      },
+      {
+        "file": "whole-04.bin",
+        "bytes": 300000,
+        "sha256": "9c7e2fe59cda6b37d22fb8b4481c762de008d70b79c01364215e343645a72ba9"
+      },
+      {
+        "file": "whole-05.bin",
+        "bytes": 300000,
+        "sha256": "c772ca1816a669f8f5f9e0b84d45e7193a3b7dc2a1032c1282229b54b53db660"
+      },
+      {
+        "file": "whole-06.bin",
+        "bytes": 300000,
+        "sha256": "8def94219378d80f3d20556e9139db8fe02fdbbc806c7f9e76470c87c025171c"
+      },
+      {
+        "file": "whole-07.bin",
+        "bytes": 300000,
+        "sha256": "51c12ce916a4e824e01e84ff0f2f9e52f04377b0fe81bb9ae98c93959eed964e"
+      },
+      {
+        "file": "whole-08.bin",
+        "bytes": 300000,
+        "sha256": "5a6dd5ea33952916d366ddbc2b8c9cf20a90655e920f97a642bea33fea3a6758"
+      },
+      {
+        "file": "whole-09.bin",
+        "bytes": 300000,
+        "sha256": "5fde5c487a6739a0aa73bc72178c60556f594b7873b5a90a2cefcdadf52e53bd"
+      },
+      {
+        "file": "whole-10.bin",
+        "bytes": 300000,
+        "sha256": "b1fce75e28b08462c8533ebef55abdc4e82203f582a66f21e11ea04a7cac1ca5"
+      },
+      {
+        "file": "whole-11.bin",
+        "bytes": 300000,
+        "sha256": "73e46ff55f8e23cc83a5f1ea7d857a6fd58b5f632c450f950adc800fb5ff5435"
+      },
+      {
+        "file": "whole-12.bin",
+        "bytes": 300000,
+        "sha256": "e859decb7dbd5731b823df862987e0f941b7dbd62dc62d7a3f3505abd94ba965"
+      },
+      {
+        "file": "whole-13.bin",
+        "bytes": 300000,
+        "sha256": "45f2aa37b86b58de3d9d5af2a0a58afaaba44ec4077f19fcae84c52d6a2462e0"
+      },
+      {
+        "file": "whole-14.bin",
+        "bytes": 300000,
+        "sha256": "a14a987b9ad0a6c4b666bdf4827a39f3e95add27889dd4cd39b143d5e4b48efd"
+      },
+      {
+        "file": "whole-15.bin",
+        "bytes": 300000,
+        "sha256": "cd3d01d88639fddc9de22b561c94e41792db07fd288d36b23272c307d6e3578e"
+      },
+      {
+        "file": "whole-16.bin",
+        "bytes": 300000,
+        "sha256": "7b0ae6082666af728f92e432357256099d417e11f0671ab4257564c04afd97cb"
+      },
+      {
+        "file": "whole-17.bin",
+        "bytes": 219355,
+        "sha256": "4211df0b68acb9006c0bf2d7e2fc5cd326035b2f1ffd8674e0e7efee5916506e"
+      }
+    ]
+  },
+  "cecum": {
+    "name": "Manh_trang_ruot_thua.glb",
+    "sha256": "1628b39624f9992f60f4b28607b2f7a338a2552d7f80410ab7bc99b444f5f376",
+    "bytes": 2586976,
+    "parts": [
+      {
+        "file": "cecum-00.bin",
+        "bytes": 300000,
+        "sha256": "6ef10a6103da3ddee6c5bd946374a9e87d1fc160b145187c2e12f08fe44b1786"
+      },
+      {
+        "file": "cecum-01.bin",
+        "bytes": 300000,
+        "sha256": "3868f1744e3590d0ca5060a21a25a37111f5f1faa43fae34ea2ebac26558f017"
+      },
+      {
+        "file": "cecum-02.bin",
+        "bytes": 300000,
+        "sha256": "e2e619e7260cf917d462c30b9f8fb5a93cff1a53a9cc684d474dcdb4ba59f79e"
+      },
+      {
+        "file": "cecum-03.bin",
+        "bytes": 300000,
+        "sha256": "d7af13c3d5bcccca746ec2705e1ba5dfa915fc1565efb83e23f7c782b5f65931"
+      },
+      {
+        "file": "cecum-04.bin",
+        "bytes": 300000,
+        "sha256": "acb12c1d3769403b0cbf67270e6609d0bcbba290f4fa14407fe36d9656cf663f"
+      },
+      {
+        "file": "cecum-05.bin",
+        "bytes": 300000,
+        "sha256": "06f7eba84952281b6576d9889430c1ce1a7635b64df103f19bbaa7d443870825"
+      },
+      {
+        "file": "cecum-06.bin",
+        "bytes": 211386,
+        "sha256": "2f3c140557ca6726f5168adb90aceaaa458cc3fb1f85400ec1648141320b04f4"
+      }
+    ]
+  },
+  "wall": {
+    "name": "Thanh_dai_trang.glb",
+    "sha256": "e3c8492a3844d546dd6d788ae8c603df6ede307f2898873d632e48d400f72dc1",
+    "bytes": 5663576,
+    "parts": [
+      {
+        "file": "wall-00.bin",
+        "bytes": 300000,
+        "sha256": "cc8f92feba14d6f9ef478d6f59d34af779c818152423b05226c9567b441bc558"
+      },
+      {
+        "file": "wall-01.bin",
+        "bytes": 300000,
+        "sha256": "4fa43573c89f70daee6d04e53cde15a057ff6fb687c22160c169e49438619965"
+      },
+      {
+        "file": "wall-02.bin",
+        "bytes": 300000,
+        "sha256": "edca9cf8a1ab24dc48e48245b39b5eeafae5b1488e82b7acafc5120c7aeb872a"
+      },
+      {
+        "file": "wall-03.bin",
+        "bytes": 300000,
+        "sha256": "ec50f9bbae4703541ec92529f281dc305e8c2cde662597c06eeb563dd7072435"
+      },
+      {
+        "file": "wall-04.bin",
+        "bytes": 300000,
+        "sha256": "4841d07c034eb1720aec1e002ff515e81a6371e973e55b0d5637f4576285afee"
+      },
+      {
+        "file": "wall-05.bin",
+        "bytes": 300000,
+        "sha256": "d18317044c8ea8bef3d1905ef7bb206c737f54afe8d51df538856fb6238606bc"
+      },
+      {
+        "file": "wall-06.bin",
+        "bytes": 300000,
+        "sha256": "65dd79c890617d54aea63c3333150f9677defcc59845ee8d6c9c7144ffb5eae6"
+      },
+      {
+        "file": "wall-07.bin",
+        "bytes": 300000,
+        "sha256": "8c964d60c8a7e72c27b6b6421e93aac8ec3c76588de268d82cbb0fc920429678"
+      },
+      {
+        "file": "wall-08.bin",
+        "bytes": 300000,
+        "sha256": "e5c8e54cf2c6dbecab6828f1bc80c33e3f5d84cc82f677d67f16b67bf160622c"
+      },
+      {
+        "file": "wall-09.bin",
+        "bytes": 300000,
+        "sha256": "c6b7cece028480b1dfeff0e0f8f6d3b39a163bbe65769b74969e8be7743f6576"
+      },
+      {
+        "file": "wall-10.bin",
+        "bytes": 300000,
+        "sha256": "f933c69538ea17f2b063cabb7175fc063b0bf294aee16d9df294903f46ee6eea"
+      },
+      {
+        "file": "wall-11.bin",
+        "bytes": 300000,
+        "sha256": "35a3d5f3e34443965a2bce3ffaed38e6515a6993b96845ce4db6916b68cfbda3"
+      },
+      {
+        "file": "wall-12.bin",
+        "bytes": 300000,
+        "sha256": "0c9eb0759498d0efc743c69f290cebbfcf901cdf10bd40f07954b7b42d5a1d50"
+      },
+      {
+        "file": "wall-13.bin",
+        "bytes": 300000,
+        "sha256": "bfe054cff1af6b955f5c3b7334bc2f71aa8dc9898bb04b89a91681d13058d1fa"
+      },
+      {
+        "file": "wall-14.bin",
+        "bytes": 95320,
+        "sha256": "daf5e4278b33c175c99314c3aa1fc6a399d96f7ae081663875adf22d71add3cb"
+      }
+    ]
+  },
+  "cross": {
+    "name": "Lat_cat_ngang.glb",
+    "sha256": "254321c33aa12aba4c2f63f76e2b632a7d00dfeefec084c5bfbde3ff21d99d31",
+    "bytes": 5058388,
+    "parts": [
+      {
+        "file": "cross-00.bin",
+        "bytes": 300000,
+        "sha256": "c6667593d2dc86bec403d8d9c4cab19d1da7aa6adb5f2e998fa34b228d30d7cb"
+      },
+      {
+        "file": "cross-01.bin",
+        "bytes": 300000,
+        "sha256": "c1c196dbcc9209e394593288191e44ed1d1a2da40f69dbcc4e930a1bfa7c9343"
+      },
+      {
+        "file": "cross-02.bin",
+        "bytes": 300000,
+        "sha256": "feea33c08554b89d34ef5837fb32506121c6de2766c330941b8a889f43b8769d"
+      },
+      {
+        "file": "cross-03.bin",
+        "bytes": 300000,
+        "sha256": "f950773849bcce0458b005447256d8af5ce06349c309e7249c533be867281c0c"
+      },
+      {
+        "file": "cross-04.bin",
+        "bytes": 300000,
+        "sha256": "5a1f58b1c8b7a47c38649c755cbb84719b51794d3b4cb0dc1cf6e6abc8d536b5"
+      },
+      {
+        "file": "cross-05.bin",
+        "bytes": 300000,
+        "sha256": "32571b7b6522710599f77c9cb6dcba10caf7c296c4648f223de97360f71aab1d"
+      },
+      {
+        "file": "cross-06.bin",
+        "bytes": 300000,
+        "sha256": "101fa01bb04065fb7f9e9f01cd079da92532df5d8abe8a3025ad4e6dc915a7b9"
+      },
+      {
+        "file": "cross-07.bin",
+        "bytes": 300000,
+        "sha256": "67b8ef93bbe6d61daf80a9fe3c5ee9399d4cce37a80edf6d212e9d001b9f0861"
+      },
+      {
+        "file": "cross-08.bin",
+        "bytes": 300000,
+        "sha256": "522a6b91e7af6d8857a1014a0653648085fb6b0baae8d1bc1d0704b8a99b29b4"
+      },
+      {
+        "file": "cross-09.bin",
+        "bytes": 300000,
+        "sha256": "11d37da439d03811887a603f180738c9aab04d47ac9b1a4b70556cb6eef52cd4"
+      },
+      {
+        "file": "cross-10.bin",
+        "bytes": 300000,
+        "sha256": "e1593cbd892386fdb3da430884b66f74189209623fec3e1556456619623f6e86"
+      },
+      {
+        "file": "cross-11.bin",
+        "bytes": 300000,
+        "sha256": "670b2654395817dfb39d4eab6ecd5e06f1061b2b1db2b1505ba01b1074e56726"
+      },
+      {
+        "file": "cross-12.bin",
+        "bytes": 300000,
+        "sha256": "ca646027855007f4b867baa5f98b4a79923a42ddc863d56bb42416436663f5d6"
+      },
+      {
+        "file": "cross-13.bin",
+        "bytes": 99829,
+        "sha256": "ee96af37b12fe65df5a7d30e821c64dc7ae80bd3ec62bce74b1040c888d95c0a"
+      }
+    ]
+  },
+  "mucosa": {
+    "name": "Niem_mac_dai_trang.glb",
+    "sha256": "d783f7cbee2425eb39a1be7b183f9b8cf8eb6815faa78ccf791e2f3f4d73564f",
+    "bytes": 2436340,
+    "parts": [
+      {
+        "file": "mucosa-00.bin",
+        "bytes": 300000,
+        "sha256": "b17b921746eee569b9236f0338b4420a62037f0c5a29754270c94ec5d796dcb7"
+      },
+      {
+        "file": "mucosa-01.bin",
+        "bytes": 300000,
+        "sha256": "f64442fdcc11a33270b965ff5c396da9171a75df07db60a3149177105c818544"
+      },
+      {
+        "file": "mucosa-02.bin",
+        "bytes": 300000,
+        "sha256": "388e80c5c72361198835af3f58bf29199463963913cf47bebac9190c3f80aaa3"
+      },
+      {
+        "file": "mucosa-03.bin",
+        "bytes": 300000,
+        "sha256": "7a6f9ada8a3fc890a996ad63a4cab01e77f4368cde8e0964ab93b514dfd3834d"
+      },
+      {
+        "file": "mucosa-04.bin",
+        "bytes": 161907,
+        "sha256": "3e3c8519b07ef80221b0c6326dc4e79a8ea5baf339bd1f452fa0d0dde7a1b5f7"
+      }
+    ]
+  },
+  "rectum": {
+    "name": "Truc_trang.glb",
+    "sha256": "5109e3f5f09c78d780a85c01e8b3049043740011edac20da31f9a4af96777e7f",
+    "bytes": 2548876,
+    "parts": [
+      {
+        "file": "rectum-00.bin",
+        "bytes": 300000,
+        "sha256": "109ba9be6c33564d8034f71db0431248b0a6c6201bbade841c70fa6d80626683"
+      },
+      {
+        "file": "rectum-01.bin",
+        "bytes": 300000,
+        "sha256": "0e8df8ddeaa2813577b0b344e79fb0d84f283c69c819d240b2f81556cb97c524"
+      },
+      {
+        "file": "rectum-02.bin",
+        "bytes": 300000,
+        "sha256": "462edb0c7cbf4df67d659b961f84796e567979b5212c7b579bf590795c02c171"
+      },
+      {
+        "file": "rectum-03.bin",
+        "bytes": 300000,
+        "sha256": "d7e71aea183610a0458a3aeb158e238ed9f8840122102bf70ae960fcc2acae83"
+      },
+      {
+        "file": "rectum-04.bin",
+        "bytes": 300000,
+        "sha256": "f32c6d3540198be4f2793f9a48e554f33a43fa695395e1a79eec472a0905d08a"
+      },
+      {
+        "file": "rectum-05.bin",
+        "bytes": 300000,
+        "sha256": "305a51c827d1ac9cd925b3d5f53c3007eabe143d771c2b2b4ebd72a6d30e04bb"
+      },
+      {
+        "file": "rectum-06.bin",
+        "bytes": 90709,
+        "sha256": "5d9b128d8988077e1653a24ed393ba1454a2e648abadc964c6f4fe3e7d39e244"
+      }
+    ]
+  },
+  "paths": {
+    "name": "viewer/paths.json",
+    "sha256": "a8409e677033d74197cc933c965c710dd90eb76092accb2ee1cd16640a296060",
+    "bytes": 6063,
+    "parts": [
+      {
+        "file": "paths-00.bin",
+        "bytes": 2590,
+        "sha256": "b8ceaa7570d3018381f762cc7d7dfaff3ba2d1ca36463ee1c26bbe2527843e36"
+      }
+    ]
+  }
+}
