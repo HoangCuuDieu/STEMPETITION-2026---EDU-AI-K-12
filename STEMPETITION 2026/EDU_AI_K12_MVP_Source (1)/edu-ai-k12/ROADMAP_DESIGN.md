@@ -2,6 +2,38 @@
 
 Tài liệu này ghi lại kiến trúc đã thống nhất cho giai đoạn sau khi hoàn thành lộ trình Pythagore mẫu.
 
+## Quyết định thiết kế cho phiên bản lớp 11
+
+Các quyết định dưới đây áp dụng cho phiên bản dự thi tiếp theo. Các phần về Pythagore bên dưới ghi lại mẫu kỹ thuật trước đây. Đây là thiết kế đã thống nhất, chưa phải danh sách tính năng đã triển khai.
+
+### Phạm vi và phân công
+
+- Sản phẩm phục vụ lớp 11. Cộng sự phụ trách Kho kiến thức, bổ sung dần bài giảng do giáo viên cung cấp. Sách giáo khoa là tài liệu tham chiếu khi cần. Ghi rõ phiên bản, bài, mục, trang nếu có, nguồn cung cấp và trạng thái rà soát. Phân biệt bài giảng gốc, nội dung nhóm biên soạn và câu hỏi do AI tạo.
+- Người phụ trách lộ trình tập trung vào độ ổn định, cá nhân hóa và chất lượng hướng dẫn của Trợ lý. Ưu tiên dùng ví dụ bài làm đã ẩn danh và nhận xét của giáo viên để kiểm thử. Nếu thiếu nguồn cho phần trọng tâm, chỉ rõ phạm vi đã có để học sinh có thể thu hẹp mục tiêu.
+
+### Danh mục kỹ năng chung
+
+- Mở rộng danh mục dần theo học liệu. Một kỹ năng có mã cố định, môn, lớp, chủ đề, tên hiển thị, mô tả việc học sinh làm được, các cách gọi tương đương và các kỹ năng gần nghĩa cần phân biệt. Môn học dùng để thu hẹp phạm vi tra cứu. Mỗi câu lưu một hoặc nhiều mã trong `skill_ids`.
+- Ví dụ `phy-osc-003` (mã minh họa) thuộc Vật lý 11, Dao động điều hòa. Tên hiển thị là “Đổi tần số sang tần số góc”. Biết f theo Hz, tính ω theo rad/s bằng ω = 2πf. “Tính omega từ tần số” là một cách gọi tương đương. Tìm ω từ chu kỳ T là kỹ năng liên quan có thể kiểm tra riêng.
+- Khi thêm học liệu, máy chủ lọc theo môn, ưu tiên chủ đề, tra tên và cách gọi đã chuẩn hóa. Dùng lại mã khi có một kết quả khớp rõ ràng. Nếu còn nghi ngờ, tìm theo nghĩa của tên và mô tả, chỉ đưa khoảng 3–5 ứng viên gần nhất cho Gemini đối chiếu. Nếu vẫn chưa rõ, người phụ trách học liệu duyệt trước khi thêm mã chung.
+- Gắn mã khi biên soạn câu hỏi hoặc ngay trong lượt Trợ lý tạo câu mới. Khi học sinh nộp bài, dùng lại mã gắn sẵn. Học sinh thấy tên kỹ năng bằng tiếng Việt.
+
+### Ba bước cá nhân hóa xuyên suốt trang web
+
+1. **Ghi nhận bằng chứng.** Tự động ghi bài làm theo tài khoản từ Trợ lý AI chung, bài luyện trong lộ trình và các hoạt động đánh giá trên web. Ghi được nguồn bài, mã câu, mã kỹ năng, thời điểm, câu trả lời, kết quả, mức gợi ý và lần làm lại. Một lần nộp sai câu có nhiều mã là một bằng chứng, chưa đủ để quy lỗi cho từng kỹ năng. Mở mô hình, bỏ qua bài hay xác nhận học xong chỉ phản ánh hoạt động và tiến độ. Hỏi lại có thể cần giải thích thêm; thường xuyên hỏi sâu có thể cho thấy mong muốn nâng cao.
+2. **Kiểm tra lại nhận định.** Phân biệt điều quan sát được với nguyên nhân dự đoán. Dùng câu ngắn có dữ kiện mới để phân biệt lỗi, ưu tiên xem học sinh có tự vận dụng được sau khi từng cần trợ giúp. Cho học sinh xem căn cứ, sửa nhận định hoặc bỏ qua gợi ý.
+3. **Điều chỉnh lộ trình.** Khi tạo, đọc hồ sơ chung và bằng chứng liên quan đến mục tiêu ngay cả khi ô cá nhân hóa để trống. Dùng yêu cầu của người học để bổ sung hoặc sửa thông tin. Duy trì hồ sơ riêng cho từng lộ trình, gồm kiến thức cần cải thiện và muốn nâng cao. Trợ lý có thể thay đổi ví dụ và bài luyện trong mục tiêu. Khi đề xuất thêm, bỏ hoặc đổi thứ tự mục tiêu, trình bày lý do và để học sinh quyết định. Cập nhật hoặc gỡ đề xuất ôn khi có bằng chứng tiến bộ, giữ lịch sử để đối chiếu.
+
+### Vị trí và hành vi “Kiểm tra ngay”
+
+- **Biểu mẫu tạo lộ trình:** sau khi nhập và rời ô mục tiêu, nếu có bằng chứng phù hợp, hiện khung gợi ý dưới ô cá nhân hóa và trên nút tạo. Cho phép xem bài làm liên quan, kiểm tra ngay trong khung hoặc bỏ qua phần ôn. Hiển thị điều chỉnh dự kiến trước khi tạo.
+- **Trợ lý AI chung:** chuẩn bị thẻ kiểm tra cùng lượt trả lời. Ban đầu chỉ hiện đề xuất với kiểu khung Kiểm tra nhanh. Bấm “Kiểm tra ngay” chuyển chính khung đó thành bài tập, không cần thêm lượt gọi Gemini để mở đề.
+- **Mục tiêu liên quan:** đặt thẻ dưới lời giải câu vừa làm sai. Nếu bằng chứng từ nơi khác, đặt sau lý thuyết và trước bài luyện đầu tiên. Mỗi lúc chỉ hiện một đề xuất.
+- **Ôn tập kiến thức chưa vững:** đặt bảng “Câu cần kiểm tra lại” dưới bộ câu hỏi có sẵn. Mỗi dòng có tên kỹ năng, lý do và nút mở. Thẻ ở bài học và dòng trong bảng tham chiếu cùng một câu kiểm tra của học sinh. Kết quả cập nhật cả hai nơi, tránh giao lại câu đã hoàn thành. Bảng theo dõi không làm tăng số câu mặc định.
+- **Tình huống trình diễn:** học sinh nhầm f và ω trong hai bài ở Trợ lý AI chung, để trống ô cá nhân hóa khi tạo lộ trình dao động, xem hai bài làm, rồi làm một câu mới. Cho thấy đề xuất khác nhau khi học sinh tự giải thích đúng và khi lỗi vẫn lặp lại.
+
+Các tiêu chí về số lần sai, thời gian giữa hai lần kiểm tra, cách tính mức trợ giúp và điều kiện xác nhận tiến bộ cần được chốt cùng giáo viên. Các con số trong tình huống trình diễn chỉ là ví dụ.
+
 ## Cấu trúc dữ liệu trên Supabase
 
 | Bảng | Nội dung |
