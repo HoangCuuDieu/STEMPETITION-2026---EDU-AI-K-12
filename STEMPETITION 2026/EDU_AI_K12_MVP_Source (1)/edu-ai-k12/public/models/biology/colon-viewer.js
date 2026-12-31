@@ -68,7 +68,7 @@ const stepButtons=lessons.map((lesson,i)=>{
 });
 function begin(i,play=true){return change(lessons[i][0],0,i,play)}
 function hasMotion(){return !active||mode===0||mode===2||mode===4||mode===5}
-const flowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,
+const flowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:true,
  vertexShader:`attribute vec3 tint;varying vec3 c;attribute float diameter;void main(){c=tint;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=diameter;}`,
  fragmentShader:`varying vec3 c;void main(){float t=distance(gl_PointCoord,vec2(.5))*2.;float a=(1.-smoothstep(.25,1.,t))*.98;gl_FragColor=vec4(mix(c,vec3(1.),(1.-smoothstep(.0,.54,t))*.94),a);}`})
 const data=new T.BufferGeometry(),spots=new T.Points(data,flowMat)
@@ -76,7 +76,7 @@ spots.renderOrder=10;spots.frustumCulled=false;scene.add(spots)
 const xyz=new T.BufferAttribute(new Float32Array(900),3),rgb=new T.BufferAttribute(new Float32Array(900),3),diam=new T.BufferAttribute(new Float32Array(300),1)
 data.setAttribute('position',xyz);data.setAttribute('tint',rgb);data.setAttribute('diameter',diam)
 const yellow=[1,.62,.1],sky=[.04,.76,1],green=[.37,1,.28]
-const intake=[[115,56,14],[81,43,-18],[44,31,-33],[9,29,-34],[-9,29,-23],[-28,23,-12],[-43,11,-16],[-57,33,-23],[-54,64,-22],[-47,92,-21]]
+const intake=[[115,56,14],[81,43,-18],[50,30,-34],[26,29,-46.5],[11.5,29,-45],[2.8,29,-37],[-9,29,-23],[-28,23,-12],[-43,11,-16],[-57,33,-23],[-54,64,-22],[-47,92,-21]]
 const ramp=(a,b,t)=>{const f=clamp((t-a)/(b-a),0,1);return f*f*(3-2*f)}
 let cycle=0;
 function animateTissue(){
@@ -97,6 +97,8 @@ function animateTissue(){
 }
 function drawFlow(){
  let n=0
+ // Only the guided whole-organ transit is explicitly projected through tissue.
+ flowMat.depthTest=mode!==0;
  function add(p,c,size=8){
   if(size<.3)return;
   xyz.setXYZ(n,...p);rgb.setXYZ(n,...c);diam.setX(n,size*renderer.getPixelRatio()*(mobile.matches?.84:1));n++
@@ -124,7 +126,7 @@ function drawFlow(){
  if(mode===3)for(let j=0;j<42;j++){
   const x=[-69,0,69][j%3],d=j%2?1:-1
   const a=(j*.618+f*2)%1,off=4*Math.cos(j*5)
-  const path=step===3?[[x+d*13,83,-2],[x+d*15,71,2],[x+d*21,55,2],[x+d*22,47,2]]:[[x,81,0],[x,51,1],[x+d*6,24,1],[x+d*18,8+off*5,2],[x+d*31,8+off*5,2],[x+d*34,-49,2],[x+d*34,-88,1]]
+  const path=step===3?[[x+d*13,83,-2],[x+d*15,71,2],[x+d*21,55,2],[x+d*22,47,2]]:[[x,81,0],[x,51,1],[x+d*6,24,1],[x+d*18,8+off*5,5.6],[x+d*31,8+off*5,5.6],[x+d*34,-49,5.6],[x+d*34,-88,5.6]]
   add(pt(path,a,off*.58,off,0),step===3?green:sky,7*ramp(0,.06,a)*(1-ramp(.91,1,a)))
  }
  if(mode===4&&f<.84)for(let j=0;j<63;j++){

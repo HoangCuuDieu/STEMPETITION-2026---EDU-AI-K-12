@@ -98,125 +98,130 @@
   },
   "cecum": {
     "name": "Manh_trang_ruot_thua.glb",
-    "sha256": "1628b39624f9992f60f4b28607b2f7a338a2552d7f80410ab7bc99b444f5f376",
-    "bytes": 2586976,
+    "sha256": "0a63798497524dbeffd6774478f5bfb94fb5d450384659b2e8a525c601005d08",
+    "bytes": 3010864,
     "parts": [
       {
         "file": "cecum-00.bin",
-        "bytes": 300000,
-        "sha256": "6ef10a6103da3ddee6c5bd946374a9e87d1fc160b145187c2e12f08fe44b1786"
+        "bytes": 296973,
+        "sha256": "71ff4305314ef9b6b248ec4afab55ea90f871d5923938f8039faa49d035f96c7"
       },
       {
         "file": "cecum-01.bin",
-        "bytes": 300000,
-        "sha256": "3868f1744e3590d0ca5060a21a25a37111f5f1faa43fae34ea2ebac26558f017"
+        "bytes": 296973,
+        "sha256": "308dfb41817b8eaa7b1f81bcb504db67ce3aee1faf49fbb7f31b91cb2ff689ae"
       },
       {
         "file": "cecum-02.bin",
-        "bytes": 300000,
-        "sha256": "e2e619e7260cf917d462c30b9f8fb5a93cff1a53a9cc684d474dcdb4ba59f79e"
+        "bytes": 296973,
+        "sha256": "7768a92ec73ac7bd84813ebb7cb09e07fb43fab42399f541e2986bd79dcda09a"
       },
       {
         "file": "cecum-03.bin",
-        "bytes": 300000,
-        "sha256": "d7af13c3d5bcccca746ec2705e1ba5dfa915fc1565efb83e23f7c782b5f65931"
+        "bytes": 296973,
+        "sha256": "8f1acc47926b689683bc184c0cc4571d1783551bb479b91f6b5cd0cb6cb7a08a"
       },
       {
         "file": "cecum-04.bin",
-        "bytes": 300000,
-        "sha256": "acb12c1d3769403b0cbf67270e6609d0bcbba290f4fa14407fe36d9656cf663f"
+        "bytes": 296973,
+        "sha256": "67176077809ad958ad2e6dbb6b9dc862e35e60e1ca47abd0b96d55fd9bfd8d66"
       },
       {
         "file": "cecum-05.bin",
-        "bytes": 300000,
-        "sha256": "06f7eba84952281b6576d9889430c1ce1a7635b64df103f19bbaa7d443870825"
+        "bytes": 296973,
+        "sha256": "51e41e1d5797091cb32fbd03a0f993f2a60205fb45ec903b614ed4cbe83f0b75"
       },
       {
         "file": "cecum-06.bin",
-        "bytes": 211386,
-        "sha256": "2f3c140557ca6726f5168adb90aceaaa458cc3fb1f85400ec1648141320b04f4"
+        "bytes": 296973,
+        "sha256": "934839cf2f0f6c65554fdcf7bcf14301056b68f1e785555a4cbda28460d1efdf"
+      },
+      {
+        "file": "cecum-07.bin",
+        "bytes": 296966,
+        "sha256": "2a73388536d3d55d6bbfa638779680ab8df2f1325191c189cc0165386e7b0c1c"
       }
     ]
   },
   "wall": {
     "name": "Thanh_dai_trang.glb",
-    "sha256": "e3c8492a3844d546dd6d788ae8c603df6ede307f2898873d632e48d400f72dc1",
-    "bytes": 5663576,
+    "sha256": "e2c41372bcd7123e97b2a9205ac6ea5861061cd1c952940b967ea4e7792b9334",
+    "bytes": 5675824,
     "parts": [
       {
         "file": "wall-00.bin",
-        "bytes": 300000,
-        "sha256": "cc8f92feba14d6f9ef478d6f59d34af779c818152423b05226c9567b441bc558"
+        "bytes": 288194,
+        "sha256": "3ddd700816710ca6091226126bb1ac63d5a2947e4e91f83dc4367bc76f5481bc"
       },
       {
         "file": "wall-01.bin",
-        "bytes": 300000,
-        "sha256": "4fa43573c89f70daee6d04e53cde15a057ff6fb687c22160c169e49438619965"
+        "bytes": 288194,
+        "sha256": "280a3228e2c1a3feabc520433b03b9a7d983d49035e7ca677429d2ab3aa509c8"
       },
       {
         "file": "wall-02.bin",
-        "bytes": 300000,
-        "sha256": "edca9cf8a1ab24dc48e48245b39b5eeafae5b1488e82b7acafc5120c7aeb872a"
+        "bytes": 288194,
+        "sha256": "37474f11bc2b2dd0d4bede0010c7cc9cdc034162ce3b6cc8fd4a4803cf8f4a2c"
       },
       {
         "file": "wall-03.bin",
-        "bytes": 300000,
-        "sha256": "ec50f9bbae4703541ec92529f281dc305e8c2cde662597c06eeb563dd7072435"
+        "bytes": 288194,
+        "sha256": "26748259127f6a14572af293812a8ff8638614a4768de30284ddb7ac5ef048e9"
       },
       {
         "file": "wall-04.bin",
-        "bytes": 300000,
-        "sha256": "4841d07c034eb1720aec1e002ff515e81a6371e973e55b0d5637f4576285afee"
+        "bytes": 288194,
+        "sha256": "f3557b08c4fa61b5bdb76f5c3d9f8e18948c648b296bffe6b4cffbd670303e89"
       },
       {
         "file": "wall-05.bin",
-        "bytes": 300000,
-        "sha256": "d18317044c8ea8bef3d1905ef7bb206c737f54afe8d51df538856fb6238606bc"
+        "bytes": 288194,
+        "sha256": "9a97e69e98df85f09843fcf5dfebc902f520280efcfeb9b0bd4641d628e3327c"
       },
       {
         "file": "wall-06.bin",
-        "bytes": 300000,
-        "sha256": "65dd79c890617d54aea63c3333150f9677defcc59845ee8d6c9c7144ffb5eae6"
+        "bytes": 288194,
+        "sha256": "42e5ff6a2b76e1a78e085dc0901559f7a871ea97c8cb187f2a843d3e8691b81a"
       },
       {
         "file": "wall-07.bin",
-        "bytes": 300000,
-        "sha256": "8c964d60c8a7e72c27b6b6421e93aac8ec3c76588de268d82cbb0fc920429678"
+        "bytes": 288194,
+        "sha256": "5168c1213f3d0e7ad606ae3ae6769b694397fb898b9455206a99e4f7a34a0f5a"
       },
       {
         "file": "wall-08.bin",
-        "bytes": 300000,
-        "sha256": "e5c8e54cf2c6dbecab6828f1bc80c33e3f5d84cc82f677d67f16b67bf160622c"
+        "bytes": 288194,
+        "sha256": "dee2dabf44cf797320d2149912d8458211e199df3d62d7dfe5417630ab0f09bc"
       },
       {
         "file": "wall-09.bin",
-        "bytes": 300000,
-        "sha256": "c6b7cece028480b1dfeff0e0f8f6d3b39a163bbe65769b74969e8be7743f6576"
+        "bytes": 288194,
+        "sha256": "c171ad546b54b51dee7d9f7b3c45ebbd1f7c420328d1d5da19f9b3177d48af6b"
       },
       {
         "file": "wall-10.bin",
-        "bytes": 300000,
-        "sha256": "f933c69538ea17f2b063cabb7175fc063b0bf294aee16d9df294903f46ee6eea"
+        "bytes": 288194,
+        "sha256": "be7ecac5bb59c2e3ea67cfe2191e2cb3d0fde9f9c6eb0d71954690bbac9a44dd"
       },
       {
         "file": "wall-11.bin",
-        "bytes": 300000,
-        "sha256": "35a3d5f3e34443965a2bce3ffaed38e6515a6993b96845ce4db6916b68cfbda3"
+        "bytes": 288194,
+        "sha256": "f93d864ccc6e6916083eba0ce776e1f3690dd81107cb507683b81132f181a12c"
       },
       {
         "file": "wall-12.bin",
-        "bytes": 300000,
-        "sha256": "0c9eb0759498d0efc743c69f290cebbfcf901cdf10bd40f07954b7b42d5a1d50"
+        "bytes": 288194,
+        "sha256": "df896fdc3b2a39d767d9035780e0eeb270799f7513b183d38ef6eb7c4a121fbf"
       },
       {
         "file": "wall-13.bin",
-        "bytes": 300000,
-        "sha256": "bfe054cff1af6b955f5c3b7334bc2f71aa8dc9898bb04b89a91681d13058d1fa"
+        "bytes": 288194,
+        "sha256": "9c4158d61efb65feffeb5a50888d0e1751e4cae320f8bdca25901211e4247f80"
       },
       {
         "file": "wall-14.bin",
-        "bytes": 95320,
-        "sha256": "daf5e4278b33c175c99314c3aa1fc6a399d96f7ae081663875adf22d71add3cb"
+        "bytes": 288185,
+        "sha256": "44655aadecb7417383b4e1788094a794da8ba78811655490c4397f63dc0a6f6f"
       }
     ]
   },
@@ -299,33 +304,53 @@
   },
   "mucosa": {
     "name": "Niem_mac_dai_trang.glb",
-    "sha256": "d783f7cbee2425eb39a1be7b183f9b8cf8eb6815faa78ccf791e2f3f4d73564f",
-    "bytes": 2436340,
+    "sha256": "3f6fc3974d37d1f38c048f408f033dde94de231b856301aaf23c801a6c022956",
+    "bytes": 4497740,
     "parts": [
       {
         "file": "mucosa-00.bin",
-        "bytes": 300000,
-        "sha256": "b17b921746eee569b9236f0338b4420a62037f0c5a29754270c94ec5d796dcb7"
+        "bytes": 292946,
+        "sha256": "e593a1e773be7a62a88a3b410c838e1511452a7dbe7ed48ac78f341609c16074"
       },
       {
         "file": "mucosa-01.bin",
-        "bytes": 300000,
-        "sha256": "f64442fdcc11a33270b965ff5c396da9171a75df07db60a3149177105c818544"
+        "bytes": 292946,
+        "sha256": "14fb5c771d1d2c4c4a07ec0600be2aeaf2c34182c4f9e886cf06d51512d1a9f5"
       },
       {
         "file": "mucosa-02.bin",
-        "bytes": 300000,
-        "sha256": "388e80c5c72361198835af3f58bf29199463963913cf47bebac9190c3f80aaa3"
+        "bytes": 292946,
+        "sha256": "d9d1b2fc02f095daae0a752a906062588b88ac8f6ccc2853aeb22ff2fa59543e"
       },
       {
         "file": "mucosa-03.bin",
-        "bytes": 300000,
-        "sha256": "7a6f9ada8a3fc890a996ad63a4cab01e77f4368cde8e0964ab93b514dfd3834d"
+        "bytes": 292946,
+        "sha256": "9bacf3c7bff40a1e1bddba12b594f988bc0128651c76c4f78b34e6034d89f5b7"
       },
       {
         "file": "mucosa-04.bin",
-        "bytes": 161907,
-        "sha256": "3e3c8519b07ef80221b0c6326dc4e79a8ea5baf339bd1f452fa0d0dde7a1b5f7"
+        "bytes": 292946,
+        "sha256": "77871a80917eff9890dd703a69b3dd33a4cb85e991d26ecabf11796000215ce9"
+      },
+      {
+        "file": "mucosa-05.bin",
+        "bytes": 292946,
+        "sha256": "693fc62571c38c1fc1cab1ca83a2391d5eee173bda72a30842f2aca32fc9aa00"
+      },
+      {
+        "file": "mucosa-06.bin",
+        "bytes": 292946,
+        "sha256": "327fc385f6658a3b112364eeabd69e223edd880ab6853c5585c00de4fc3b9542"
+      },
+      {
+        "file": "mucosa-07.bin",
+        "bytes": 292946,
+        "sha256": "92c7e081304112b4f97a567e50fc70c34701647f87a821a0d07294725015381d"
+      },
+      {
+        "file": "mucosa-08.bin",
+        "bytes": 292939,
+        "sha256": "5297eafa972448019b9490507da8c855e8a459edd14389ac3b7e3a12a1c248b7"
       }
     ]
   },

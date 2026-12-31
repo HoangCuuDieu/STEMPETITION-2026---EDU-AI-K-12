@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {BufferAttribute,BufferGeometry} from '../public/models/biology/liver-assets/three-liver.js';
 import {regions,groups} from '../public/models/biology/colon-regions.js';
-import {prepareContraction,reflex} from '../public/models/biology/colon-tissue.js';
+import {prepareContraction,reflex,fitWall} from '../public/models/biology/colon-tissue.js';
 import {loadColon,modes,waveAt,viewFor,ids,lessons} from '../public/models/biology/colon-data.js';
 
 const root=new URL('../public/models/biology/colon-assets/',import.meta.url);
@@ -16,9 +16,9 @@ globalThis.fetch=async url=>new Response(readFileSync(url));
 const raw=await Promise.all([...modes,'paths'].map(key=>loadColon(key,signal))).finally(()=>{globalThis.fetch=original});
 const source=[
  "1bb05fd048c1ef30a6ef1ea4495566f65925259e5a324c1ee10cee5ed3f000c8",
- "1628b39624f9992f60f4b28607b2f7a338a2552d7f80410ab7bc99b444f5f376",
- "e3c8492a3844d546dd6d788ae8c603df6ede307f2898873d632e48d400f72dc1",
- "d783f7cbee2425eb39a1be7b183f9b8cf8eb6815faa78ccf791e2f3f4d73564f",
+ "0a63798497524dbeffd6774478f5bfb94fb5d450384659b2e8a525c601005d08",
+ "e2c41372bcd7123e97b2a9205ac6ea5861061cd1c952940b967ea4e7792b9334",
+ "3f6fc3974d37d1f38c048f408f033dde94de231b856301aaf23c801a6c022956",
  "5109e3f5f09c78d780a85c01e8b3049043740011edac20da31f9a4af96777e7f",
  "254321c33aa12aba4c2f63f76e2b632a7d00dfeefec084c5bfbde3ff21d99d31",
  "a8409e677033d74197cc933c965c710dd90eb76092accb2ee1cd16640a296060"
@@ -34,7 +34,7 @@ const models=raw.slice(0,6).map(data=>{
  const pos=id=>new BufferAttribute(floats(g.meshes[ids.indexOf(id)].primitives[0].attributes.POSITION),3);
  return {g,ids,floats,pos};
 });
-test('six original GLBs and the transit path round-trip without data loss',()=>{
+test('six deployed GLBs and the transit path round-trip without data loss',()=>{
  [...modes,'paths'].forEach((key,i)=>{
   assert.equal(hash(raw[i]),source[i]);
   for(const p of manifest[key].parts)assert.equal(hash(readFileSync(new URL(p.file,root))),p.sha256);
@@ -82,6 +82,7 @@ for(const mode of [2,4,5])test(modes[mode]+' contractions preserve the axis, sou
  const {ids,pos}=models[mode];
  for(const id of ids){
   const g=new BufferGeometry().setAttribute('position',pos(id));
+  if(mode===2)fitWall(g,id);
   prepareContraction(g,id,mode);
   assert.ok(g.morphTargetsRelative);
   assert.ok(g.boundingSphere.radius>0 && Number.isFinite(g.boundingSphere.radius));
@@ -98,4 +99,46 @@ for(const mode of [2,4,5])test(modes[mode]+' contractions preserve the axis, sou
 test('an aborted navigation cannot re-open the cached model',async()=>{
  const c=new AbortController();c.abort();
  await assert.rejects(loadColon('whole',c.signal),{name:'AbortError'});
+});
+
+test('ileum and appendix start at the two exact cecal rims without stray edges',()=>{
+ const {pos}=models[1],pouch=pos(1);
+ const point=(p,i)=>[p.getX(i),p.getY(i),p.getZ(i)];
+ const surface=new Set(Array.from({length:pouch.count},(_,i)=>point(pouch,i).join(',')));
+ for(const [branch,opening] of [[11,15],[2,16]]){
+  const tube=pos(branch),rim=pos(opening);
+  for(let j=0;j<80;j++){
+   assert.deepEqual(point(tube,j),point(rim,j));
+   assert.ok(surface.has(point(tube,j).join(',')));
+  }
+  for(let j=0;j<tube.count;j+=81){
+   const a=point(tube,j),b=point(tube,j+80);
+   assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-7));
+  }
+ }
+});
+test('exposed longitudinal strips stay within the peeled window throughout contraction',()=>{
+ const {pos}=models[2];
+ const bounds=id=>{
+  const p=pos(id);
+  let lo=Infinity,hi=-Infinity;
+  for(let j=0;j<p.count;j++){lo=Math.min(lo,p.getX(j));hi=Math.max(hi,p.getX(j))}
+  return [lo,hi];
+ };
+ const [start,end]=bounds(18);
+ assert.ok(start>bounds(14)[1] && start-bounds(14)[1]<.0001);
+ assert.ok(start>bounds(17)[1] && end<bounds(19)[1]);
+ // The contraction test above also verifies zero motion along the longitudinal axis.
+});
+test('capillary loops remain in front of the cut stroma and beneath the crypt mouths',()=>{
+ const {pos}=models[3],v=pos(26),bed=pos(23);
+ for(let j=0;j<v.count;j++){
+  assert.ok(v.getZ(j)>-.00155);
+  assert.ok(v.getY(j)<.0395);
+ }
+ const occupied=new Set();
+ for(let j=0;j<bed.count;j++){
+  if(bed.getZ(j)<-.020)occupied.add([Math.floor(bed.getX(j)*100),Math.floor(bed.getY(j)*100)].join(','));
+ }
+ for(let x=-10;x<10;x++)for(let y=-9;y<4;y++)assert.ok(occupied.has([x,y].join(',')));
 });

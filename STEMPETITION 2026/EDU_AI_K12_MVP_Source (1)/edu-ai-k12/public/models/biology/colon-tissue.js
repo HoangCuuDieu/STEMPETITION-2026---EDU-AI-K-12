@@ -54,8 +54,31 @@ function softenMuscle(g,id){
  }
  g.setAttribute('position',p);g.computeVertexNormals();
 }
+// The peeled wall has different longitudinal sampling rates on adjacent
+// layers. Allow for interpolation at tight bends before computing the
+// contraction fields. Keep the common cut end and the outside faces fixed.
+export function fitWall(g,id){
+ if(![19,20,22].includes(id))return;
+ const p=g.attributes.position.clone();
+ const columns=113,rows=id===19?139:61,face=columns*rows;
+ if(id!==22&&p.count!==2*face+24*columns)throw Error('Lưới thành đại tràng không khớp.');
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  let offset=-.00023;
+  if(id!==22){
+   const fraction=i<face?0:i<2*face?1:Math.floor((i-2*face)/columns)%12/11;
+   const fade=Math.min(1,Math.max(0,(x+.126)/.008));
+   offset=(id===19?.00048:.00081)*fraction*fade;
+  }
+  const scale=1+offset/Math.hypot(y,z);
+  p.setXYZ(i,x,y*scale,z*scale);
+ }
+ g.setAttribute('position',p);
+}
+
 export function finishColon(m,mode){
  const g=m.geometry,s=m.material;
+ if(mode===2)fitWall(g,m.k);
  if(mode===4&&m.k>=29)softenMuscle(g,m.k);
  if(mode===4||mode===2||mode===5){
   prepareContraction(g,m.k,mode);
