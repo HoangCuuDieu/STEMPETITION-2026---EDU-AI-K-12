@@ -2,9 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {BufferAttribute} from '../public/models/biology/liver-assets/three-liver.js';
+import {BufferAttribute,BufferGeometry,Vector3} from '../public/models/biology/liver-assets/three-liver.js';
 import {regions,groups} from '../public/models/biology/intestine-regions.js';
-import {roundProjections} from '../public/models/biology/intestine-tissue.js';
+import {roundProjections,softenLining} from '../public/models/biology/intestine-tissue.js';
 import {loadIntestine,modes,waveAt,viewFor} from '../public/models/biology/intestine-data.js';
 
 const root=new URL('../public/models/biology/intestine-assets/',import.meta.url);
@@ -60,20 +60,33 @@ test('the continuous peristaltic wave matches all 145 clip samples on each segme
 for(const [mode,id,originalCount] of [[1,10,308],[2,10,1715],[3,13,1248]]){
  test(modes[mode]+' projections have smooth closed crowns and stable roots',()=>{
   const {pos}=models[mode],input=pos(id);
-  const geo=roundProjections({attributes:{position:input}},mode,id===13,mode===1?pos(9):null);
+  const inner=mode===2?softenLining(new BufferGeometry().setAttribute('position',pos(8))):null;
+  const geo=roundProjections({attributes:{position:input}},mode,id===13,inner|| (mode===1?pos(9):null));
   const {count,size,original}=geo.userData;
   assert.equal(original,originalCount);
-  assert.ok(mode===1?count>original:count===original);
+  if(mode===2){
+   assert.ok(count>original && count<original*3);
+   assert.ok(inner.array.every(Number.isFinite));
+   for(let row=0;row<73;row++){
+    const first=row*241;
+    assert.ok(Math.abs(inner.getY(first)-inner.getY(first+240))<1e-7);
+    assert.ok(Math.abs(inner.getZ(first)-inner.getZ(first+240))<1e-7);
+   }
+  }else assert.ok(mode===1?count>original:count===original);
   const {position,normal}=geo.attributes;
   assert.equal(position.count,count*size);
   assert.ok(position.array.every(Number.isFinite)&&normal.array.every(Number.isFinite));
   assert.ok(geo.index.array.every(i=>i<position.count));
-  const sides=mode===3?7:8;
+  const sides=mode===2?6:mode===3?7:8;
   assert.equal(geo.morphAttributes.position?.length??0,mode===3?0:2);
   const stride=mode===1?7:6;
+  const depths=new Set();
+  // Compare the new roots to the actual piecewise-linear lumen rim.
+  const rim=inner&&Array.from({length:241},(_,i)=>new Vector3().fromBufferAttribute(inner,inner.count-241+i));
+  const root=new Vector3(),tmp=new Vector3();
   for(let k=0;k<count;k++){
    const start=k*size;
-   if(k<originalCount)for(let c=0;c<3;c++){
+   if(mode!==2&&k<originalCount)for(let c=0;c<3;c++){
     let a=0,b=0;
     for(let j=0;j<sides;j++)a+=position.array[(start+j)*3+c]/sides;
     for(let j=0;j<stride-1;j++)b+=input.array[(k*stride*(mode===3?3:4)+j)*3+c]/(stride-1);
@@ -83,9 +96,27 @@ for(const [mode,id,originalCount] of [[1,10,308],[2,10,1715],[3,13,1248]]){
     assert.ok(off.array.subarray(3*start,3*(start+sides)).every(x=>x===0));
     assert.ok(off.array.subarray(3*(start+size-1),3*(start+size)).some(x=>x!==0));
    }
+   if(mode===2){
+    root.set(0,0,0);
+    for(let j=0;j<sides;j++)root.add(tmp.fromBufferAttribute(position,start+j));
+    root.divideScalar(sides);
+    depths.add(Math.round(root.x*10000));
+    const angle=(Math.atan2(root.z,root.y)+Math.PI*2)%(Math.PI*2);
+    const i=Math.floor(angle*240/(Math.PI*2));
+    const a=rim[i],b=rim[i+1],dy=b.y-a.y,dz=b.z-a.z;
+    const f=(a.y*root.z-a.z*root.y)/(dz*root.y-dy*root.z);
+    const penetration=Math.hypot(root.y,root.z)-Math.hypot(a.y+dy*f,a.z+dz*f);
+    assert.ok(penetration>0 && penetration<.0019,'root must sit in mucosa '+penetration);
+    const [cos,sin]=geo.morphAttributes.position;
+    for(let j=start;j<start+size;j++){
+     const travel=Math.hypot(cos.getX(j),sin.getX(j));
+     assert.ok(Math.abs(position.getX(j))+travel<.019,'stays behind cut edge throughout contraction');
+    }
+   }
    const tip=(start+size-1)*3;
    assert.ok(Math.hypot(...normal.array.subarray(tip,tip+3))>.98);
   }
+  if(mode===2)assert.ok(depths.size>300);
   assert.equal(hash(raw[mode]),source[mode]);geo.dispose();
  });
 }

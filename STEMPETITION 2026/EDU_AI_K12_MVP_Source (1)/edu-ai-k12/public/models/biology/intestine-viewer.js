@@ -4,7 +4,7 @@ import * as T from './liver-assets/three-liver.js';
 import {regions as R} from './intestine-regions.js';
 import {intestineLayout} from './intestine-ui.js';
 import {modes,loadIntestine,waveAt,viewFor,sets} from './intestine-data.js';
-import {finishTissue} from './intestine-tissue.js';
+import {finishTissue,softenLining} from './intestine-tissue.js';
 const on=(el,x)=>el.setAttribute('aria-pressed',String(x));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export async function mountIntestine(container,signal){
@@ -31,11 +31,13 @@ async function prepare(i){
   signal.throwIfAborted();
  }
  body.scale.setScalar(1000);body.visible=false;
- const folds=body.children.find(m=>m.userData.region===9)?.geometry.attributes.position;
+ const folds=i===2
+  ?softenLining(body.children.find(m=>m.userData.region===8).geometry)
+  :body.children.find(m=>m.userData.region===9)?.geometry.attributes.position;
  body.traverse(m=>{
   if(!m.isMesh)return;
-  m.model=i;m.k=m.userData.region;m.base=m.material.color.clone();m.originalMap=m.material.map;
-  finishTissue(m,i,folds);
+  m.model=i;m.k=m.userData.region;m.originalMap=m.material.map;
+  finishTissue(m,i,folds);m.base=m.material.color.clone();
   m.geometry.computeBoundingBox();m.visible=false;meshes.push(m);
  });
  scene.add(body);models[i]=body;
@@ -400,7 +402,7 @@ function animateTissue(){
   body.scale.set(1000*(1+f*.3),1000*(1-f),1000*(1+f*.3));
   body.position.y=-94*f;
  }else{
-  const phase=clock*Math.PI*.5;
+  const phase=clock*Math.PI*(mode===2?.39:.5);
   byId[10].morphTargetInfluences[0]=Math.cos(phase);
   byId[10].morphTargetInfluences[1]=Math.sin(phase);
  }
