@@ -116,12 +116,12 @@ function disableLungs(value){
 function selectOrgan(o){
  const epoch=++selectionEpoch;
  modelAbort?.abort();modelAbort=null;
- viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain',isLiver=o.id==='liver';currentModel=isBrain||isLiver?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
+ viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain',isLiver=o.id==='liver',isSmall=o.id==='small-intestine';currentModel=isBrain||isLiver||isSmall?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
  $('name').textContent=o.name;$('english').textContent=o.english;$('system').textContent=o.system;
  $('canvas').setAttribute('aria-label',o.name+' – mô hình mặt cắt; dùng các phím mũi tên để xoay.');
  $('sim-title').textContent=isHeart?'Chu kỳ tim · chuyển động giải phẫu gốc':simulations[o.id][0];$('sim-desc').textContent=isHeart?'Quan sát cơ tim, tâm nhĩ và các van tim hoạt động theo rig gốc. Có thể dừng từng khung hình để học cấu tạo; nhấn sơ đồ hai vòng tuần hoàn để xem vị trí liên quan.':simulations[o.id][1];
  showLungs(isLung);
- $('standard-layout').hidden=isBrain||isLiver;$('liver-layout').hidden=!isLiver;$('brain-layout').hidden=!isBrain;
+ $('standard-layout').hidden=isBrain||isLiver||isSmall;$('intestine-layout').hidden=!isSmall;$('liver-layout').hidden=!isLiver;$('brain-layout').hidden=!isBrain;
  if(isBrain){
   $('detail').dataset.organ='brain';$('detail').querySelector('.tag').hidden=true;
   $('disclaimer').textContent='Mô hình từ mẫu não trung bình MNI152, đã giản lược ranh giới thân não và minh họa nếp tiểu não. Dữ liệu dùng để học giải phẫu, không dùng để chẩn đoán.';
@@ -151,8 +151,32 @@ function selectOrgan(o){
    ['Duke University – Microscopic Liver Anatomy','https://pathology.oit.duke.edu/siteParts/avaps/06.15.1_Liver_Pathology_Final.pdf']
   ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
  }
+ if(isSmall){
+  $('detail').dataset.organ='small-intestine';$('detail').querySelector('.tag').hidden=true;
+  $('disclaimer').textContent='Mô hình học tập đã rút ngắn các quai ruột và phóng đại các lớp mô ở những tỉ lệ khác nhau. Chuyển động và đường đi của các hạt giúp minh họa cơ chế, không thể hiện thời gian tiêu hóa hoặc tốc độ hấp thu thực tế.';
+  for(const [title,url] of [
+   ['NCBI Bookshelf – Ruột non','https://www.ncbi.nlm.nih.gov/books/NBK532263/'],
+   ['NCBI Bookshelf – Tá tràng','https://www.ncbi.nlm.nih.gov/books/NBK482390/'],
+   ['NIDDK – Tiêu hóa và hấp thu','https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works'],
+   ['Indiana University – Mô học đường tiêu hóa','https://vmicro.iusm.iu.edu/hs_vm/docs/lab12_8.htm'],
+   ['University of Minnesota – Hồi tràng','https://cbs-histology02.oit.umn.edu/slideview/MHS-273-ileum/14-slide-1.html']
+  ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
+ }
  showKnowledge(tabIndex);renderCatalog();selectPin(isHeart?5:0);
- if(isLiver){
+ if(isSmall){
+  const abort=new AbortController();modelAbort=abort;
+  const host=$('intestine-layout');host.replaceChildren(make('p','subtle','Đang tải ruột non 3D…'));
+  import('./intestine-viewer.js').then(async module=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   const mounted=await module.mountIntestine(host,abort.signal);
+   if(abort.signal.aborted||epoch!==selectionEpoch){mounted.dispose();return;}
+   viewer=mounted;
+  }).catch(e=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   console.error(e);const retry=make('button','landmark','Tải lại ruột non 3D');retry.onclick=()=>selectOrgan(o);
+   host.replaceChildren(make('p','subtle','Không mở được mô hình ruột non. Hãy kiểm tra kết nối và WebGL 2.'),retry);
+  });
+ }else if(isLiver){
   const abort=new AbortController();modelAbort=abort;
   const host=$('liver-layout');host.replaceChildren(make('p','subtle','Đang tải gan 3D…'));
   import('./liver-viewer.js').then(async module=>{

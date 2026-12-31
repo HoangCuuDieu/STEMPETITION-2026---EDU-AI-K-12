@@ -1,0 +1,237 @@
+{
+  "whole": {
+    "name": "Ruot_non_3D.glb",
+    "sha256": "647c43d77fabad935b7c91f0decd2a80ec939a263d8e1461a8406e6a22be97a2",
+    "bytes": 5189880,
+    "parts": [
+      {
+        "file": "whole-00.bin",
+        "bytes": 300000,
+        "sha256": "e6edf94c66d10cc0e5093584466333d698f2811851cfbf8555476f6b4957e6be"
+      },
+      {
+        "file": "whole-01.bin",
+        "bytes": 300000,
+        "sha256": "dd794b8650b6bffac32f57aa450883c6f1380401dbc337583249a7613bfba8bb"
+      },
+      {
+        "file": "whole-02.bin",
+        "bytes": 300000,
+        "sha256": "93f71743a180c150559c465185f994a32684f6a1fb49092762092c095a638841"
+      },
+      {
+        "file": "whole-03.bin",
+        "bytes": 300000,
+        "sha256": "ee3e30abebb28d1672f8418a37a80e781f72ff752e13f6a82689f7e0f0794049"
+      },
+      {
+        "file": "whole-04.bin",
+        "bytes": 300000,
+        "sha256": "307fe8d228c55f79dc978fec95faf72eba34294e832fddf8a8e9600e513868ae"
+      },
+      {
+        "file": "whole-05.bin",
+        "bytes": 300000,
+        "sha256": "ca8d972b45b0d4164cdd9e0c36e9d3c21a762d8b76c9d317b89e0cbe3377c53c"
+      },
+      {
+        "file": "whole-06.bin",
+        "bytes": 300000,
+        "sha256": "89ce54840ddd630be5b3a2e8561ab2b4a417dadfc84c1d778101e36a9b4c46bf"
+      },
+      {
+        "file": "whole-07.bin",
+        "bytes": 300000,
+        "sha256": "b9a85fa2123825d82c5afcefb5d450f064d3ab517c15f8c0ac39823b416823bb"
+      },
+      {
+        "file": "whole-08.bin",
+        "bytes": 300000,
+        "sha256": "4d411cc65d484d969884f099486d2528d7b6754cc0140bfb788bf1c32adc1d5f"
+      },
+      {
+        "file": "whole-09.bin",
+        "bytes": 300000,
+        "sha256": "5f31162914c6ab7269228af397dc2f2ef645bbf566809c003f0bd083ae7847f3"
+      },
+      {
+        "file": "whole-10.bin",
+        "bytes": 300000,
+        "sha256": "9cb6b9e413b67feacf225bb6d2d18f9b5484cf253d5700cb1b0a942e82806c0c"
+      },
+      {
+        "file": "whole-11.bin",
+        "bytes": 300000,
+        "sha256": "41d297d0d726ce6fba2b7d23320d2ada5c51489ebf5716e791ed10786d4a2d2f"
+      },
+      {
+        "file": "whole-12.bin",
+        "bytes": 279766,
+        "sha256": "c189933ab240f2af890ceda1a9a0e4d9643a17329829c2ab03ebb3797869b739"
+      }
+    ]
+  },
+  "wall": {
+    "name": "Thanh_ruot_non.glb",
+    "sha256": "09b9d81de0d147b227b0b9d36641af966b0c19d4fbf2eecabe1bab211d52e8b3",
+    "bytes": 5439432,
+    "parts": [
+      {
+        "file": "wall-00.bin",
+        "bytes": 300000,
+        "sha256": "c3af87cf12da7ae0aac3d2862437c7caf795e04054ede804ba5e95d183de4ed5"
+      },
+      {
+        "file": "wall-01.bin",
+        "bytes": 300000,
+        "sha256": "ae2d0e472debcca96392897a239921a464042bf671f990c534d77e91a8c6ef61"
+      },
+      {
+        "file": "wall-02.bin",
+        "bytes": 300000,
+        "sha256": "8e0e21193dd076fd7a7d4b4f475302450b2df1e95f95577c7e38691cb35adbd3"
+      },
+      {
+        "file": "wall-03.bin",
+        "bytes": 300000,
+        "sha256": "57a11b460ddbeeb87e2bba8e9407a6c47ba52259b71c4daf29ca0b0470f0e2e1"
+      },
+      {
+        "file": "wall-04.bin",
+        "bytes": 300000,
+        "sha256": "bf2413adb4add041de35ea0947090d768a1d9054cb6593a2e0722dfeab14be90"
+      },
+      {
+        "file": "wall-05.bin",
+        "bytes": 300000,
+        "sha256": "ce0d43cfd5cccc0c23d980b006602ea2458c1125cfe2ada83268e6e7607bef4a"
+      },
+      {
+        "file": "wall-06.bin",
+        "bytes": 300000,
+        "sha256": "b41da5c8de914b6e87fe4b97807682606a4ab9742f157977484c1325d67c31a2"
+      },
+      {
+        "file": "wall-07.bin",
+        "bytes": 300000,
+        "sha256": "8bf171bab3df310b1437844949598b7047a9c0574e51801f9bd0fd87927a240d"
+      },
+      {
+        "file": "wall-08.bin",
+        "bytes": 147083,
+        "sha256": "4c06c285213ff136efc3b2bae0f907940d9d74a9d8fd16e5106a226f88938e30"
+      }
+    ]
+  },
+  "cross": {
+    "name": "Mat_cat_ngang.glb",
+    "sha256": "e989da1397967109ff50bde1795e49f5afb15fa1a5fbdddbe9f428bf0104875f",
+    "bytes": 6408072,
+    "parts": [
+      {
+        "file": "cross-00.bin",
+        "bytes": 300000,
+        "sha256": "77b54721ca7e58a9988325f0b313ca51bf53a8e4a964ee8958781d409deec473"
+      },
+      {
+        "file": "cross-01.bin",
+        "bytes": 300000,
+        "sha256": "04f0226a38eafd681b6713dad2b04a1406da752a06fe83bf30363f69b16e29eb"
+      },
+      {
+        "file": "cross-02.bin",
+        "bytes": 300000,
+        "sha256": "463d4835eaa1b2a12d0c8fe9626352bceb9a53b97f543c748f8fbb1c38430c49"
+      },
+      {
+        "file": "cross-03.bin",
+        "bytes": 300000,
+        "sha256": "bd0bc61e1de6eeecb5e400c792e67a8a053e08963e0580d08487f9be914d9b6c"
+      },
+      {
+        "file": "cross-04.bin",
+        "bytes": 300000,
+        "sha256": "ea39c2f53b10e0df6e6eb9576d6cc4de58fdaccb34097a63daccf4f6f733b51f"
+      },
+      {
+        "file": "cross-05.bin",
+        "bytes": 300000,
+        "sha256": "781b328beefebc0758dc0440385a66f20439f851f0d6ea6efa63ff644931ae70"
+      },
+      {
+        "file": "cross-06.bin",
+        "bytes": 300000,
+        "sha256": "e2c467c14c4cb63e054e0d68369d6f96d68f0df4c00f63a82be3802f775a0117"
+      },
+      {
+        "file": "cross-07.bin",
+        "bytes": 300000,
+        "sha256": "6d6447770f9eca934141002e5d7150aefbae35a6af3e79d2bbd336aed4e3132f"
+      },
+      {
+        "file": "cross-08.bin",
+        "bytes": 300000,
+        "sha256": "85698cfe8b3a92d6ab4d66abf848fc03dc4df2cf9ebc3c485ddca5d9518c1a75"
+      },
+      {
+        "file": "cross-09.bin",
+        "bytes": 300000,
+        "sha256": "dc20653e2a43d5d00ed25aae0f8840343eb22cc23050ed8ffd3b9b1b4dcca898"
+      },
+      {
+        "file": "cross-10.bin",
+        "bytes": 236563,
+        "sha256": "872ae331454e82aeab80f688d64293192dc61c77a6df1c8a9bf6fb9ae755c21b"
+      }
+    ]
+  },
+  "villus": {
+    "name": "Nhung_mao.glb",
+    "sha256": "46626f8bbb0a4bf67e1d03bc5692e0992df1d56288bb085e1e72187ebc7a9f4b",
+    "bytes": 4037300,
+    "parts": [
+      {
+        "file": "villus-00.bin",
+        "bytes": 300000,
+        "sha256": "2daee185adfcbfa53ba2263fdc0c9cf809f84cb8b047de63fc8de9e4ea382262"
+      },
+      {
+        "file": "villus-01.bin",
+        "bytes": 300000,
+        "sha256": "94ad0bc23928b18d69a32adf40a564667691a65a6b8fc5cdc0dc18513ad9c5f9"
+      },
+      {
+        "file": "villus-02.bin",
+        "bytes": 300000,
+        "sha256": "7b6c32adbae2698e26168dc23c33c37f2805ed01af505f6abc29569abadeb189"
+      },
+      {
+        "file": "villus-03.bin",
+        "bytes": 300000,
+        "sha256": "3d25e8ee2d959f8a0042cacc689253294cefd82d55836d864f697ce6d5e3f2c1"
+      },
+      {
+        "file": "villus-04.bin",
+        "bytes": 300000,
+        "sha256": "3bb624bb8c5a465978931b74d3844aee57a078a3b5613b27d2ba7ed15fb3c2c9"
+      },
+      {
+        "file": "villus-05.bin",
+        "bytes": 6484,
+        "sha256": "9424df4c3f54e35876ad8457ac5a704494cb2ee27dc476448c8ecdab7c2c713b"
+      }
+    ]
+  },
+  "flow": {
+    "name": "viewer/flow.json",
+    "sha256": "4730f6929f22ca628435958067d48ce50fdf0d8de60366c3f4590a7e9984341e",
+    "bytes": 7721,
+    "parts": [
+      {
+        "file": "flow-00.bin",
+        "bytes": 3205,
+        "sha256": "1cf86a797e3f25525fdfe9800000d672f7d243cf3433f5a5427ad7e3dce075b5"
+      }
+    ]
+  }
+}
