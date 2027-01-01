@@ -116,12 +116,12 @@ function disableLungs(value){
 function selectOrgan(o){
  const epoch=++selectionEpoch;
  modelAbort?.abort();modelAbort=null;
- viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain',isLiver=o.id==='liver',isSmall=o.id==='small-intestine',isColon=o.id==='large-intestine';currentModel=isBrain||isLiver||isSmall||isColon?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
+ viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain',isLiver=o.id==='liver',isSmall=o.id==='small-intestine',isColon=o.id==='large-intestine',isStomach=o.id==='stomach';currentModel=isBrain||isLiver||isSmall||isColon||isStomach?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
  $('name').textContent=o.name;$('english').textContent=o.english;$('system').textContent=o.system;
  $('canvas').setAttribute('aria-label',o.name+' – mô hình mặt cắt; dùng các phím mũi tên để xoay.');
  $('sim-title').textContent=isHeart?'Chu kỳ tim · chuyển động giải phẫu gốc':simulations[o.id][0];$('sim-desc').textContent=isHeart?'Quan sát cơ tim, tâm nhĩ và các van tim hoạt động theo rig gốc. Có thể dừng từng khung hình để học cấu tạo; nhấn sơ đồ hai vòng tuần hoàn để xem vị trí liên quan.':simulations[o.id][1];
  showLungs(isLung);
- $('standard-layout').hidden=isBrain||isLiver||isSmall||isColon;$('intestine-layout').hidden=!isSmall;$('colon-layout').hidden=!isColon;$('liver-layout').hidden=!isLiver;$('brain-layout').hidden=!isBrain;
+ $('standard-layout').hidden=isBrain||isLiver||isSmall||isColon||isStomach;$('intestine-layout').hidden=!isSmall;$('colon-layout').hidden=!isColon;$('stomach-layout').hidden=!isStomach;$('liver-layout').hidden=!isLiver;$('brain-layout').hidden=!isBrain;
  if(isBrain){
   $('detail').dataset.organ='brain';$('detail').querySelector('.tag').hidden=true;
   $('disclaimer').textContent='Mô hình từ mẫu não trung bình MNI152, đã giản lược ranh giới thân não và minh họa nếp tiểu não. Dữ liệu dùng để học giải phẫu, không dùng để chẩn đoán.';
@@ -172,8 +172,30 @@ function selectOrgan(o){
    ['NCBI Bookshelf – Phản xạ đại tiện','https://www.ncbi.nlm.nih.gov/books/NBK539732/']
   ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
  }
+ if(isStomach){
+  $('detail').dataset.organ='stomach';$('detail').querySelector('.tag').hidden=true;
+  $('disclaimer').textContent='Mô hình học tập phóng đại độ dày các lớp thành và kích thước tuyến vị. Bữa ăn được rút gọn còn 42 giây. Trong cơ thể, nhiều hoạt động diễn ra đồng thời và thời gian làm rỗng dạ dày thay đổi theo bữa ăn.';
+  for(const [title,url] of [
+   ['NCBI Bookshelf – Giải phẫu dạ dày','https://www.ncbi.nlm.nih.gov/books/NBK482334/'],
+   ['Southern Illinois University – Mô học dạ dày','https://histology.siu.edu/erg/stomach.htm'],
+   ['PubMed Central – Vận động và chức năng môn vị','https://pmc.ncbi.nlm.nih.gov/articles/PMC10077918/']
+  ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
+ }
  showKnowledge(tabIndex);renderCatalog();selectPin(isHeart?5:0);
- if(isColon){
+ if(isStomach){
+  const abort=new AbortController();modelAbort=abort;
+  const host=$('stomach-layout');host.replaceChildren(make('p','subtle','Đang tải dạ dày 3D…'));
+  import('./stomach-viewer.js').then(async module=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   const mounted=await module.mountStomach(host,abort.signal);
+   if(abort.signal.aborted||epoch!==selectionEpoch){mounted.dispose();return;}
+   viewer=mounted;
+  }).catch(e=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   console.error(e);const retry=make('button','landmark','Tải lại dạ dày 3D');retry.onclick=()=>selectOrgan(o);
+   host.replaceChildren(make('p','subtle','Không mở được mô hình dạ dày. Hãy kiểm tra kết nối và WebGL 2.'),retry);
+  });
+ }else if(isColon){
   const abort=new AbortController();modelAbort=abort;
   const host=$('colon-layout');host.replaceChildren(make('p','subtle','Đang tải ruột già 3D…'));
   import('./colon-viewer.js').then(async module=>{

@@ -1,0 +1,247 @@
+{
+  "outer": {
+    "name": "Da_day_3D.glb",
+    "sha256": "c432cc42b9621bd13e56b86d5ecb03dcdf887e1a5830c0a24e283df30689403c",
+    "bytes": 4301732,
+    "parts": [
+      {
+        "file": "outer-00.bin",
+        "bytes": 300000,
+        "sha256": "3372dc947d75dc6e65edfaec5507cfe258220282fb8b9a1f92d44e5784ba0acb"
+      },
+      {
+        "file": "outer-01.bin",
+        "bytes": 300000,
+        "sha256": "67e3e2086ed5f0063bfa938719ab27750e830abe20f6eb1a67d02af847d28a02"
+      },
+      {
+        "file": "outer-02.bin",
+        "bytes": 300000,
+        "sha256": "557f3a7740b5134c48d855b0ecdc16315aa123818971908c6ba1f56c7e29dda3"
+      },
+      {
+        "file": "outer-03.bin",
+        "bytes": 300000,
+        "sha256": "71fb763f183fb281a6208d1f0488cd53c4e2fc45c33acac0ee1f1550726aba79"
+      },
+      {
+        "file": "outer-04.bin",
+        "bytes": 300000,
+        "sha256": "feca4bb000fc3757bc43ab5c619dc8f32ab2b07ec64602ea277eab8f21befc72"
+      },
+      {
+        "file": "outer-05.bin",
+        "bytes": 300000,
+        "sha256": "268a5dc6b8ec6e0ac9f9b7afb2c67e3fca00be1d021c3c48f989a14e2009b920"
+      },
+      {
+        "file": "outer-06.bin",
+        "bytes": 300000,
+        "sha256": "dd8836677d98b1fa00a17236fa83296c35e53f8fde53ac068e2f7f8f3ec0bc04"
+      },
+      {
+        "file": "outer-07.bin",
+        "bytes": 300000,
+        "sha256": "44b419b1fe8ff1969b42ce4fcc9bba7b0be474be9207daba36a0b465c47f5d45"
+      },
+      {
+        "file": "outer-08.bin",
+        "bytes": 39091,
+        "sha256": "d01e46a85aca66e7f481f617aa20c7d8e709dd23d18efea88e3d003e1536964a"
+      }
+    ]
+  },
+  "open": {
+    "name": "Da_day_mo_3D.glb",
+    "sha256": "b836fe8bd5aa86ced9ee17036569c8ce46f456c8baaa3d3978f199b771857ee8",
+    "bytes": 7709776,
+    "parts": [
+      {
+        "file": "open-00.bin",
+        "bytes": 300000,
+        "sha256": "69dbe02a1957292f7551cfa3aeebe05e62667de9d7ea13856f01606966cadcca"
+      },
+      {
+        "file": "open-01.bin",
+        "bytes": 300000,
+        "sha256": "16d02f21dfd4ccafb54fcc73a494632fa02f627de7a6ac71c0ac8790518c73d6"
+      },
+      {
+        "file": "open-02.bin",
+        "bytes": 300000,
+        "sha256": "e9dd07c7f4364e03b62910f360fdec025f191a411589d56aaef0e2d6f6a88ab8"
+      },
+      {
+        "file": "open-03.bin",
+        "bytes": 300000,
+        "sha256": "664e9e495d686e0d2f03135c902584fee0261eb5aea05cde3b8e8998ea5aa1f4"
+      },
+      {
+        "file": "open-04.bin",
+        "bytes": 300000,
+        "sha256": "9265677617d264edac173f05b401f26b64cc20436898dca86b48544918807cb3"
+      },
+      {
+        "file": "open-05.bin",
+        "bytes": 300000,
+        "sha256": "d8fcfa8dc3e7b2c4a7b03e324049afece3fa0899eb8604a4cc4c06cc9b990512"
+      },
+      {
+        "file": "open-06.bin",
+        "bytes": 300000,
+        "sha256": "3e9378f2bec478bc1b6350deb434de29d8d3908f6623c9dd69596c451c2cb41f"
+      },
+      {
+        "file": "open-07.bin",
+        "bytes": 300000,
+        "sha256": "1e980b46cd506614a3e8c712cc01543501cbbc984c6c991d3372b0fc1a77b5b7"
+      },
+      {
+        "file": "open-08.bin",
+        "bytes": 300000,
+        "sha256": "c69c89fd5af2c0bc737ee0d289b9941dfed7b18fa76c90a276d637f9dd31712f"
+      },
+      {
+        "file": "open-09.bin",
+        "bytes": 300000,
+        "sha256": "b38c42ea2dc4f948fef9239731655078388f252c9cc492cb18970edec8c1e6c5"
+      },
+      {
+        "file": "open-10.bin",
+        "bytes": 300000,
+        "sha256": "ac90659a1187bd9cbc282816059ab0c963b4a2ab515893f88af6bfb83126584e"
+      },
+      {
+        "file": "open-11.bin",
+        "bytes": 300000,
+        "sha256": "0ff205a2f853a184d2c865c1d2982c2b6f827ec5053f0c521e0690fc8b92efe5"
+      },
+      {
+        "file": "open-12.bin",
+        "bytes": 300000,
+        "sha256": "be221e307da58e719c7e165b65b1dcb64cfba483f0e73ff36d07d99533653fa8"
+      },
+      {
+        "file": "open-13.bin",
+        "bytes": 300000,
+        "sha256": "4ea5d4d5db14a03d6e7e687d67d4b07a94e53087b05fdf0bef6b19bac626773c"
+      },
+      {
+        "file": "open-14.bin",
+        "bytes": 90765,
+        "sha256": "dd1ff663a1f8308484921c4bcba8e04d689125dfc8b4c0d407ed647a47f18601"
+      }
+    ]
+  },
+  "cross": {
+    "name": "Lat_ngang_da_day.glb",
+    "sha256": "afb97eee29f699d754f4cdfa5664b0c73d8e391148c7e95cb92f89bebaae2ed8",
+    "bytes": 4939000,
+    "parts": [
+      {
+        "file": "cross-00.bin",
+        "bytes": 300000,
+        "sha256": "e0159a273acbcef6bad77685aded69ef4c4076a7a951d574e94a50fadd3506c1"
+      },
+      {
+        "file": "cross-01.bin",
+        "bytes": 300000,
+        "sha256": "8a7634c64263892b3db4463b439211bacea3581e7e11da63317a5414c15ebbaf"
+      },
+      {
+        "file": "cross-02.bin",
+        "bytes": 300000,
+        "sha256": "63006fdb36728cc9cb9694f0f2be4bf7c99522b00bce42015b35175263bf97a4"
+      },
+      {
+        "file": "cross-03.bin",
+        "bytes": 300000,
+        "sha256": "dd3e11afc3cc0fc76d2eb70afc101091fb9b810734606c8e77eb98f0ad080e90"
+      },
+      {
+        "file": "cross-04.bin",
+        "bytes": 300000,
+        "sha256": "8a47e36a12f84cb35ab3b684143b582dd91a7536c1951a3c90cebb440194ca84"
+      },
+      {
+        "file": "cross-05.bin",
+        "bytes": 300000,
+        "sha256": "c9f79f4a94f40b803ac2513dd43a7c809626a2882830a6b71bd7dd00e50ca21a"
+      },
+      {
+        "file": "cross-06.bin",
+        "bytes": 300000,
+        "sha256": "b283895dbbc8a18f71bf28eb9d8ed642299af25a9e9fd53e468a15ca7540ebe5"
+      },
+      {
+        "file": "cross-07.bin",
+        "bytes": 300000,
+        "sha256": "c14028980f91a16863be522112b823a18d3a2f604437129df10a9b20573f2e8c"
+      },
+      {
+        "file": "cross-08.bin",
+        "bytes": 300000,
+        "sha256": "bbe0b2a01d76d63a6463dad70b3a68ea4716e3ef39d482ddbb50c9fe895fe313"
+      },
+      {
+        "file": "cross-09.bin",
+        "bytes": 300000,
+        "sha256": "b11ffbd48d6f8e9bf55b74946b6a3239d0bb7087d3a3bd1eadd673753678f44d"
+      },
+      {
+        "file": "cross-10.bin",
+        "bytes": 300000,
+        "sha256": "de82941405eff60176abd50070f96b5bbb816a24a7a83429dfe26cedc8c3d753"
+      },
+      {
+        "file": "cross-11.bin",
+        "bytes": 300000,
+        "sha256": "a6d85e0296c8a04b9b3e9b898986b18e22cef59dbf27fb816ea39aeea1b94833"
+      },
+      {
+        "file": "cross-12.bin",
+        "bytes": 300000,
+        "sha256": "a84a3e1ea0ea5685c82e93c49ae390202f6d40b270f62871f64130710923e42a"
+      },
+      {
+        "file": "cross-13.bin",
+        "bytes": 56907,
+        "sha256": "2f9ce7df284e7915cfc26af277828b8a0d76efcc0a8eb722b56ac4cf90e23756"
+      }
+    ]
+  },
+  "gland": {
+    "name": "Tuyen_vi.glb",
+    "sha256": "106e408c10c258da9229e34d3d42e14c5c700cca0010695cab5ef1d6b89a9583",
+    "bytes": 1225736,
+    "parts": [
+      {
+        "file": "gland-00.bin",
+        "bytes": 300000,
+        "sha256": "4b258fb548dd778c0b3d18e7b60db92243033261b2761f0365575950fa3128f4"
+      },
+      {
+        "file": "gland-01.bin",
+        "bytes": 300000,
+        "sha256": "0361a5eb31b13b96cc2a1f35f09028477fcef28e1baaf4b49653e42fa4cf28e3"
+      },
+      {
+        "file": "gland-02.bin",
+        "bytes": 49526,
+        "sha256": "981cb4543bf75a66d09e4092e54246a30a76741ead67ed89fc55b37ebce9618c"
+      }
+    ]
+  },
+  "bounds": {
+    "name": "viewer/bounds.json",
+    "sha256": "ea41446428027d2a9d3e73017583a3960300c1de057f27e32cf7f00a4fcf740b",
+    "bytes": 58300,
+    "parts": [
+      {
+        "file": "bounds-00.bin",
+        "bytes": 14859,
+        "sha256": "36e350a13bd6332d164e9ea4a42113b00ff51c273d495a11d39bf541e05f93b1"
+      }
+    ]
+  }
+}
