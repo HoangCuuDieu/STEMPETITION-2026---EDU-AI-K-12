@@ -4,6 +4,7 @@ import * as T from './stomach-assets/three.js';
 import {regions as R} from './kidney-regions.js';
 import {kidneyLayout} from './kidney-ui.js';
 import {modes,loadKidney,waveAt,viewFor,lessons,duration,lessonAt} from './kidney-data.js';
+import {fitPair,pairPoint} from './kidney-pair.js';
 import {finishKidney} from './kidney-tissue.js';
 import {kidneyFlow} from './kidney-flow.js';
 const on=(el,x)=>el.setAttribute('aria-pressed',String(x));
@@ -32,12 +33,18 @@ async function prepare(i){
   signal.throwIfAborted();
  }
  body.scale.setScalar(1000);body.visible=false;
+ const replaced=new Set();
  body.traverse(m=>{
   if(!m.isMesh)return;
   m.model=i;m.k=m.userData.region;m.originalMap=m.material.map;
+  if(i===0)fitPair(m);
+  const original=m.originalMap;
   finishKidney(m,i);m.base=m.material.color.clone();
+  if(original&&original!==m.originalMap)replaced.add(original);
   m.geometry.computeBoundingBox();m.visible=false;meshes.push(m);
  });
+ // Both capsules share the GLB bitmap. Release it only after both copies are drawn.
+ for(const source of replaced){source.dispose();source.image?.close?.()}
  scene.add(body);models[i]=body;
 }
 const tracks=JSON.parse(new TextDecoder().decode(await loadKidney('paths',signal)));
@@ -169,7 +176,7 @@ function dist(){
   return Math.max(45,size*1.97/Math.min(aspect,1));
  }
  if(closeUp)return [322,240,245,218][mode]/Math.min(1,aspect);
- const span=[340,172,225,294][mode];
+ const span=[280,172,225,294][mode];
  return Math.max([566,454,442,360][mode],span*1.89/(aspect*(labels&&named()?.69:.94)));
 }
 function limits(){orbit.minDistance=dist0/2.25;orbit.maxDistance=dist0/.65}
@@ -181,7 +188,7 @@ function reset(immediate=false){
  let eye=[[.025,.09,1],[.04,.088,1],[.02,.035,1],[.06,.10,1]][mode]
  if(isolated&&active)byId[active].geometry.boundingBox.getCenter(to).multiplyScalar(1000);
  if(closeUp){
-  to.set(...[[24,15,0],[4,5,2],[-35,45,2],[0,0,10]][mode]);
+  to.set(...[[6,17,0],[4,5,2],[-35,45,2],[0,0,10]][mode]);
   eye=[.03,.04,1];
  }
  const from=cam.position.clone().sub(orbit.target);
@@ -308,7 +315,9 @@ function makePins(){
  for(const k of shown){
   const m=byId[k];if(!m?.visible)continue
   let p=new T.Vector3(),q=new T.Vector3(),best=Infinity,index=0,attr=m.geometry.attributes.position
-  let anchor=coords[k]
+  let anchor=mode===0?pairPoint(k,...coords[k]):coords[k]
+  // Visible lip below the renal vein after fitting the two kidneys.
+  if(mode===0&&k===8)anchor=[-33.5,-5,-6.8];
   if(mode===1)anchor=({5:[-71,15,20],6:[-69,5,24],7:[-64,-85,7],8:[-42,-8,9],14:[-19,48,4],16:[13,47,5]}[k]||anchor)
   if(mode===2)anchor=({19:[-93,64,6],20:[-64,60,8],21:[-91,50,6],22:[-70,35,2],23:[-10,80,8]}[k]||anchor)
   const key=mode*10000+k*100+m.k;
@@ -344,8 +353,9 @@ function drawLabels(inertia){
   const fits=(a,c)=>a>=15&&a<=w-15&&c>=15&&c<=h-15&&occupied.every(([u,v])=>Math.hypot(u-a,v-c)>=30);
   let leader=false;
   // Move a colliding label into the nearest free space and retain its exact tissue anchor.
-  if(mini&&px>=8&&px<=w-8&&py>=8&&py<=h-8&&!fits(px,py)){
-    for(const [dx,dy] of [[-24,28],[22,28],[0,-35],[35,0],[-35,0],[0,36],[-28,-28],[28,-28]]){
+  const lift=mode===0&&!active?({5:[10,-33],6:[17,32],8:[-23,27]})[k]:null;
+  if(mini&&px>=8&&px<=w-8&&py>=8&&py<=h-8&&(lift||!fits(px,py))){
+    for(const [dx,dy] of [lift||[-24,28],[-24,28],[22,28],[0,-35],[35,0],[-35,0],[0,36],[-28,-28],[28,-28]]){
       if(!fits(px+dx,py+dy))continue;
       x=px+dx;y=py+dy;leader=true;break;
     }

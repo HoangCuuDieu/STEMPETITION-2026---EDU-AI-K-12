@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {Scene} from '../public/models/biology/stomach-assets/three.js';
+import {pairPoint} from '../public/models/biology/kidney-pair.js';
 import {kidneyFlow} from '../public/models/biology/kidney-flow.js';
 import {regions,groups} from '../public/models/biology/kidney-regions.js';
 import {loadKidney,modes,waveAt,viewFor,ids,lessons,duration,lessonAt} from '../public/models/biology/kidney-data.js';
@@ -101,4 +102,45 @@ test('flow is finite and deterministic through all scenes and seeking, with no s
 test('cancellation takes priority over cached model data',async()=>{
  const controller=new AbortController();controller.abort();
  await assert.rejects(loadKidney('pair',controller.signal),{name:'AbortError'});
+});
+
+test('the frontal pair has a narrower hilum gap, without flattening either kidney',()=>{
+ const {g}=models[0],buf=Buffer.from(raw[0]),offset=28+buf.readUInt32LE(12);
+ const centers=[];
+ for(const side of [-1,1]){
+  const k=side===-1?1:2;
+  const a=g.accessors[g.meshes[k-1].primitives[0].attributes.POSITION];
+  const data=new Float32Array(raw[0],offset+g.bufferViews[a.bufferView].byteOffset,a.count*3);
+  let inner=Infinity,outer=0,oldGap=Infinity,newGap=Infinity,sum=0;
+  for(let i=0;i<data.length;i+=3){
+   const x=data[i]*1000,y=data[i+1]*1000,z=data[i+2]*1000;
+   const [u,v,w]=pairPoint(k,x,y,z);
+   assert.ok(side*u>27&&Number.isFinite(v+w));
+   sum+=v;
+   inner=Math.min(inner,side*u);outer=Math.max(outer,side*u);
+   if(Math.abs(y-15-8*side)<3&&Math.abs(z)<8){
+    oldGap=Math.min(oldGap,x*side);newGap=Math.min(newGap,u*side);
+   }
+  }
+  assert.ok(outer-inner>111&&outer-inner<130);
+  assert.ok(newGap>40&&newGap<.65*oldGap);
+  centers.push(sum/a.count);
+ }
+ assert.ok(centers[0]<centers[1]);
+});
+test('vessel roots remain attached and ureters clear the central trunks during the entire wave',()=>{
+ for(const [id,,path] of tracks[0]){
+  if(id===5||id===6){
+   const [x,y,z]=id===5?path[0]:path.at(-1);
+   if(Math.abs(x)>16)continue;
+   const [u]=pairPoint(id,x,y,z),[v]=pairPoint(id-2,x,y,z);
+   assert.ok(Math.abs(u-v)<.1);
+  }
+  if(id===7)for(const [x,y,z,r] of path){
+   const [u]=pairPoint(7,x,y,z);
+   const [axis]=pairPoint(x<0?4:3,x<0?-13:12,y,0);
+   // Allow for the full travelling wave plus the radius of the central vessel.
+   assert.ok(Math.abs(u-axis)>r+1.26+11);
+  }
+ }
 });

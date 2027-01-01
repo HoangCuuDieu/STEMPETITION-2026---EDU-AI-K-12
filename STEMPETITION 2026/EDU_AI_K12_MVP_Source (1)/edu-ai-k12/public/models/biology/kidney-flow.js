@@ -1,6 +1,28 @@
 // Adapted from the supplied viewer's flow paths and filtration sequence.
 import * as T from './stomach-assets/three.js';
+import {pairPoint} from './kidney-pair.js';
+function fittedTracks(group){
+ return group.map(([id,,path])=>{
+  const points=path.map(([x,y,z,r])=>[...pairPoint(id,x,y,z),id===3||id===4?r*.87:r]);
+  const arc=[0];
+  let length=0;
+  for(let i=1;i<points.length;i++){
+   const [x,y,z]=points[i],a=points[i-1];
+   length+=Math.hypot(x-a[0],y-a[1],z-a[2]);arc.push(length);
+  }
+  // Keep neighbouring samples equally spaced after shortening each branch.
+  let j=1;
+  const samples=points.map((_,i)=>{
+   const distance=length*i/(points.length-1);
+   while(j<points.length-1&&arc[j]<distance)j++;
+   const f=(distance-arc[j-1])/(arc[j]-arc[j-1]||1);
+   return points[j-1].map((v,c)=>v+(points[j][c]-v)*f);
+  });
+  return [id,length,samples];
+ });
+}
 export function kidneyFlow(scene,tracks){
+tracks=[fittedTracks(tracks[0]),...tracks.slice(1)];
 const spheres=new T.InstancedMesh(new T.SphereGeometry(1,11,8),new T.MeshBasicMaterial(),950)
 // A shallow biconcave profile makes the passing erythrocytes readable up close.
 const disc=new T.SphereGeometry(1,18,14)
@@ -60,8 +82,11 @@ function draw(mode,step,t,weights,active,fade){
       x+=Math.sign(x)*.98*shift;z+=.43*shift;
     }
     if(id===5){y+=.49*weights[4];z+=.24*weights[4]}
-    if(id===3){x+=(x-12)*.035*weights[4];z+=(z+8)*.035*weights[4]}
-    let size=Math.min(r*.55,(mode===0?1.66:mode===1?1.74:1.91))*smooth(Math.min(q,1-q)*17)
+    if(id===3){
+      const [cx,,cz]=pairPoint(3,12,y,-8);
+      x+=(x-cx)*.035*weights[4];z+=(z-cz)*.035*weights[4];
+    }
+    let size=Math.min(r*.55,(mode===0?1.49:mode===1?1.74:1.91))*smooth(Math.min(q,1-q)*17)
     if(glom){
       dot(x,y,z+r*.94,size*1.57,0xff9480,1.34,3*q+seed,true)
       if(j%3===0)dot(x+1.4,y+3.1,z+r*1.17+.35,size*.91,0xf2abff)
