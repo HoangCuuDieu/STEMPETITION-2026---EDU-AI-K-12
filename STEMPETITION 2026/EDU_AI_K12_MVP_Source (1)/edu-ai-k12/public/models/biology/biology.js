@@ -116,12 +116,12 @@ function disableLungs(value){
 function selectOrgan(o){
  const epoch=++selectionEpoch;
  modelAbort?.abort();modelAbort=null;
- viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain',isLiver=o.id==='liver',isSmall=o.id==='small-intestine',isColon=o.id==='large-intestine',isStomach=o.id==='stomach';currentModel=isBrain||isLiver||isSmall||isColon||isStomach?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
+ viewer?.dispose();viewer=null;selected=o;const isHeart=o.id==='heart',isLung=o.id==='lungs',isBrain=o.id==='brain',isLiver=o.id==='liver',isSmall=o.id==='small-intestine',isColon=o.id==='large-intestine',isStomach=o.id==='stomach',isKidney=o.id==='kidneys';currentModel=isBrain||isLiver||isSmall||isColon||isStomach||isKidney?{pins:[]}:isHeart?{pins:HEART_PINS}:isLung?{pins:LUNG_PINS}:createAnatomy(o.id);heartControlsVisible(isHeart);
  $('name').textContent=o.name;$('english').textContent=o.english;$('system').textContent=o.system;
  $('canvas').setAttribute('aria-label',o.name+' – mô hình mặt cắt; dùng các phím mũi tên để xoay.');
  $('sim-title').textContent=isHeart?'Chu kỳ tim · chuyển động giải phẫu gốc':simulations[o.id][0];$('sim-desc').textContent=isHeart?'Quan sát cơ tim, tâm nhĩ và các van tim hoạt động theo rig gốc. Có thể dừng từng khung hình để học cấu tạo; nhấn sơ đồ hai vòng tuần hoàn để xem vị trí liên quan.':simulations[o.id][1];
  showLungs(isLung);
- $('standard-layout').hidden=isBrain||isLiver||isSmall||isColon||isStomach;$('intestine-layout').hidden=!isSmall;$('colon-layout').hidden=!isColon;$('stomach-layout').hidden=!isStomach;$('liver-layout').hidden=!isLiver;$('brain-layout').hidden=!isBrain;
+ $('standard-layout').hidden=isBrain||isLiver||isSmall||isColon||isStomach||isKidney;$('intestine-layout').hidden=!isSmall;$('colon-layout').hidden=!isColon;$('stomach-layout').hidden=!isStomach;$('kidney-layout').hidden=!isKidney;$('liver-layout').hidden=!isLiver;$('brain-layout').hidden=!isBrain;
  if(isBrain){
   $('detail').dataset.organ='brain';$('detail').querySelector('.tag').hidden=true;
   $('disclaimer').textContent='Mô hình từ mẫu não trung bình MNI152, đã giản lược ranh giới thân não và minh họa nếp tiểu não. Dữ liệu dùng để học giải phẫu, không dùng để chẩn đoán.';
@@ -172,6 +172,12 @@ function selectOrgan(o){
    ['NCBI Bookshelf – Phản xạ đại tiện','https://www.ncbi.nlm.nih.gov/books/NBK539732/']
   ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
  }
+ if(isKidney){
+  $('detail').dataset.organ='kidneys';$('detail').querySelector('.tag').hidden=true;
+  $('disclaimer').textContent='Mô hình phục vụ học tập. Nephron và cầu thận được phóng đại. Các hạt màu làm nổi hướng di chuyển của máu và dịch. Năm bước trong 48 giây mô phỏng nhiều quá trình xảy ra đồng thời trong cơ thể, không thể hiện tốc độ lọc thực tế.';
+  const li=make('li'),a=make('a','','NCBI Bookshelf – Cấu trúc vi thể của nephron');
+  a.href='https://www.ncbi.nlm.nih.gov/books/NBK554411/';a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);
+ }
  if(isStomach){
   $('detail').dataset.organ='stomach';$('detail').querySelector('.tag').hidden=true;
   $('disclaimer').textContent='Mô hình học tập phóng đại độ dày các lớp thành và kích thước tuyến vị. Bữa ăn được rút gọn còn 42 giây. Trong cơ thể, nhiều hoạt động diễn ra đồng thời và thời gian làm rỗng dạ dày thay đổi theo bữa ăn.';
@@ -182,7 +188,20 @@ function selectOrgan(o){
   ]){const li=make('li'),a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('sources').append(li);}
  }
  showKnowledge(tabIndex);renderCatalog();selectPin(isHeart?5:0);
- if(isStomach){
+ if(isKidney){
+  const abort=new AbortController();modelAbort=abort;
+  const host=$('kidney-layout');host.replaceChildren(make('p','subtle','Đang tải thận 3D…'));
+  import('./kidney-viewer.js').then(async module=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   const mounted=await module.mountKidney(host,abort.signal);
+   if(abort.signal.aborted||epoch!==selectionEpoch){mounted.dispose();return;}
+   viewer=mounted;
+  }).catch(e=>{
+   if(abort.signal.aborted||epoch!==selectionEpoch)return;
+   console.error(e);const retry=make('button','landmark','Tải lại thận 3D');retry.onclick=()=>selectOrgan(o);
+   host.replaceChildren(make('p','subtle','Không mở được mô hình thận. Hãy kiểm tra kết nối và WebGL 2.'),retry);
+  });
+ }else if(isStomach){
   const abort=new AbortController();modelAbort=abort;
   const host=$('stomach-layout');host.replaceChildren(make('p','subtle','Đang tải dạ dày 3D…'));
   import('./stomach-viewer.js').then(async module=>{

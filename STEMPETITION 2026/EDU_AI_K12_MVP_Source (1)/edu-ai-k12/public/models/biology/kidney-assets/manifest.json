@@ -1,0 +1,202 @@
+{
+  "pair": {
+    "name": "Than_3D.glb",
+    "sha256": "b21faad9bacf021f13cb9e4ec3835f7f68f82fabd69250eb8da6071363275f81",
+    "bytes": 4448836,
+    "parts": [
+      {
+        "file": "pair-00.bin",
+        "sha256": "afc474d7a55a61f075d5ddcab76022292b85213e83a84879757c48fa96be7554",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-01.bin",
+        "sha256": "44d4e8400a38e4dd68d5bfbeaf5557b59e63b34b6f0d5180b455d568b3e308fd",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-02.bin",
+        "sha256": "59fb493388233f9c615b37b0d7278faba61cea884c9a1b2f8908f06e4695b05e",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-03.bin",
+        "sha256": "f8afaa2a1ea5165c818a5a250eef18e632b1dccc1d9bde552af2cdaa8b9629c3",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-04.bin",
+        "sha256": "2c31bf403a240b4542ab580936afa6c17ab30552b3a6e7e08c06a27d9856cce9",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-05.bin",
+        "sha256": "c8f6a067cc7f97d663b63da867a78838829ee409df7b8dc1710295ef0de9c755",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-06.bin",
+        "sha256": "606ef129ffdc1cd985073efce82ace7b4b800d44c560aaafa5c68577dc084dcb",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-07.bin",
+        "sha256": "790f666cc75e01ac26990fc69b6800e5326cbe1f99024367f560f7a4d0dfc5c3",
+        "bytes": 360000
+      },
+      {
+        "file": "pair-08.bin",
+        "sha256": "edb46a807da61556d678b2b07815f4c44c9cf339ad251560877adcaed5155072",
+        "bytes": 355973
+      }
+    ]
+  },
+  "cut": {
+    "name": "Than_mat_cat.glb",
+    "sha256": "29fa8fe3d4ce2b90edeb378215584a35a18a436ff9c11554fd37738b2775632f",
+    "bytes": 7842612,
+    "parts": [
+      {
+        "file": "cut-00.bin",
+        "sha256": "118be386ec4c57ad9e7dcf5648f91c470e4aaf33ab0837c3e9ce3403e5dc817b",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-01.bin",
+        "sha256": "59e7463b01097a6b76ceeccdc86abd1c1d6fd76771de443f19da333c2acb9fd4",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-02.bin",
+        "sha256": "5fbd8ab5f8fdcdc299405b5f283217d80f8902840c5d3aae2e1c46efa867345d",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-03.bin",
+        "sha256": "9dac205663eb0a721d381e9b508c3c733aa70f5c2d3e0a6b76df7dfef11f5333",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-04.bin",
+        "sha256": "02121930900e1988ddc4ebb0d131cde3569e3cd3d524360f46ab7da53ae2dbbe",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-05.bin",
+        "sha256": "f06e7341136afc9b4ff2f14cb6da5df23de0e9a5b9473d58a06a8426ed37a758",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-06.bin",
+        "sha256": "b88af9828514fd5e0c73e8526852c25eec4aceb7b6de3781c375c8216fd6f4c8",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-07.bin",
+        "sha256": "5aa9b3fac4da6b0979e2f61d52e772c03d5072bc23ac76916fa945536cf1c7e4",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-08.bin",
+        "sha256": "de3a4da50781ea2fc05e9f7253212ee54666acda4019c2acba7c8313523fbd17",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-09.bin",
+        "sha256": "5fb7b2bd1d54d649296fe9bcd618142a30f864dd724e922cbd63047a39976fab",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-10.bin",
+        "sha256": "b144f9182f11befd8c52c02b87da277b4713b4477960f4c5eaa95a8a5b262077",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-11.bin",
+        "sha256": "4ecc5bdf0cc1d3f6ba2b6298da82948e028b0aac889b9032aff3ebe6e1830702",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-12.bin",
+        "sha256": "d9e3c27d64d611edfddba8ca0eb24693c635ca3231f8d70a811f7b3d79ad6769",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-13.bin",
+        "sha256": "0e406fa8f35d6931be21106dd14810380f75e3618ef6535df291b53e45b1f289",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-14.bin",
+        "sha256": "311ce68f1a358bd4e773d2f552e54e56c6844cc593cfe35e121056aaf2414d02",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-15.bin",
+        "sha256": "fef61a772686c9057b3a24bd41a8c671e4042cca96adcad9a27adc29f0665850",
+        "bytes": 317775
+      }
+    ]
+  },
+  "nephron": {
+    "name": "Nephron.glb",
+    "sha256": "296011b89c156a8c233ffd44ace12b8906259b6667b3c56a294bccbb2beef2e2",
+    "bytes": 1552072,
+    "parts": [
+      {
+        "file": "nephron-00.bin",
+        "sha256": "60e4894270a45f2010bd0365d63ed04525ce3a2fc0be7f24435a4108796e8e43",
+        "bytes": 360000
+      },
+      {
+        "file": "nephron-01.bin",
+        "sha256": "42eae4680c75790f271e706a264c65babdf068f7f94133c8857068147ac0cc51",
+        "bytes": 360000
+      },
+      {
+        "file": "nephron-02.bin",
+        "sha256": "1b045754024ef13d61330dc59d78cf1ccc3226af96d049342844c1aa5f01096c",
+        "bytes": 360000
+      },
+      {
+        "file": "nephron-03.bin",
+        "sha256": "0e863817dff5569795ef67a0920e96ea62179e832325ce233dee759f165ae8ac",
+        "bytes": 81972
+      }
+    ]
+  },
+  "glomerulus": {
+    "name": "Cau_than.glb",
+    "sha256": "2b3ec893e2497d1e763a8dc6ea5363eca336ea7b66264ddf03fb5661bb760ee1",
+    "bytes": 1148880,
+    "parts": [
+      {
+        "file": "glomerulus-00.bin",
+        "sha256": "6c3b544caf0e3b8f2617b768fe5b6b631c5695ef5afc999d4370903d967e3209",
+        "bytes": 360000
+      },
+      {
+        "file": "glomerulus-01.bin",
+        "sha256": "da19e5a428288723d3902c0a91b568128b95b83eb99efbfc0a6f93d51030d1da",
+        "bytes": 360000
+      },
+      {
+        "file": "glomerulus-02.bin",
+        "sha256": "ecd8db232c4bfbf1ca040a2c6f7c1b5df3aa2747e64c57f6fd76f7c58ade4e04",
+        "bytes": 119403
+      }
+    ]
+  },
+  "paths": {
+    "name": "viewer/paths.json",
+    "sha256": "bfd60adb80a9766d9fd17a8462d5479571040d3a3e5f657e5536e258e27fb6aa",
+    "bytes": 113757,
+    "parts": [
+      {
+        "file": "paths-00.bin",
+        "sha256": "62b1d58f79bd57a2432a97bf3e1faf859853aa0afc677f92db47a597c6c3fa38",
+        "bytes": 44377
+      }
+    ]
+  }
+}

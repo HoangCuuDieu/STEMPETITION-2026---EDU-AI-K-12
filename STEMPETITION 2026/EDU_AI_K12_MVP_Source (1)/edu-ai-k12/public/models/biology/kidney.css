@@ -1,0 +1,94 @@
+#kidney-layout{--accent:#187e70}
+#kidney-model{container-type:inline-size}
+#kidney-model .stage-head{gap:6px;flex-wrap:wrap}
+.kidney-modes{display:flex;gap:5px;flex-wrap:wrap}
+.kidney-modes button{font-size:12px;border:1px solid #d3e4e2;padding:6px 9px;border-radius:7px;background:#fff;color:#456a71;font-weight:650}
+.kidney-modes button:hover{background:#edf7f6}
+.kidney-modes button[aria-pressed=true]{background:#177c71;color:white;border-color:#177c71}
+#kd-stage{height:clamp(365px,72cqw,510px);background:radial-gradient(ellipse at 48% 44%,#fdfefe 0,#e3edf1 60%,#ccdce2 100%)}
+#kd-hint{background:#f3f8f9;color:#44636e;text-align:center;line-height:1.4;padding:7px;font-size:11px;border-block:1px solid #d7e3e7}
+#kd-pins button{background:#274a59;color:#fff;border:2px solid #fff;width:26px;height:26px;box-shadow:0 1px 5px #152e45a5}
+#kd-pins button:hover,#kd-pins button.active{background:#0c8276;box-shadow:0 0 0 3px #0d7b7060}
+#kidney-model .ranges label{white-space:nowrap}
+#kidney-model .wide{grid-column:1/-1}
+#kidney-model .ranges output{min-width:40px}
+#kd-query{width:100%;border:1px solid #dce8e8;border-radius:8px;background:#f5f9fa;padding:8px 10px;font-size:12px;color:#25485c}
+#kd-list{position:relative;max-height:510px;overflow:auto;padding-right:4px;scrollbar-width:thin;margin-top:8px;overscroll-behavior:contain}
+#kd-list h4{font-size:12px;margin:12px 0 7px;color:#41616c}
+#kd-list section:first-child h4{margin-top:3px}
+#kd-list button{margin-bottom:4px}
+#kd-list.colored button:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--region);margin-left:auto;flex:none}
+#kd-card{position:relative;margin:0 0 12px;padding:11px}
+#kd-card:not([hidden])~#kd-list{max-height:320px}
+#kd-name{display:block;padding-right:20px;font-size:14px;color:#126b61}
+#kd-en{font-size:11px;color:#617c82;margin-top:3px}
+#kd-clear{position:absolute;right:6px;top:4px;color:#406765;font-size:20px;border:0;background:transparent}
+#kd-card .actions{margin-top:9px}
+#kd-card .actions button{padding:5px 9px}
+#kidney-model:fullscreen #kd-stage{height:auto;flex:1;min-height:0}
+#kidney-model:fullscreen .simulation{display:none}
+@media(max-width:1000px){#kd-list,#kd-card:not([hidden])~#kd-list{max-height:280px}#kd-list section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#kd-list h4{grid-column:1/-1}#kd-list button{margin:0}}
+@container(max-width:510px){#kidney-model .stage-head{padding:8px;gap:3px}.kidney-modes{gap:3px}.kidney-modes button{padding:6px;font-size:11px}#kd-stage{height:clamp(270px,91cqw,390px)}#kd-controls .ranges{grid-template-columns:1fr;gap:9px}#kd-full{padding:4px 6px}}
+@media(max-height:520px){#kidney-model:fullscreen .stage-head,#kidney-model:fullscreen .controls{padding:5px}#kidney-model:fullscreen #kd-hint,#kidney-model:fullscreen #kd-controls .ranges label:not(.wide){display:none}}
+#kd-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:9px 8px;border-bottom:1px solid #deebe9}
+#kd-filters button{padding:5px 10px}
+#kd-pins #kd-lines{position:absolute;inset:0;stroke:#365b68;stroke-width:1.3;fill:white;filter:drop-shadow(0 0 2px white)}
+#kd-pins.named button{width:auto;height:auto;border-radius:7px;white-space:nowrap;padding:5px 8px;font-size:12px}
+#kd-stage canvas:active{cursor:grabbing}
+#kd-loading{font-variant-numeric:tabular-nums}
+#kd-hint{min-height:31px}
+#kd-controls .ranges output{font-variant-numeric:tabular-nums}
+#kd-list .landmark{overflow-wrap:anywhere}
+#kidney-model:fullscreen #kd-stage{flex:1 1 0}
+@media(max-height:520px){#kidney-model:fullscreen #kd-opacity{display:none}#kidney-model:fullscreen #kd-filters{padding:3px}}
+#kd-cycle{display:flex;align-items:center;gap:10px;color:#536e77;padding:0 14px 12px;font-variant-numeric:tabular-nums;font-size:11px}
+#kd-phase{color:#166d62;min-width:48px;font-size:12px}
+#kd-seek{min-width:0;flex:1;accent-color:#187d70}
+#kd-time{min-width:53px;text-align:right}
+@media(max-height:520px){#kidney-model:fullscreen #kd-cycle{display:none}}
+#kd-stage{background:radial-gradient(ellipse at 50% 42%,#fffdfa 0%,#e7eff1 63%,#d6e4e9)}
+#kd-loading{pointer-events:none}
+#kd-stage canvas{outline-offset:-3px}
+#kd-filters button{padding-inline:9px}
+#kd-stage[aria-busy=true] #kd-pins{visibility:hidden}
+#kd-filters button[aria-pressed=true]{border-color:#75beb6}
+#kd-list .landmark span{flex-shrink:0}
+@container(max-width:380px){#kd-list .landmark{font-size:11px}}
+#kidney-model .stage-head{display:flex;flex-wrap:nowrap;align-items:center}
+.kidney-modes{flex:1}
+.kidney-modes button{flex:1 0 auto;padding:7px 6px}
+#kd-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px;background:#f4faf9;border-bottom:1px solid #dbe9e7}
+#kd-steps button{padding:6px 2px;background:white;border-radius:7px;border:1px solid #d1e5e1;font-size:11px;color:#365f65;font-weight:600}
+#kd-steps b{display:block;font-size:10px;margin-bottom:2px;color:#108172}
+#kd-steps button[aria-pressed=true]{background:#d7f3ed;border-color:#52b1a4;color:#085d53}
+#kd-hint:not(:empty){min-height:31px}
+#kd-loading{max-width:100%;text-align:center}
+#kd-stage[aria-busy=true] #kd-loading{background:#f5fbfbeb;pointer-events:auto}
+#kd-stage[aria-busy=true] canvas{pointer-events:none}
+#kd-steps[hidden],#kd-filters[hidden],#kd-cycle[hidden],#kd-tempo[hidden]{display:none}
+#kidney-model:fullscreen{overflow:auto}
+@container(max-width:620px){
+ .kidney-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kidney-modes button{white-space:normal;line-height:1.2;font-size:11px;padding:7px 1px}
+ #kd-steps{grid-template-columns:repeat(6,minmax(0,1fr))}#kd-steps button{grid-column:span 2}#kd-steps button:nth-child(n+4){grid-column:span 3}
+ #kd-steps b{display:inline;margin-right:5px}
+}
+@container(max-width:320px){.kidney-modes{grid-template-columns:repeat(3,minmax(0,1fr))}#kd-cycle{gap:4px;padding-inline:8px}}
+@media(max-height:560px){#kidney-model:fullscreen #kd-stage{min-height:175px}#kidney-model:fullscreen #kd-steps b{display:none}}
+
+#kd-key:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:5px 16px;font-size:11px;color:#325866;padding:7px 6px;background:#f5fafb}
+#kd-key span{display:inline-flex;gap:6px;align-items:center}
+#kd-key span:before{content:'';width:10px;height:10px;border-radius:100%;background:var(--ink);box-shadow:inset 0 0 0 1px #0002}
+#kd-hint[hidden]{display:none}
+#kd-filters button{font-size:12px}
+#kd-steps button{line-height:1.3}
+
+@container(max-width:395px){#kd-filters{gap:3px;padding:6px 2px}#kd-filters button{font-size:11px;padding:5px}#kd-steps button{font-size:10px}}
+
+#kd-key span[hidden]{display:none}
+#kd-key{min-height:32px;border-block:1px solid #d7e3e7}
+#kidney-model button{touch-action:manipulation}
+#kd-filters button{flex:1}
+#kd-stage[aria-busy=true] #kd-loading{display:grid;place-items:center}
+#kd-labels[aria-pressed=true]{border-color:#91cfc7}
+@container(max-width:430px){#kd-key:not([hidden]){gap:4px 9px;font-size:10px}}
