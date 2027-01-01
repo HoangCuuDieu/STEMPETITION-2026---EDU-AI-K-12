@@ -1,4 +1,4 @@
-export const modes=['pair','cut','nephron','glomerulus'];
+export const modes=['pair','cut','unit','tuft'];
 const range=(start,n)=>Array.from({length:n},(_,i)=>i+start);
 export const ids=[range(1,8),range(5,14),range(19,9),range(19,5)];
 export const viewFor=(id,mode)=>ids[mode].includes(id)?mode:id<=8?0:id<=18?1:id<=22?3:2;
@@ -24,8 +24,9 @@ export async function loadKidney(key,signal,progress=()=>{}){
   if(!res.ok)throw Error('Không tải được '+file);
   return res;
  }
- if(!cache.has('manifest'))cache.set('manifest',await (await get('manifest.json')).json());
- const {parts,bytes}=cache.get('manifest')[key];
+ const catalog=key==='unit'||key==='tuft'?'micro':'manifest';
+ if(!cache.has(catalog))cache.set(catalog,await (await get(catalog+'.json')).json());
+ const {parts,bytes}=cache.get(catalog)[key];
  let done=0;
  const chunks=await Promise.all(parts.map(async p=>{
   const b=await (await get(p.file)).arrayBuffer();

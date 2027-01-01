@@ -1,5 +1,5 @@
 // Colour variation stays attached to the resting mesh while the vessel pulses.
-export function finishKidney(m){
+export function finishKidney(m,mode,clock,power){
   m.material.roughness=m.k<=2?.78:m.k===22?.72:.74;
   m.material.metalness=0;
   m.material.forceSinglePass=true;
@@ -20,6 +20,7 @@ export function finishKidney(m){
      diffuseColor.rgb*=1.+texel*vec3(.78,1.,1.11);`)
   };
   if(m.model===0)shadePair(m);
+  if(mode>=2)shadeSection(m,mode,clock,power);
 }
 
 // Small branching lines become part of the capsule texture. They follow the
@@ -114,6 +115,49 @@ function shadePair(m){
     tubular*=depth*(1.-.48*junction);
     outgoingLight=mix(outgoingLight,tubular+vec3(.09,.074,.062)*gleam+totalEmissiveRadiance,.85);
    `}
+   #include <opaque_fragment>
+  `);
+ };
+}
+
+// FLOW fields are attached to the surface. No cell mesh is pushed through a wall.
+// The smoothly fading marks convey direction without hiding a vessel behind it.
+function shadeSection(m,mode,clock,power){
+ const k=m.k,kind=k===22?'bowl':mode===3?(k===23?'filtrate':'blood'):
+  k>=23&&k<=26?'tubule':'capillary';
+ const material=m.material,prepare=material.onBeforeCompile;
+ material.customProgramCacheKey=()=>'kidney-trace-'+kind;
+ material.onBeforeCompile=shader=>{
+  prepare(shader);
+  shader.uniforms.traceTime=clock;
+  shader.uniforms.tracePower=power;
+  shader.vertexShader='attribute vec2 _trace; varying vec2 track;\n'+
+   shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntrack=_trace;');
+  shader.fragmentShader=`
+   uniform float traceTime,tracePower;
+   varying vec2 track;
+   float pulse(float t,float width){
+    float a=abs(fract(t+.5)-.5);
+    return 1.-smoothstep(.015,width,a);
+   }
+  `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 N=normalize(normal);
+   float facing=max(0.,dot(N,normalize(vViewPosition)));
+   float key=smoothstep(-.32,.98,dot(N,normalize(vec3(-.65,.85,.48))));
+   vec3 base=diffuseColor.rgb*(.92+.17*tissue(tissueCoord*.17));
+   float glow=pow(max(0.,dot(N,normalize(vec3(-.44,.48,1.)))),14.);
+   outgoingLight=mix(outgoingLight,base*(vec3(.47,.35,.39)+1.06*key)*(.76+.24*facing)
+       +vec3(.074,.055,.052)*glow+totalEmissiveRadiance,.67);
+   float mask=tracePower*track.y*smoothstep(.67,.99,facing);
+   ${kind==='blood'?`
+    float q=(track.x-traceTime*32.)/57.;
+    outgoingLight=mix(outgoingLight,vec3(1.,.255,.16),.89*mask*pulse(q,.115));
+    outgoingLight=mix(outgoingLight,vec3(.79,.32,.94),mask*mask*pulse(q*.5+.23,.041));
+   `:kind==='tubule'||kind==='filtrate'?`
+    float q=(track.x-traceTime*24.)/29.;
+    vec3 hue=${kind==='filtrate'?'vec3(.09,.85,1.)':'vec3(.96,.52,.025)'};
+    outgoingLight=mix(outgoingLight,hue,mask*pulse(q,.135));
+   `:''}
    #include <opaque_fragment>
   `);
  };

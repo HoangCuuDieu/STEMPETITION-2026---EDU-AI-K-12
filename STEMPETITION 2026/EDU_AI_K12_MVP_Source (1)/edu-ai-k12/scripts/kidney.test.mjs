@@ -9,18 +9,21 @@ import {regions,groups} from '../public/models/biology/kidney-regions.js';
 import {loadKidney,modes,waveAt,viewFor,ids,lessons,duration,lessonAt} from '../public/models/biology/kidney-data.js';
 
 const root=new URL('../public/models/biology/kidney-assets/',import.meta.url);
-const manifest=JSON.parse(readFileSync(new URL('manifest.json',root)));
+const manifest={...JSON.parse(readFileSync(new URL('manifest.json',root))),...JSON.parse(readFileSync(new URL('micro.json',root)))};
 const hash=data=>createHash('sha256').update(new Uint8Array(data)).digest('hex');
 const original=globalThis.fetch;
 const signal=new AbortController().signal;
 globalThis.fetch=async url=>new Response(readFileSync(url));
-const raw=await Promise.all([...modes,'paths'].map(key=>loadKidney(key,signal))).finally(()=>{globalThis.fetch=original});
+const files=[...modes,'paths','nephron','glomerulus'];
+const raw=await Promise.all(files.map(key=>loadKidney(key,signal))).finally(()=>{globalThis.fetch=original});
 const source=[
  'b21faad9bacf021f13cb9e4ec3835f7f68f82fabd69250eb8da6071363275f81',
  '29fa8fe3d4ce2b90edeb378215584a35a18a436ff9c11554fd37738b2775632f',
+ 'bca83b53f492f9799b15b179b04082a7dc5a90161bd1fc1d9d793c44454b6bfd',
+ 'fe5897813abeff66a4a6b8998f8352ddf502940fdcf0f64459605d2fc58ea29e',
+ 'bfd60adb80a9766d9fd17a8462d5479571040d3a3e5f657e5536e258e27fb6aa',
  '296011b89c156a8c233ffd44ace12b8906259b6667b3c56a294bccbb2beef2e2',
- '2b3ec893e2497d1e763a8dc6ea5363eca336ea7b66264ddf03fb5661bb760ee1',
- 'bfd60adb80a9766d9fd17a8462d5479571040d3a3e5f657e5536e258e27fb6aa'
+ '2b3ec893e2497d1e763a8dc6ea5363eca336ea7b66264ddf03fb5661bb760ee1'
 ];
 const models=raw.slice(0,4).map(data=>{
  const buf=Buffer.from(data),end=20+buf.readUInt32LE(12);
@@ -33,8 +36,8 @@ const models=raw.slice(0,4).map(data=>{
  return {g,ids,floats};
 });
 const tracks=JSON.parse(new TextDecoder().decode(raw[4]));
-test('the four source GLBs and flow paths are preserved byte for byte',()=>{
- [...modes,'paths'].forEach((key,i)=>{
+test('original data is preserved and both revised sections load intact',()=>{
+ files.forEach((key,i)=>{
   assert.equal(hash(raw[i]),source[i]);
   for(const p of manifest[key].parts)assert.equal(hash(readFileSync(new URL(p.file,root))),p.sha256);
  });
@@ -65,7 +68,7 @@ test('timeline opens the correct model at each boundary, including after reverse
   if(i)assert.equal(lessonAt(t-.001),i-1);
  }
 });
-test('100 paths map to real vessels and tubules, with correct inflow and outflow',()=>{
+test('100 original reference paths map to real vessels and tubules, with correct inflow and outflow',()=>{
  assert.deepEqual(tracks.map(l=>l.length),[12,65,16,7]);
  tracks.forEach((group,i)=>group.forEach(([id,len,p])=>{
   assert.ok(ids[i].includes(id)&&len>0&&p.length>=2);
@@ -81,7 +84,11 @@ test('flow is finite and deterministic through all scenes and seeking, with no s
  function sample(mode,step,t){
   flow.draw(mode,step,t,waveAt(t),0,0);
   assert.ok(scene.children[0].count>0);
-  assert.equal(scene.children[1].count>0,mode===3);
+  if(mode>=2){
+   assert.equal(scene.children.length,1);
+   const count=scene.children[0].count;
+   assert.ok(count<=(mode===3?6:step===2?7:step===3?4:11));
+  }
   return scene.children.map(m=>{
    assert.ok(m.count<m.instanceMatrix.count);
    const a=m.instanceMatrix.array.subarray(0,m.count*16);
@@ -143,4 +150,36 @@ test('vessel roots remain attached and ureters clear the central trunks during t
    assert.ok(Math.abs(u-axis)>r+1.26+11);
   }
  }
+});
+
+for(const i of [2,3])test(modes[i]+' has welded edges and a valid flow field on each region',()=>{
+ const {g}=models[i],buffer=raw[i],start=28+Buffer.from(buffer).readUInt32LE(12);
+ const verts=new Map(),edges=new Map();
+ function read(id,size,Type=Float32Array){
+  const a=g.accessors[id];
+  return new Type(buffer,start+g.bufferViews[a.bufferView].byteOffset,a.count*size);
+ }
+ for(const mesh of g.meshes){
+  const p=mesh.primitives[0],a=p.attributes,xyz=read(a.POSITION,3),traces=read(a._TRACE,2);
+  const idx=read(p.indices,1,Uint16Array);
+  assert.equal(traces.length*3,xyz.length*2);
+  const ids=[];
+  for(let j=0;j<xyz.length/3;j++){
+   const key=xyz.subarray(j*3,j*3+3).join(',');
+   if(!verts.has(key))verts.set(key,verts.size);
+   ids.push(verts.get(key));
+   assert.ok(Number.isFinite(traces[2*j])&&traces[2*j+1]>=0&&traces[2*j+1]<=1);
+  }
+  for(let j=0;j<idx.length;j+=3){
+   for(let c=0;c<3;c++){
+    const u=ids[idx[j+c]],v=ids[idx[j+(c+1)%3]];
+    assert.notEqual(u,v);
+    const k=Math.min(u,v)*100000+Math.max(u,v);
+    const dir=u<v?1:2;
+    assert.ok(!((edges.get(k)||0)&dir));
+    edges.set(k,(edges.get(k)||0)|dir);
+   }
+  }
+ }
+ for(const pair of edges.values())assert.equal(pair,3);
 });

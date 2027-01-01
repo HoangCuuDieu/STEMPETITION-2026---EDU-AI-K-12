@@ -23,6 +23,7 @@ export function kidneyLayout(container){
    <div class="actions">
     <button class="primary" id="kd-play">Tạm dừng</button>
     <button id="kd-spin">↻ Tự xoay</button><button id="kd-reset">↺ Đặt lại</button>
+    <button id="kd-stream" aria-pressed="true" hidden>Dòng chảy</button>
     <button id="kd-detail" hidden>Cận cảnh</button><button id="kd-labels">Chú thích</button><button id="kd-map">Phân màu</button>
    </div>
    <div class="ranges" aria-live="off">

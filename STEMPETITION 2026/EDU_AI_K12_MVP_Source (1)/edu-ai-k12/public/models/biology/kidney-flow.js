@@ -24,18 +24,9 @@ function fittedTracks(group){
 export function kidneyFlow(scene,tracks){
 tracks=[fittedTracks(tracks[0]),...tracks.slice(1)];
 const spheres=new T.InstancedMesh(new T.SphereGeometry(1,11,8),new T.MeshBasicMaterial(),950)
-// A shallow biconcave profile makes the passing erythrocytes readable up close.
-const disc=new T.SphereGeometry(1,18,14)
-const pos=disc.attributes.position
-for(let i=0;i<pos.count;i++){
- const z=pos.getZ(i)
- pos.setZ(i,z*(1.45-1.09*z*z))
-}
-disc.computeVertexNormals()
-const redCells=new T.InstancedMesh(disc,new T.MeshStandardMaterial({roughness:.72,metalness:0}),200)
-const pen=new T.Object3D()
-for(let m of [spheres,redCells]){scene.add(m);m.frustumCulled=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage)}
-spheres.count=redCells.count=0
+const pen=new T.Object3D();
+scene.add(spheres);spheres.frustumCulled=false;
+spheres.instanceMatrix.setUsage(T.DynamicDrawUsage);spheres.count=0;
 const paintColors={}
 const sample=[0,0,0,0]
 function pointAt(path,n,t){
@@ -46,11 +37,11 @@ function pointAt(path,n,t){
  }
  return sample
 }
-function dot(x,y,z,r,c,k=1,spin=0,cell=false){
- const m=cell?redCells:spheres
+function dot(x,y,z,r,c){
+ const m=spheres
  if(r<.035||m.count>=m.instanceMatrix.count)return
- pen.position.set(x,y,z);pen.scale.set(r*k,r,cell?.49*r:r)
- pen.rotation.set(cell?.48*Math.sin(spin):0,cell?.45:0,spin)
+ pen.position.set(x,y,z);pen.scale.setScalar(r)
+
  pen.updateMatrix();m.setMatrixAt(m.count,pen.matrix)
  m.setColorAt(m.count++,paintColors[c]??=new T.Color(c))
 }
@@ -58,16 +49,23 @@ const blood=0xff8874,vein=0x9ee1ff,urine=0xffc237,filtered=0x50edff,absorb=0x52f
 const lerp=(a,b,q)=>a*(1-q)+b*q
 const smooth=x=>{x=Math.min(1,Math.max(x,0));return x*x*(3-2*x)}
 function draw(mode,step,t,weights,active,fade){
- spheres.count=redCells.count=0
+ spheres.count=0
  if(!active&&fade<.7){
+  if(mode>=2)exchange(mode,step,t);
+  else drawOrgan(mode,step,t,weights);
+ }
+ spheres.visible=spheres.count>0;
+ spheres.instanceMatrix.needsUpdate=true;
+ if(spheres.instanceColor)spheres.instanceColor.needsUpdate=true;
+}
+function drawOrgan(mode,step,t,weights){
   let seed=0
   for(const [id,len,path] of tracks[mode]){
    seed+=.38197
-   const ven=[4,6,17,27].includes(id),fluid=[7,8,14,15,23,24,25,26].includes(id)
+   const ven=[4,6,17].includes(id),fluid=[7,8,14,15].includes(id)
    if(step===0&&(ven||fluid)||step===4&&!fluid||mode===1&&[16,17].includes(id)&&len<24)continue
-   const glom=mode===3&&id!==23
-   const rate=mode===0?(fluid?24:49):mode===1?(fluid?26:43):glom?51:mode===2?37:41
-   const count=Math.max(1,Math.round(len/(glom?32:mode===2?18:fluid?16:25)))
+   const rate=mode===0?(fluid?24:49):(fluid?26:43)
+   const count=Math.max(1,Math.round(len/(fluid?16:25)))
    // An integral number of tracer spacings per cycle prevents a jump on replay.
    const speed=mode<2&&step<0?Math.max(1,Math.round(6*rate*count/len))*len/(6*count):rate
    for(let j=0;j<count;j++){
@@ -86,58 +84,48 @@ function draw(mode,step,t,weights,active,fade){
       const [cx,,cz]=pairPoint(3,12,y,-8);
       x+=(x-cx)*.035*weights[4];z+=(z-cz)*.035*weights[4];
     }
-    let size=Math.min(r*.55,(mode===0?1.49:mode===1?1.74:1.91))*smooth(Math.min(q,1-q)*17)
-    if(glom){
-      dot(x,y,z+r*.94,size*1.57,0xff9480,1.34,3*q+seed,true)
-      if(j%3===0)dot(x+1.4,y+3.1,z+r*1.17+.35,size*.91,0xf2abff)
-      continue
-    }
-    const col=fluid?(mode===3?filtered:urine):ven?vein:blood
-    if(fluid&&mode!==3)dot(x,y,z+r*.96,size*1.34,0xb4631d)
+    let size=Math.min(r*.55,(mode===0?1.49:1.74))*smooth(Math.min(q,1-q)*17)
+    const col=fluid?urine:ven?vein:blood
+    if(fluid)dot(x,y,z+r*.96,size*1.34,0xb4631d)
     dot(x,y,z+r*1.05+.46,size,col)
-    if(fluid||mode===3)dot(x-.4,y+.44,z+r*1.12+size+.3,size*.35,0xfffae8)
+    if(fluid)dot(x-.4,y+.44,z+r*1.12+size+.3,size*.35,0xfffae8)
    }
   }
-  if(mode===3){
-    for(let i=0;i<33;i++){
-     const q=(t*.32+i*.618034)%1,angle=-2.3+(i%11)*.46
-     const a=angle*(1-smooth((q-.41)/.59))
-     const r=lerp(43,71,smooth(q/.48))+12*smooth((q-.87)/.13)
-     const x=r*Math.cos(a),y=.947*r*Math.sin(a),z=lerp(21,-6,smooth(q/.47))+22*smooth((q-.82)/.18)
-     const size=(2.19+.56*Math.sin(i*2))*smooth(q*10)*smooth((1-q)*20)
-     dot(x,y,z,size,filtered)
-     dot(x-.34,y+.46,z+size*.94,size*.36,0xffffff)
-    }
-  }
-  if(mode===2){
-   const transfers=[
-    [-30,71,9,-38,76,-4],[-15,54,5,-30,40,-4],[4,50,10,18,43,1],
-    [-16,-13,7,-28,-14,3],[-16,-40,7,-26,-41,2],[-16,-68,6,-25,-69,2],
-    [7,-52,6,17,-54,2],[7,-24,7,17,-24,2],[50,61,11,39,60,-2],[69,46,8,77,42,-1],
-    [86,-12,9,51,-18,1],[86,-60,9,52,-64,1]]
-   const inward=[[-38,62,-3,-29,58,10],[-10,97,1,-15,86,8],[5,62,1,12,64,10],[39,71,-1,49,71,9],[77,56,-1,67,56,7],[52,-38,3,86,-33,10]]
-   for(let [list,c] of [[transfers,absorb],[inward,secret]]){
-    if(step===2&&c===secret||step===3&&c===absorb)continue
-    for(let i=0;i<list.length;i++){
-     let [x,y,z,X,Y,Z]=list[i]
-     for(let j=0;j<3;j++){
-      const u=(t*.60+i*.61+j*.16)%1,f=.55*u+.45*smooth(u)
-      const r=(1.08+j*.42)*smooth(f*9)*smooth((1-f)*8)
-      dot(lerp(x,X,f),lerp(y,Y,f)+Math.sin(f*Math.PI)*1.5,lerp(z,Z,f)+4*Math.sin(f*Math.PI),r,c)
-     }
-    }
-   }
-  }
- }
- for(let m of [spheres,redCells]){
-  m.visible=m.count>0;m.instanceMatrix.needsUpdate=true
-  if(m.instanceColor)m.instanceColor.needsUpdate=true
- }
 }
 
-return {draw,dispose(){
- for(const m of [spheres,redCells]){
-  scene.remove(m);m.dispose();m.geometry.dispose();m.material.dispose();
+// Endpoints are on opposite sides of a short interstitial space. The particle
+// tapers to zero before entering either wall. The other meshes occlude it.
+const filtration=[
+ [[-27,53,4],[-32,67,5]],[[17,58,2],[22,70,4]],
+ [[48,30,1],[62,39,3]],[[55,-4,1],[73,-5,3]],
+ [[34,-40,7],[46,-55,8]],[[-6,-57,0],[-8,-70,1]]
+];
+const uptake=[
+ [[-30,70,4],[-43,69,-11]],[[0,48,2],[1,62,-11]],
+ [[-17,-20,1],[-30,-25,-5]],[[-18,-54,-1],[-30,-54,-5]],
+ [[9,-44,3],[21,-40,-4]],[[52,65,4],[41,67,-12]],
+ [[91,-60,1],[57,-60,-5]]
+];
+const secretion=[
+ [[-14,101,-10],[-21,91,5]],[[16,48,-12],[12,59,5]],
+ [[81,54,-11],[70,58,2]],[[58,-28,-6],[91,-28,1]]
+];
+function exchange(mode,step,t){
+ const groups=mode===3?[filtration]:step===2?[uptake]:step===3?[secretion]:[uptake,secretion];
+ for(const group of groups){
+  const col=group===filtration?filtered:group===uptake?absorb:secret;
+  for(let i=0;i<group.length;i++){
+   const [a,b]=group[i],u=(t*.49+i*.381966+(group===secretion?.39:0))%1;
+   // Start outside the tube, accounting for the lumen radius.
+   const d=Math.hypot(...b.map((v,j)=>v-a[j]));
+   const start=(group===filtration?5.9:group===uptake?i===6?6.4:i>=2&&i<=4?3.9:5.6:2.35)/d;
+   const end=group===filtration?.97:1-(group===uptake?2.4:i===3?6.65:i===1?7.2:5.85)/d;
+   const q=lerp(start,end,u),r=Math.min(mode===3?1.95:1.36,d*(end-start)*.21)*smooth(u*4)*smooth((1-u)*4);
+   dot(lerp(a[0],b[0],q),lerp(a[1],b[1],q),lerp(a[2],b[2],q),r,col);
+  }
  }
+}
+return {draw,dispose(){
+ scene.remove(spheres);spheres.dispose();spheres.material.dispose();spheres.geometry.dispose();
 }};
 }

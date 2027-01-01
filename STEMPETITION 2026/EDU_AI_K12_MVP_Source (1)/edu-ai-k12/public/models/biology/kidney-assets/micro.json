@@ -1,0 +1,49 @@
+{
+  "tuft": {
+    "bytes": 1255756,
+    "sha256": "fe5897813abeff66a4a6b8998f8352ddf502940fdcf0f64459605d2fc58ea29e",
+    "parts": [
+      {
+        "file": "tuft-00.bin",
+        "sha256": "1093fee0bf80c397989966c8319e216bb4f5c89082f5f5bd0e29216f2cb3f3e9",
+        "bytes": 320000
+      },
+      {
+        "file": "tuft-01.bin",
+        "sha256": "a3577d1876df850b66fbd362c44ab722fc4ffd6cd17ab124fc47a74d8e28ae69",
+        "bytes": 320000
+      },
+      {
+        "file": "tuft-02.bin",
+        "sha256": "04d5ddf9b4d5f32aee4751e108618063c8b1dc12a312582d6aa99fd490d0c610",
+        "bytes": 152924
+      }
+    ]
+  },
+  "unit": {
+    "bytes": 1919528,
+    "sha256": "bca83b53f492f9799b15b179b04082a7dc5a90161bd1fc1d9d793c44454b6bfd",
+    "parts": [
+      {
+        "file": "unit-00.bin",
+        "sha256": "4df936d6ad5a78bacca9f8796b0d7a12589e1ae6c97a6198d1c38ae174fd6251",
+        "bytes": 320000
+      },
+      {
+        "file": "unit-01.bin",
+        "sha256": "ad733e6d6918dd832d5247b16b3debc14166d263ba470cc56827332c2f61f509",
+        "bytes": 320000
+      },
+      {
+        "file": "unit-02.bin",
+        "sha256": "0a486faa554fa0da86da53a23e4f9bd82339086c89751c435819aa51efa4cff7",
+        "bytes": 320000
+      },
+      {
+        "file": "unit-03.bin",
+        "sha256": "ee496520ab755126afdf2151db305d2b8a7b2ab99afc6da93e9a7d9d7a35f22c",
+        "bytes": 244624
+      }
+    ]
+  }
+}

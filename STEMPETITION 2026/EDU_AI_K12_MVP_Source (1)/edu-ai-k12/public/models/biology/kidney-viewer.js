@@ -16,6 +16,7 @@ const controls=container.querySelectorAll('button,input');
 controls.forEach(b=>b.disabled=true);
 const btn=(id,fn)=>$(id).onclick=fn;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const traceTime={value:0},tracePower={value:0};
 const scene=new T.Scene(),models=[],meshes=[],pending=[],loader=new T.GLTFLoader();
 let byId={},ticket=0,wanted=0;
 function progress(done,total){
@@ -39,7 +40,7 @@ async function prepare(i){
   m.model=i;m.k=m.userData.region;m.originalMap=m.material.map;
   if(i===0)fitPair(m);
   const original=m.originalMap;
-  finishKidney(m,i);m.base=m.material.color.clone();
+  finishKidney(m,i,traceTime,tracePower);m.base=m.material.color.clone();
   if(original&&original!==m.originalMap)replaced.add(original);
   m.geometry.computeBoundingBox();m.visible=false;meshes.push(m);
  });
@@ -61,7 +62,7 @@ sun(-4,5,4,0xffeee8,1.59);sun(4,2,1,0xf0f6ff,.6);sun(2,4,-4,0xffe7db,1.88);sun(-
 let mode=0,step=-1,elapsed=0,loading=false,active=0,isolated=false,map=false,labels=true,dirty=true,playing=!reduced,clock=0,last=0,dist0=400,fade=0,pins=[],moving=false
 
 const title=id=>R[id][0]
-let closeUp=false;
+let closeUp=false,stream=true;
 let frame=0,disposed=false,visible=true,transition=null,width=1,height=1,speed=1;
 function invalidate(){
  dirty=true;
@@ -88,7 +89,7 @@ function lessonText(){
  $('phase').textContent='Bước '+(step+1)+'/5';
  $('title').textContent=lessons[step][1];$('explain').textContent=lessons[step][3];
 }
-function hasMotion(){return !active||[3,5,7].includes(active)}
+function hasMotion(){return mode>=2?step>=0||(!active&&stream&&!map):!active||[3,5,7].includes(active)}
 const flow=kidneyFlow(scene,tracks);
 function animateTissue(){
  const lesson=step>=0,t=lesson?elapsed:clock;
@@ -101,7 +102,9 @@ function animateTissue(){
  if(mode<2){
   for(const m of models[mode].children)if(m.morphTargetInfluences)m.morphTargetInfluences=weights;
  }
- flow.draw(mode,step,t,weights,active,fade);
+ traceTime.value=t;
+ tracePower.value=mode>=2&&!active&&stream&&!map?Math.max(0,1-fade*1.6):0;
+ flow.draw(mode,step,t,weights,active||mode>=2&&(map||!stream),fade);
 }
 function updateMaterials(){
  byId={}
@@ -128,13 +131,14 @@ const details=[
  ['Hai thận nhìn từ phía trước','Thận phải nằm bên trái màn hình và thấp hơn thận trái. Xoay mô hình để theo dõi động mạch, tĩnh mạch và hai niệu quản.'],
  ['Mặt cắt thận trái','Từ ngoài vào trong, tìm bao xơ, vỏ thận và các tháp ở tủy thận. Nước tiểu qua nhú thận, vào đài nhỏ, đài lớn rồi tới bể thận.'],
  ['Nephron và ống góp','Theo dõi dịch lọc từ bao Bowman qua ống lượn gần, quai Henle và ống lượn xa đến ống góp. Hạt xanh ngọc đi về phía máu, hạt tím đi vào lòng ống.'],
- ['Cầu thận trong bao Bowman','Máu vào búi mao mạch qua tiểu động mạch đến, rồi ra qua tiểu động mạch đi. Dịch lọc trong khoang Bowman chảy vào ống lượn gần.']
+ ['Cầu thận trong bao Bowman','Vệt đỏ và tím biểu diễn hồng cầu và protein lớn trong mạch. Nước và chất tan nhỏ đi qua hàng rào lọc vào khoang Bowman rồi đến ống lượn gần.']
 ];
 const blood=['Động mạch','#e65348'],vein=['Tĩnh mạch','#52b7e0'],urine=['Nước tiểu','#ffc237'];
 const fluid=['Dịch ống','#ffc237'],reabsorb=['Tái hấp thu','#34d4b8'],secrete=['Bài tiết thêm','#bf8beb'];
 const keys=[[blood,vein,urine],[blood,vein,urine],[fluid,reabsorb,secrete],[['Hồng cầu','#ed7463'],['Protein lớn','#f2abff'],['Dịch lọc','#50ddf0']]];
 const stepKeys=[[['Máu đến vỏ thận','#e65348']],keys[3],[fluid,reabsorb],[fluid,secrete],[urine]];
 function paint(){
+
  updateMaterials();highlight(active);
  $('list').classList.toggle('colored',map);
  $('solo').textContent=isolated?'Xem tổng thể':'Xem riêng';
@@ -159,12 +163,15 @@ function paint(){
   $('title').textContent=details[mode][0];$('explain').textContent=details[mode][1];
  }
  const legend=step>=0?stepKeys[step]:keys[mode];
- $('key').hidden=!!active;$('hint').hidden=!active;
+ $('stream').hidden=mode<2||!!active;
+ on($('stream'),stream&&!map);
+ const anatomyOnly=mode>=2&&!active&&(map||!stream);
+ $('key').hidden=!!active||anatomyOnly;$('hint').hidden=!active&&!anatomyOnly;
  [...$('key').children].forEach((b,i)=>{
   b.hidden=!legend[i];
   if(legend[i]){b.textContent=legend[i][0];b.style.setProperty('--ink',legend[i][1])}
  });
- $('hint').textContent=active?active+'. '+title(active)+' · '+R[active][1]:'Kéo để xoay 360° · Cuộn hoặc chụm để zoom';
+ $('hint').textContent=active?active+'. '+title(active)+' · '+R[active][1]:'Bật Dòng chảy để theo dõi chuyển động.';
  tabs.forEach((b,i)=>on(b,i===(step>=0?2:mode===0?0:1)));
  makePins();
 }
@@ -248,7 +255,9 @@ async function change(v,k=0,lesson=-1,play=playing){
  if(current!==ticket||disposed||signal.aborted)return;
  const switched=mode!==v;
  cancelRequest();closeUp=false;mode=wanted=v;active=k;isolated=false;fade=0;
- step=lesson;elapsed=0;last=0;if(switched)clock=0;
+ step=lesson;
+ if(lesson>=0){map=false;stream=true}
+ elapsed=0;last=0;if(switched)clock=0;
  paint();reset(switched);setPlay(play);
  if(switched)fadeIn();
 }
@@ -269,6 +278,7 @@ btn('detail',()=>{cancelRequest();closeUp=!closeUp;active=0;fade=0;paint();reset
 btn('solo',()=>{cancelRequest();closeUp=false;isolated=!isolated;paint();reset()});
 tabs.forEach((b,i)=>b.onclick=()=>i===2?change(1,0,0,true):change(i));
 filters.forEach((b,i)=>b.onclick=()=>change(i+1));
+btn('stream',()=>{stream=map||!stream;map=false;paint()});
 btn('map',()=>{map=!map;paint()});
 btn('labels',()=>{labels=!labels;on($('labels'),labels);resize()});
 btn('spin',()=>spin(!orbit.autoRotate));
@@ -319,7 +329,8 @@ function makePins(){
   // Visible lip below the renal vein after fitting the two kidneys.
   if(mode===0&&k===8)anchor=[-33.5,-5,-6.8];
   if(mode===1)anchor=({5:[-71,15,20],6:[-69,5,24],7:[-64,-85,7],8:[-42,-8,9],14:[-19,48,4],16:[13,47,5]}[k]||anchor)
-  if(mode===2)anchor=({19:[-93,64,6],20:[-64,60,8],21:[-91,50,6],22:[-70,35,2],23:[-10,80,8]}[k]||anchor)
+  if(mode===2)anchor=({19:[-93,64,6],20:[-66,58,11],21:[-91,50,6],22:[-70,35,2],23:[-10,80,8],24:[-17,-66,5],25:[72,58,7],26:[91,-60,8],27:[21,-42,-2]}[k]||anchor)
+  if(mode===3&&k===20)anchor=[10,13,38]
   const key=mode*10000+k*100+m.k;
   if(anchors.has(key)){
    index=anchors.get(key);p.fromBufferAttribute(attr,index);
@@ -332,12 +343,16 @@ function makePins(){
   p.multiplyScalar(.001);anchors.set(key,index);
   }
   const b=document.createElement('button'),line=document.createElementNS(ns,'path'),dot=document.createElementNS(ns,'circle')
+  b.hidden=true;line.style.display=dot.style.display='none';
   b.className='model-pin'+(active?' active':'');b.title=title(k);b.setAttribute('aria-label',title(k));b.onclick=()=>choose(k)
   dot.setAttribute('r',3.4);line.setAttribute('fill','none')
   lines.append(line,dot);$('pins').append(b)
   pins.push({p,m,k,b,line,dot,index})
  }
 }
+const offsets=[{5:[10,-33],6:[17,32],8:[-23,27]}, {},
+   {20:[-24,-34],22:[-31,17],23:[-5,-32],24:[-31,-11],25:[24,-30],26:[30,8],27:[30,0]},
+   {19:[-4,-32],20:[28,-33],21:[-4,33],22:[-28,24],23:[9,-32]}];
 function drawLabels(inertia){
  const w=width,h=height,mini=!named()
  $('pins').classList.toggle('named',!mini);
@@ -353,7 +368,7 @@ function drawLabels(inertia){
   const fits=(a,c)=>a>=15&&a<=w-15&&c>=15&&c<=h-15&&occupied.every(([u,v])=>Math.hypot(u-a,v-c)>=30);
   let leader=false;
   // Move a colliding label into the nearest free space and retain its exact tissue anchor.
-  const lift=mode===0&&!active?({5:[10,-33],6:[17,32],8:[-23,27]})[k]:null;
+  const lift=!active?offsets[mode][k]:null;
   if(mini&&px>=8&&px<=w-8&&py>=8&&py<=h-8&&(lift||!fits(px,py))){
     for(const [dx,dy] of [lift||[-24,28],[-24,28],[22,28],[0,-35],[35,0],[-35,0],[0,36],[-28,-28],[28,-28]]){
       if(!fits(px+dx,py+dy))continue;
@@ -369,7 +384,7 @@ function drawLabels(inertia){
     ray.setFromCamera(screen.set(projected.x,projected.y),cam)
     const first=ray.intersectObjects(meshes.filter(o=>o.visible&&o.material.opacity>.55),false)[0]
     const depth=cam.position.distanceTo(p.clone().applyMatrix4(m.matrixWorld))
-    pin.occluded=first&&first.object!==m&&first.distance<depth-3
+    pin.occluded=first&&(first.object!==m||mode>=2)&&first.distance<depth-3
   }
   if(!active&&fade<.4&&pin.occluded)hide=true
   b.hidden=hide;line.style.display=dot.style.display=hide||(mini&&!leader)?'none':''
