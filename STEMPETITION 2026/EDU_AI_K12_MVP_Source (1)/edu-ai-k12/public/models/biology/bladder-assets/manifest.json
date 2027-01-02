@@ -1,0 +1,163 @@
+{
+  "outer": {
+    "name": "Bang_quang_3D.glb",
+    "sha256": "b319d83d068a39f237a9a0ae6cb5107ddf173d29171a5bd0003b3c0970d095e1",
+    "bytes": 6946444,
+    "parts": [
+      {
+        "file": "outer-00.bin",
+        "sha256": "27c52fd856b0d7d8fd39f02bbd0eb12666cabf99f1c8d700e4c215ccdb17ccf9",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-01.bin",
+        "sha256": "c26f0a2afd2151d76e8978debb519295561ba58b039a8099055cf559b570e7af",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-02.bin",
+        "sha256": "6983629fff581f44d5ec8ba954377381163c54db31c66c0869b7b1d1eb00a4ed",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-03.bin",
+        "sha256": "0dc565c6f741d86458da979ad79051e8a8c03f0a03ca149c54d7b1b8ca670766",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-04.bin",
+        "sha256": "e515ecc0f808df1809a357037debf64c1264b145d11af718ddd6bfc0890e8ec7",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-05.bin",
+        "sha256": "54b824dd97d58c5dea019ee6f363d393de885a3bd871df5396fd61e9403aea5a",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-06.bin",
+        "sha256": "ea1ea7323bbf4a4fbc1fc6919132dd5c7ac8b56620ff868fba059f578fc04a99",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-07.bin",
+        "sha256": "ab41e6abcded8f44efa4db994c021b47504bdb729026fcaef89b58c6b4bf129b",
+        "bytes": 360000
+      },
+      {
+        "file": "outer-08.bin",
+        "sha256": "64912a74d6062d0ed213faf395ef04eedab04bb8837732d36764870b25314858",
+        "bytes": 272473
+      }
+    ]
+  },
+  "cut": {
+    "name": "Bang_quang_mat_cat.glb",
+    "sha256": "9565d696c92abac79bb9eae86b82134fe2572b98d99201853fb293157edfce7c",
+    "bytes": 13153992,
+    "parts": [
+      {
+        "file": "cut-00.bin",
+        "sha256": "07c370d44a4a7776b612255a2515f1615163ae1636cf2908878ebba036b3a0ee",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-01.bin",
+        "sha256": "d6c37279f86402fcc6d3ac70c3681c3c19f0d611473f6d17bb8294d3ce5732a5",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-02.bin",
+        "sha256": "288da1f071572f6e571fc5acc64b57280111dc72b6a486b93a9b259ccca3c3d2",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-03.bin",
+        "sha256": "86ff32732a5f6033d090e9d703299c1a1228b0f6a2e1ab9be5b715bfe872e49d",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-04.bin",
+        "sha256": "000421e6632a4fa56a09988c0e118bf7eb5c2461fb4050fae13f839ebe5b74b4",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-05.bin",
+        "sha256": "7f6fa47ecf543a789e07e514a64b092807a8db98ef278fb0aed7fe9abb690af5",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-06.bin",
+        "sha256": "94aeb732340a250ad9074c60b56a25f6db00dbef318ff58e09e62f0d83a9c55f",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-07.bin",
+        "sha256": "1d6b24a236b73d40785fb652aebfa0e9d9cfe91915c6d0da28701e01fc74268f",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-08.bin",
+        "sha256": "856298e40e9d3688f5caddff347d5870692f7c879a735e0c8105b46d492ef7bb",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-09.bin",
+        "sha256": "c78154e4e187a97cd08da66434e2ed6d705cad66727c1fe204903c4f720ad635",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-10.bin",
+        "sha256": "e6123dd290601db32880755d6013d8bac960e9107ecafc8fa04ce3f2ae2e44d4",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-11.bin",
+        "sha256": "e0c0258bba843b04f38e05a54cc5cbc1b1655a58dbbb7fa399584e624918c1e8",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-12.bin",
+        "sha256": "57db9e3383470d7f573bfeacc22cf24653b355822f653b84153ba111bdfe61c9",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-13.bin",
+        "sha256": "bcfc825eca8a3c43d65f31df826c0e0de496a71c01748133f6bd6f3d7620ddfc",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-14.bin",
+        "sha256": "31d14c640cbd27f2dd4b322ec8ef2e88ecd9e08be1a2594e8a761073cbd8bde2",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-15.bin",
+        "sha256": "59080c67b679ee4fc9c08be3c89d409ce1d40fcdf19613c7cc7a33d36b8b77d9",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-16.bin",
+        "sha256": "6207b424cfd4bd16915ea72c885f71c3b12873638881d7f1cc58b005492e2b6b",
+        "bytes": 360000
+      },
+      {
+        "file": "cut-17.bin",
+        "sha256": "58016f806a0568e93a14a47f9c1f4a0c39d2e921385dccc00f08d64a24967621",
+        "bytes": 358676
+      }
+    ]
+  },
+  "profiles": {
+    "name": "viewer/profiles.json",
+    "sha256": "c3990eec15a1f3684c4b93498a4aed0660aa74ad3925675c7aa32ca88c6d0e10",
+    "bytes": 34407,
+    "parts": [
+      {
+        "file": "profiles-00.bin",
+        "sha256": "ce2d2041e3e65f61cb20983a496b45f7eb961eee6df9db94b766a2c2db37f109",
+        "bytes": 10465
+      }
+    ]
+  }
+}
